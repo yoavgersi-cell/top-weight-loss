@@ -135,10 +135,12 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
     description:
       "No insurance? Self-pay compounded semaglutide and tirzepatide plans include the provider visit. Verified prices. Compounded drugs are not FDA-approved.",
   },
+  // Nov 28, 2026 rebuild: the page now carries the label rate tables for
+  // Wegovy and Zepbound, so the meta says so (same words as the H1 and dek).
   "semaglutide-side-effects-guide": {
-    title: "Semaglutide Side Effects & Nausea: How to Manage Them (2026)",
+    title: "Semaglutide & Tirzepatide Side Effects: FDA Label Rates",
     description:
-      "Semaglutide side effects explained: how common nausea and other GI effects are in the STEP trials, when they start, how long they last and how to manage them.",
+      "Wegovy and Zepbound side-effect rates against placebo from the FDA labels, plus warnings, the pills, compounded risks and when to call a doctor.",
   },
   "compounded-semaglutide-vs-brand-name": {
     title: "Compounded Semaglutide vs Brand Name: Real Differences",
@@ -467,9 +469,13 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   const semaTopic = /semaglutide|ozempic|wegovy/.test(topicText);
   // The catalog has no oral products yet, so pill articles fall back to the
   // medication rule (the Wegovy pill is semaglutide) rather than an empty strip.
+  // The side-effects guide names both drugs in its title since the Nov 28,
+  // 2026 rebuild; keep its existing semaglutide plans strip unchanged.
   const carouselMedication: "tirzepatide" | "semaglutide" | undefined = isTirzGuide
     ? "tirzepatide"
-    : tirzTopic && !semaTopic
+    : slug === "semaglutide-side-effects-guide"
+      ? "semaglutide"
+      : tirzTopic && !semaTopic
       ? "tirzepatide"
       : semaTopic && !tirzTopic
         ? "semaglutide"

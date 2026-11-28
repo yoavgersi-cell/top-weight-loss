@@ -481,7 +481,6 @@ const REVIEWED_2026_10_04: string[] = [
   "/weight-loss/articles/ozempic-hair-loss",
   "/weight-loss/articles/ozempic-vs-wegovy-differences",
   "/weight-loss/articles/semaglutide-cost-per-month",
-  "/weight-loss/articles/semaglutide-side-effects-guide",
   "/weight-loss/articles/shed-alternatives",
   "/weight-loss/articles/shed-cost",
   "/weight-loss/articles/sprout-alternatives",
@@ -1032,7 +1031,6 @@ const REVIEWED_2026_10_30: string[] = [
   "/weight-loss/articles/ozempic-vs-wegovy-differences",
   "/weight-loss/articles/ro-cost",
   "/weight-loss/articles/semaglutide-cost-per-month",
-  "/weight-loss/articles/semaglutide-side-effects-guide",
   "/weight-loss/articles/shed-alternatives",
   "/weight-loss/articles/shed-cost",
   "/weight-loss/articles/sprout-alternatives",
@@ -1214,6 +1212,10 @@ const HRT_PORTED_2026_10_06 = [
 // Oct 22, 2026: /weight-loss/glp1-pills-vs-injections and /weight-loss/weight-loss-pills
 // were rebuilt from summaries into full guides, so their Oct 4 entries are dropped
 // until re-reviewed.
+// Nov 28, 2026: /weight-loss/articles/semaglutide-side-effects-guide was rebuilt
+// from a short guide into a referenced, label-based rewrite (rate tables, 22
+// numbered sources), so its Oct 4 and Oct 30 entries are dropped. The reviewer
+// has not seen the new text. Add the page back when the review happens.
 export const REVIEW_LOG: Record<string, PageReview> = {
   ...Object.fromEntries(REVIEWED_2026_10_04.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-04" }])),
   ...Object.fromEntries(ED_REVIEWED_2026_10_14.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-14" }])),

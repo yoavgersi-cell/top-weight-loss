@@ -172,6 +172,10 @@ html[data-legacy] .legacy-name {
 .article-body ol li {
   list-style: decimal;
 }
+/* Numbered-reference targets (#ref-N) clear the sticky header when jumped to. */
+.article-body li[id^="ref-"] {
+  scroll-margin-top: 6rem;
+}
 .article-body table {
   width: 100%;
   margin: 1.15em 0;
