@@ -172,3 +172,22 @@ export function TopTwoPicks({
     />
   );
 }
+
+// ───── "Our top 3 picks" ─────
+// Article-page block (operator request, Nov 28, 2026): the same top three, in
+// the same order, as the weight-loss hub / home ranking. It reads
+// config.ranking.providerOrder - the list hub-home.tsx and the comparison page
+// build from - so it follows the hub if the ranking changes. No provider ids
+// are hardcoded here.
+export function TopThreePicks({ config, linkPrefix = "" }: { config: SiteConfig; linkPrefix?: string }) {
+  return (
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={linkPrefix}
+      limit={3}
+      introMode="short"
+      title="Our top 3 picks"
+      subtitle="Our three recommended GLP-1 providers, shown with the same verified pricing and ratings as our full comparison."
+    />
+  );
+}
