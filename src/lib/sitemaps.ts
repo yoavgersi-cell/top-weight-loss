@@ -82,13 +82,10 @@ const WL_STATIC_PATHS: { path: string; priority: number; changeFrequency: "weekl
   { path: "/black-friday-glp1-deals", priority: 0.8, changeFrequency: "weekly", lastModified: blackFridayLatestVerified() },
   { path: "/how-we-rank", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.3, changeFrequency: "monthly" },
-  // Nov 28, 2026 (operator request): the quiz is back in the sitemap; it is
-  // indexable and linked from 116 pages. Same entry as the legacy sitemap.
-  { path: "/find-your-match", priority: 0.8, changeFrequency: "monthly" },
-  // Nov 2026: the legal pages (disclaimer, privacy, terms) are out of the
-  // sitemap so Google's small crawl budget goes to content pages (Page
-  // indexing: ~240 content URLs never crawled). They stay live, linked from
-  // every footer, and indexable.
+  // Nov 2026: the quiz and the legal pages (disclaimer, privacy, terms) are
+  // out of the sitemap so Google's small crawl budget goes to content pages
+  // (Page indexing: ~240 content URLs never crawled). They stay live, linked
+  // from every footer, and indexable.
 ];
 
 // Custom-coded pages owned by a single non-weight-loss vertical (served at
