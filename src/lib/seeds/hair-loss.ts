@@ -1198,7 +1198,7 @@ const articles: ArticleData[] = [
       },
       {
         heading: "Who is most at risk?",
-        body: `The risk concentrates where iron losses outrun intake: people with heavy menstrual periods (the single biggest group), pregnancy and the postpartum months, frequent blood donors, people with digestive conditions that impair absorption, and people on diets with little or no red meat, where iron is less absorbable. If several of those describe you and your shedding is diffuse - coming out evenly all over rather than receding at the temples - iron moves to the top of the suspect list. Stress and crash dieting pile onto the same mechanism; our <a href="/hair-loss/articles/can-stress-cause-hair-loss">stress and hair loss guide</a> covers that side, and our <a href="/hair-loss/articles/glp1-hair-loss">guide to hair loss on GLP-1 medications</a> covers shedding that follows rapid weight loss.`,
+        body: `The risk concentrates where iron losses outrun intake: people with heavy menstrual periods (the single biggest group), pregnancy and the postpartum months, frequent blood donors, people with digestive conditions that impair absorption, and people on diets with little or no red meat, where iron is less absorbable. If several of those describe you and your shedding is diffuse - coming out evenly all over rather than receding at the temples - iron moves to the top of the suspect list. Stress and crash dieting pile onto the same mechanism; our <a href="/hair-loss/articles/can-stress-cause-hair-loss">stress and hair loss guide</a> covers that side, and <a href="/hair-loss/articles/glp1-hair-loss">hair loss on GLP-1 medications</a> covers rapid weight loss.`,
       },
       {
         heading: "How do I find out - and what's the fix?",
