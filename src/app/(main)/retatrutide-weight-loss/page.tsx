@@ -179,7 +179,9 @@ export default async function RetatrutidePage() {
             ahead of tirzepatide (~20%) and semaglutide (~15%) in their own trials. Larger{" "}
             <strong className="text-[#191919]">Phase 3 trials are now underway</strong> to confirm the
             effect and its long-term safety. Early results are promising, but Phase 3 outcomes and FDA
-            review are what determine whether - and when - it reaches patients.
+            review are what determine whether - and when - it reaches patients. For the other drugs in late-stage trials, see our{" "}
+            <Link href="/weight-loss/articles/next-generation-weight-loss-drugs" className="font-semibold text-[#0C4B75] hover:underline">next-generation weight loss drugs</Link>{" "}
+            guide.
           </p>
         </section>
 
@@ -190,7 +192,9 @@ export default async function RetatrutidePage() {
             Since retatrutide isn&rsquo;t available yet, the most effective approved options are
             tirzepatide (~20% weight loss) and semaglutide (~15%). Both are prescribed online by
             licensed telehealth providers, often as affordable compounded versions. Compare providers
-            on pricing, medical support, and value.
+            on pricing, medical support, and value. Our{" "}
+            <Link href="/weight-loss/articles/glp1-weight-loss-medications-guide" className="font-semibold text-[#0C4B75] hover:underline">GLP-1 weight loss medications compared</Link>{" "}
+            guide lines up every approved option.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link href="/weight-loss" className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-6 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]">
