@@ -16,6 +16,7 @@ import { compoundedSemaglutideGoingAwayArticle } from "./compounded-semaglutide-
 import { howToCancelTelehealthGlp1SubscriptionArticle } from "./how-to-cancel-telehealth-glp1-subscription";
 import { isEdenLegitArticle } from "./is-eden-legit";
 import { edenCostArticle } from "./eden-cost";
+import { semaglutideSideEffectsGuideArticle } from "./semaglutide-side-effects-guide";
 import { trueCostTable, budgetList } from "@/lib/true-cost";
 
 export interface Article {
@@ -371,64 +372,7 @@ export const articles: Article[] = [
       },
     ],
   },
-  {
-    slug: "semaglutide-side-effects-guide",
-    image: "/article-images/articleimage6.webp",
-    imageAlt: "Woman sitting thoughtfully at a kitchen table with a laptop, notebook and coffee, reflecting on how to manage semaglutide side effects",
-    title: "Semaglutide Side Effects (2026): How to Manage Them",
-    description:
-      "Semaglutide side effects explained - how common they are, when they start, how long they last, the serious warnings, and practical ways to manage them.",
-    category: "Guide",
-    readTime: "9 min read",
-    publishedAt: "2026-06-15",
-    updatedAt: "2026-09-15",
-    heroColor: "#F0FAF5",
-    author: "TopWeightLoss Team",
-    keyTakeaways: [
-      "GI effects dominate: in the STEP trials nausea affected roughly 40-44% of patients, diarrhea about 30%, vomiting around 25% and constipation about 24% - mostly mild to moderate.",
-      "Side effects usually start within the first week of a new dose and improve meaningfully by weeks four to six at a stable dose - which is why titration is gradual.",
-      "Manage nausea with smaller, more frequent meals, bland protein-rich foods, hydration, eating slowly and avoiding greasy or spicy food; providers can slow titration if needed.",
-      "Seek immediate care for severe persistent abdominal pain, upper-right abdominal pain, allergic swelling or vision changes; semaglutide carries a boxed thyroid C-cell warning and is not for anyone with a personal or family history of medullary thyroid carcinoma.",
-    ],
-    sections: [
-      {
-        heading: "What are the most common semaglutide side effects?",
-        body: '<div class="qa"><strong>The short answer</strong>Gastrointestinal effects dominate: in the STEP trials nausea affected roughly 40 to 44% of patients, diarrhea about 30%, vomiting around 25% and constipation about 24%, mostly mild to moderate. They usually start within the first week of a new dose and improve by weeks four to six at a stable dose. Smaller, blander, protein-rich meals, hydration and slower titration help. Severe persistent abdominal pain, allergic swelling or vision changes need urgent care, and semaglutide carries a boxed thyroid C-cell warning.</div>Gastrointestinal issues are by far the most frequently reported side effects of semaglutide. In the <a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" target="_blank" rel="noopener">semaglutide STEP trials</a>, nausea affected roughly 40-44% of patients, particularly during the first few weeks and after dose increases. Other common GI side effects include diarrhea (about 30%), vomiting (around 25%), and constipation (about 24%). These numbers can sound alarming, but context matters: most side effects are mild to moderate, and they tend to improve significantly over time as your body adjusts. Understanding <a href="/weight-loss/articles/how-glp1-medications-work">how GLP-1 medications work</a> can help explain why these effects occur.',
-      },
-      {
-        heading: "When do semaglutide side effects start?",
-        body: 'Most patients notice side effects within the first week of starting semaglutide or after a dose increase. The first two to four weeks on a new dose are usually when symptoms are most noticeable. By weeks four to six at a stable dose, the majority of patients report a meaningful reduction in side effects. This is exactly why the medication uses a <a href="https://www.mayoclinic.org/drugs-supplements/semaglutide-subcutaneous-route/description/drg-20406730" target="_blank" rel="noopener">gradual titration schedule - starting at a low dose</a> and increasing slowly gives your body time to adapt. For a detailed week-by-week timeline, see our guide on <a href="/weight-loss/articles/first-month-weight-loss-medication">your first month on medication</a>.',
-      },
-      {
-        heading: "How do you manage nausea on semaglutide?",
-        body: 'Nausea is the number one complaint, but there are effective strategies to manage it. Eat smaller, more frequent meals instead of large portions. Avoid greasy, fried, or heavily spiced foods, especially in the first few weeks. Stay well hydrated throughout the day - dehydration makes nausea worse. Eating bland, protein-rich foods tends to be better tolerated. Some patients find that ginger tea, peppermint, or eating crackers before meals helps. For detailed meal recommendations, read our guide on <a href="/weight-loss/articles/what-to-eat-on-glp1-medication">what to eat while on GLP-1 medication</a>. If nausea is severe, your provider may recommend a slower dose titration or temporary use of anti-nausea medication.',
-      },
-      {
-        heading: "Which serious side effects need urgent care?",
-        body: "While rare, some side effects require immediate medical attention. These include severe abdominal pain that doesn't go away (<a href=\"https://medlineplus.gov/druginfo/meds/a618008.html\" target=\"_blank\" rel=\"noopener\">which could indicate pancreatitis</a>), signs of gallbladder problems (intense pain in the upper right abdomen), allergic reactions (swelling of face, lips, or tongue), and changes in vision. Semaglutide also carries a <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf\" target=\"_blank\" rel=\"noopener\">boxed warning about thyroid C-cell tumors</a> observed in animal studies, though this has not been confirmed in humans. Patients with a personal or family history of medullary thyroid carcinoma should not use semaglutide.",
-      },
-      {
-        heading: "Digestive Tips That Actually Help",
-        body: 'Beyond avoiding greasy foods, several practical strategies can make a real difference. Eat slowly - rushing meals worsens nausea significantly when gastric emptying is slowed. Stop eating when you feel satisfied, not full. Choose lean proteins and cooked vegetables over raw or fibrous foods in the first few weeks. Stay upright for at least 30 minutes after eating. If constipation is an issue, increase water intake and consider a gentle fiber supplement. For a complete nutrition framework, see our <a href="/weight-loss/articles/what-to-eat-on-glp1-medication">guide to eating on GLP-1 medication</a>.',
-      },
-      {
-        heading: "How Long Do Side Effects Last?",
-        body: 'For most patients, the worst side effects occur during the first 2-4 weeks on a new dose and then gradually improve. By the time you\'ve been on a stable dose for 4-6 weeks, most GI symptoms are significantly reduced or gone entirely. The gradual titration schedule (starting low, increasing monthly) is specifically designed to minimize this adjustment period. Some patients experience almost no side effects, while others need a slower titration. Your provider can customize the schedule based on your response. See our <a href="/weight-loss/articles/how-long-for-semaglutide-to-work">semaglutide timeline</a> for week-by-week expectations.',
-      },
-      {
-        heading: "How do semaglutide and tirzepatide side effects compare?",
-        body: 'Both semaglutide and tirzepatide share similar GI side effect profiles. In head-to-head comparisons, tirzepatide may have slightly higher rates of certain symptoms at its maximum dose (15 mg), but at comparable doses, tolerability is similar. The choice between them should be based on effectiveness and cost rather than side effects alone. For a full comparison, see our <a href="/weight-loss/articles/mounjaro-vs-ozempic">Mounjaro vs Ozempic guide</a>.',
-      },
-      {
-        heading: "The Role of Your Provider",
-        body: 'Having a qualified medical provider monitor your treatment is essential, not optional. Your provider can adjust your dosing schedule, recommend strategies for managing side effects, and identify any concerning symptoms early. This is one of the most important factors when <a href="/weight-loss/articles/choosing-telehealth-weight-loss-provider">choosing a telehealth weight loss provider</a> - make sure the platform includes ongoing medical oversight, not just an initial prescription. Regular check-ins, easy access to your care team, and responsive support can make the difference between a rough experience and a manageable one. <a href="/">Compare providers</a> that prioritize clinical support.',
-      },
-      {
-        heading: "Should Side Effects Stop You From Starting?",
-        body: 'For most patients, side effects are temporary and manageable. <a href="https://www.health.harvard.edu/healthy-aging-and-longevity/harvard-and-cdc-study-serious-side-effects-from-semaglutide-are-uncommon" target="_blank" rel="noopener">Only a relatively small share of trial participants discontinued because of side effects</a>, meaning the vast majority found the benefits outweighed the discomfort. The key is starting with realistic expectations, having a good provider, and using the management strategies above. If you\'re unsure whether semaglutide is right for you, check our <a href="/weight-loss/articles/who-qualifies-for-glp1-weight-loss">eligibility guide</a> or <a href="/weight-loss/find-your-match">take our matching quiz</a> to find a provider who can evaluate your specific situation.',
-      },
-    ],
-  },
+  semaglutideSideEffectsGuideArticle,
   {
     slug: "tirzepatide-vs-semaglutide",
     image: "/article-images/tirzepatide-vs-semaglutide.webp",
