@@ -17,7 +17,7 @@ import { medicalWebPageFields } from "@/lib/medical-schema";
 import { MedicalSources } from "@/components/medical-sources";
 import { MedicalDisclaimer } from "@/components/medical-disclaimer";
 import { ProductCarousel } from "@/components/product-carousel";
-import { TOP_TWO_PICK_IDS, TopProvidersBlock, TopTwoPicks } from "@/components/top-providers-block";
+import { TOP_TWO_PICK_IDS, TopProvidersBlock, TopThreePicks } from "@/components/top-providers-block";
 import { TirzepatidePriceTable } from "@/components/tirzepatide-price-table";
 import { PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 import { LEGIT_PAGES, LegitChecklist, LegitInlineCta, LegitVerdictCta, PricingCapture, ProviderPeek } from "@/components/legit-page-blocks";
@@ -519,7 +519,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   // alternatives, etc.) gets a CRO block featuring our three GLP-1 partners
   // (embody, altRx, TrimRx) with the same comparison-page cards.
   const showPartnerCro = isWeightLoss && slug.endsWith("-alternatives");
-  // "Our top 2 picks" (embody, altRx) after the intro on every other weight-loss
+  // "Our top 3 picks" (the hub ranking's top three) after the intro on every other weight-loss
   // article. Skipped where a provider block already renders (the two above) and
   // on "is X legit" trust-check pages, for the same reason as the inline CTA.
   // Also skipped on every "<provider>-cost" guide (Oct 11, 2026): a block
@@ -950,7 +950,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                   </div>
                 )}
 
-                {i === 0 && showTopTwo && <TopTwoPicks config={config} linkPrefix={ctx.prefix} />}
+                {i === 0 && showTopTwo && <TopThreePicks config={config} linkPrefix={ctx.prefix} />}
                 {/* ro-cost (operator request, Nov 12, 2026): the top-2 cards in
                     the middle of the page, right after the year-one totals and
                     before the route-vs-route comparison, where a cash payer has
