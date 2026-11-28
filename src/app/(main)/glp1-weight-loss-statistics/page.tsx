@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideCluster } from "@/components/guide-cluster";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
-import { TopTwoPicks } from "@/components/top-providers-block";
+import { TopThreePicks } from "@/components/top-providers-block";
 import { getConfig } from "@/lib/config-store";
 import { PRICE_INDEX, BRAND_SHELF, PRICE_INDEX_VERIFIED, PRICE_CHANGELOG } from "@/lib/price-index";
 
@@ -327,7 +327,7 @@ export default async function StatisticsPage() {
           </div>
         </section>
 
-        <TopTwoPicks config={config} linkPrefix="/weight-loss" />
+        <TopThreePicks config={config} linkPrefix="/weight-loss" />
 
         {/* Weight Loss Results */}
         <section className="mb-10">

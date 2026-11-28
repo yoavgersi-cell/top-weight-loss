@@ -4,7 +4,7 @@ import { pageReviewSchema } from "@/data/reviewers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideCluster } from "@/components/guide-cluster";
-import { TopTwoPicks } from "@/components/top-providers-block";
+import { TopThreePicks } from "@/components/top-providers-block";
 import { Pill, ShieldCheck, ArrowRight, DollarSign } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LastUpdated } from "@/components/last-updated";
@@ -147,7 +147,7 @@ export default async function OzempicAlternativesPage() {
           </div>
         </div>
 
-        <TopTwoPicks config={config} linkPrefix="/weight-loss" />
+        <TopThreePicks config={config} linkPrefix="/weight-loss" />
 
         {/* Brand → alternative table */}
         <section className="mb-12">

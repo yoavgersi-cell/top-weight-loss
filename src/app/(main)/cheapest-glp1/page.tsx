@@ -4,7 +4,7 @@ import { pageReviewSchema } from "@/data/reviewers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideCluster } from "@/components/guide-cluster";
-import { TopTwoPicks } from "@/components/top-providers-block";
+import { TopThreePicks } from "@/components/top-providers-block";
 import { BadgeDollarSign, ScanSearch, Repeat } from "lucide-react";
 import { getConfig } from "@/lib/config-store";
 import { CONTENT_LAST_UPDATED, AFFILIATE_PROVIDER_IDS } from "@/lib/config";
@@ -164,7 +164,7 @@ export default async function CheapestGlp1Page() {
         </p>
         <PriceIndex providers={providers} />
 
-        <TopTwoPicks config={config} linkPrefix="/weight-loss" />
+        <TopThreePicks config={config} linkPrefix="/weight-loss" />
 
         {/* What a year actually costs - promo math done honestly, per provider */}
         <section className="mt-12">
