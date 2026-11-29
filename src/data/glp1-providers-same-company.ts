@@ -73,7 +73,7 @@ export const glp1ProvidersSameCompanyArticle: Article = {
       heading: "If they share a network, how do they actually differ?",
       body: `<p>On the things you will notice every month. Verified prices from our price index, with the condition attached to each:</p><table><thead><tr><th>Provider</th><th>Semaglutide</th><th>Tirzepatide</th><th>Commitment</th></tr></thead><tbody>
 <tr><td>welludr</td><td>$35/month (promotional price, read Nov 26, 2026)</td><td>$65/month (promotional price, read Nov 26, 2026)</td><td>Monthly Plan as labeled on its page (Black Friday sale)</td></tr>
-<tr><td>embody</td><td>$49/month</td><td>$99/month</td><td>Month to month (Black Friday sale)</td></tr>
+<tr><td>embody</td><td>$49/month</td><td>$99/month</td><td>Flat monthly rate (Black Friday sale)</td></tr>
 <tr><td>altRx</td><td>$89/month</td><td>$149/month</td><td>Pause or cancel anytime; Buy Now, Pay Later</td></tr>
 <tr><td>Medvi</td><td>from $99/month</td><td>Not listed</td><td>No membership; dietician and coaching included</td></tr>
 <tr><td>TrimRx</td><td colspan="2">Plans from $149/month (TrimRx site, read Nov 26, 2026); not tied to one drug</td><td>Month to month</td></tr>
@@ -81,7 +81,7 @@ export const glp1ProvidersSameCompanyArticle: Article = {
     },
     {
       heading: "Which one should I choose?",
-      body: `<p>Choose on what differs, not on the shared network. Lowest price and happy to commit: welludr. Lowest price without a commitment: embody. A path to brand-name medication in the same account: altRx. The most hands-on support: Medvi. Flexibility above all: TrimRx. Side-by-side detail is in <a href="/weight-loss/embody-vs-wellmedr">embody vs welludr</a>, <a href="/weight-loss/altrx-vs-embody">altRx vs embody</a> and <a href="/weight-loss/embody-vs-altrx-vs-wellmedr">embody vs altRx vs welludr</a>, and the full ranking is on our <a href="/weight-loss">weight loss comparison</a>. This article is general information, not medical advice.</p>`,
+      body: `<p>Choose on what differs, not on the shared network. Lowest price and happy to commit: welludr. A flat monthly rate that embody says you can pause or adjust at any time: embody. A path to brand-name medication in the same account: altRx. The most hands-on support: Medvi. Flexibility above all: TrimRx. Side-by-side detail is in <a href="/weight-loss/embody-vs-wellmedr">embody vs welludr</a>, <a href="/weight-loss/altrx-vs-embody">altRx vs embody</a> and <a href="/weight-loss/embody-vs-altrx-vs-wellmedr">embody vs altRx vs welludr</a>, and the full ranking is on our <a href="/weight-loss">weight loss comparison</a>. This article is general information, not medical advice.</p>`,
     },
   ],
 };
