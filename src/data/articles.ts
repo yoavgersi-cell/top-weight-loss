@@ -1750,7 +1750,7 @@ export const articles: Article[] = [
     // "embody reviews / cost / results". They cross-link.
     title: "Is Embody Legit? Safety, Pharmacy Standards & What to Check (2026)",
     description:
-      "Is Embody legit and safe? A clear look at its LegitScript certification, licensed US pharmacies, how online prescribing works, and what to check first.",
+      "Is Embody legit and safe? A clear look at its LegitScript seal, licensed US pharmacies, how online prescribing works, and what to check first.",
     category: "Advice",
     readTime: "8 min read",
     publishedAt: "2026-08-12",

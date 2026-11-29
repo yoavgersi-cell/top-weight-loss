@@ -63,7 +63,7 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
   "is-embody-legit": {
     title: "Is embody Legit or a Scam? We Checked the Pharmacy & Refunds",
     description:
-      "Is embody legit or a scam? LegitScript-certified 503A pharmacies, a licensed prescriber and a partial refund if you're not approved. Plus the complaints.",
+      "Is embody legit or a scam? Its LegitScript seal, 503A pharmacies, a licensed prescriber and a partial refund if you're not approved. Plus the complaints.",
   },
   "is-wellmedr-legit": {
     title: "Is welludr (wellmedr) Legit or a Scam? Reviews Checked",
