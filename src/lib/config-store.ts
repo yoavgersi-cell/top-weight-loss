@@ -495,16 +495,18 @@ const defaultReviews: ReviewData[] = [
     // days" shipping claim was dropped: no page on joinem.co states a day
     // count and the Terms do not guarantee delivery timelines.
     updatedAt: "2026-11-16",
-    shortSummary: "Doctor-prescribed compounded GLP-1 treatment, not FDA-approved: semaglutide shown at $49/month and tirzepatide at $99/month on embody's homepage (read Nov 26, 2026), no insurance required.",
-    reviewIntro: "embody sells doctor-prescribed compounded semaglutide and tirzepatide injections through a fully online process. Both are compounded medicines and are not FDA-approved. You pay first; then a clinician from OpenLoop Health, a network of US-licensed doctors, reviews your intake and decides whether to prescribe. On November 26, 2026 the homepage showed semaglutide at a flat $49/month and tirzepatide at $99/month under a Black Friday sale banner, with a countdown that read under five days until a price increase (the November 16 read showed a pre-Black Friday banner with no countdown). embody's Terms (last updated April 24, 2026) list $79 and $129 monthly, with $49 and $99 as the 12-month bundle rates, so confirm which plan the headline price applies to at checkout. Shipping is free and described as expedited, but the Terms do not guarantee a delivery timeline. Refunds are limited by a strict no-refund policy, set out below.",
+    shortSummary: "Doctor-prescribed compounded GLP-1 treatment, not FDA-approved: semaglutide shown at $49/month and tirzepatide at $99/month on embody's pricing section (read Nov 29, 2026), no insurance required.",
+    reviewIntro: "embody sells doctor-prescribed compounded semaglutide and tirzepatide injections through a fully online process. Both are compounded medicines and are not FDA-approved. You pay first; then a clinician from OpenLoop Health, a network of US-licensed doctors, reviews your intake and decides whether to prescribe. On November 26, 2026 the homepage showed semaglutide at a flat $49/month and tirzepatide at $99/month under a Black Friday sale banner, with a countdown that read under five days until a price increase (the November 16 read showed a pre-Black Friday banner with no countdown). On November 29, 2026 embody's pricing section read \"Flat rate at $49/month\" and \"$99/month\" (the crops we read that day do not show the banner or countdown, so we do not know their status). embody's Terms (last updated April 24, 2026) list $79 and $129 monthly, with $49 and $99 as the 12-month bundle rates, so confirm which plan the headline price applies to at checkout. Shipping is free and described as expedited, but the Terms do not guarantee a delivery timeline. Refunds are limited by a strict no-refund policy, set out below.",
     keyFeatures: [
-      "Compounded semaglutide ($49/mo) and tirzepatide ($99/mo) as shown on the homepage, Nov 16, 2026; not FDA-approved",
+      "Compounded semaglutide ($49/mo) and tirzepatide ($99/mo), \"flat rate\" in embody's pricing section, Nov 29, 2026; not FDA-approved",
       "Online intake, then a prescriber review by OpenLoop Health, a network of US-licensed doctors",
-      "Free expedited delivery (embody's words); the Terms do not guarantee a delivery timeline",
+      "Free expedited delivery (embody's words, read Nov 29, 2026); the Terms do not guarantee a delivery timeline",
+      "24/7 messaging access to the care team (embody's site, read Nov 29, 2026)",
+      "Pause or adjust at any time (embody's words, read Nov 29, 2026); the Terms' bundle commitment and refund rules still apply",
       "No insurance required, no clinic visits; cancel at least 72 hours before the next billing date",
       "Four named US 503A compounding pharmacies; the price stays the same as your dose changes"
     ],
-    pricingSummary: "On November 26, 2026 embody's homepage showed compounded semaglutide at a flat $49/month and compounded tirzepatide at $99/month under a 'Black Friday Sale Discount Applied' banner, with a countdown that read under five days until a price increase (the November 16 read showed a pre-Black Friday banner with no countdown). embody's Terms (last updated April 24, 2026) list semaglutide at $79 monthly, $76 on a 3-month bundle, $73 on 6 months and $49 on the 12-month bundle; tirzepatide at $129, $126, $123 and $99. Which plan the $49 and $99 headline prices apply to is not confirmed at checkout, so check the plan length before you pay. The price covers medication, provider visits and shipping, and embody says it does not rise as your dose changes. Payments are non-refundable; if the prescriber finds you not clinically eligible, you get back the unused portion less services already rendered (refund policy, August 25, 2026). Compounded medicines are not FDA-approved.",
+    pricingSummary: "On November 26, 2026 embody's homepage showed compounded semaglutide at a flat $49/month and compounded tirzepatide at $99/month under a 'Black Friday Sale Discount Applied' banner, with a countdown that read under five days until a price increase (the November 16 read showed a pre-Black Friday banner with no countdown). On November 29, 2026 the pricing section read \"Flat rate at $49/month\" and \"$99/month\"; the crops we read that day do not show the banner or countdown, so we do not know their status. embody's Terms (last updated April 24, 2026) list semaglutide at $79 monthly, $76 on a 3-month bundle, $73 on 6 months and $49 on the 12-month bundle; tirzepatide at $129, $126, $123 and $99. Which plan the $49 and $99 headline prices apply to is not confirmed at checkout, so check the plan length before you pay. The price covers medication, provider visits and shipping, and embody says it does not rise as your dose changes. Payments are non-refundable; if the prescriber finds you not clinically eligible, you get back the unused portion less services already rendered (refund policy, August 25, 2026). Compounded medicines are not FDA-approved.",
     treatmentOptions: [
       "Compounded semaglutide injections (GLP-1), not FDA-approved",
       "Compounded tirzepatide injections (dual GIP/GLP-1), not FDA-approved",
@@ -512,8 +514,8 @@ const defaultReviews: ReviewData[] = [
       "Transfer at your current dose with proof of your existing prescription"
     ],
     pros: [
-      "Flat pricing: $49/mo semaglutide, $99/mo tirzepatide on the homepage (Nov 16, 2026), the same at every dose",
-      "Free expedited delivery included in the price",
+      "Flat pricing: $49/mo semaglutide, $99/mo tirzepatide in embody's pricing section (Nov 29, 2026), the same at every dose",
+      "Free expedited delivery included in the price (embody's words, Nov 29, 2026)",
       "100% online, no insurance or clinic visits; HSA/FSA eligible, per embody",
       "Four named US 503A compounding pharmacies and a published refund and cancellation policy"
     ],
@@ -528,7 +530,7 @@ const defaultReviews: ReviewData[] = [
       "Anyone who prefers a fully online process with no insurance",
       "Readers who have read the refund rule and are comfortable with it"
     ],
-    finalVerdict: "embody is a real telehealth operation. The price is low and flat: $49/month semaglutide and $99/month tirzepatide on the homepage on November 26, 2026 (the same as on November 16), with embody's Terms listing $79 and $129 monthly and $49 and $99 on the 12-month bundle, so confirm the plan at checkout. Both medicines are compounded and not FDA-approved. The money rule matters most: payments are non-refundable, bundles are sold as one purchase, and if you are not approved you get back the unused portion less the consult and review. If you accept those terms and start the cancellation clock 72 hours before each billing date, embody is one of the cheapest ways to start compounded GLP-1 treatment. Compare it in embody vs welludr and altRx vs embody before deciding.",
+    finalVerdict: "embody is a real telehealth operation. The price is low and flat: $49/month semaglutide and $99/month tirzepatide on the homepage on November 26, 2026 and in embody's pricing section on November 29, 2026 (the same as on November 16), with embody's Terms listing $79 and $129 monthly and $49 and $99 on the 12-month bundle, so confirm the plan at checkout. Both medicines are compounded and not FDA-approved. The money rule matters most: payments are non-refundable, bundles are sold as one purchase, and if you are not approved you get back the unused portion less the consult and review. If you accept those terms and start the cancellation clock 72 hours before each billing date, embody is one of the cheapest ways to start compounded GLP-1 treatment. Compare it in embody vs welludr and altRx vs embody before deciding.",
     trustBadges: [
       "Free expedited delivery",
       "No hidden fees",
@@ -542,7 +544,7 @@ const defaultReviews: ReviewData[] = [
         cadence: "Weekly",
         price: "$49",
         unit: "/month",
-        highlights: ["One simple injection once a week", "No hidden fees - shipped to your door", "Homepage card, Nov 16, 2026; the Terms list $79 monthly and $49 on the 12-month bundle"],
+        highlights: ["One simple injection once a week", "\"No hidden fees, shipped to your door\" (embody's words)", "Pricing card, Nov 29, 2026; the Terms list $79 monthly and $49 on the 12-month bundle"],
       },
       {
         name: "GLP-1 / GIP Injections",
@@ -550,14 +552,14 @@ const defaultReviews: ReviewData[] = [
         cadence: "Weekly",
         price: "$99",
         unit: "/month",
-        highlights: ["One simple injection once a week", "No hidden fees - shipped to your door", "Homepage card, Nov 16, 2026; the Terms list $129 monthly and $99 on the 12-month bundle"],
+        highlights: ["One simple injection once a week", "\"No hidden fees, shipped to your door\" (embody's words)", "Pricing card, Nov 29, 2026; the Terms list $129 monthly and $99 on the 12-month bundle"],
       },
     ],
     howItWorks: [
       {
         timing: "Today",
         title: "Choose a plan and pay",
-        detail: "$49/month semaglutide or $99/month tirzepatide as shown on the homepage, Nov 16, 2026. Membership starts the moment you pay, before the clinician's decision. The price stays the same as your dose changes on the same plan.",
+        detail: "$49/month semaglutide or $99/month tirzepatide as shown in embody's pricing section, Nov 29, 2026. Membership starts the moment you pay, before the clinician's decision. The price stays the same as your dose changes on the same plan.",
       },
       {
         timing: "After checkout",
@@ -583,20 +585,20 @@ const defaultReviews: ReviewData[] = [
     sections: [
       {
         heading: "Is embody for real?",
-        body: `<div class="qa"><strong>The short answer</strong> Yes. embody is a real US telehealth company selling compounded semaglutide and tirzepatide, neither FDA-approved, at a flat $49 and $99 a month on its homepage as of November 26, 2026.</div>
+        body: `<div class="qa"><strong>The short answer</strong> Yes. embody is a real US telehealth company selling compounded semaglutide and tirzepatide, neither FDA-approved, at a flat $49 and $99 a month on its site as of November 29, 2026.</div>
 <p>The company is Modern Metabolic Medicine, Inc., doing business as embody, at 1811 Silverside Road, Wilmington, Delaware. This page is the review: what embody charges and what its own refund policy says if you are not approved or want out. The legitimacy question on its own (company, prescribers, pharmacies, certification) is answered in <a href="/weight-loss/articles/is-embody-legit">Is embody legit or a scam?</a>. Nothing on this page is medical advice.</p>`,
       },
       {
         heading: "What does embody cost in 2026, and what is the catch?",
-        body: `<p>embody prints a regular price in only one place: its Terms. The homepage shows a sale price with no plan name. Both are below: the Terms as read on November 16, 2026 and the homepage price re-read on November 26, 2026.</p>
+        body: `<p>embody prints a regular price in only one place: its Terms. The homepage shows a sale price with no plan name. Both are below: the Terms as read on November 16, 2026 and the homepage price re-read on November 26, 2026 and the pricing section on November 29, 2026.</p>
 <table><thead><tr><th>Plan</th><th>Compounded semaglutide</th><th>Compounded tirzepatide</th><th>Per 12 months (semaglutide / tirzepatide)</th></tr></thead><tbody>
 <tr><td>Monthly (Terms)</td><td>$79/month</td><td>$129/month</td><td>$948 / $1,548</td></tr>
 <tr><td>3-month bundle (Terms)</td><td>$76/month</td><td>$126/month</td><td>$912 / $1,512</td></tr>
 <tr><td>6-month bundle (Terms)</td><td>$73/month</td><td>$123/month</td><td>$876 / $1,476</td></tr>
 <tr><td>12-month bundle (Terms)</td><td>$49/month</td><td>$99/month</td><td>$588 / $1,188</td></tr>
-<tr><td>Homepage card, "flat rate at"</td><td>$49/month</td><td>$99/month</td><td>$588 / $1,188</td></tr>
+<tr><td>Pricing card, "flat rate at" (Nov 29)</td><td>$49/month</td><td>$99/month</td><td>$588 / $1,188</td></tr>
 </tbody></table>
-<p>Sources: <a href="https://joinem.co/pages/terms-conditions" target="_blank" rel="noopener noreferrer">embody Terms and Conditions</a>, "Program Options and Pricing", last updated April 24, 2026; <a href="https://joinem.co/" target="_blank" rel="noopener noreferrer">joinem.co homepage</a> price cards; both read November 16, 2026. Per-12-month figures are the monthly rate times 12. Compounded medicines are not FDA-approved.</p>
+<p>Sources: <a href="https://joinem.co/pages/terms-conditions" target="_blank" rel="noopener noreferrer">embody Terms and Conditions</a>, "Program Options and Pricing", last updated April 24, 2026; <a href="https://joinem.co/" target="_blank" rel="noopener noreferrer">joinem.co homepage</a> price cards, read November 29, 2026 (the Terms were read November 16, 2026). Per-12-month figures are the monthly rate times 12. Compounded medicines are not FDA-approved.</p>
 <p><strong>Catch 1: the plan behind the $49 is not named.</strong> The homepage card says "$49/month" under a banner that read "Black Friday Sale Discount Applied!" on November 26, 2026 (on November 16 it read "Pre-Black Friday Sale Promo Applied", with no countdown and no end date). On November 26 a countdown on the page showed under five days until a price increase, a struck-through "Was $299" appeared next to the $49 (embody's own comparison, not a regular price we have verified), and a pop-up called the discount a "lifetime discount" and said "never pay a dollar more". Those are embody's words, not ours, and we have not verified what they cover. The Terms print $49 and $99 only as the 12-month bundle rate. The sale is $30 a month below the Terms' monthly price for both drugs (38% on semaglutide, 23% on tirzepatide). We could not load embody's checkout to see whether $49 is charged month to month or as a 12-month commitment. Check the plan length on the payment page before you pay.</p>
 <p><strong>Catch 2: bundles are one purchase.</strong> The Terms say that on a 3-, 6- or 12-month plan "you agree to the full commitment period selected" and that refunds "will not be issued for unused portions, except in the case of a Medical Disqualification". The refund policy adds that multi-month plans "are sold as a single, indivisible purchase and are non-refundable in whole and in part".</p>
 <p><strong>Catch 3: the billing interval is not stated.</strong> The homepage FAQ sells "4-, 12-, 24-, or 52-week plans" while the Terms say "Monthly". embody does not say whether a month is a calendar month or four weeks, so we print no annual total beyond the monthly rate times 12.</p>
@@ -634,13 +636,13 @@ const defaultReviews: ReviewData[] = [
       {
         heading: "Where these figures come from",
         body: `<ul>
-<li><a href="https://joinem.co/" target="_blank" rel="noopener noreferrer">joinem.co homepage</a>: price cards, sale banner, FAQ and footer (prescriber, pharmacies, FDA disclaimer). Undated; read November 16, 2026, as served HTML and in a rendered browser session.</li>
+<li><a href="https://joinem.co/" target="_blank" rel="noopener noreferrer">joinem.co homepage</a>: price cards, sale banner, FAQ and footer (prescriber, pharmacies, FDA disclaimer). Undated; read November 16, 2026, as served HTML and in a rendered browser session; the pricing section and "Our approach" tiles were re-read from operator screenshots on November 29, 2026.</li>
 <li><a href="https://joinem.co/pages/terms-conditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>, "last updated April 24th, 2026": plan prices, bundle commitment, delivery timelines, eligibility. Read November 16, 2026.</li>
 <li><a href="https://joinem.co/pages/refund-policy" target="_blank" rel="noopener noreferrer">Refund Policy</a>, "last updated August 25, 2026": non-refundable rule, medical disqualification refund, 72-hour cancellation, returns, disputes. Read November 16, 2026.</li>
 <li><a href="https://joinem.co/pages/medical-consent" target="_blank" rel="noopener noreferrer">Medical consent</a> (undated) and <a href="https://joinem.co/pages/glp1_medication_safety_information" target="_blank" rel="noopener noreferrer">GLP-1 medication safety information</a> (undated). Read November 16, 2026.</li>
 <li><a href="https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" target="_blank" rel="noopener noreferrer">FDA, Compounding and the FDA: Questions and Answers</a>, content current as of September 16, 2025. Read November 16, 2026.</li>
 </ul>
-<p><strong>What we could not verify, and left out:</strong> LegitScript's certification status for joinem.co; which plan the $49 and $99 homepage prices apply to at checkout; a sale end date (embody states none, but its homepage countdown read under five days until a price increase on November 26, 2026); embody's dose steps and vial concentration. The homepage prices were re-read on November 26, 2026; the Terms and policies were read on November 16, 2026. Both are re-checked with each sweep.</p>`,
+<p><strong>What we could not verify, and left out:</strong> LegitScript's certification status for joinem.co; which plan the $49 and $99 homepage prices apply to at checkout; a sale end date (embody states none, but its homepage countdown read under five days until a price increase on November 26, 2026); embody's dose steps and vial concentration. The homepage prices were re-read on November 26, 2026 and the pricing section on November 29, 2026 (operator screenshots); the Terms and policies were read on November 16, 2026. Both are re-checked with each sweep.</p>`,
       },
     ],
   },
