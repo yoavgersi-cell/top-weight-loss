@@ -683,7 +683,7 @@ const defaultReviews: ReviewData[] = [
       "Anyone who wants both compounded and brand-name options",
       "Those who value board-certified specialist care + coaching"
     ],
-    finalVerdict: "welludr wins our value column outright: $35/month semaglutide and $65/month (promotional prices, read Nov 26, 2026) tirzepatide - the lowest compounded prices in this ranking - at the same price no matter your dose, with board-certified specialists, a Medical Weight-Care Coach, a weight-loss warranty, and brand-name Ozempic and Zepbound on the shelf if you want them. The honest trade-offs: the lowest rate is a promotional price (read Nov 26, 2026), and 3-5 business-day delivery is slower than the fastest rivals. If price is your priority, this is the lowest per-month price on the site; if you'd rather test the waters month-to-month with faster shipping, embody at $49/$99 is the natural comparison.",
+    finalVerdict: "welludr wins our value column outright: $35/month semaglutide and $65/month (promotional prices, read Nov 26, 2026) tirzepatide - the lowest compounded prices in this ranking - at the same price no matter your dose, with board-certified specialists, a Medical Weight-Care Coach, a weight-loss warranty, and brand-name Ozempic and Zepbound on the shelf if you want them. The honest trade-offs: the lowest rate is a promotional price (read Nov 26, 2026), and 3-5 business-day delivery is slower than the fastest rivals. If price is your priority, this is the lowest per-month price on the site; if you'd rather have a flat monthly rate with faster shipping, embody at $49/$99 is the natural comparison.",
     trustBadges: [
       "100,000 patients (its site, Nov 26, 2026)",
       "Weight-loss warranty",
@@ -1082,7 +1082,7 @@ const defaultReviews: ReviewData[] = [
       "Anyone who wants the 24/7 real human support and clinician-guided care Eden says it offers",
       "Tirzepatide buyers who want a flat, no-commitment price"
     ],
-    finalVerdict: "Eden's case is simplicity: $99 for semaglutide and $129 for tirzepatide, the same every month and at every dose, with no long-term contract to sign. If the lowest possible sticker price is your only criterion, welludr's $35 plan (a promotional price, read Nov 26, 2026) and embody's $49 month-to-month undercut it on semaglutide; if you want a flat price you can budget on, the 24/7 support Eden says it offers, and tirzepatide without a premium, Eden is one of the strongest no-commitment options we track. Read the FDA warning-letter section below before you decide, check the eligibility and safety points with Eden's clinician at the assessment, read the refund and warranty conditions in our Eden legitimacy check, and confirm shipping times at checkout.",
+    finalVerdict: "Eden's case is simplicity: $99 for semaglutide and $129 for tirzepatide, the same every month and at every dose, with no long-term contract to sign. If the lowest possible sticker price is your only criterion, welludr's $35 plan (a promotional price, read Nov 26, 2026) and embody's $49 flat monthly rate undercut it on semaglutide; if you want a flat price you can budget on, the 24/7 support Eden says it offers, and tirzepatide without a premium, Eden is one of the strongest no-commitment options we track. Read the FDA warning-letter section below before you decide, check the eligibility and safety points with Eden's clinician at the assessment, read the refund and warranty conditions in our Eden legitimacy check, and confirm shipping times at checkout.",
     trustBadges: [
       "Same price, every dose",
       "No long-term contract",
@@ -1808,7 +1808,7 @@ const embodywellmedrBattle: BattleData = {
   subtitle: "We compared pricing, medical support, long-term care, and shipping so you can see which one fits you best.",
   description: "embody vs welludr: compare pricing, GLP-1 meds, support & reviews. embody: fast free shipping. welludr: 100,000 patients per its site & weight-loss warranty. See which fits you.",
   intro: "Embody and welludr both offer compounded GLP-1 weight-loss treatment through a fully online experience - but they take different approaches. Embody is weight-loss-focused with flat $49/$99 pricing and free expedited delivery, while welludr is an AI-driven telehealth brand that reaches beyond weight loss into longevity, hormones, and more - pairing GLP-1 with add-ons like NAD+ and B12, overseen by board-certified specialists. Here's how they compare.",
-  verdict: "Both are credible online GLP-1 providers with genuinely close pricing. Embody keeps it simple: unconditional flat pricing ($49/$99) and free expedited delivery (no timeline guaranteed). welludr lists an even lower headline - semaglutide from $35/mo, tirzepatide from $65/mo (promotional prices, read Nov 26, 2026) - plus board-certified specialists and a broader wellness range. Go with embody for simple, fast, month-to-month treatment; go with welludr for the lowest listed price and a wider platform.",
+  verdict: "Both are credible online GLP-1 providers with genuinely close pricing. Embody keeps it simple: unconditional flat pricing ($49/$99) and free expedited delivery (no timeline guaranteed). welludr lists an even lower headline - semaglutide from $35/mo, tirzepatide from $65/mo (promotional prices, read Nov 26, 2026) - plus board-certified specialists and a broader wellness range. Go with embody for simple, fast treatment at a flat monthly rate; go with welludr for the lowest listed price and a wider platform.",
   verdictWinnerPoints: [
     "Flat pricing - $49/mo semaglutide, $99/mo tirzepatide",
     "Free expedited delivery, no timeline guaranteed (vs welludr's ~3-5 days)",
@@ -1824,10 +1824,10 @@ const embodywellmedrBattle: BattleData = {
     {
       name: "Pricing & Value",
       winner: "provider1",
-      explanation: "Both publish flat pricing at the same rate every dose. Embody is $49/month for compounded semaglutide and $99 for tirzepatide - unconditional, with no insurance, no hidden fees, and fast free shipping. welludr lists a lower headline - semaglutide from $35/month and tirzepatide from $65 (promotional prices, read Nov 26, 2026). On entry price they're very close: welludr edges lower, while Embody keeps it simple month-to-month.",
+      explanation: "Both publish flat pricing at the same rate every dose. Embody is $49/month for compounded semaglutide and $99 for tirzepatide - unconditional, with no insurance, no hidden fees, and fast free shipping. welludr lists a lower headline - semaglutide from $35/month and tirzepatide from $65 (promotional prices, read Nov 26, 2026). On entry price they're very close: welludr edges lower, while Embody keeps it simple with a flat monthly rate.",
       supportingPoints: [
         "$49/mo semaglutide, $99/mo tirzepatide (Embody)",
-        "No insurance, no hidden fees, cancel anytime (Embody)",
+        "No insurance, no hidden fees; pause or adjust any time (Embody's words)",
         "$35/mo semaglutide, $65/mo (promotional prices, read Nov 26, 2026) tirzepatide (welludr)",
         "Prescription treatment access (both)",
       ],
@@ -2334,7 +2334,7 @@ const embodyRoBattle: BattleData = {
   verdictWinnerPoints: [
     "Flat $49/mo semaglutide, $99/mo tirzepatide - doctor review, supplies and shipping included",
     "Free expedited tracked, insured delivery (no timeline guaranteed); LegitScript-certified, US-based 503A pharmacies",
-    "Partial refund if not approved (unused portion less services rendered), cancel anytime - $588 for a year of semaglutide at the sale price",
+    "Partial refund if not approved (unused portion less services rendered); embody says you can pause or adjust at any time - $588 for a year of semaglutide at the sale price",
   ],
   verdictLoserPoints: [
     "Large, established telehealth brand with an integrated in-house pharmacy",
@@ -2371,7 +2371,7 @@ const embodyRoBattle: BattleData = {
       supportingPoints: [
         "LegitScript-certified, 503A pharmacies (Embody)",
         "Partial refund if not approved, unused portion less services rendered (Embody)",
-        "No hidden fees, cancel anytime (Embody)",
+        "No hidden fees; pause or adjust any time (Embody's words)",
         "Established, trusted platform (Ro)",
       ],
     },
@@ -2416,10 +2416,10 @@ const edenEmbodyBattle: BattleData = {
   provider1Id: "eden",
   provider2Id: "embody",
   title: "Eden vs embody: Which Flat-Price GLP-1 Provider Fits You in 2026?",
-  subtitle: "Two no-commitment compounded GLP-1 providers compared on price, speed, support and track record.",
+  subtitle: "Two flat-price compounded GLP-1 providers compared on price, speed, support and track record.",
   description: "Eden ($99/mo semaglutide, $129/mo tirzepatide, flat every month, Eden says 24/7 support) vs embody ($49/$99, free expedited delivery). Price, support and shipping compared, with dated figures.",
-  intro: "Eden and embody both sell compounded semaglutide and tirzepatide month to month with no long-term contract, and both state one price at every dose. Eden also lists brand-name Wegovy, Zepbound, Ozempic and Mounjaro at $1,399-$1,695 a month, which embody does not. embody is cheaper - $49/month for semaglutide and $99 for tirzepatide against Eden's $99 and $129 - with free expedited delivery (no timeline guaranteed). Eden's pitch is the rest of the experience: Eden says it offers clinician-guided care with 24/7 real human support, against embody's self-serve model with a nursing team by message. This is a price-versus-service decision, and both answers are reasonable.",
-  verdict: "Eden takes this one on the support it advertises; embody takes the price. Eden is $30 and $10 a month more, but its $99 and $129 rates are the same every month at every dose, and Eden says it includes 24/7 real human support and clinician-guided care. embody is the better buy if monthly cost decides it: $49 and $99 with free expedited delivery and a partial refund if a provider does not approve treatment. Both are month to month with no long-term contract, so the choice is about what you need most.",
+  intro: "Eden and embody both sell compounded semaglutide and tirzepatide at one monthly price per medication - Eden month to month with no long-term contract, embody at a flat monthly rate it says you can pause or adjust at any time - and both state one price at every dose. Eden also lists brand-name Wegovy, Zepbound, Ozempic and Mounjaro at $1,399-$1,695 a month, which embody does not. embody is cheaper - $49/month for semaglutide and $99 for tirzepatide against Eden's $99 and $129 - with free expedited delivery (no timeline guaranteed). Eden's pitch is the rest of the experience: Eden says it offers clinician-guided care with 24/7 real human support, against embody's self-serve model with a nursing team by message. This is a price-versus-service decision, and both answers are reasonable.",
+  verdict: "Eden takes this one on the support it advertises; embody takes the price. Eden is $30 and $10 a month more, but its $99 and $129 rates are the same every month at every dose, and Eden says it includes 24/7 real human support and clinician-guided care. embody is the better buy if monthly cost decides it: $49 and $99 with free expedited delivery and a partial refund if a provider does not approve treatment. Both state flat monthly prices, so the choice is about what you need most.",
   verdictWinnerPoints: [
     "$99 semaglutide / $129 tirzepatide - the same every month, every dose",
     "Eden says 24/7 real human support and clinician-guided care are included",
@@ -2437,8 +2437,8 @@ const edenEmbodyBattle: BattleData = {
     {
       name: "Pricing",
       winner: "provider2",
-      explanation: "embody is cheaper on both molecules: $49/month semaglutide and $99 tirzepatide against Eden's $99 and $129. Both are flat at every dose and month to month; embody's figures are promotional, while Eden lists its as standard full-price rates (its Terms let it change prices at any time).",
-      supportingPoints: ["$49 / $99 month to month (embody)", "$99 / $129 every month, standard full-price rates (Eden)", "No separate membership fee listed at either"],
+      explanation: "embody is cheaper on both molecules: $49/month semaglutide and $99 tirzepatide against Eden's $99 and $129. Both are flat at every dose and monthly; embody's figures are promotional, while Eden lists its as standard full-price rates (its Terms let it change prices at any time).",
+      supportingPoints: ["$49 / $99 flat monthly rate (embody)", "$99 / $129 every month, standard full-price rates (Eden)", "No separate membership fee listed at either"],
     },
     {
       name: "Medication Options",
@@ -2455,12 +2455,12 @@ const edenEmbodyBattle: BattleData = {
     {
       name: "Flexibility",
       winner: "tie",
-      explanation: "Both are month to month with no long-term contract. Both refund if no prescription is issued: embody a partial refund (unused portion less services rendered), Eden a full refund of the initial membership fee per its Terms. Eden also offers a 15%-in-six-months weight-loss warranty with conditions, and its charges are non-refundable once an order is fulfilled.",
-      supportingPoints: ["Month to month, no long-term contract (both)", "Refund if no prescription: partial (embody), full initial membership fee (Eden)", "15%-in-six-months warranty with conditions (Eden)"],
+      explanation: "Eden is month to month with no long-term contract; embody lists a flat monthly rate and says you can pause or adjust at any time (embody's site, read Nov 29, 2026). Both refund if no prescription is issued: embody a partial refund (unused portion less services rendered), Eden a full refund of the initial membership fee per its Terms. Eden also offers a 15%-in-six-months weight-loss warranty with conditions, and its charges are non-refundable once an order is fulfilled.",
+      supportingPoints: ["Month to month, no long-term contract (Eden)", "Flat monthly rate; pause or adjust any time (embody's words)", "Refund if no prescription: partial (embody), full initial membership fee (Eden)", "15%-in-six-months warranty with conditions (Eden)"],
     },
   ],
   features: [
-    { feature: "Semaglutide price", provider1Value: "$99/mo, flat every month and every dose (Eden's site, read Nov 26, 2026)", provider2Value: "$49/mo, month to month (promotional rate, checked Nov 3, 2026)", highlight: "provider2" },
+    { feature: "Semaglutide price", provider1Value: "$99/mo, flat every month and every dose (Eden's site, read Nov 26, 2026)", provider2Value: "$49/mo, flat monthly rate (promotional rate, checked Nov 3, 2026)", highlight: "provider2" },
     { feature: "Tirzepatide price", provider1Value: "$129/mo, flat every month and every dose (Eden's site, read Nov 26, 2026)", provider2Value: "$99/mo, month to month (promotional rate, checked Nov 3, 2026)", highlight: "provider2" },
     { feature: "Membership fee", provider1Value: "None on its pricing pages; the Terms still mention a recurring membership program", provider2Value: "None", highlight: "none" },
     { feature: "Commitment", provider1Value: "No long-term contract; cancel in Account Settings at least 48 hours before renewal", provider2Value: "None - month to month", highlight: "both" },
@@ -2887,7 +2887,7 @@ const embodyTrimrxBattle: BattleData = {
         "Flexible plans, no long-term contract (TrimRX)",
         "Multi-month discounts (TrimRX)",
         "Simple monthly plans (embody)",
-        "Cancel anytime (both)",
+        "Cancel anytime (TrimRX); pause or adjust any time (embody's words)",
       ],
     },
     {
@@ -3134,7 +3134,7 @@ const foundEmbodyBattle: BattleData = {
       explanation: "embody's price is the whole price: $49/month for compounded semaglutide or $99 for tirzepatide, medication included. Found charges a membership for consultations and coaching, with medication costs varying by what's prescribed and whether insurance participates - the total is harder to predict.",
       supportingPoints: [
         "$49/mo semaglutide, $99/mo tirzepatide, all-in (embody)",
-        "No hidden fees, cancel anytime (embody)",
+        "No hidden fees; pause or adjust any time (embody's words)",
         "Membership plus variable medication costs (Found)",
       ],
     },
@@ -3339,9 +3339,9 @@ const calibrateEmbodyBattle: BattleData = {
     {
       name: "Commitment Required",
       winner: "provider1",
-      explanation: "embody is month-to-month with a refund if you're not approved - you can test the waters. Calibrate is built as a year; that structure is a feature for the committed and a barrier for everyone else.",
+      explanation: "embody lists a flat monthly rate and says you can pause or adjust at any time (embody's site, read Nov 29, 2026), with a refund if you're not approved. Calibrate is built as a year; that structure is a feature for the committed and a barrier for everyone else.",
       supportingPoints: [
-        "Cancel anytime (embody)",
+        "Pause or adjust any time (embody's words)",
         "Partial refund if not approved, unused portion less services rendered (embody)",
         "One-year program design (Calibrate)",
       ],
@@ -3705,11 +3705,11 @@ const embodySproutBattle: BattleData = {
   description:
     "embody ($49/mo semaglutide, free expedited cold-chain delivery) vs Sprout (from $99/mo on a 12-month plan, brand-name Wegovy available). Real prices, honest verdict.",
   intro:
-    "Shipping does not separate these two - embody promises free expedited cold-chain delivery with no timeline guaranteed, Sprout ships prescriptions within 2 days of approval - so this matchup is really decided elsewhere. embody's case is price and verification: $49/month semaglutide and $99 tirzepatide, flat month to month, LegitScript-certified with US 503A pharmacies. Sprout's case is breadth and personalization: plans built around your goals, a same-price-at-any-dose plan ladder, and - unusually for its tier - brand-name Wegovy on the shelf from $1,799 alongside compounded semaglutide (from $99 on its 12-month plan, $149 month to month) and tirzepatide (from $149, $199 month to month).",
+    "Shipping does not separate these two - embody promises free expedited cold-chain delivery with no timeline guaranteed, Sprout ships prescriptions within 2 days of approval - so this matchup is really decided elsewhere. embody's case is price and verification: $49/month semaglutide and $99 tirzepatide, a flat monthly rate, LegitScript-certified with US 503A pharmacies. Sprout's case is breadth and personalization: plans built around your goals, a same-price-at-any-dose plan ladder, and - unusually for its tier - brand-name Wegovy on the shelf from $1,799 alongside compounded semaglutide (from $99 on its 12-month plan, $149 month to month) and tirzepatide (from $149, $199 month to month).",
   verdict:
     "embody wins for most people: it's $50/month cheaper on semaglutide than even Sprout's 12-month rate ($100 against its month-to-month price), equally fast, and carries certifications Sprout hasn't published. Choose Sprout if the brand-name path matters - it's the only one of the two that can put a Wegovy pen in the box - or if its personalized-plan model fits how you want to start. On the same compounded molecules, though, the price gap is hard to argue with.",
   verdictWinnerPoints: [
-    "$49/mo semaglutide, $99 tirzepatide - flat, month to month",
+    "$49/mo semaglutide, $99 tirzepatide - flat monthly rate",
     "LegitScript-certified, US 503A pharmacies, refund if not approved",
   ],
   verdictLoserPoints: [
@@ -3723,7 +3723,7 @@ const embodySproutBattle: BattleData = {
       name: "Price",
       winner: "provider1",
       explanation:
-        "embody's $49/month semaglutide and $99 tirzepatide, month to month, undercut Sprout's $149/$199 month-to-month prices by $100/month on each molecule, and its $99/$149 12-month rates by $50/month. embody stays cheaper every month.",
+        "embody's $49/month semaglutide and $99 tirzepatide, at a flat monthly rate, undercut Sprout's $149/$199 month-to-month prices by $100/month on each molecule, and its $99/$149 12-month rates by $50/month. embody stays cheaper every month.",
       supportingPoints: [
         "$49 vs $99-$149 semaglutide (embody)",
         "$99 vs $149-$199 tirzepatide (embody)",
