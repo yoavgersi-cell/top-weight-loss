@@ -201,7 +201,7 @@ const ARTICLE_QUICK_ANSWERS: Record<string, string> = {
   "before-you-prepay-glp1":
     "Pay monthly for the first two or three cycles, then prepay only if the provider has shipped on time and answered when you wrote. Before any prepaid or 12-month plan, get written answers to five questions: when you're charged and for what, what is refunded if shipments stop, how you cancel and whether you get confirmation, whether the plan auto-renews and with how much notice, and whether a financing company bills you separately.",
   "what-100-to-200-a-month-gets-you-glp1":
-    "At verified published prices, under $100 a month buys compounded semaglutide from welludr ($35, promotional price, read Nov 26, 2026), embody ($49, month to month), altRx ($89) and Medvi ($99 promo); $100-$150 buys compounded tirzepatide from embody ($99) and altRx ($149); $150-$200 buys the all-inclusive and coaching-led programs. Above $200 the choice becomes brand-name: Foundayo from $149 a month, brand injections from $1,149.",
+    "At verified published prices, under $100 a month buys compounded semaglutide from welludr ($35, promotional price, read Nov 26, 2026), embody ($49, flat monthly rate), altRx ($89) and Medvi ($99 promo); $100-$150 buys compounded tirzepatide from embody ($99) and altRx ($149); $150-$200 buys the all-inclusive and coaching-led programs. Above $200 the choice becomes brand-name: Foundayo from $149 a month, brand injections from $1,149.",
   "lost-insurance-coverage-zepbound-wegovy":
     "Five routes: appeal if the drug is still on your formulary; use the manufacturer's savings card or direct price (Foundayo lists $149-$349 a month self-pay, $25 with commercial insurance); if you're on Medicare, the GLP-1 Bridge pilot charges a flat $50 a month for Wegovy, the Zepbound KwikPen and Foundayo through December 2027; buy brand-name for cash through telehealth ($1,149-$1,799 a month); or switch to a compounded version at $35-$299 a month (the $35 is a promotional price, read Nov 26, 2026). A licensed clinician decides whether your dose transfers.",
   "503a-vs-503b-pharmacy-28-day-rule":
@@ -909,14 +909,14 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                   <LegitVerdictCta data={legitData} provider={legitProvider} linkPrefix={ctx.prefix} />
                 )}
 
-                {/* Tirzepatide guide: the verdict gets a CTA - the no-commitment
+                {/* Tirzepatide guide: the verdict gets a CTA - the flat-monthly-rate
                     pick and the 12-month floor, both at their verified rates. */}
                 {isTirzGuide && i === article.sections.length - 1 && tirzEmbody && (
                   <div className="my-8 rounded-xl border border-[#0C4B75]/15 bg-[#F4F8FB] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
                     <div>
-                      <p className="text-[15px] font-bold text-[#191919]">Cheapest with no commitment: {tirzEmbody.name}</p>
+                      <p className="text-[15px] font-bold text-[#191919]">Flat monthly rate: {tirzEmbody.name}</p>
                       <p className="mt-1 text-[13.5px] leading-relaxed text-gray-600">
-                        {tirzNote("embody")?.replace("Tirzepatide ", "Compounded tirzepatide ")}, month to month, free expedited delivery (no timeline guaranteed), partial refund if not approved (unused portion less services rendered).
+                        {tirzNote("embody")?.replace("Tirzepatide ", "Compounded tirzepatide ")}, flat monthly rate (embody says you can pause or adjust at any time), free expedited delivery (no timeline guaranteed), partial refund if not approved (unused portion less services rendered).
                         {tirzWellmedr && tirzNote("wellmedr") && (
                           <>
                             {" "}Willing to commit a year?{" "}

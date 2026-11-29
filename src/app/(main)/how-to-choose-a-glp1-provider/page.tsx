@@ -87,7 +87,7 @@ const CHECKLIST: { title: string; check: string; verify: string; redFlag: string
   {
     title: "Cancellation and refunds",
     check: "Whether you can stop at any renewal, whether there is a minimum term, and what you get back if the clinician does not approve you.",
-    verify: "embody refunds the unused portion (less services rendered) if not approved and has no commitment; TrimRx has no long-term contract; welludr's $35 (promotional price, read Nov 26, 2026) is listed on a Monthly Plan; HealthRx's monthly plan renews until canceled and its longer-plan rates are not shown. None of these is wrong, but you should know which one you are signing.",
+    verify: "embody refunds the unused portion (less services rendered) if not approved and lists a flat monthly rate (it says you can pause or adjust at any time); TrimRx has no long-term contract; welludr's $35 (promotional price, read Nov 26, 2026) is listed on a Monthly Plan; HealthRx's monthly plan renews until canceled and its longer-plan rates are not shown. None of these is wrong, but you should know which one you are signing.",
     redFlag: "Auto-renew terms you can only find in the checkout fine print. Read them before you pay.",
   },
   {
@@ -153,7 +153,7 @@ const ROWS: Row[] = [
     clinician: "Licensed medical practitioner reviews the intake, typically within a day",
     visit: "Online intake; reviewers describe scheduled provider appointments, including video calls, and dose-increase appointments",
     pharmacy: "US 503A compounding pharmacies; LegitScript-certified",
-    dosePricing: "Flat monthly, no commitment; partial refund if not approved (unused portion less services rendered)",
+    dosePricing: "Flat monthly rate; pause or adjust any time (embody's words); partial refund if not approved (unused portion less services rendered)",
     likes: "On Reddit: same-day approval, a vial within a week, and a switcher whose order was matched to their previous dose.",
     complaints: "On Reddit the recurring line is \"great if you don't need to actually talk to anyone\": a refill flow one user couldn't find, and support replies another called AI-generated.",
   },
@@ -244,7 +244,7 @@ const PATTERNS: { title: string; body: string }[] = [
 const EXPLORE: Record<string, { useCase: string; reason: string }> = {
   embody: {
     useCase: "Transparent flat pricing with a named pharmacy model",
-    reason: "One flat monthly price at every dose with no commitment, a partial refund (unused portion less services rendered) if a clinician does not approve you, and LegitScript-certified US 503A pharmacies named on the site.",
+    reason: "One flat monthly price at every dose, pause or adjust at any time per embody, a partial refund (unused portion less services rendered) if a clinician does not approve you, and LegitScript-certified US 503A pharmacies named on the site.",
   },
   altrx: {
     useCase: "Flat-dose compounded pricing plus a brand-name shelf",

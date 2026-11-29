@@ -115,7 +115,7 @@ const WEIGHT_LOSS_FLOW: ChatFlow = {
       say: ["Last one! For the very lowest price, would you commit to a 12-month plan?"],
       options: [
         { id: "yes", label: "Yes, lowest price wins", next: "match:wellmedr" },
-        { id: "no", label: "No, I want month to month", next: "match:embody" },
+        { id: "no", label: "No, I want a flat monthly rate", next: "match:embody" },
       ],
     },
     priority: {
@@ -161,7 +161,7 @@ const WL_MATCH_COPY: Record<string, { why: string[]; priceNote?: string; alt: { 
   },
   embody: {
     why: [
-      "Month to month, cancel anytime",
+      "Flat monthly rate; embody says you can pause or adjust at any time",
       "Free expedited delivery, no timeline guaranteed",
       "Partial refund if not approved (unused portion less services rendered), per embody",
     ],

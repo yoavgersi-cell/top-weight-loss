@@ -56,7 +56,7 @@ const CONTACT_OPTIONS: { value: Contact; label: string; hint: string }[] = [
 ];
 
 // Answer → provider. Each answer is a vote for the provider whose verified
-// record matches it: embody for price (cheapest no-commitment price we track)
+// record matches it: embody for a flat monthly rate
 // and shipping (free expedited delivery, no timeline guaranteed); Eden for support (24/7 human support included).
 // Ties and "no preference" go to embody, the page's default.
 function pick(priority: Priority | null, contact: Contact | null): string {

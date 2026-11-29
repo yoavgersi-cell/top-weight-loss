@@ -45,12 +45,12 @@ export function VerifiedPricesGlance({
   };
   const sema = cheapest((r) => r.semaglutide);
   const tirz = cheapest((r) => r.tirzepatide);
-  const noCommit = rows.filter((r) => /none|no membership|month to month|cancel anytime/i.test(r.commitment)).length;
+  const noCommit = rows.filter((r) => /none|no membership|month to month|cancel anytime|pause or adjust/i.test(r.commitment)).length;
 
   const facts = [
     sema && focus !== "tirzepatide" && `Lowest listed compounded semaglutide: ${sema.r.name} at ${sema.r.semaglutide!.price}/month (${sema.r.semaglutide!.note}).`,
     tirz && focus !== "semaglutide" && `Lowest listed compounded tirzepatide: ${tirz.r.name} at ${tirz.r.tirzepatide!.price}/month (${tirz.r.tirzepatide!.note}).`,
-    `${noCommit} of the ${rows.length} providers below sell month to month with no long-term plan; the rest tie their lowest price to a plan length.`,
+    `${noCommit} of the ${rows.length} providers below list a monthly price with no long-term plan stated; the rest tie their lowest price to a plan length.`,
     `Every price was read on the provider's own site; the index was last verified ${fmt(PRICE_INDEX_VERIFIED)} and changes are logged on our price tracker.`,
   ].filter(Boolean) as string[];
 
