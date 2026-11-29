@@ -30,8 +30,9 @@ export type PriceIndexRow = {
 };
 
 // Rows below: operator check of each provider's own site, November 3, 2026;
-// embody re-read November 16 and November 26, 2026 (prices unchanged on
-// Nov 26; see the change log); collective's $59 semaglutide price and
+// embody re-read November 16, 26 and 29, 2026 (prices unchanged on
+// Nov 26 and Nov 29; Nov 26 is in the change log, Nov 29 is a no-move
+// re-read with no entry, like eden's and altrx's); collective's $59 semaglutide price and
 // terms re-read November 26, 2026 (unchanged; tirzepatide and membership
 // keep their Nov 11 read); medvi's $99 / $166 offer read November 26, 2026
 // (plan-level row, see the change log); trimrx's starting price read November 26, 2026
@@ -54,8 +55,8 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "embody",
     edge: "Cheapest with no commitment - month to month, free expedited delivery (no timeline guaranteed)",
-    semaglutide: { price: "$49", note: "sale price, flat month to month; homepage banner read \"Black Friday Sale Discount Applied\" and a countdown showed under five days until a price increase (homepage and pop-up read Nov 26, 2026); the pop-up calls it a \"lifetime discount\" and says \"never pay a dollar more\" (embody's words, not verified by us); the \"was $299\" shown is embody's own comparison, not a verified regular price; our earlier read, Nov 16, showed a pre-Black Friday banner with no countdown" },
-    tirzepatide: { price: "$99", note: "sale price, flat month to month; shown in the Black Friday banner (homepage read Nov 26, 2026)" },
+    semaglutide: { price: "$49", note: "embody's pricing section labels it \"Flat rate at $49/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat month to month; on Nov 26, 2026 the homepage banner read \"Black Friday Sale Discount Applied\" and a countdown showed under five days until a price increase, and the pop-up called it a \"lifetime discount\" and said \"never pay a dollar more\" (embody's words, not verified by us); the Nov 29 screenshot crops do not show the banner or countdown, so we do not know their status; the \"was $299\" shown on Nov 26 is embody's own comparison, not a verified regular price; our earlier read, Nov 16, showed a pre-Black Friday banner with no countdown" },
+    tirzepatide: { price: "$99", note: "embody's pricing section labels it \"Flat rate at $99/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat month to month; on Nov 26, 2026 it was shown in the Black Friday banner (homepage read Nov 26, 2026)" },
     shipping: "Free expedited delivery, cold-chain; no timeline guaranteed",
     commitment: "None - month to month, cancel anytime",
   },
