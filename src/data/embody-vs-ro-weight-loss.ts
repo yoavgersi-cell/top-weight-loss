@@ -76,7 +76,7 @@ export const embodyVsRoWeightLossArticle: Article = {
 <table><thead><tr><th>Line item</th><th>embody</th><th>Ro</th></tr></thead><tbody>
 <tr><td>Membership or program fee</td><td>None</td><td>$39 first month, then $74-$149/mo ($74 on a 12-month prepaid plan)</td></tr>
 <tr><td>Semaglutide</td><td>$49/mo compounded, flat at every dose (sale price seen Oct 28, 2026, confirmed Nov 3, 2026; previously $69; published regular price $79)</td><td>Wegovy pill $149 first month, then $299/mo; Wegovy pen from $199 at intro rates, then $299-$399/mo (cash)</td></tr>
-<tr><td>Tirzepatide</td><td>$99/mo compounded, flat, month to month (sale; previously $119; published regular price $129)</td><td>Zepbound KwikPen from $299 first month, then $399-$449/mo (cash)</td></tr>
+<tr><td>Tirzepatide</td><td>$99/mo compounded, flat monthly rate (sale; previously $119; published regular price $129)</td><td>Zepbound KwikPen from $299 first month, then $399-$449/mo (cash)</td></tr>
 <tr><td>Clinician review and follow-up</td><td>Included</td><td>Included in the membership</td></tr>
 <tr><td>Supplies</td><td>Included</td><td>Brand-name pens and tablets come as finished products</td></tr>
 <tr><td>Shipping</td><td>Free expedited delivery, cold-chain; no timeline guaranteed</td><td>Home delivery from Ro's in-house pharmacy; no separate shipping price stored</td></tr>

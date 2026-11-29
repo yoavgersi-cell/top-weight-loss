@@ -248,7 +248,7 @@ const SECTIONS: Section[] = [
     ),
     cancellation:
       "72 hours' notice before renewal. Payments are generally final, with a limited exception when a provider determines medical disqualification.",
-    pros: ["Cheapest no-commitment price here", "Free expedited delivery (no timeline guaranteed)", "Dose changes go through without friction", "Named 503A pharmacies and LegitScript certification"],
+    pros: ["Flat monthly rate; pause or adjust any time (embody's words)", "Free expedited delivery (no timeline guaranteed)", "Dose changes go through without friction", "Named 503A pharmacies and LegitScript certification"],
     cons: ["Little human contact by design", "A 72-hour notice rule with payments otherwise final", "No coaching or dietician layer"],
     suits: "Readers who want to try treatment without a plan, know their way around a patient portal, and would rather have fast delivery than a coach.",
     assessment: (
