@@ -54,11 +54,11 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   },
   {
     providerId: "embody",
-    edge: "Cheapest with no commitment - month to month, free expedited delivery (no timeline guaranteed)",
-    semaglutide: { price: "$49", note: "embody's pricing section labels it \"Flat rate at $49/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat month to month; on Nov 26, 2026 the homepage banner read \"Black Friday Sale Discount Applied\" and a countdown showed under five days until a price increase, and the pop-up called it a \"lifetime discount\" and said \"never pay a dollar more\" (embody's words, not verified by us); the Nov 29 screenshot crops do not show the banner or countdown, so we do not know their status; the \"was $299\" shown on Nov 26 is embody's own comparison, not a verified regular price; our earlier read, Nov 16, showed a pre-Black Friday banner with no countdown" },
-    tirzepatide: { price: "$99", note: "embody's pricing section labels it \"Flat rate at $99/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat month to month; on Nov 26, 2026 it was shown in the Black Friday banner (homepage read Nov 26, 2026)" },
+    edge: "Flat monthly rate; free expedited delivery (no timeline guaranteed)",
+    semaglutide: { price: "$49", note: "embody's pricing section labels it \"Flat rate at $49/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat monthly rate; on Nov 26, 2026 the homepage banner read \"Black Friday Sale Discount Applied\" and a countdown showed under five days until a price increase, and the pop-up called it a \"lifetime discount\" and said \"never pay a dollar more\" (embody's words, not verified by us); the Nov 29 screenshot crops do not show the banner or countdown, so we do not know their status; the \"was $299\" shown on Nov 26 is embody's own comparison, not a verified regular price; our earlier read, Nov 16, showed a pre-Black Friday banner with no countdown" },
+    tirzepatide: { price: "$99", note: "embody's pricing section labels it \"Flat rate at $99/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat monthly rate; on Nov 26, 2026 it was shown in the Black Friday banner (homepage read Nov 26, 2026)" },
     shipping: "Free expedited delivery, cold-chain; no timeline guaranteed",
-    commitment: "None - month to month, cancel anytime",
+    commitment: "Flat monthly rate; embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026)",
   },
   {
     providerId: "altrx",
@@ -361,10 +361,10 @@ export const PRICE_CHANGELOG: PriceChange[] = [
     date: "2026-10-28",
     providerId: "embody",
     change:
-      "Pre-Black Friday sale: compounded semaglutide now listed at $49/month (previously $69) and tirzepatide at $99/month (previously $119), month to month with no commitment, per the banner on embody's site. Published regular prices remain $79 and $129; no end date is stated.",
+      "Pre-Black Friday sale: compounded semaglutide now listed at $49/month (previously $69) and tirzepatide at $99/month (previously $119), a flat monthly rate, per the banner on embody's site. Published regular prices remain $79 and $129; no end date is stated.",
     moves: [
-      { drug: "semaglutide", from: 69, to: 49, condition: "month to month, no commitment" },
-      { drug: "tirzepatide", from: 119, to: 99, condition: "month to month, no commitment" },
+      { drug: "semaglutide", from: 69, to: 49, condition: "flat monthly rate" },
+      { drug: "tirzepatide", from: 119, to: 99, condition: "flat monthly rate" },
     ],
     source: "Sale banner on embody's website, October 28, 2026",
   },

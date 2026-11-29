@@ -63,7 +63,7 @@ const BATTLE_COST_MATH: Record<
       ["Tirzepatide, monthly", "$99", "$166 (Medvi's site, read Nov 26, 2026)"],
       ["If the offer ends", "No end date shown", "Medvi's site says its offer ends Dec 1; its \"Was $199\" is its own comparison, not a verified regular price"],
     ],
-    note: "Semaglutide at each provider's current published rate, promo conditions applied as published: embody $49/mo promotional, month to month; Medvi $99/mo (Medvi's site says the offer ends Dec 1; \"Was $199\" is its own comparison), all-inclusive with dietician and care coaching. Neither requires a prepaid term.",
+    note: "Semaglutide at each provider's current published rate, promo conditions applied as published: embody $49/mo promotional, a flat monthly rate; Medvi $99/mo (Medvi's site says the offer ends Dec 1; \"Was $199\" is its own comparison), all-inclusive with dietician and care coaching. embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026).",
   },
   // provider1 = Medvi, provider2 = TrimRx. Rewritten Nov 22, 2026: TrimRx's
   // site shows only "starting at $149" (not per drug), and Medvi could not be
@@ -91,7 +91,7 @@ const BATTLE_COST_MATH: Record<
       ["Tirzepatide, monthly", "$99", "Zepbound KwikPen from $299 first mo, $399-449 after + membership"],
       ["With insurance coverage", "-", "Membership + your copay - can be far lower if covered"],
     ],
-    note: "embody's column is its published all-inclusive rate: $49/mo promotional semaglutide, month to month. Ro's column is Ro's own published pricing (August 2026): the Ro Body membership is $39 for the first month, then $74/mo on an annual prepaid plan up to $149/mo, and brand-name medication is billed separately - Wegovy pill from $149/mo (up to $299 after the intro period), Wegovy pen from $199 for two months (up to $399/mo), Zepbound KwikPen from $299 (then $399-449). The honest asymmetry: embody ships compounded semaglutide; Ro ships FDA-approved brand-name medication, and insurance - where it covers - changes Ro's math completely. Check both sites for current figures.",
+    note: "embody's column is its published all-inclusive rate: $49/mo promotional semaglutide, a flat monthly rate. Ro's column is Ro's own published pricing (August 2026): the Ro Body membership is $39 for the first month, then $74/mo on an annual prepaid plan up to $149/mo, and brand-name medication is billed separately - Wegovy pill from $149/mo (up to $299 after the intro period), Wegovy pen from $199 for two months (up to $399/mo), Zepbound KwikPen from $299 (then $399-449). The honest asymmetry: embody ships compounded semaglutide; Ro ships FDA-approved brand-name medication, and insurance - where it covers - changes Ro's math completely. Check both sites for current figures.",
   },
   // provider1 = embody, provider2 = altRx (slug order is reversed)
   "altrx-vs-embody": {
@@ -102,7 +102,7 @@ const BATTLE_COST_MATH: Record<
       ["Tirzepatide, monthly", "$99", "$149 (reg. $299)"],
       ["If the promo ends", "No regular price shown", "$199/mo regular - $2,388/yr"],
     ],
-    note: "Semaglutide at each provider's current published rate: embody $49/mo promotional, month to month; altRx $89/mo promotional (regularly $199), flat at every dose with pause-anytime terms and Buy Now, Pay Later. Neither requires a prepaid term.",
+    note: "Semaglutide at each provider's current published rate: embody $49/mo promotional, a flat monthly rate; altRx $89/mo promotional (regularly $199), flat at every dose with pause-anytime terms and Buy Now, Pay Later. embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026).",
   },
   // provider1 = embody, provider2 = welludr
   "embody-vs-wellmedr": {
@@ -111,9 +111,9 @@ const BATTLE_COST_MATH: Record<
       ["6-month total", "$294", "$210"],
       ["12-month total", "$588", "$420"],
       ["Tirzepatide, monthly", "$99", "$65 (promotional price, read Nov 26, 2026)"],
-      ["The condition", "$49 is promotional; month to month", "$35 is promotional (read Nov 26, 2026); its page labelled the plan Monthly Plan when read Nov 20, 2026"],
+      ["The condition", "$49 is promotional; flat monthly rate", "$35 is promotional (read Nov 26, 2026); its page labelled the plan Monthly Plan when read Nov 20, 2026"],
     ],
-    note: "Semaglutide at each provider's published rate: embody $49/mo promotional with no commitment; welludr $35/mo (promotional price, read Nov 26, 2026), same price at every dose, so the 6- and 12-month totals are $35 x 6 and $35 x 12. welludr wins the year by $168. On exit terms the two now read alike on welludr's plan page (cancel or change anytime, read Nov 20, 2026), but welludr's refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, so confirm the plan and the amount charged at checkout.",
+    note: "Semaglutide at each provider's published rate: embody $49/mo promotional at a flat monthly rate; welludr $35/mo (promotional price, read Nov 26, 2026), same price at every dose, so the 6- and 12-month totals are $35 x 6 and $35 x 12. welludr wins the year by $168. On exit terms the two now read alike on welludr's plan page (cancel or change anytime, read Nov 20, 2026), but welludr's refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, so confirm the plan and the amount charged at checkout.",
   },
   // provider1 = Medvi, provider2 = HealthRx
   "healthrx-vs-medvi": {
@@ -131,7 +131,7 @@ const BATTLE_COST_MATH: Record<
     rows: [
       ["Published price", "$49 semaglutide, $99 tirzepatide (promotional)", "Plans from $149 (TrimRx site, read Nov 26, 2026)"],
       ["Per-drug price", "Published for both drugs", "Not published on the page we could read"],
-      ["The condition", "$49 and $99 are promotional; month to month", "Starting price, not tied to one drug or dose; no long-term contract"],
+      ["The condition", "$49 and $99 are promotional; flat monthly rate", "Starting price, not tied to one drug or dose; no long-term contract"],
     ],
     note: "embody's figures are its promotional rates, the same every month. TrimRx's site shows plans starting at $149 (read Nov 26, 2026; it read $179 with a \"$120 Off\" banner on Nov 22) and we could not read a per-drug price, so we do not calculate 6- or 12-month totals for TrimRx.",
   },
@@ -144,7 +144,7 @@ const BATTLE_COST_MATH: Record<
       ["Tirzepatide, monthly", "$99", "$199 monthly; from $149 on the 12-month plan"],
       ["The condition", "$49 is promotional", "$99/mo needs the 12-month plan; $149 month to month"],
     ],
-    note: "Semaglutide at published rates: embody $49/mo promotional, month to month. Sprout is $99/mo on its 12-month plan ($1,188 billed upfront, 52-week supply), $110/mo on the 6-month plan ($660 per 26 weeks), $125/mo on the 3-month plan and $149/mo month to month with no commitment, the same price at any dose; confirm current plan terms on Sprout's site.",
+    note: "Semaglutide at published rates: embody $49/mo promotional, a flat monthly rate. Sprout is $99/mo on its 12-month plan ($1,188 billed upfront, 52-week supply), $110/mo on the 6-month plan ($660 per 26 weeks), $125/mo on the 3-month plan and $149/mo month to month with no commitment, the same price at any dose; confirm current plan terms on Sprout's site.",
   },
 };
 

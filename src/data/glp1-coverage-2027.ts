@@ -299,7 +299,7 @@ export const glp1Coverage2027Article: Article = {
 <h3>Manufacturer direct pens and vials</h3>
 <p>Both manufacturers also sell their injectable weight-loss drugs direct to self-paying patients: Lilly through LillyDirect, including Zepbound in single-dose vials, and Novo Nordisk through its NovoCare Pharmacy. We have not published verified prices for those injectable self-pay offers, so we do not quote them here; check the manufacturer's page for your dose and get the price for the dose you will stay on, not only the first fill.</p>
 <h3>Compounded</h3>
-<p>At verified published prices, compounded semaglutide runs from $35 a month at welludr and $49 at <a href="/weight-loss/reviews/embody">embody</a> (month to month, sale) up to $199, and compounded tirzepatide from $65 (welludr, promotional prices, read Nov 26, 2026) and $99 (embody, sale) up to $299. The trade-offs are covered below and in <a href="/weight-loss/articles/compounded-semaglutide-vs-brand-name">compounded vs brand-name</a>.</p>`,
+<p>At verified published prices, compounded semaglutide runs from $35 a month at welludr and $49 at <a href="/weight-loss/reviews/embody">embody</a> (flat monthly rate, sale) up to $199, and compounded tirzepatide from $65 (welludr, promotional prices, read Nov 26, 2026) and $99 (embody, sale) up to $299. The trade-offs are covered below and in <a href="/weight-loss/articles/compounded-semaglutide-vs-brand-name">compounded vs brand-name</a>.</p>`,
     },
     {
       heading: "What does a year of GLP-1 treatment cost on each route in 2027?",
@@ -309,12 +309,12 @@ export const glp1Coverage2027Article: Article = {
 <tbody>
 <tr><td>Medicare GLP-1 Bridge</td><td>$50 copay, if eligible; runs through December 31, 2027</td><td>12 x $50</td><td>$600</td></tr>
 <tr><td>Compounded semaglutide, welludr</td><td>$35 promotional price (read Nov 26, 2026), no end date stated</td><td>12 x $35</td><td>$420</td></tr>
-<tr><td>Compounded semaglutide, embody</td><td>$49 sale (read Nov 26, 2026), month to month</td><td>12 x $49</td><td>$588 at sale price</td></tr>
+<tr><td>Compounded semaglutide, embody</td><td>$49 sale (read Nov 26, 2026), flat monthly rate</td><td>12 x $49</td><td>$588 at sale price</td></tr>
 <tr><td>Compounded semaglutide, altRx</td><td>$89 listed; regular $199; flat at every dose</td><td>12 x $89; at regular price 12 x $199</td><td>$1,068; $2,388 at regular price</td></tr>
 <tr><td>Compounded semaglutide, Medvi</td><td>$99 offer, all-inclusive (Medvi's site, read Nov 26, 2026; it says the offer ends December 1 and shows \"Was $199\" as its own comparison)</td><td>12 x $99; if the price returned to Medvi's \"Was $199\", 12 x $199</td><td>$1,188; $2,388 at $199</td></tr>
 <tr><td>Compounded semaglutide, HealthRx</td><td>$39 first month, then $125 a month (monthly plan)</td><td>$39 + 11 x $125</td><td>$1,414</td></tr>
 <tr><td>Compounded tirzepatide, welludr</td><td>$65 promotional price (read Nov 26, 2026); shipped every 4 weeks</td><td>12 x $65; if billed per 4-week shipment, 13 x $65</td><td>$780; $845 at 13 shipments</td></tr>
-<tr><td>Compounded tirzepatide, embody</td><td>$99 sale, month to month</td><td>12 x $99</td><td>$1,188 at sale price</td></tr>
+<tr><td>Compounded tirzepatide, embody</td><td>$99 sale, flat monthly rate</td><td>12 x $99</td><td>$1,188 at sale price</td></tr>
 <tr><td>Compounded tirzepatide, altRx</td><td>$149 listed; regular $299</td><td>12 x $149; at regular price 12 x $299</td><td>$1,788; $3,588 at regular price</td></tr>
 <tr><td>Compounded sublingual semaglutide, DirectMeds</td><td>$249 a month</td><td>12 x $249</td><td>$2,988</td></tr>
 <tr><td>Wegovy pill, Ro</td><td>$149 first month, then $299; membership $39 first month, then $74-$149 (verified August 2026)</td><td>$149 + 11 x $299 = $3,438; membership $39 + 11 x $74 = $853 to $39 + 11 x $149 = $1,678</td><td>$4,291 to $5,116</td></tr>
@@ -363,7 +363,7 @@ export const glp1Coverage2027Article: Article = {
 <li>The price is published, with the plan length and any promotion stated.</li>
 </ul>
 <h3>The providers in our index</h3>
-<p>The providers in our <a href="/weight-loss/cheapest-glp1">verified price index</a> each have genuine strengths for someone leaving a covered plan. welludr has the lowest ongoing price, flat at every dose. embody is the cheapest with no commitment and ships in one to two days. altRx keeps one price at every dose, which makes the annual total predictable as the dose rises. Medvi includes clinician visits, a dietitian and coaching in its all-inclusive price, and SHED includes coaching with a money-back guarantee tied to results. A person leaving a covered brand drug should tell the new prescriber their current drug, dose and date of last injection; whether to continue at a similar dose or step down is the clinician's decision.</p>
+<p>The providers in our <a href="/weight-loss/cheapest-glp1">verified price index</a> each have genuine strengths for someone leaving a covered plan. welludr has the lowest ongoing price, flat at every dose. embody lists a flat monthly rate and ships in one to two days. altRx keeps one price at every dose, which makes the annual total predictable as the dose rises. Medvi includes clinician visits, a dietitian and coaching in its all-inclusive price, and SHED includes coaching with a money-back guarantee tied to results. A person leaving a covered brand drug should tell the new prescriber their current drug, dose and date of last injection; whether to continue at a similar dose or step down is the clinician's decision.</p>
 <h3>What not to do</h3>
 <p>Losing coverage is not a reason to leave the licensed system. "Research peptides" and vials sold without a prescription are not compounded medicines, carry no pharmacy accountability, and are outside anything a clinician can supervise.</p>`,
     },

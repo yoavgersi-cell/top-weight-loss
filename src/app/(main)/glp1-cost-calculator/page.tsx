@@ -52,7 +52,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Why is one provider's total shown as a 12-month plan?",
     answer:
-      "When a published price is only available on a 12-month plan or a prepaid annual plan, the calculator totals it at 12 months even if you chose fewer, because that is what the provider bills. Monthly and no-commitment prices are totalled for exactly the months you chose.",
+      "When a published price is only available on a 12-month plan or a prepaid annual plan, the calculator totals it at 12 months even if you chose fewer, because that is what the provider bills. Monthly prices are totalled for exactly the months you chose.",
   },
   {
     question: "How do brand-name Wegovy and Zepbound compare?",

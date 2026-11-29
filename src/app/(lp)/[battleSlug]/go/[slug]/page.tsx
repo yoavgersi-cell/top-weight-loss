@@ -78,7 +78,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
       tirzepatide: embodyRow.tirzepatide,
       facts: [
         embodyRow.shipping,
-        "No commitment: month to month, cancel anytime; partial refund if you are not approved (unused portion less services rendered)",
+        "Flat monthly rate; embody says you can pause or adjust at any time; partial refund if you are not approved (unused portion less services rendered)",
         "Licensed US clinician reviews your intake, usually within 24 hours; no insurance required",
       ],
       // Nov 16, 2026: third-party review data removed sitewide; the funnel's
@@ -136,7 +136,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
       {/* The two providers at a glance - verified records, nothing else */}
       <section className="mx-auto max-w-[640px] px-4 pt-10">
         <h2 className="text-[20px] font-bold sm:text-[22px]">The verified prices behind the match</h2>
-        <p className="mt-1 text-[13.5px] text-gray-500">Monthly cash price for compounded semaglutide and tirzepatide. Both providers publish one price at every dose, month to month, with no long-term plan.</p>
+        <p className="mt-1 text-[13.5px] text-gray-500">Monthly cash price for compounded semaglutide and tirzepatide. Both providers publish one price at every dose: embody a flat monthly rate, Eden month to month with no long-term plan.</p>
         <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
           <table className="w-full text-[13.5px]">
             <thead className="bg-gray-50 text-left text-[11.5px] font-bold uppercase tracking-wider text-gray-500">
@@ -168,7 +168,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
           <li className="rounded-xl border border-gray-200 p-4">
             <p className="text-[15px] font-bold">2. Check the price you will still pay in month four</p>
             <p className="mt-1 text-[14px] leading-relaxed text-gray-600">
-              {embody && <>embody&rsquo;s {embody.semaglutide?.price} semaglutide and {embody.tirzepatide?.price} tirzepatide are its current rates, flat month to month.</>}{" "}
+              {embody && <>embody&rsquo;s {embody.semaglutide?.price} semaglutide and {embody.tirzepatide?.price} tirzepatide are its current rates, billed at a flat monthly rate.</>}{" "}
               {eden && <>Eden&rsquo;s {eden.semaglutide?.price} and {eden.tirzepatide?.price} are flat: its pricing table shows the same figure in month one, month two and every month after.</>}{" "}
               Both publish one price per medication at every dose, so the number you see does not climb as your dose does.
             </p>
@@ -176,7 +176,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
           <li className="rounded-xl border border-gray-200 p-4">
             <p className="text-[15px] font-bold">3. Read the commitment and refund terms before you pay</p>
             <p className="mt-1 text-[14px] leading-relaxed text-gray-600">
-              Both are month to month with no membership and no annual or long-term plan. embody refunds the unused portion, less services rendered, if a clinician does not approve you. Read each provider&rsquo;s cancellation terms at checkout; they are short.
+              embody lists a flat monthly rate and says you can pause or adjust at any time; Eden is month to month with no membership and no annual or long-term plan. embody refunds the unused portion, less services rendered, if a clinician does not approve you. Read each provider&rsquo;s cancellation terms at checkout; they are short.
             </p>
           </li>
           <li className="rounded-xl border border-gray-200 p-4">
@@ -199,7 +199,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
           </div>
           <div>
             <dt className="text-[15px] font-bold">Does the price go up as my dose increases?</dt>
-            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">No. embody and Eden each publish one price per medication that stays the same at every dose. embody&rsquo;s are flat month to month; Eden&rsquo;s are flat with no promotional period.</dd>
+            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">No. embody and Eden each publish one price per medication that stays the same at every dose. embody&rsquo;s are a flat monthly rate; Eden&rsquo;s are flat with no promotional period.</dd>
           </div>
           <div>
             <dt className="text-[15px] font-bold">How does it work?</dt>

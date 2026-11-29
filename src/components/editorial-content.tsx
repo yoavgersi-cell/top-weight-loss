@@ -106,7 +106,7 @@ export function EditorialContent({ midSlot }: { midSlot?: React.ReactNode }) {
           <tbody className="divide-y divide-gray-100">
             {[
               ["welludr", "$35/mo (promotional price, read Nov 26, 2026)", "$65/mo (promotional price, read Nov 26, 2026)", "Promotional price"],
-              ["embody", "$49/mo", "$99/mo", "Flat monthly, no commitment"],
+              ["embody", "$49/mo", "$99/mo", "Flat monthly rate; pause or adjust any time (embody's words)"],
               ["altRx", "$89/mo", "$149/mo", "Flat at every dose, BNPL"],
               ["Medvi", "from $99/mo", "Not listed", "All-inclusive + dietician"],
               ["HealthRx", `${indexPrice("healthrx", "semaglutide")}/mo`, `${indexPrice("healthrx", "tirzepatide")}/mo`, "Monthly plan, $39 first month"],

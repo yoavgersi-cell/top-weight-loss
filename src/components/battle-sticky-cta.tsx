@@ -72,7 +72,7 @@ export function BattleStickyCta({
             <span className="text-gray-400">·</span>
             <span>Doctor-prescribed</span>
             <span className="text-gray-400">·</span>
-            <span>Cancel anytime</span>
+            <span>{[p1, p2].some((p) => p.id === "embody") ? "Review plan terms" : "Cancel anytime"}</span>
           </div>
 
           {/* Both providers - equal weight by default; subtle hierarchy when a

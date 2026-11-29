@@ -26,7 +26,7 @@ export const TRIO_FACTS: Record<string, TrioFacts> = {
     id: "embody",
     semaglutide: "$49/mo, flat at every dose",
     tirzepatide: "$99/mo",
-    billing: "Monthly - no commitment, cancel anytime",
+    billing: "Monthly - flat rate; embody says you can pause or adjust at any time",
     shipping: "Free expedited delivery, tracked & insured; no timeline guaranteed",
     support: "Licensed doctors, medical director & nursing team",
     guarantee: "Partial refund if not approved (unused portion less services rendered)",
@@ -152,14 +152,14 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
     description:
       "Our three most-compared GLP-1 providers in one matrix: embody ($49 flat, free expedited delivery), altRx ($89 plus a brand-name shelf) and Medvi ($99 all-inclusive).",
     intro:
-      "$50 separates the cheapest and the dearest of these three, and none of them asks for a commitment - so this comparison is really about what each adds on top of the same compounded semaglutide. embody keeps it lean: $49 flat at every dose, free expedited delivery (no timeline guaranteed), and a partial refund if a provider doesn't approve you (unused portion less services rendered). altRx charges $89 and is the only one with a brand-name shelf - Ozempic, Zepbound and Wegovy at published cash prices - plus Buy Now, Pay Later. Medvi's from-$99 price is all-inclusive with video visits, a free dietician and care coaching.",
+      "$50 separates the cheapest and the dearest of these three, and each lists a flat monthly price - so this comparison is really about what each adds on top of the same compounded semaglutide. embody keeps it lean: $49 flat at every dose, free expedited delivery (no timeline guaranteed), and a partial refund if a provider doesn't approve you (unused portion less services rendered). altRx charges $89 and is the only one with a brand-name shelf - Ozempic, Zepbound and Wegovy at published cash prices - plus Buy Now, Pay Later. Medvi's from-$99 price is all-inclusive with video visits, a free dietician and care coaching.",
     verdict:
-      "All three bill monthly with no prepaid term, so the price gap is the honest starting point: $49, $89, $99. Pay the minimum and move fast: embody - cheapest here, quickest shipping, and the refund-if-not-approved policy removes the main risk of trying. Think brand-name Ozempic or Zepbound might be in your future: altRx - it's the only one of the three where that switch happens without changing providers, and BNPL softens the brand prices. Want a person in the loop - video visits, a dietician, someone to call: Medvi. There's no legitimacy gap to worry about: all three run licensed-provider review and dispense through regulated pharmacies.",
+      "All three list monthly prices, so the price gap is the honest starting point: $49, $89, $99. Pay the minimum and move fast: embody - cheapest here, quickest shipping, and the refund-if-not-approved policy removes the main risk of trying. Think brand-name Ozempic or Zepbound might be in your future: altRx - it's the only one of the three where that switch happens without changing providers, and BNPL softens the brand prices. Want a person in the loop - video visits, a dietician, someone to call: Medvi. There's no legitimacy gap to worry about: all three run licensed-provider review and dispense through regulated pharmacies.",
     faqs: [
       {
         question: "Which is cheapest: embody, altRx or Medvi?",
         answer:
-          "For compounded semaglutide: embody at $49/month flat, then altRx at $89/month promotional (regularly $199), then Medvi at from $99/month all-inclusive. For tirzepatide: embody $99, altRx $149 (regularly $299). All three bill monthly with no prepaid commitment.",
+          "For compounded semaglutide: embody at $49/month flat, then altRx at $89/month promotional (regularly $199), then Medvi at from $99/month all-inclusive. For tirzepatide: embody $99, altRx $149 (regularly $299). All three list monthly prices; embody says you can pause or adjust at any time.",
       },
       {
         question: "Can I get brand-name Ozempic, Zepbound or Wegovy from any of them?",
@@ -169,7 +169,7 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
       {
         question: "Do any of these require a long-term commitment?",
         answer:
-          "No - all three bill month to month. embody adds a partial refund (unused portion less services rendered) if a licensed provider doesn't approve you for treatment, altRx lets you pause or cancel anytime, and Medvi's all-inclusive rate is HSA/FSA approved with no surprise charges.",
+          "Check each provider's terms before you pay. embody lists a flat monthly rate, says you can pause or adjust at any time (embody's site, read Nov 29, 2026), and adds a partial refund (unused portion less services rendered) if a licensed provider doesn't approve you for treatment; altRx lets you pause or cancel anytime; and Medvi's all-inclusive rate is HSA/FSA approved with no surprise charges.",
       },
     ],
   },
@@ -182,14 +182,14 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
     description:
       "The three cheapest reliable GLP-1 providers compared in one table: embody ($49 flat), altRx ($89 + brand-name shelf) and welludr ($35 promotional Monthly Plan).",
     intro:
-      "These three providers own the budget end of the compounded GLP-1 market, and they get there by different routes: welludr's $35 is a promotional price (read Nov 26, 2026) on a plan its page now labels Monthly Plan, embody's $49 is flat month to month, and altRx's $89 adds the option to switch to brand-name Ozempic or Zepbound later. Same active ingredients across all three - the matrix below is really a comparison of price conditions, logistics and optionality.",
+      "These three providers own the budget end of the compounded GLP-1 market, and they get there by different routes: welludr's $35 is a promotional price (read Nov 26, 2026) on a plan its page now labels Monthly Plan, embody's $49 is a flat monthly rate, and altRx's $89 adds the option to switch to brand-name Ozempic or Zepbound later. Same active ingredients across all three - the matrix below is really a comparison of price conditions, logistics and optionality.",
     verdict:
-      "Pick by what you want pinned down before you pay. Lowest price: welludr's $35 is the lowest of the three, but it is a promotional price with no end date stated, and its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, so confirm the plan and the amount charged at checkout. Month-to-month terms with free expedited delivery and a partial refund if you are not approved: embody's flat $49. Think brand-name might be in your future: altRx is the only one of the three with a brand shelf, and its BNPL spreads the cost. There's no wrong answer here on legitimacy - all three run licensed-provider review and regulated pharmacies.",
+      "Pick by what you want pinned down before you pay. Lowest price: welludr's $35 is the lowest of the three, but it is a promotional price with no end date stated, and its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, so confirm the plan and the amount charged at checkout. A flat monthly rate (embody says you can pause or adjust at any time), free expedited delivery and a partial refund if you are not approved: embody's $49. Think brand-name might be in your future: altRx is the only one of the three with a brand shelf, and its BNPL spreads the cost. There's no wrong answer here on legitimacy - all three run licensed-provider review and regulated pharmacies.",
     faqs: [
       {
         question: "Which of embody, altRx and welludr is cheapest?",
         answer:
-          "welludr has the lowest headline price: $35/month for compounded semaglutide and $65 for tirzepatide (promotional prices, read Nov 26, 2026), on a plan its page labels Monthly Plan. embody charges a flat $49/month month to month, and altRx $89/month with pause-anytime terms and Buy Now, Pay Later. On tirzepatide: welludr $65, embody $99, altRx $149.",
+          "welludr has the lowest headline price: $35/month for compounded semaglutide and $65 for tirzepatide (promotional prices, read Nov 26, 2026), on a plan its page labels Monthly Plan. embody charges a flat monthly rate of $49, and altRx $89/month with pause-anytime terms and Buy Now, Pay Later. On tirzepatide: welludr $65, embody $99, altRx $149.",
       },
       {
         question: "Do all three require a prescription?",
@@ -212,19 +212,19 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
     description:
       "Three ways to buy the same compounded GLP-1s: embody ($49 flat), Medvi ($99 all-inclusive) and welludr ($35 promotional price, Monthly Plan).",
     intro:
-      "welludr is the cheapest at $35/month - a promotional price (read Nov 26, 2026); its page labelled the plan Monthly Plan when read Nov 20, 2026. embody's $49 is flat month to month with a refund if a provider doesn't approve you. Medvi's from-$99 price is the all-inclusive, high-touch option - video visits, free dietician, care coaching.",
+      "welludr is the cheapest at $35/month - a promotional price (read Nov 26, 2026); its page labelled the plan Monthly Plan when read Nov 20, 2026. embody's $49 is a flat monthly rate with a refund if a provider doesn't approve you. Medvi's from-$99 price is the all-inclusive, high-touch option - video visits, free dietician, care coaching.",
     verdict:
-      "Decide on price and terms first, support second. Lowest price: welludr - $35 is the best per-month rate in the market, its page says cancel or change anytime (read Nov 20, 2026), and a weight-loss warranty backs the plan; check its refund policy, which still describes 12-month plans as prepaid (read Nov 22, 2026), before you pay. Month-to-month terms in writing: embody - $49 flat, cancel anytime, refunded if not approved. Know from experience that you quit without someone checking in: Medvi - the $50 premium over embody buys video visits, a dietician and coaching. All three prescribe the same compounded semaglutide after a licensed-provider review.",
+      "Decide on price and terms first, support second. Lowest price: welludr - $35 is the best per-month rate in the market, its page says cancel or change anytime (read Nov 20, 2026), and a weight-loss warranty backs the plan; check its refund policy, which still describes 12-month plans as prepaid (read Nov 22, 2026), before you pay. A flat monthly rate you can pause or adjust at any time (embody's words): embody - $49 flat, refunded if not approved. Know from experience that you quit without someone checking in: Medvi - the $50 premium over embody buys video visits, a dietician and coaching. All three prescribe the same compounded semaglutide after a licensed-provider review.",
     faqs: [
       {
         question: "Which is cheapest: embody, Medvi or welludr?",
         answer:
-          "For compounded semaglutide: welludr at $35/month (promotional price, read Nov 26, 2026), embody at $49/month flat month to month, Medvi at from $99/month all-inclusive. For tirzepatide: welludr $65, embody $99.",
+          "For compounded semaglutide: welludr at $35/month (promotional price, read Nov 26, 2026), embody at a flat $49/month, Medvi at from $99/month all-inclusive. For tirzepatide: welludr $65, embody $99.",
       },
       {
         question: "Which is best if I don't want a commitment?",
         answer:
-          "embody - $49/month flat, billed month to month, cancel anytime, and a partial refund (unused portion less services rendered) if a licensed provider doesn't approve you for treatment. Medvi also bills monthly with no prepaid term. welludr's page listed its price as a Monthly Plan with cancel or change anytime (read Nov 20, 2026, when the price was $39), but its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, so confirm your plan at checkout.",
+          "embody - $49/month flat, and embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026), with a partial refund (unused portion less services rendered) if a licensed provider doesn't approve you for treatment. Medvi also bills monthly with no prepaid term. welludr's page listed its price as a Monthly Plan with cancel or change anytime (read Nov 20, 2026, when the price was $39), but its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, so confirm your plan at checkout.",
       },
       {
         question: "Do any of the three offer a guarantee?",
@@ -276,14 +276,14 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
     description:
       "welludr ($35 semaglutide, weight-loss warranty) vs embody ($49 flat, free expedited delivery) vs TrimRx (plans from $149, no contract) on real GLP-1 prices.",
     intro:
-      "This trio spans the market's price range, from $35 to TrimRx's plans from $149 (site, read Nov 26, 2026), which makes it a clean test of what the extra money buys. welludr sets the floor: $35/month semaglutide and $65 tirzepatide (promotional prices, read Nov 26, 2026), the same price at every dose, with a weight-loss warranty, a Medical Weight-Care Coach on every plan, and brand-name Ozempic and Zepbound if you ever want them. embody charges $14 more for flat month-to-month terms - no commitment, free expedited delivery (no timeline guaranteed), a partial refund if you're not approved. TrimRx charges a premium for custom dosing with unlimited provider check-ins and a no-contract model.",
+      "This trio spans the market's price range, from $35 to TrimRx's plans from $149 (site, read Nov 26, 2026), which makes it a clean test of what the extra money buys. welludr sets the floor: $35/month semaglutide and $65 tirzepatide (promotional prices, read Nov 26, 2026), the same price at every dose, with a weight-loss warranty, a Medical Weight-Care Coach on every plan, and brand-name Ozempic and Zepbound if you ever want them. embody charges $14 more for a flat monthly rate (embody says you can pause or adjust at any time), free expedited delivery (no timeline guaranteed) and a partial refund if you're not approved. TrimRx charges a premium for custom dosing with unlimited provider check-ins and a no-contract model.",
     verdict:
-      "welludr is our pick of the three. It has the lowest verified price at every dose and backs the program with a weight-loss warranty. The honest conditions: $35 and $65 are promotional prices with no end date stated, and welludr's refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid even though its plan page now shows a Monthly Plan, so confirm the plan and the amount charged at checkout. If you want month-to-month terms in writing, embody is the right second choice - $49 flat with no commitment, free expedited delivery (no timeline guaranteed), and a partial refund (unused portion less services rendered) if a provider doesn't approve you. TrimRx earns its premium when its specific mix matters to you: custom dosing adjusted by your provider, unlimited check-ins, free consultation, and month-to-month freedom. All three run licensed-provider review and dispense through regulated pharmacies, so there is no legitimacy gap - only a difference in what you are paying for.",
+      "welludr is our pick of the three. It has the lowest verified price at every dose and backs the program with a weight-loss warranty. The honest conditions: $35 and $65 are promotional prices with no end date stated, and welludr's refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid even though its plan page now shows a Monthly Plan, so confirm the plan and the amount charged at checkout. If you want a flat monthly rate, embody is the right second choice - $49, which it says you can pause or adjust at any time, with free expedited delivery (no timeline guaranteed), and a partial refund (unused portion less services rendered) if a provider doesn't approve you. TrimRx earns its premium when its specific mix matters to you: custom dosing adjusted by your provider, unlimited check-ins, free consultation, and month-to-month freedom. All three run licensed-provider review and dispense through regulated pharmacies, so there is no legitimacy gap - only a difference in what you are paying for.",
     faqs: [
       {
         question: "Which is best overall: welludr, embody or TrimRx?",
         answer:
-          "welludr, on verified pricing: $35/month semaglutide and $65 tirzepatide at every dose (promotional prices, read Nov 26, 2026), and a weight-loss warranty. If you want month-to-month terms in writing, embody at $49 flat with free expedited delivery is the natural alternative, and TrimRx is the choice if custom dosing with unlimited provider check-ins is worth the premium to you.",
+          "welludr, on verified pricing: $35/month semaglutide and $65 tirzepatide at every dose (promotional prices, read Nov 26, 2026), and a weight-loss warranty. If you want a flat monthly rate you can pause or adjust (embody's words), embody at $49 with free expedited delivery is the natural alternative, and TrimRx is the choice if custom dosing with unlimited provider check-ins is worth the premium to you.",
       },
       {
         question: "Why does TrimRx cost more than welludr and embody?",
@@ -293,7 +293,7 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
       {
         question: "Which is best if I don't want any commitment?",
         answer:
-          "embody - its $49/month is flat with no commitment, and it refunds the unused portion, less services rendered, if a provider doesn't approve treatment. TrimRx is also month-to-month with no contract, with plans from $149. welludr's page listed its price as a Monthly Plan with cancel or change anytime (read Nov 20, 2026, when the price was $39), though its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid.",
+          "embody - its $49/month is flat, embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026), and it refunds the unused portion, less services rendered, if a provider doesn't approve treatment. TrimRx lists month-to-month with no contract, with plans from $149. welludr's page listed its price as a Monthly Plan with cancel or change anytime (read Nov 20, 2026, when the price was $39), though its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid.",
       },
       {
         question: "Do any of the three offer a guarantee?",
@@ -342,7 +342,7 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
     intro:
       "Same compounded semaglutide, three opposite ways to buy it. HealthRx charges $39 for the first month, then $125/month until canceled (longer plans cost less per month, but its pages do not show the tiers), with overnight cold-chain shipping. embody bills $49 monthly with the right to stop anytime. welludr bills every four weeks on a plan its page now labels Monthly Plan, at a $35 promotional price (read Nov 26, 2026), though its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid. The right answer depends on what you want pinned down before you pay: the lowest monthly price, the fastest delivery, or terms with no prepaid plan in them.",
     verdict:
-      "Want premium delivery and a low first month: HealthRx's $125 monthly plan ($39 first month) buys the best logistics in our ranking (overnight, lot-tracked). Price comes first: welludr's $35 promotional price is the lowest per-month rate we track; confirm at checkout that you are on the monthly plan. Want the least to unpick: embody - $49, month to month, refund if not approved - and decide on anything longer once your first months settle the question.",
+      "Want premium delivery and a low first month: HealthRx's $125 monthly plan ($39 first month) buys the best logistics in our ranking (overnight, lot-tracked). Price comes first: welludr's $35 promotional price is the lowest per-month rate we track; confirm at checkout that you are on the monthly plan. Want the least to unpick: embody - $49 flat monthly rate, refund if not approved - and decide on anything longer once your first months settle the question.",
     faqs: [
       {
         question: "What does HealthRx cost per month?",
@@ -352,7 +352,7 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
       {
         question: "Which of the three is safest to try first?",
         answer:
-          "embody carries the least commitment risk: flat $49/month, cancel anytime, and a partial refund (unused portion less services rendered) if a provider doesn't approve you. That makes it the natural first step if you haven't used GLP-1 medication before and want to confirm fit before paying for a longer plan anywhere.",
+          "embody offers a flat $49/month, says you can pause or adjust at any time (embody's site, read Nov 29, 2026), and gives a partial refund (unused portion less services rendered) if a provider doesn't approve you. That makes it a natural first step if you haven't used GLP-1 medication before and want to confirm fit before paying for a longer plan anywhere.",
       },
       {
         question: "What's the cheapest over a full year?",

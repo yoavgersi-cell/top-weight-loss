@@ -38,12 +38,12 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "What is the cheapest GLP-1 medication in 2026?",
     answer:
-      "The cheapest GLP-1 program among the providers we track is welludr, at $35/month (promotional price, read Nov 26, 2026) for compounded semaglutide - the same price at every dose. The cheapest with no commitment is embody at $49/month, month to month, on its Black Friday sale (read Nov 26, 2026). All prices on this page are the providers' real published rates, with their conditions disclosed.",
+      "The cheapest GLP-1 program among the providers we track is welludr, at $35/month (promotional price, read Nov 26, 2026) for compounded semaglutide - the same price at every dose. embody lists a flat monthly rate of $49/month on its Black Friday sale (read Nov 26, 2026), and says you can pause or adjust at any time. All prices on this page are the providers' real published rates, with their conditions disclosed.",
   },
   {
     question: "What is the cheapest tirzepatide?",
     answer:
-      "welludr lists compounded tirzepatide from $65/month (promotional price, read Nov 26, 2026), the lowest published tirzepatide price we track. embody is the cheapest month-to-month option at $99/month, and DirectMeds lists $249/month for sublingual semaglutide and $297/month for injections (no tirzepatide price is published).",
+      "welludr lists compounded tirzepatide from $65/month (promotional price, read Nov 26, 2026), the lowest published tirzepatide price we track. embody lists a flat monthly rate of $99/month (it says you can pause or adjust at any time), and DirectMeds lists $249/month for sublingual semaglutide and $297/month for injections (no tirzepatide price is published).",
   },
   {
     question: "Why are these so much cheaper than Ozempic?",
@@ -58,7 +58,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "What's the catch with the lowest prices?",
     answer:
-      "Commitment and speed. The headline price at welludr is a promotional price (read Nov 26, 2026), and HealthRx's $125/month semaglutide is its monthly plan after a $39 first month. Month-to-month flexibility costs a little more (embody at $49/$99 on its Black Friday sale, read Nov 26, 2026). Slower shipping is the other trade: altRx at $89 ships in about 5-7 days versus 1-2 days at DirectMeds. Every condition is listed under each price above - there are no unlisted catches we're aware of.",
+      "Commitment and speed. The headline price at welludr is a promotional price (read Nov 26, 2026), and HealthRx's $125/month semaglutide is its monthly plan after a $39 first month. A flat monthly rate costs a little more (embody at $49/$99 on its Black Friday sale, read Nov 26, 2026; embody says you can pause or adjust at any time). Slower shipping is the other trade: altRx at $89 ships in about 5-7 days versus 1-2 days at DirectMeds. Every condition is listed under each price above - there are no unlisted catches we're aware of.",
   },
   {
     question: "Are cheap compounded GLP-1s safe?",
@@ -132,10 +132,10 @@ export default async function CheapestGlp1Page() {
             The cheapest GLP-1 we track is{" "}
             <Link href="/weight-loss/reviews/wellmedr" className="font-semibold text-[#0C4B75] hover:underline">welludr</Link>{" "}
             - compounded semaglutide at <strong className="text-[#191919]">$35/month</strong> (promotional price, read Nov 26, 2026), and the cheapest tirzepatide at{" "}
-            <strong className="text-[#191919]">$65/month</strong>{" "}(promotional price, read Nov 26, 2026). If you don&rsquo;t want a
-            commitment,{" "}
+            <strong className="text-[#191919]">$65/month</strong>{" "}(promotional price, read Nov 26, 2026). If you want a flat
+            monthly rate,{" "}
             <Link href="/weight-loss/reviews/embody" className="font-semibold text-[#0C4B75] hover:underline">embody</Link>{" "}
-            is the cheapest month to month at <strong className="text-[#191919]">$49/$99</strong> on its pre-Black Friday sale{" "}
+            lists <strong className="text-[#191919]">$49/$99</strong> on its pre-Black Friday sale and says you can pause or adjust at any time,{" "}
             with free expedited delivery (no timeline guaranteed). For needle-free sublingual semaglutide,{" "}
             <Link href="/weight-loss/reviews/directmeds" className="font-semibold text-[#0C4B75] hover:underline">DirectMeds</Link>{" "}
             lists <strong className="text-[#191919]">$249/month</strong> (injections $297/month). Brand-name
@@ -190,7 +190,7 @@ export default async function CheapestGlp1Page() {
               <tbody className="text-[13.5px]">
                 {[
                   ["welludr", "$35 x 12 (promotional price, read Nov 26, 2026)", "$420", "$13,368"],
-                  ["embody", "$49 x 12 (promo), month to month", "$588", "$13,200"],
+                  ["embody", "$49 x 12 (promo), flat monthly rate", "$588", "$13,200"],
                   ["altRx", "$89 x 12, flat at every dose", "$1,068", "$12,720"],
                   ["Medvi", "from $99 x 12 - all-inclusive", "$1,188", "$12,600"],
                   ["HealthRx", "$39 first month + $125 x 11 (monthly plan, until canceled)", "$1,414", "$12,374"],
@@ -250,7 +250,7 @@ export default async function CheapestGlp1Page() {
                   ],
                   ["Dosing", "One injection per week", "One injection per week"],
                   ["Cheapest compounded price", "$35/mo (promotional price, read Nov 26, 2026)", "$65/mo (welludr, promotional price, read Nov 26, 2026)"],
-                  ["Cheapest month-to-month", "$49/mo (embody)", "$99/mo (embody)"],
+                  ["embody flat monthly rate", "$49/mo (embody)", "$99/mo (embody)"],
                   ["Month to month, $39 first month", "$125/mo after month one (HealthRx)", "$199/mo after month one (HealthRx)"],
                 ].map(([label, sema, tirz], i) => (
                   <tr key={i} className="border-b border-gray-100 align-top last:border-0">

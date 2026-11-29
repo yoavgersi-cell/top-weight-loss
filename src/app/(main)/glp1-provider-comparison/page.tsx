@@ -79,14 +79,14 @@ const ROWS: Row[] = [
     name: "embody",
     medications: "Compounded semaglutide and tirzepatide",
     entry: "$49 sema / $99 tirz",
-    entryNote: "month to month",
-    after: "Same, month to month",
+    entryNote: "flat monthly rate",
+    after: "Same flat monthly rate",
     membership: "None",
     shipping: "Free expedited delivery, cold-chain; no timeline guaranteed",
     support: "Nursing team, 1:1 messaging, video appointments",
-    advantage: "Cheapest with no commitment; fastest shipping",
+    advantage: "Flat monthly rate; fastest shipping",
     limitation: "Self-serve model; little human contact by design",
-    cta: "See embody's month-to-month pricing",
+    cta: "See embody's flat monthly pricing",
   },
   {
     id: "eden",
@@ -229,12 +229,12 @@ const SECTIONS: Section[] = [
     id: "embody",
     overview: (
       <>
-        embody is <strong className="text-[#191919]">the cheapest way on this page to try a compounded GLP-1 without committing</strong>: month-to-month pricing, same price at every dose, and the fastest shipping in the set. Reddit users describe the model as &ldquo;autopilot&rdquo;, which is both its appeal and its limitation.
+        embody is <strong className="text-[#191919]">a low-cost way on this page to try a compounded GLP-1</strong>: a flat monthly rate (embody says you can pause or adjust at any time), same price at every dose, and the fastest shipping in the set. Reddit users describe the model as &ldquo;autopilot&rdquo;, which is both its appeal and its limitation.
       </>
     ),
     pricing: (
       <>
-        <strong className="text-[#191919]">Semaglutide $49 a month and tirzepatide $99, month to month</strong>, a sale first seen October 28, 2026 as a pre-Black Friday sale (previously $69 and $119), labelled a Black Friday sale when read November 26, 2026. Free expedited cold-chain delivery; no timeline guaranteed. No membership. <strong className="text-[#191919]">A partial refund if a provider does not approve treatment (unused portion less services rendered).</strong> embody is LegitScript-certified and names US-based 503A compounding pharmacies, the clearest pharmacy statement among the compounded providers here.
+        <strong className="text-[#191919]">Semaglutide $49 a month and tirzepatide $99, a flat monthly rate</strong>, a sale first seen October 28, 2026 as a pre-Black Friday sale (previously $69 and $119), labelled a Black Friday sale when read November 26, 2026. Free expedited cold-chain delivery; no timeline guaranteed. No membership. <strong className="text-[#191919]">A partial refund if a provider does not approve treatment (unused portion less services rendered).</strong> embody is LegitScript-certified and names US-based 503A compounding pharmacies, the clearest pharmacy statement among the compounded providers here.
       </>
     ),
     support:
@@ -243,17 +243,17 @@ const SECTIONS: Section[] = [
       <>
         In a{" "}
         <Ext href="https://www.reddit.com/r/compoundedtirzepatide/comments/1utd6g7/has_anyone_tried_em_ie_embody_the_price_is_good/">thread on r/compoundedtirzepatide</Ext>{" "}
-        asking whether anyone had tried embody because &ldquo;the price is good&rdquo;, one user who had switched after a previous provider stalled wrote: &ldquo;The med check was quick and I was <strong className="text-[#191919]">approved same day, got my vial in just one week</strong>. Now 3 weeks in they bumped my dose... Everything is on autopilot, that&rsquo;s how they keep costs low.&rdquo; Another in the same thread switched from a different provider, was approved the next day, shipped two days later and matched at their previous dose. Elsewhere, captured comments describe $129 tirzepatide &ldquo;for all levels&rdquo; with no contract, a refill flow one user could not find in the dashboard (others pointed to the text line and the monthly check-in form), support replies one user believed were AI-generated, and a two-week gap between approval and shipment in one case.
+        asking whether anyone had tried embody because &ldquo;the price is good&rdquo;, one user who had switched after a previous provider stalled wrote: &ldquo;The med check was quick and I was <strong className="text-[#191919]">approved same day, got my vial in just one week</strong>. Now 3 weeks in they bumped my dose... Everything is on autopilot, that&rsquo;s how they keep costs low.&rdquo; Another in the same thread switched from a different provider, was approved the next day, shipped two days later and matched at their previous dose. Elsewhere, captured comments describe $129 tirzepatide &ldquo;for all levels&rdquo;, a refill flow one user could not find in the dashboard (others pointed to the text line and the monthly check-in form), support replies one user believed were AI-generated, and a two-week gap between approval and shipment in one case.
       </>
     ),
     cancellation:
       "72 hours' notice before renewal. Payments are generally final, with a limited exception when a provider determines medical disqualification.",
-    pros: ["Cheapest no-commitment price here", "Free expedited delivery (no timeline guaranteed)", "Dose changes go through without friction", "Named 503A pharmacies and LegitScript certification"],
+    pros: ["Flat monthly rate; pause or adjust any time (embody's words)", "Free expedited delivery (no timeline guaranteed)", "Dose changes go through without friction", "Named 503A pharmacies and LegitScript certification"],
     cons: ["Little human contact by design", "A 72-hour notice rule with payments otherwise final", "No coaching or dietician layer"],
     suits: "Readers who want to try treatment without a plan, know their way around a patient portal, and would rather have fast delivery than a coach.",
     assessment: (
       <>
-        embody is <strong className="text-[#191919]">the sensible first provider for someone unsure whether a GLP-1 is for them</strong>: low cost, no commitment, fast delivery, and a refund if not approved. Reddit users agree on what you give up, which is a person to talk to when something goes wrong. Order before your supply runs low; the gap between approval and shipment is the complaint that recurs.
+        embody is <strong className="text-[#191919]">the sensible first provider for someone unsure whether a GLP-1 is for them</strong>: low cost, a flat monthly rate (embody says you can pause or adjust at any time), fast delivery, and a refund if not approved. Reddit users agree on what you give up, which is a person to talk to when something goes wrong. Order before your supply runs low; the gap between approval and shipment is the complaint that recurs.
       </>
     ),
   },
@@ -821,7 +821,7 @@ export default async function Glp1ProviderComparisonPage() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 <tr><th scope="row" className="px-4 py-3 font-medium text-[#191919]">welludr, semaglutide (promotional price, read Nov 26, 2026)</th><td className="px-4 py-3 text-gray-600">$35</td><td className="px-4 py-3 text-gray-600">$35</td><td className="px-4 py-3 text-gray-600">$35</td><td className="px-4 py-3 text-gray-800"><strong>$105</strong></td></tr>
-                <tr className="bg-gray-50/50"><th scope="row" className="px-4 py-3 font-medium text-[#191919]">embody, semaglutide month to month</th><td className="px-4 py-3 text-gray-600">$49</td><td className="px-4 py-3 text-gray-600">$49</td><td className="px-4 py-3 text-gray-600">$49</td><td className="px-4 py-3 text-gray-800"><strong>$147</strong> (no further commitment)</td></tr>
+                <tr className="bg-gray-50/50"><th scope="row" className="px-4 py-3 font-medium text-[#191919]">embody, semaglutide, flat monthly rate</th><td className="px-4 py-3 text-gray-600">$49</td><td className="px-4 py-3 text-gray-600">$49</td><td className="px-4 py-3 text-gray-600">$49</td><td className="px-4 py-3 text-gray-800"><strong>$147</strong> (three months at the flat rate)</td></tr>
                 <tr><th scope="row" className="px-4 py-3 font-medium text-[#191919]">Ro, Wegovy pill plus membership, month to month</th><td className="px-4 py-3 text-gray-600">$39 + $149 = $188</td><td className="px-4 py-3 text-gray-600">$149 + $299 = $448</td><td className="px-4 py-3 text-gray-600">$149 + $299 = $448</td><td className="px-4 py-3 text-gray-800"><strong>$1,084</strong> (FDA-approved product; insurance may change this entirely)</td></tr>
               </tbody>
             </table>
