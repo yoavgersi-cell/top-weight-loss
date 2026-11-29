@@ -63,7 +63,7 @@ const BATTLE_COST_MATH: Record<
       ["Tirzepatide, monthly", "$99", "$166 (Medvi's site, read Nov 26, 2026)"],
       ["If the offer ends", "No end date shown", "Medvi's site says its offer ends Dec 1; its \"Was $199\" is its own comparison, not a verified regular price"],
     ],
-    note: "Semaglutide at each provider's current published rate, promo conditions applied as published: embody $49/mo promotional, a flat monthly rate; Medvi $99/mo (Medvi's site says the offer ends Dec 1; \"Was $199\" is its own comparison), all-inclusive with dietician and care coaching. Neither requires a prepaid term.",
+    note: "Semaglutide at each provider's current published rate, promo conditions applied as published: embody $49/mo promotional, a flat monthly rate; Medvi $99/mo (Medvi's site says the offer ends Dec 1; \"Was $199\" is its own comparison), all-inclusive with dietician and care coaching. embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026).",
   },
   // provider1 = Medvi, provider2 = TrimRx. Rewritten Nov 22, 2026: TrimRx's
   // site shows only "starting at $149" (not per drug), and Medvi could not be
