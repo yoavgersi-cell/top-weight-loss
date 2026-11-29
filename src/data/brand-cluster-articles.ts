@@ -14,7 +14,7 @@ export const brandClusterArticles: Article[] = [
     slug: "embody-tirzepatide-review",
     title: "embody Tirzepatide Review 2026: $99 Flat, Real User Reports",
     description:
-      "embody's compounded tirzepatide: $99/month, flat monthly rate, shipped cold, free expedited delivery. Starting, titrating and switching, from real accounts.",
+      "embody's compounded tirzepatide: $99/month, flat rate, shipped cold, free expedited delivery. Starting, titrating and switching, from real accounts.",
     category: "Guide",
     readTime: "7 min read",
     publishedAt: "2026-10-04",
