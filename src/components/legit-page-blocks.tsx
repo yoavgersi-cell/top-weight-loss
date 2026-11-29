@@ -45,11 +45,11 @@ export const LEGIT_PAGES: Record<string, LegitPageData> = {
       { ok: true, text: "A licensed provider reviews your medical intake before prescribing; approval is not automatic" },
       { ok: true, text: "Prescription required - there is no no-prescription route" },
       { ok: true, text: "Dispensed through a regulated US pharmacy (Reddit commenters independently name its Florida pharmacy)" },
-      { ok: true, text: "Cancellation and refund terms published on the provider's site (a weight-loss guarantee was not found in them, read Nov 22, 2026)" },
-      { ok: false, text: "welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, while its plan page now shows a Monthly Plan at a promotional price (read Nov 20, 2026); standard delivery is 3-5 business days" },
+      { ok: true, text: "Cancellation and refund terms published on the provider's site (its plan page shows a 90-day money-back banner that the Terms, Refund Policy and FAQ do not describe, and the Refund Policy says lack of a desired result does not qualify for a refund; read Nov 29, 2026)" },
+      { ok: false, text: "welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, while its plan page shows only a Monthly Plan at a promotional price (read Nov 29, 2026); no delivery time in days is stated on the pages we read (read Nov 29, 2026)" },
     ],
-    priceLine: "$35/mo compounded semaglutide · $65/mo (promotional prices, read Nov 26, 2026) tirzepatide, the same price at every dose",
-    alternative: { text: "Want a month-to-month alternative? Compare it in embody vs welludr", href: "/embody-vs-wellmedr" },
+    priceLine: "$35/mo compounded semaglutide · $65/mo tirzepatide (Black Friday promotional prices, read Nov 26, 2026; the tirzepatide card says the same price at every dose)",
+    alternative: { text: "Want to compare it with embody? See embody vs welludr", href: "/embody-vs-wellmedr" },
     capture: {
       image: "/verification/wellmedr-pricing-2026-10-05.webp",
       width: 900,
@@ -68,9 +68,9 @@ export const LEGIT_PAGES: Record<string, LegitPageData> = {
           label: "Plan picker",
           wide: true,
           shows:
-            "Two plans. Tirzepatide, \"Most Powerful Option\", monthly plan starting at $65 a month (promotional price, read Nov 26, 2026), shipped every 4 weeks, same price regardless of dosage, cancel or change anytime. Semaglutide, \"Proven & Steady\", starting at $35 a month (promotional price, read Nov 26, 2026), provider reviews your intake, dosing adjusted as your body responds. Both carry a \"Recommended for most patients\" badge.",
+            "Two plans. Tirzepatide, \"Most Powerful Option\", monthly plan starting at $71 a month, shipped every 4 weeks, same price regardless of dosage, cancel or change anytime. Semaglutide, \"Proven & Steady\", monthly plan starting at $41 a month, provider reviews your intake, dosing adjusted as your body responds. Both carry a \"Recommended for most patients\" badge. (Prices as captured on Nov 10, 2026.)",
           note:
-            "The $35 and $65 (promotional prices, read Nov 26, 2026) match the prices we verified. \"Starting at\" is the phrase to read carefully: when we last checked, welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, so confirm the plan term and the amount charged on the checkout screen before you pay. A badge that recommends both medicines for most patients is marketing; the clinician who reviews your intake decides which, if either, is right for you.",
+            "The $71 and $41 in this picture are not today's prices. The plan page read Nov 29, 2026 shows $65 and $35 as Black Friday sale prices, with no end date stated, and we have no newer crop of the picker, so use the picture for the layout and the plan page for the price. Only the tirzepatide card carries the \"same price regardless of dosage\" line, here and on the page read Nov 29, 2026. \"Starting at\" is the phrase to read carefully: when we last checked, welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, so confirm the plan term and the amount charged on the checkout screen before you pay. A badge that recommends both medicines for most patients is marketing; the clinician who reviews your intake decides which, if either, is right for you.",
         },
         {
           image: "/verification/welludr-site-2026-11-10/why-people-choose.webp",
@@ -100,7 +100,7 @@ export const LEGIT_PAGES: Record<string, LegitPageData> = {
           shows:
             "\"Medication delivered right to your doorstep\": discreet, \"guaranteed\" delivery, no pharmacy visits. \"On-time refills guaranteed\": refills arrive before you run out.",
           note:
-            "Shipping is the most common complaint in the reviews we captured, so read \"guaranteed\" as the goal rather than a promise. The provider lists standard delivery at 3-5 business days; order your refill with that in mind.",
+            "Shipping is the most common complaint in the reviews we captured, so read \"guaranteed\" as the goal rather than a promise. The welludr pages we read on Nov 29, 2026 do not state a delivery time in days, and its Refund Policy says the shipment timeframe disclosed at checkout applies, so ask what to expect before you rely on a refill date.",
         },
         {
           image: "/verification/welludr-site-2026-11-10/we-deliver-real-results.webp",
@@ -329,7 +329,7 @@ export function ProviderPeek({ data, provider }: { data: LegitPageData; provider
         What {provider.name}&rsquo;s website shows
       </h2>
       <p className="mt-1.5 max-w-[760px] text-[14px] leading-relaxed text-gray-600">
-        Crops of {provider.name}&rsquo;s homepage as it read on {when}, so you can see what you will be sold before you click through. The
+        Crops of {provider.name}&rsquo;s website as it read on {when}, so you can see what you will be sold before you click through. The
         wording under each picture is the provider&rsquo;s; the note is ours. Pages change, and the provider&rsquo;s site is the final word.
       </p>
       <div className="mt-5 space-y-5">
