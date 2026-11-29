@@ -293,7 +293,7 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
       {
         question: "Which is best if I don't want any commitment?",
         answer:
-          "embody - its $49/month is flat, embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026), and it refunds the unused portion, less services rendered, if a provider doesn't approve treatment. TrimRx is also month-to-month with no contract, with plans from $149. welludr's page listed its price as a Monthly Plan with cancel or change anytime (read Nov 20, 2026, when the price was $39), though its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid.",
+          "embody - its $49/month is flat, embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026), and it refunds the unused portion, less services rendered, if a provider doesn't approve treatment. TrimRx lists month-to-month with no contract, with plans from $149. welludr's page listed its price as a Monthly Plan with cancel or change anytime (read Nov 20, 2026, when the price was $39), though its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid.",
       },
       {
         question: "Do any of the three offer a guarantee?",
