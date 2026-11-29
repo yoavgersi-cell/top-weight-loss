@@ -35,11 +35,12 @@ export type ProviderGallery = {
 
 const GALLERIES: Record<string, ProviderGallery> = {
   embody: {
-    capturedOn: "2026-11-26",
+    capturedOn: "2026-11-29",
     source: "embody's website",
     slides: [
       {
         src: "/provider-gallery/embody/embody-black-friday-banner.webp",
+        capturedOn: "2026-11-26",
         width: 1200,
         height: 185,
         title: "The Black Friday banner",
@@ -50,6 +51,7 @@ const GALLERIES: Record<string, ProviderGallery> = {
       },
       {
         src: "/provider-gallery/embody/embody-price-countdown.webp",
+        capturedOn: "2026-11-26",
         width: 740,
         height: 360,
         title: "The price box and countdown",
@@ -60,6 +62,7 @@ const GALLERIES: Record<string, ProviderGallery> = {
       },
       {
         src: "/provider-gallery/embody/embody-offer-popup.webp",
+        capturedOn: "2026-11-26",
         width: 1400,
         height: 1033,
         title: "The offer pop-up",
@@ -69,14 +72,14 @@ const GALLERIES: Record<string, ProviderGallery> = {
         price: { semaglutide: 49 },
       },
       {
-        src: "/provider-gallery/embody/embody-pricing.webp",
-        capturedOn: "2026-11-05",
+        src: "/provider-gallery/embody/embody-pricing-cards-1129.webp",
         width: 1400,
-        height: 777,
+        height: 888,
         title: "Plans and prices",
         caption:
-          "Two weekly injection plans at a flat monthly rate: compounded semaglutide (GLP-1) at $49/month and compounded tirzepatide (GLP-1/GIP) at $99/month, with no hidden fees and shipping to your door, per embody's site.",
-        alt: "embody pricing section showing weekly GLP-1 injections at a flat $49 per month and GLP-1/GIP injections at $99 per month",
+          "embody's pricing section on November 29, 2026, headed \"Priced with you in mind. Weight loss, done right.\": weekly compounded semaglutide (labelled GLP-1 Injections) at \"Flat rate at $49/month\" and weekly compounded tirzepatide (GLP-1 / GIP Injections) at \"$99/month\", each with \"No hidden fees, shipped to your door\", per embody's site. embody's footer line reads that compounded medications have not been evaluated or approved by the FDA. The cards do not name a plan length; embody's Terms print $49 and $99 as the 12-month bundle rate. Cropped to this section; the top of the page is not shown.",
+        alt: "embody pricing section with two weekly injection cards: GLP-1 Injections, flat rate at $49 per month, and GLP-1 / GIP Injections, $99 per month, with vials labelled Compounded Semaglutide and Compounded Tirzepatide",
+        capturedOn: "2026-11-29",
         price: { semaglutide: 49, tirzepatide: 99 },
       },
       {
@@ -148,6 +151,16 @@ const GALLERIES: Record<string, ProviderGallery> = {
         caption:
           "The last stage on embody's timeline, months four to six: \"Sustainable, Ongoing Results\". embody's description, not a guaranteed outcome.",
         alt: "embody timeline card Month 4-6 Sustainable, Ongoing Results",
+      },
+      {
+        src: "/provider-gallery/embody/embody-approach-tiles-1129.webp",
+        width: 1400,
+        height: 553,
+        title: "Our approach, in embody's words",
+        caption:
+          "Six tiles under embody's \"Our approach to your journey\" heading on November 29, 2026, including \"24/7 access to care team: Round-the-clock messaging support\", \"Free expedited delivery\", \"Transparent monthly pricing: Clear, upfront costs with no hidden fees or surprise charges\" and \"Pause or adjust at any time: Flexible plans that adapt to your needs, allowing you to change or pause whenever you choose.\" These are embody's statements, not ours; we have not tested them.",
+        alt: "embody Our approach tiles: medical expertise with personalized support, 24/7 access to care team, no insurance barriers, free expedited delivery, transparent monthly pricing, pause or adjust at any time",
+        capturedOn: "2026-11-29",
       },
       {
         src: "/provider-gallery/embody/embody-whats-included.webp",
