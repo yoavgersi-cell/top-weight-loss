@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   NOINDEX_ARTICLE_SLUGS,
   NOINDEX_WL_BATTLE_SLUGS,
-  NOINDEX_WL_REVIEW_SLUGS,
   type SiteConfig,
 } from "@/lib/config";
 import { hubLink, type SiteContext } from "@/lib/site-context";
@@ -52,8 +51,9 @@ const stripBrand = (t: string) => t.replace(/\s*\|\s*Treatments Hub\s*$/i, "").t
 
 export function reviewSiblings(config: SiteConfig, ctx: SiteContext): SiblingLink[] {
   const names = new Map(config.providers.map((p) => [p.id, p.name] as const));
+  // Nov 30, 2026: noindex,follow reviews (NOINDEX_WL_REVIEW_SLUGS) deliberately
+  // stay in the sibling lists - operator asked to keep internal links to them.
   return (config.reviews ?? [])
-    .filter((r) => !(ctx.vertical === "weight-loss" && NOINDEX_WL_REVIEW_SLUGS.has(r.slug)))
     .map((r) => ({ href: hubLink(ctx, `/reviews/${r.slug}`), label: `${names.get(r.providerId) ?? r.slug} review` }));
 }
 
