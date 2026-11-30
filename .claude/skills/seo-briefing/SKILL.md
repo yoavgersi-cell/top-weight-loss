@@ -16,10 +16,13 @@ Load `house-rules` first. Outputs go to `ops/briefs/`.
 - **Keyword tools fallback**: DataForSEO when connected; WebSearch as the last fallback for demand signals, labelled as such.
 - Past baselines live in the repo history and earlier briefs; compare before calling anything a trend.
 
-## 1a. Coverage map
+## 1a. Reference checklists
+`checklist-50-point.md` in this folder is an external 50-point SEO checklist the operator added to the kit (2026-11-30), transcribed and tagged for our model (national affiliate/organic site, not local): what we already do, what to adopt, and what is N/A. It is a reference, not an override — `house-rules` win on any conflict (no testimonials, no link schemes, reviewer bylines only where a real review happened). Skim it when scoping a brief or a quarterly audit.
+
+## 1b. Coverage map
 `coverage-map.md` in this folder is the operator's 14-folder SEO map with the owner and known gap for each. Every weekly review ends with a one-line-per-folder status (checked / not measured / gap unchanged) so nothing is silently skipped. Update the gap column when something ships.
 
-## 1b. Content cadence (operator rule, 2026-11-19)
+## 1c. Content cadence (operator rule, 2026-11-19)
 **One to two articles a week, total, across all six verticals combined** — not one to two per vertical. Rotate so weight loss, ED, TRT, HRT, online therapy and hair loss all get turns over a month; weight loss does not monopolise. Track the rotation in `ops/briefs/content-calendar.md` (week, vertical, slug, the edge, status) and pick the next vertical from demand and gap, not blind round-robin.
 **Value bar — the gate before any article is commissioned.** Write it only if it clears at least one verifiable edge no ranking competitor has: a dated verified price/comparison table, a time-point or unit correction, a counted complaint or outcome table, a primary-source quote (FDA letter, label, guideline) read and dated, or a calculation (cost per usable dose). If a candidate cannot clear the bar this week, **skip it and ship nothing rather than filler** — one strong page beats two weak ones. State the specific edge in the brief; if Atlas cannot verify it, the article does not proceed.
 Each Monday Cleo proposes the week's one or two candidates (vertical, query, the edge, why now) from the weekly review and the trend research; the operator picks; the pipeline runs. A refresh of an existing page counts as the week's article when its data has aged or its intent shifted.
