@@ -463,7 +463,16 @@ export const NOINDEX_ARTICLE_SLUGS = [
 // Sep 2026 to concentrate crawl budget on the money pages. Operator decision,
 // Oct 12, 2026: index everything that renders. Both sets are kept (empty) so
 // a slug can be parked again without touching the page templates or sitemap.
-export const NOINDEX_WL_REVIEW_SLUGS = new Set<string>([]);
+export const NOINDEX_WL_REVIEW_SLUGS = new Set<string>([
+  // Nov 30, 2026, operator-approved: thin reviews with no traffic (GA4: 1-2
+  // views each at ~2s; Bing ~1 impression each). Pages stay live and linked;
+  // noindex,follow and out of the sitemap. sunlight and wellorithm are
+  // undecided and deliberately not listed.
+  "bodybuildinghealth",
+  "livbody",
+  "skinnyrx",
+  "yucca",
+]);
 
 export const NOINDEX_WL_BATTLE_SLUGS = new Set<string>([]);
 
