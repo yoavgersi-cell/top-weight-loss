@@ -147,11 +147,12 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
       "altRx (alt rx) reviews: plans from $89 semaglutide and $149 tirzepatide (site, read Nov 20, 2026), brand-name Ozempic, shipping and the complaints.",
   },
   ro: {
-    // Title matches the generated shared-provider title byte-for-byte - this
-    // entry exists only to put "GLP-1" in the description (desc-only pass).
-    title: "ro Weight Loss Review 2026: What the Membership Covers",
+    // Nov 30, 2026 CTR pass (Bing: 330 impressions, 0.61% CTR): review-seeker
+    // hook (Wegovy pill, cost, pros and cons). ro-cost owns "$39 Membership".
+    // Figures are the page's own verified ro prices.
+    title: "ro Weight Loss Reviews 2026: Wegovy Pill Cost, Pros & Cons",
     description:
-      "ro bills a membership ($39, then $74-$149) plus brand-name Wegovy or Zepbound; insurance can apply. What the fee covers and who should skip it.",
+      "ro weight loss review: how the membership works, Wegovy pill and Zepbound options, the pros, the cons and who it suits. Insurance can sometimes apply.",
   },
   // Oct 25, 2026: two operator-added providers.
   luvo: {
@@ -187,9 +188,12 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
   wellmedr: {
     // Rebranded Oct 2026; the old name stays in the title so searches for
     // "wellmedr reviews" still match this page.
-    title: "welludr (wellmedr) Reviews 2026: Pricing Terms & Catches",
+    // Nov 30, 2026 CTR pass (Bing: 3,122 impressions, 1.5% CTR): review-seeker
+    // hook (prices, catches, verdict). "Legit or a Scam?" stays with
+    // is-wellmedr-legit. Prices from the verified index (read Nov 26, 2026).
+    title: "welludr (wellmedr) Reviews 2026: Prices, Catches & Verdict",
     description:
-      "welludr (formerly wellmedr) reviews: what the plans cost, how billing and shipping work, the prescriber and pharmacy we verified, and the catches to read first.",
+      "welludr (formerly wellmedr): $35 semaglutide, $65 tirzepatide in its Black Friday sale (read Nov 26, 2026), plus the catches. Compounded, not FDA-approved.",
   },
   healthrx: {
     title: `HealthRx Reviews 2026: Is It Legit? ${indexPrice("healthrx", "semaglutide")}/mo GLP-1 Examined`,
