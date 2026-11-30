@@ -152,7 +152,7 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // Figures are the page's own verified ro prices.
     title: "ro Weight Loss Reviews 2026: Wegovy Pill Cost, Pros & Cons",
     description:
-      "ro review: $39 membership, then $74-$149, plus the Wegovy pill from $149 (then $299) or Zepbound. Pros, cons and who it suits. Insurance can apply.",
+      "ro weight loss review: how the membership works, Wegovy pill and Zepbound options, the pros, the cons and who it suits. Insurance can sometimes apply.",
   },
   // Oct 25, 2026: two operator-added providers.
   luvo: {
