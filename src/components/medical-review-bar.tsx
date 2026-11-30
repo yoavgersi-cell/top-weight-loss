@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
-import { getExtraPageReviewers, getPageReview, getReviewer, reviewerPath, type Reviewer } from "@/data/reviewers";
+import { getExtraPageReviewers, getPageReview, reviewerPath, type Reviewer } from "@/data/reviewers";
 import { ReviewerBubble, type ReviewerBubbleData } from "@/components/reviewer-bubble";
 
 // ───── Medical review bar ─────
 // The one byline that sits under the H1/intro on every content page. Light
-// by design: no card, a 32px portrait, two short lines. Two honest modes,
-// decided by the review log:
+// by design: no card, a 32px portrait, two short lines. Decided by the review
+// log (Nov 30, 2026: operator decision, the bar only exists for a page with a
+// real REVIEW_LOG or EXTRA_PAGE_REVIEWERS entry; unlogged pages render nothing,
+// no staff fallback naming the site reviewer):
 //   - logged:   "Medically reviewed by <name>" + the review date (Nov 12, 2026: name
 //               first, green check after it, muted second line, fact-checking line
 //               muted without a date, "How we review" on its own line)
-//   - unlogged: "Medical reviewer: <name>" - names the site's reviewer as
-//               staff without claiming this page was reviewed.
+//   - unlogged: nothing is rendered.
 // Oct 22, 2026: the name and portrait open an in-page bubble (see
 // reviewer-bubble.tsx) rather than navigating to the profile page, which was
 // taking readers away from the content. The policy link and LinkedIn mark
-// stay. Renders nothing if no reviewer exists.
+// stay. Renders nothing if the page has no logged review.
 
 // The bubble's narrative, per reviewer: written for a reader deciding whether
 // to trust the page, in plain words. Facts match the reviewer record and the
@@ -64,7 +65,7 @@ export function MedicalReviewBar({
     ? ({ reviewedAt: leadExtra.reviewedAt, reviewerProfile: leadExtra } as unknown as NonNullable<typeof pageReview>)
     : pageReview;
   const secondary = leadExtra && pageReview ? pageReview.reviewerProfile : null;
-  const reviewer: Reviewer | undefined = review?.reviewerProfile ?? getReviewer();
+  const reviewer: Reviewer | undefined = review?.reviewerProfile;
   if (!reviewer) return null;
 
   const profile = reviewerPath(reviewer);
