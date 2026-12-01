@@ -12,7 +12,6 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { MedicalSources } from "@/components/medical-sources";
 import { enhanceArticleHtml } from "@/components/prose";
 import { getConfig } from "@/lib/config-store";
-import { PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GLP-1 pills vs injections - the long-form comparison.
@@ -33,19 +32,19 @@ export const revalidate = 60;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/glp1-pills-vs-injections";
 const PAGE_PUBLISHED = "2026-08-09";
-const PAGE_UPDATED = "2026-10-22";
+const PAGE_UPDATED = "2026-12-01";
 const HERO_COLOR = "#EDF2F8";
 const READ_TIME = "16 min read";
 
 export const metadata: Metadata = {
-  title: "GLP-1 Pills vs Injections: Which Loses More Weight? (2026)",
+  title: "GLP-1 Pills vs Injections: Injections Lead on Results (2026)",
   description:
-    "Wegovy pill vs Foundayo vs the injections: trial results side by side, the real price by route, side effects and the daily routine. The numbers decide it.",
+    "Injections lead on published averages: Zepbound 20.9%, Wegovy 14.9%, Wegovy pill 13.6% (separate trials). Cost by route, read Nov 2026.",
   alternates: { canonical: CANONICAL },
   openGraph: { images: [DEFAULT_OG_IMAGE],
-    title: "GLP-1 Pills vs Injections: Which Loses More Weight? (2026)",
+    title: "GLP-1 Pills vs Injections: Injections Lead on Results (2026)",
     description:
-      "The two FDA-approved GLP-1 pills against the weekly injections: trial results, verified prices, side effects and how to choose.",
+      "The two FDA-approved GLP-1 pills against the weekly injections: trial results, dated prices by route, side effects and how to choose.",
     url: CANONICAL,
     type: "article",
   },
@@ -88,25 +87,28 @@ const SRC = {
 };
 
 const QUICK_ANSWER =
-  "Injections still produce the largest published averages: tirzepatide (Zepbound 15 mg) reached 20.9% at 72 weeks in SURMOUNT-1 and semaglutide (Wegovy 2.4 mg) 14.9% at 68 weeks in STEP 1; in the one head-to-head trial, SURMOUNT-5 (open-label, 751 adults with obesity, 72 weeks, funded by Eli Lilly), tirzepatide produced 20.2% and semaglutide 13.7%. The two FDA-approved pills were tested in their own trials: the Wegovy pill produced 13.6% at 64 weeks (25 mg daily, OASIS 4) and Foundayo 11.1% at 72 weeks (17.2 mg daily, ATTAIN-1 / label Trial 1). No trial compares a pill with an injection, so we do not call any pill equivalent to an injection; the Wegovy label notes that blood levels are lower and more variable with the tablets. Pills win on routine - no needle, and Foundayo has no food or water rules - but at cash prices the brand pills ($149-$349 a month) and brand pens ($1,149 and up) both sit far above compounded injections ($35-$299, the $35 is a promotional price, read Nov 26, 2026), which are not FDA-approved. With commercial coverage either pill can be $25 a month, and on Medicare's pilot both are $50.";
+  "On published trial averages the weekly injections lead: Zepbound 20.9% at 72 weeks (SURMOUNT-1) and Wegovy 14.9% at 68 weeks (STEP 1), against 13.6% at 64 weeks for the Wegovy pill (OASIS 4). These are separate trials, not a head-to-head. At cash prices compounded injections start at $35 a month (promotional price, read Nov 26, 2026) and are not FDA-approved.";
+
+const QUICK_ANSWER_DETAIL =
+  "The one head-to-head trial, SURMOUNT-5 (open-label, 751 adults with obesity, 72 weeks, funded by Eli Lilly), compared two injections: tirzepatide 20.2%, semaglutide 13.7%. Foundayo produced 11.1% at 72 weeks (17.2 mg daily, ATTAIN-1 / label Trial 1). No trial compares a pill with an injection, so we do not call any pill equivalent to an injection; the Wegovy label notes that blood levels are lower and more variable with the tablets. Pills win on routine, and Foundayo has no food or water rules. With commercial coverage either pill can be $25 a month, and on Medicare's pilot both are $50 (both reported, not verified by us).";
 
 const KEY_TAKEAWAYS = [
   "Four products, two categories. Injections: Wegovy (semaglutide) and Zepbound (tirzepatide), weekly pens approved in 2021 and 2023. Pills: the Wegovy pill (oral semaglutide 25 mg, approved December 2025) and Foundayo (orforglipron, approved April 1, 2026), both daily tablets.",
   "On the published trial results, injectable tirzepatide leads (20.9% at 72 weeks at 15 mg in SURMOUNT-1; 20.2% against 13.7% for semaglutide in the head-to-head SURMOUNT-5). The Wegovy pill (13.6% at 64 weeks, OASIS 4) and the Wegovy injection (14.9% at 68 weeks, STEP 1) were tested in separate trials with no head-to-head comparison, so we do not treat them as equivalent. Foundayo produced 11.1% at 72 weeks at 17.2 mg.",
   "The daily routine is the practical difference: the Wegovy pill needs an empty stomach, a sip of water and a 30-minute wait; Foundayo can be taken any time; the injections are once a week.",
-  "Price depends on the route more than the format. Verified: the Wegovy pill at Ro is $149 the first month then $299 plus membership; compounded injections run $35-$299 a month (the $35 is a promotional price, read Nov 26, 2026). Reported: Foundayo $149-$349 self-pay, $25 with commercial coverage for either pill, $50 on Medicare's GLP-1 Bridge.",
+  "Price depends on the route more than the format. Compounded injections run $35-$299 a month in our price index (the $35 is a promotional price, read Nov 26, 2026; not FDA-approved); the Wegovy pill at Ro was $149 the first month then $299 plus membership when we read it in August 2026. Reported, not verified by us: Foundayo $149-$349 self-pay, $25 with commercial coverage for either pill, $50 on Medicare's GLP-1 Bridge.",
 ];
 
 const FAQS: { question: string; answer: string }[] = [
   {
-    question: "Are GLP-1 pills as effective as injections?",
+    question: "Do GLP-1 pills or injections lose more weight?",
     answer:
-      "It depends which pill and which injection, and no trial has compared a pill with an injection. The Wegovy pill (25 mg daily) produced 13.6% mean weight loss at 64 weeks in OASIS 4; the Wegovy injection (2.4 mg weekly) produced 14.9% at 68 weeks in STEP 1. These are separate trials with different lengths, so we do not treat the two as equivalent, and the Wegovy label notes that semaglutide blood concentrations are lower and more variable with the tablets. Foundayo produced 11.1% at 72 weeks at 17.2 mg (ATTAIN-1 / label Trial 1). Injectable tirzepatide (Zepbound) produced 20.9% at 72 weeks at 15 mg in SURMOUNT-1, and in the one head-to-head trial, SURMOUNT-5, 20.2% against 13.7% for semaglutide injections (open-label, 751 adults with obesity, funded by Eli Lilly). Trial averages are not individual forecasts.",
+      "Injections have the larger published averages, but no trial has compared a pill with an injection. Zepbound (tirzepatide 15 mg) reached 20.9% at 72 weeks in SURMOUNT-1 and Wegovy (2.4 mg) 14.9% at 68 weeks in STEP 1, against 13.6% at 64 weeks for the Wegovy pill. In detail: the Wegovy pill (25 mg daily) produced 13.6% mean weight loss at 64 weeks in OASIS 4; the Wegovy injection (2.4 mg weekly) produced 14.9% at 68 weeks in STEP 1. These are separate trials with different lengths, so we do not treat the two as equivalent, and the Wegovy label notes that semaglutide blood concentrations are lower and more variable with the tablets. Foundayo produced 11.1% at 72 weeks at 17.2 mg (ATTAIN-1 / label Trial 1). Injectable tirzepatide (Zepbound) produced 20.9% at 72 weeks at 15 mg in SURMOUNT-1, and in the one head-to-head trial, SURMOUNT-5, 20.2% against 13.7% for semaglutide injections (open-label, 751 adults with obesity, funded by Eli Lilly). Trial averages are not individual forecasts.",
   },
   {
     question: "Which is cheaper, GLP-1 pills or injections?",
     answer:
-      "At cash prices, compounded injections are cheapest by a wide margin: verified prices run $35-$199 a month for compounded semaglutide and $65-$299 (the $35 and $65 are promotional prices, read Nov 26, 2026) for compounded tirzepatide. The brand pills sit in the middle: the Wegovy pill is $149 the first month then $299 plus membership at Ro (verified), and Foundayo lists $149-$349 a month self-pay (reported). Brand injections bought for cash are the most expensive, from $1,149 a month at the providers we track. With commercial insurance that covers the drug, either pill is reported at $25 a month, and both pills and both injections are in Medicare's $50 GLP-1 Bridge pilot through December 2027.",
+      "At cash prices, compounded injections are cheapest by a wide margin, and they are not FDA-approved: our price index shows $35-$199 a month for compounded semaglutide and $65-$299 for compounded tirzepatide (the $35 and $65 are promotional prices, read Nov 26, 2026). The brand pills sit in the middle: the Wegovy pill was $149 the first month then $299 plus membership at Ro (read August 2026, not re-read), and Foundayo lists $149-$349 a month self-pay (reported). Brand injections bought for cash are the most expensive, from $1,149 a month at the providers we track. With commercial insurance that covers the drug, either pill is reported at $25 a month, and both pills and both injections are in Medicare's $50 GLP-1 Bridge pilot through December 2027.",
   },
   {
     question: "Do GLP-1 pills have fewer side effects than injections?",
@@ -141,8 +143,6 @@ const FAQS: { question: string; answer: string }[] = [
 ];
 
 type Section = { heading: string; body: string };
-
-const PRICE_DATE = fmt(PRICE_INDEX_VERIFIED);
 
 const SECTIONS: Section[] = [
   {
@@ -189,20 +189,30 @@ const SECTIONS: Section[] = [
   },
   {
     heading: "Cost: every verified price, by route",
-    body: `<p>Format decides far less than route. Two facts organise the whole table: the brand products, pill or pen, cost brand prices for cash, and the compounded injections cost a fraction of that because the product is not FDA-approved. Everything below is either a provider's own published price as we verified it (the compounded and Ro figures, checked on each provider's site on ${PRICE_DATE} for the price index and in August 2026 for Ro's brand products) or a manufacturer price as reported by the dated source linked, which we have not verified ourselves.</p>
+    body: `<p>Format decides far less than route. Two facts organise the tables: the brand products, pill or pen, cost brand prices for cash, and the compounded injections cost a fraction of that because the product is not FDA-approved. The FDA says compounded drugs "should only be used in patients whose medical needs cannot be met by an FDA-approved drug" (${ext(SRC.fdaConcerns, "FDA, content current as of 10/01/2026")}, read Dec 1, 2026). Every compounded figure below is a provider's own published price from our price index, with its read date in the row; the Ro figures were read in August 2026 and not re-read; manufacturer prices are as reported by the dated source linked, which we have not verified ourselves. <strong>What we could not do:</strong> we could not load NovoCare or LillyDirect on Dec 1, 2026, so no pill self-pay price on this page was read by us from the manufacturer.</p>
+<h3>Compounded injections, provider by provider (read Nov 11 to Nov 29, 2026)</h3>
+<table><thead><tr><th>Provider</th><th>Semaglutide per month (read)</th><th>12 months</th><th>Tirzepatide per month (read)</th><th>12 months</th></tr></thead><tbody>
+<tr><td><a href="/weight-loss/reviews/wellmedr">welludr</a> (formerly wellmedr)</td><td>$35 (Nov 26, promotional)</td><td>$420</td><td>$65 (Nov 26, promotional)</td><td>$780</td></tr>
+<tr><td><a href="/weight-loss/reviews/embody">embody</a></td><td>$49 (Nov 29, sale price)</td><td>$588</td><td>$99 (Nov 29, sale price)</td><td>$1,188</td></tr>
+<tr><td><a href="/weight-loss/reviews/collective">Collective</a></td><td>$59 (Nov 26) plus $199/yr membership</td><td>$907</td><td>$69 (Nov 11) plus $199/yr membership</td><td>$1,027</td></tr>
+<tr><td><a href="/weight-loss/reviews/altrx">altRx</a></td><td>from $89 (Nov 26)</td><td>$1,068</td><td>from $149 (Nov 20)</td><td>$1,788</td></tr>
+<tr><td><a href="/weight-loss/reviews/eden">Eden</a></td><td>$99 (Nov 26)</td><td>$1,188</td><td>$129 (Nov 26)</td><td>$1,548</td></tr>
+</tbody></table>
+<p>The 12-month column is the monthly price times 12, plus $199 for Collective's yearly membership (our arithmetic; it assumes the price holds all year, and the promotional prices may not). Medvi lists a plan-level "from $99" (offer said to end December 1, read Nov 26, not re-read) with no per-drug tirzepatide row, so it is left out of the table. Compounded products are not FDA-approved.</p>
+<h3>Every route on one table</h3>
 <table><thead><tr><th>Route</th><th>Monthly price</th><th>The condition</th></tr></thead><tbody>
-<tr><td>Compounded semaglutide injection (verified)</td><td><strong>$35-$199</strong> (the $35 is a promotional price, read Nov 26, 2026)</td><td>$35 (promotional price, read Nov 26, 2026) at <a href="/weight-loss/reviews/wellmedr">welludr</a>; $49 flat monthly rate at <a href="/weight-loss/reviews/embody">embody</a>; $89 flat at every dose at <a href="/weight-loss/reviews/altrx">altRx</a>; $99 promotional, all-inclusive, at <a href="/weight-loss/reviews/medvi">Medvi</a></td></tr>
-<tr><td>Compounded tirzepatide injection (verified)</td><td><strong>$65-$299</strong> (the $65 is a promotional price, read Nov 26, 2026)</td><td>$65 (promotional price, read Nov 26, 2026) at welludr; $99 flat monthly rate at embody; $149 flat at altRx; $166 promotional at Medvi</td></tr>
-<tr><td>Wegovy pill at <a href="/weight-loss/reviews/ro">Ro</a> (verified)</td><td><strong>$149</strong> first month, then <strong>$299</strong></td><td>Plus Ro's membership: $39 the first month, then $74-$149 a month. The pill is billed separately, so insurance can apply where your plan covers Wegovy</td></tr>
+<tr><td>Compounded semaglutide injection, not FDA-approved (our index)</td><td><strong>$35-$199</strong> (the $35 is a promotional price, read Nov 26, 2026)</td><td>$35 at <a href="/weight-loss/reviews/wellmedr">welludr</a> (promotional, Nov 26); $49 at <a href="/weight-loss/reviews/embody">embody</a> (sale price, Nov 29); from $89 at <a href="/weight-loss/reviews/altrx">altRx</a> (Nov 26); $99 at Eden (Nov 26); the $199 top of the range is SHED's "from" price</td></tr>
+<tr><td>Compounded tirzepatide injection, not FDA-approved (our index)</td><td><strong>$65-$299</strong> (the $65 is a promotional price, read Nov 26, 2026)</td><td>$65 at welludr (promotional, Nov 26); $69 at Collective plus membership (Nov 11); $99 at embody (sale price, Nov 29); $129 at Eden (Nov 26); from $149 at altRx (Nov 20); the $299 top of the range is SHED's "from" price</td></tr>
+<tr><td>Wegovy pill at <a href="/weight-loss/reviews/ro">Ro</a> (read August 2026, not re-read)</td><td><strong>$149</strong> first month, then <strong>$299</strong></td><td>Plus Ro's membership: $39 the first month, then $74-$149 a month. The pill is billed separately, so insurance can apply where your plan covers Wegovy</td></tr>
 <tr><td>Wegovy pill, NovoCare direct self-pay (reported)</td><td><strong>$149-$299</strong> by dose</td><td>Per ${ext(SRC.noom, "third-party trackers")}: $149 at the starting dose rising to $299 at the 25 mg maintenance dose. Not verified by us</td></tr>
 <tr><td>Foundayo, LillyDirect self-pay (reported)</td><td><strong>$149-$349</strong> by dose</td><td>As reported by ${ext(SRC.sciam, "Scientific American")} from Lilly material. No telehealth provider we track has published a Foundayo price we could verify</td></tr>
 <tr><td>Either pill with commercial insurance that covers it (reported)</td><td><strong>$25</strong></td><td>Lilly's savings card per its ${ext(SRC.lillyRelease, "April 9, 2026 release")}; Novo Nordisk's offer reported at as low as $25, capped at $100 of savings per 30-day supply. Not available on government plans</td></tr>
 <tr><td>Medicare GLP-1 Bridge: both pills, both pens</td><td><strong>$50</strong> flat copay</td><td>CMS pilot, ${ext(SRC.bridge, "July 1, 2026 through December 31, 2027")}; eligibility and approval through your Part D plan. The $50 does not rise with the dose</td></tr>
-<tr><td>Brand Zepbound pen, cash (verified)</td><td><strong>$1,249-$1,599</strong></td><td>$1,249 at altRx, $1,599 at welludr; Ro sells Zepbound KwikPens from $299 the first month, then $399-$449, plus membership</td></tr>
-<tr><td>Brand Wegovy pen at Ro (verified)</td><td>from <strong>$199</strong> introductory, then <strong>$299-$399</strong></td><td>Plus the same membership; billed separately so insurance can apply</td></tr>
+<tr><td>Brand Zepbound pen, cash (listed in our index, no read date)</td><td><strong>$1,249-$1,599</strong></td><td>$1,249 at altRx, $1,599 at welludr; Ro sells Zepbound KwikPens from $299 the first month, then $399-$449, plus membership</td></tr>
+<tr><td>Brand Wegovy pen at Ro (read August 2026, not re-read)</td><td>from <strong>$199</strong> introductory, then <strong>$299-$399</strong></td><td>Plus the same membership; billed separately so insurance can apply</td></tr>
 </tbody></table>
 <h3>The year-one arithmetic</h3>
-<p>Month-one prices mislead in both directions. Put together at Ro's cash prices, a first year on the Wegovy pill comes to roughly $4,300-$5,100: $3,438 of medication plus $853-$1,678 of membership depending on the tier. A year of compounded semaglutide runs from $420 on welludr's $35 promotional price (read Nov 26, 2026) to roughly $1,800-$2,400 at month-to-month providers, and compounded tirzepatide about $500-$1,200 more. A year of brand Zepbound for cash is five figures. The only routes that undercut compounded are the $25 commercial savings cards and Medicare's $50 pilot, which is why coverage is the first question, not the format. Our <a href="/weight-loss/articles/glp1-true-cost-month-1-vs-year-one">month 1 vs year one</a> guide does this arithmetic for every provider we track, and <a href="/weight-loss/articles/wegovy-pill-price-online">Wegovy pill price online</a> walks the semaglutide pill's routes in full.</p>`,
+<p>Month-one prices mislead in both directions. Put together at Ro's cash prices, a first year on the Wegovy pill comes to roughly $4,300-$5,100: $3,438 of medication plus $853-$1,678 of membership depending on the tier. A year of compounded semaglutide runs from $420 on welludr's $35 promotional price (read Nov 26, 2026) to $1,188 at Eden, and compounded tirzepatide from $780 at welludr to $1,788 at altRx's "from" price (first table above). A year of brand Zepbound at the $1,249 lowest cash price in our index is $14,988. The only routes that undercut compounded are the $25 commercial savings cards and Medicare's $50 pilot, which is why coverage is the first question, not the format. Our <a href="/weight-loss/articles/glp1-true-cost-month-1-vs-year-one">month 1 vs year one</a> guide does this arithmetic for every provider we track, and <a href="/weight-loss/articles/wegovy-pill-price-online">Wegovy pill price online</a> walks the semaglutide pill's routes in full.</p>`,
   },
   {
     heading: "Side effects: same class, same profile",
@@ -234,10 +244,10 @@ const SECTIONS: Section[] = [
     body: `<p>There is no universal right answer, but most people fit one of these.</p>
 <p><strong>Your insurance covers a GLP-1 for weight management.</strong> Take the covered product. At $25 a month either pill, or a covered pen, beats every cash route on this page, and the gap between the pills is a rounding error at that price. Check the formulary first; it decides more than anything else here.</p>
 <p><strong>You are on Medicare.</strong> Ask your Part D plan about the GLP-1 Bridge before pricing anything. At a flat $50 for all four brand products, choose on routine and results: the injection for the larger trial result, Foundayo for the simplest routine.</p>
-<p><strong>You are paying cash and the result is what matters most.</strong> The published evidence points to tirzepatide, and the compounded injection is the only affordable way to it: $89 a month on a 12-month plan, $99 as a flat monthly rate on embody's Black Friday sale. Read <a href="/weight-loss/articles/best-tirzepatide-online">best tirzepatide online</a> for every verified price, and go in understanding that it is not an FDA-approved product.</p>
+<p><strong>You are paying cash and the result is what matters most.</strong> The published evidence points to tirzepatide, and the compounded injection is the only affordable way to it: $65 a month at welludr (promotional price, read Nov 26, 2026; $780 over 12 months), $69 plus a $199 yearly membership at Collective (read Nov 11; $1,027), $99 at embody (sale price, read Nov 29; $1,188) or $129 at Eden (read Nov 26; $1,548). Read <a href="/weight-loss/articles/best-tirzepatide-online">best tirzepatide online</a> for every verified price, and go in understanding that it is not an FDA-approved product.</p>
 <p><strong>You are paying cash and you will not inject.</strong> The Wegovy pill through Ro is the one verified telehealth route to an approved pill today, at $149 then $299 plus membership; Foundayo's reference price is LillyDirect's reported $149-$349. Between the two, the Wegovy pill had the larger result in its own trial (separate trials, not head to head) and Foundayo has no timing rules; <a href="/weight-loss/articles/foundayo-vs-wegovy-pill">Foundayo vs the Wegovy pill</a> compares them line by line. A compounded "pill" is not a substitute for an approved one.</p>
 <p><strong>You are paying cash and price decides.</strong> Compounded semaglutide injection from $35-$99 a month (the $35 is a promotional price, read Nov 26, 2026) is the floor of the whole market, and the needle is a weekly thirty seconds that most people stop noticing by the second month. <a href="/weight-loss/articles/what-100-to-200-a-month-gets-you-glp1">What $100-$200 a month gets you</a> lays out what each price band buys.</p>
-<p>Whatever you pick, a licensed clinician decides on your history, not on a table, and can decline to prescribe any of them.</p>`,
+<p>Whatever you pick, a licensed clinician decides on your history, not on a table, and can decline to prescribe any of them. How we collect prices and score providers is explained on <a href="/weight-loss/how-we-rank">how we rank</a>.</p>`,
   },
   {
     heading: "How to get either one online",
@@ -253,7 +263,7 @@ export default async function Glp1PillsVsInjectionsPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     image: ["https://www.treatmentshub.com/og-default.png"],
-    headline: "GLP-1 Pills vs Injections: Which Loses More Weight? (2026)",
+    headline: "GLP-1 Pills vs Injections: Injections Lead on Results (2026)",
     description: metadata.description,
     datePublished: PAGE_PUBLISHED,
     dateModified: PAGE_UPDATED,
@@ -323,9 +333,9 @@ export default async function Glp1PillsVsInjectionsPage() {
             </h1>
             <AffiliateNote className="mt-3" />
             <p className="mt-2 max-w-[640px] text-[14px] leading-[1.45] text-gray-600 sm:text-[16px] sm:leading-[1.55]">
-              The two FDA-approved GLP-1 pills against the weekly injections: what the trials showed,
-              what each route costs at verified prices, the side effects they share, and the daily
-              routine that decides it for most people.
+              Injections have the larger published averages (Zepbound 20.9% at 72 weeks, Wegovy 14.9% at
+              68 weeks) than the Wegovy pill (13.6% at 64 weeks), in separate trials and not head to head.
+              Prices below were read Nov 11 to Nov 29, 2026.
             </p>
             <p className="mt-2 text-[12px] text-gray-400">Updated {fmt(PAGE_UPDATED)}</p>
             <MedicalReviewBar path="/weight-loss/glp1-pills-vs-injections" className="mt-3 max-w-[760px]" />
@@ -340,11 +350,13 @@ export default async function Glp1PillsVsInjectionsPage() {
             <div className="qa">
               <strong>The quick answer</strong>
               {QUICK_ANSWER}
+              <span className="mt-2 block text-[14px] text-gray-700">{QUICK_ANSWER_DETAIL}</span>
               <span className="mt-2 block text-[13px] text-gray-500">
-                Trial figures are the published treatment-policy results linked below. Compounded and Ro
-                prices verified on each provider&rsquo;s site ({PRICE_DATE}{" "}for the price index, August 2026
-                for Ro&rsquo;s brand products); manufacturer prices are as reported by dated sources and not
-                verified by us.
+                Trial figures are the published treatment-policy results linked below. Compounded prices are
+                read on each provider&rsquo;s site, with the read date in each row (Nov 11 to Nov 29, 2026);
+                Ro&rsquo;s brand-product prices were read in August 2026 and not re-read; manufacturer prices are
+                as reported by dated sources and not verified by us. How we rank and score providers:{" "}
+                <Link href="/weight-loss/how-we-rank" className="underline">how we rank</Link>.
               </span>
             </div>
           </div>
@@ -444,8 +456,8 @@ export default async function Glp1PillsVsInjectionsPage() {
               American College of Cardiology on September 24, 2025) - and the STEP 1 extension in Diabetes,
               Obesity and Metabolism (April 19, 2022), each linked where cited. FDA approvals: Wegovy (June 4,
               2021), Zepbound (November 8, 2023), the Wegovy pill (December 2025) and Foundayo (April 1,
-              2026). Prices: the providers&rsquo; own published figures, verified {PRICE_DATE}{" "}for the price
-              index and August 2026 for Ro&rsquo;s brand products; Foundayo and NovoCare prices and savings
+              2026). Prices: the providers&rsquo; own published figures from our price index, read Nov 11 to Nov 29, 2026
+              (dates per row), and August 2026 for Ro&rsquo;s brand products (not re-read); Foundayo and NovoCare prices and savings
               cards as reported by Scientific American, Lilly&rsquo;s April 9, 2026 release and third-party
               trackers, not verified by us. Weight-loss figures are trial averages; individual results vary.
               Brand names are trademarks of their manufacturers.
