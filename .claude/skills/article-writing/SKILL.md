@@ -74,3 +74,14 @@ It writes `public/article-images/<slug>.webp` and inserts `image`/`imageAlt`. Op
 - `rel="noopener noreferrer"` on external links; internal links relative.
 - Schema check in the rendered HTML: Article with `image`, `datePublished`, author as Organization; FAQPage present.
 - Then follow `shipping` (build, both screenshots, audit PASS, PR). Hand to Felix.
+
+## 6. Original-value bar (required for every new or refreshed page)
+Google penalises scaled, templated, me-too content. A page ships only if it carries first-hand value nobody else has. Every new OR refreshed page must clear all of these; if it cannot, strengthen it or do not ship it (a thin page is worse than no page):
+1. **Unique body.** At least 900 words of body text that appear nowhere else on the site, with under 40% overlap with sibling pages (the vs/cost/alternatives templates share chrome — the unique prose must still clear this).
+2. **A dated first-hand read.** At least one price/fact read from the provider's or source's own page, within 30 days of publishing, dated on the page; include the provider's gallery screenshot where one exists (`src/data/provider-gallery.ts` — embody, welludr, altrx, trimrx, collective, eden, shed have them).
+3. **A first-hand limitation.** At least one stated "we could not see the checkout" / "the Terms say X but the banner says Y" — real observation, not restatement.
+4. **A page-specific primary source.** At least one FDA label / DailyMed / trial / guideline citation specific to this page, not only the shared reference block.
+5. **Our own number.** A computed 12-month total, or a numeric editorial score with a link to `/weight-loss/how-we-rank`.
+6. **Demand first.** Before commissioning any new vs, three-way, cost or alternatives page, run a search-demand check (Bing/GSC/Keyword Tool). No demand → do not build it.
+
+This is the gate behind the Nov 2026 feeder-risk cleanup; `seo-briefing/checklist-50-point.md` point 14 is the same rule.
