@@ -107,13 +107,17 @@ const BATTLE_COST_MATH: Record<
   // provider1 = embody, provider2 = welludr
   "embody-vs-wellmedr": {
     rows: [
-      ["First month (semaglutide)", "$49", "$35 (promotional price, read Nov 26, 2026)"],
-      ["6-month total", "$294", "$210"],
-      ["12-month total", "$588", "$420"],
-      ["Tirzepatide, monthly", "$99", "$65 (promotional price, read Nov 26, 2026)"],
-      ["The condition", "$49 is promotional; flat monthly rate", "$35 is promotional (read Nov 26, 2026); its page labelled the plan Monthly Plan when read Nov 20, 2026"],
+      ["Semaglutide per month (read)", "$49 (embody's site, read Nov 29, 2026; sale price)", "$35 (welludr's site, read Nov 26, 2026; promotional price, no end date shown)"],
+      ["Semaglutide, 6 months", "$294", "$210"],
+      ["Semaglutide, 12 months", "$588", "$420 ($168 less)"],
+      ["Tirzepatide per month (read)", "$99 (read Nov 29, 2026; sale price)", "$65 (read Nov 26, 2026; promotional price)"],
+      ["Tirzepatide, 12 months", "$1,188", "$780 ($408 less)"],
+      ["Plan length behind the price", "Unconfirmed. Terms (last updated Apr 24, 2026): $79 monthly, $49 on the 12-month bundle", "Unconfirmed. The plan page said Monthly Plan, shipped every 4 weeks (read Nov 20, 2026)"],
+      ["If welludr's sale ends (Nov 20 price: $39 / $69)", "unchanged", "$468 / $828 a year, still $120 / $360 below embody's sale price"],
+      ["If embody's monthly rate is $79 / $129 (Terms)", "$948 / $1,548 a year", "unchanged"],
+      ["Delivery", "Free expedited delivery; no timeline guaranteed", "Ships in 3-5 business days (read Nov 20, 2026)"],
     ],
-    note: "Semaglutide at each provider's published rate: embody $49/mo promotional at a flat monthly rate; welludr $35/mo (promotional price, read Nov 26, 2026), same price at every dose, so the 6- and 12-month totals are $35 x 6 and $35 x 12. welludr wins the year by $168. On exit terms the two now read alike on welludr's plan page (cancel or change anytime, read Nov 20, 2026), but welludr's refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, so confirm the plan and the amount charged at checkout.",
+    note: "Both sell compounded semaglutide and tirzepatide, which are not FDA-approved, so there is no efficacy difference to compare; trial averages for the brand drugs are not a prediction for compounded product. Totals are the monthly price times 6 or 12, using each provider's price on the read date shown, and assume it holds all year (the promotional prices may not). The two scenario rows are our arithmetic on the prices listed in the index and in embody's Terms, shown as 'if', not as fact. We could not see either provider's checkout or refund flow on Nov 26-29, 2026: welludr's refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid, and embody's Terms say refunds are not issued for unused portions, so confirm the plan and the amount charged before you pay. In no case we calculated is embody cheaper than welludr.",
   },
   // provider1 = Medvi, provider2 = HealthRx
   "healthrx-vs-medvi": {
@@ -177,9 +181,11 @@ const BATTLE_SEO_OVERRIDES: Record<string, { title: string; description: string 
       "Sprout (from $99/mo on a 12-month plan, 2-day fulfillment, brand-name Wegovy) vs welludr ($35/mo, weight-loss warranty). Real prices, honest verdict.",
   },
   "embody-vs-wellmedr": {
+    // Dec 1, 2026: title kept (page is a PROTECT page, pos 3.9 and 6.37% CTR);
+    // the description now carries the dated verdict.
     title: "embody vs welludr (formerly wellmedr): $49 vs $35 GLP-1",
     description:
-      "embody ($49/mo flat, partial refund if not approved) vs welludr, formerly wellmedr ($35/mo, 100,000 patients per its site, warranty). Prices and trade-offs.",
+      "welludr (formerly wellmedr) is cheaper: $35 vs embody's $49 a month for semaglutide, $65 vs $99 for tirzepatide (Nov 26-29, 2026). embody ranks higher overall.",
   },
   "altrx-vs-embody": {
     // Measured winner, restored Aug 30: when both reverse slugs were live, the
