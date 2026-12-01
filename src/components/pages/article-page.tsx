@@ -91,7 +91,7 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
   "tirzepatide-vs-semaglutide": {
     title: "Tirzepatide vs Semaglutide (2026): Results & Prices",
     description:
-      "Tirzepatide vs semaglutide, the two leading GLP-1s: up to 22.5% vs ~15% weight loss in trials, side effects, dosing, and how compounded prices compare.",
+      "Tirzepatide vs semaglutide: 20.2% vs 13.7% weight loss in the head-to-head SURMOUNT-5 trial, plus side effects, dosing and compounded prices.",
   },
   "best-mounjaro-alternatives": {
     title: "7 Best Mounjaro Alternatives in 2026 (From $89/Month)",
@@ -224,15 +224,15 @@ const ARTICLE_QUICK_ANSWERS: Record<string, string> = {
   "ozempic-face":
     "Ozempic face is facial volume loss caused by losing weight quickly - not a chemical side effect of the drug. It can happen with any GLP-1 or any rapid weight loss. The levers that soften it: a moderate pace of loss, adequate protein, resistance training and hydration - and facial volume often partially recovers as weight stabilizes.",
   "zepbound-vs-wegovy-vs-ozempic":
-    "Zepbound (tirzepatide) produced up to 22.5% average weight loss in trials versus ~15% for Wegovy (semaglutide); Ozempic is the same semaglutide under its diabetes label. Verified prices: brand Zepbound $1,249/month and Wegovy $1,579 at altRx, versus compounded semaglutide from $35 and tirzepatide from $65 (promotional prices, read Nov 26, 2026) through licensed telehealth.",
+    "In the head-to-head SURMOUNT-5 trial (open-label, 751 adults with obesity, 72 weeks, funded by Eli Lilly), tirzepatide (Zepbound) produced 20.2% mean weight loss and semaglutide (Wegovy) 13.7%; Ozempic is semaglutide under its type 2 diabetes label. Verified prices: brand Zepbound $1,249/month and Wegovy $1,579 at altRx, versus compounded semaglutide from $35 and tirzepatide from $65 (promotional prices, read Nov 26, 2026) through licensed telehealth.",
   "glp1-with-insurance":
     "Many plans cover GLP-1s for diabetes, far fewer for weight loss alone - your formulary is the only real answer, and prior authorization (BMI thresholds, documented conditions) is the usual gate. If coverage falls through, verified self-pay compounded semaglutide runs $35-$99/month (the $35 is a promotional price, read Nov 26, 2026) through licensed telehealth providers.",
   "ozempic-vs-wegovy-differences":
     "Ozempic and Wegovy contain the same active ingredient (semaglutide) but are not the same drug: Ozempic is FDA-approved for type 2 diabetes, Wegovy for chronic weight management at a higher maximum dose (2.4 mg vs 2 mg). For self-pay weight loss, compounded semaglutide runs a verified $35-$99/month (the $35 is a promotional price, read Nov 26, 2026) versus $1,149+ for either brand.",
   "zepbound-vs-wegovy":
-    "Both are FDA-approved for weight loss, but they are different drugs: Zepbound (tirzepatide) targets two hormone receptors and produced up to 22.5% average weight loss in trials versus ~15% for Wegovy (semaglutide). At verified prices, brand Zepbound runs $1,249/month at altRx (pens from $299 first month at ro); compounded routes start at $35-$99/month (the $35 is a promotional price, read Nov 26, 2026).",
+    "Both are FDA-approved for weight loss, but they are different drugs: Zepbound (tirzepatide) targets two hormone receptors. In the head-to-head SURMOUNT-5 trial (open-label, 751 adults with obesity, 72 weeks, funded by Eli Lilly), tirzepatide produced 20.2% mean weight loss and semaglutide 13.7%. At verified prices, brand Zepbound runs $1,249/month at altRx (pens from $299 first month at ro); compounded routes start at $35-$99/month (the $35 is a promotional price, read Nov 26, 2026).",
   "mounjaro-vs-ozempic":
-    "They are not the same drug: Mounjaro (tirzepatide) targets two hormone receptors and produced up to 22.5% average weight loss in trials, versus ~15% for Ozempic (semaglutide). Ozempic's compounded version is cheaper - verified from $35/month versus $65 (promotional prices, read Nov 26, 2026) for tirzepatide - and both require a prescription from a licensed provider.",
+    "They are not the same drug: Mounjaro (tirzepatide) targets two hormone receptors, and both Mounjaro and Ozempic are approved for type 2 diabetes, not weight loss. In the head-to-head SURMOUNT-5 weight-loss trial (open-label, 751 adults with obesity, 72 weeks), tirzepatide produced 20.2% and semaglutide 13.7%. Ozempic's compounded version is cheaper - verified from $35/month versus $65 (promotional prices, read Nov 26, 2026) for tirzepatide - and both require a prescription from a licensed provider.",
   "best-mounjaro-alternatives":
     "The closest Mounjaro alternatives are compounded tirzepatide plans - the same active ingredient - from licensed telehealth providers: $65/month (promotional price, read Nov 26, 2026) at welludr, $99 at embody, $149 at altRx, versus roughly $1,000+ for brand-name. Prescription required, shipped to your door.",
   "best-wegovy-alternatives":
