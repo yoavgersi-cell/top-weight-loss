@@ -1328,6 +1328,12 @@ export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: s
   "/weight-loss": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-25", lead: true }],
   "/weight-loss/reviews/eden": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-15", lead: true }],
   "/weight-loss/reviews/wellmedr": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-19", lead: true }],
+  // Dec 1, 2026: Dr. Dolapihilla reviewed these two pages and returned clinical
+  // corrections (SURMOUNT-5 head-to-head, oral-vs-injection efficacy, GLP-1
+  // contraindications/warnings, compounded not shown equivalent), applied in the
+  // same change. Logged as a real, dated review.
+  "/weight-loss/articles/is-embody-legit": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-01", lead: true }],
+  "/weight-loss/cheapest-glp1": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-01", lead: true }],
 };
 
 export function getExtraPageReviewers(path: string): (Reviewer & { reviewedAt?: string; lead?: boolean })[] {
