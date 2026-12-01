@@ -359,8 +359,8 @@ export default async function CheapestGlp1Page() {
             </p>
             <ul className="list-disc space-y-1.5 pl-5">
               <li><strong>Thyroid tumors (boxed warning).</strong> Contraindicated with a personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia syndrome type 2 (MEN 2).</li>
-              <li><strong>Pregnancy.</strong> May cause fetal harm; stop when pregnancy is recognized. Wegovy should be stopped at least 2 months before a planned pregnancy.</li>
-              <li><strong>Pancreatitis.</strong> Acute pancreatitis has been reported; stop the drug if it is suspected.</li>
+              <li><strong>Pregnancy.</strong> May cause fetal harm; the labels advise discontinuing when pregnancy is recognized, and the Wegovy label advises discontinuing at least 2 months before a planned pregnancy. Talk to your prescriber before changing any prescription.</li>
+              <li><strong>Pancreatitis.</strong> Acute pancreatitis has been reported; the labels say to discontinue the drug if it is suspected, which is a prescriber decision.</li>
               <li><strong>Severe gastroparesis.</strong> &ldquo;Not recommended in patients with severe gastroparesis&rdquo; (a warning, not a contraindication).</li>
               <li><strong>Dehydration and kidney injury.</strong> Acute kidney injury has been reported, mostly after nausea, vomiting or diarrhea caused dehydration.</li>
               <li><strong>Anesthesia.</strong> The drugs delay gastric emptying; rare cases of pulmonary aspiration during general anesthesia or deep sedation have been reported. Tell every clinician and the procedure team before surgery or sedation.</li>

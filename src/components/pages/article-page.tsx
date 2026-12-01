@@ -645,7 +645,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
             name: s.heading,
             acceptedAnswer: {
               "@type": "Answer",
-              text: s.body.replace(/<[^>]*>/g, ""),
+              text: s.body.replace(/<\/?[a-zA-Z][^>]*>/g, ""),
             },
           })),
         }
