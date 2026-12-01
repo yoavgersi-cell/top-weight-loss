@@ -321,7 +321,7 @@ export default async function CheapestGlp1Page() {
             <a href={SRC.zepbound} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Zepbound</a>,{" "}
             <a href={SRC.ozempic} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Ozempic</a>,{" "}
             <a href={SRC.rybelsus} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Rybelsus</a> and{" "}
-            <a href={SRC.mounjaro} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Mounjaro</a> (all read Dec 1, 2026).
+            <a href={SRC.mounjaro} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Mounjaro</a>{" "}(all read Dec 1, 2026).
             Which medication is appropriate for you is your prescribing clinician&rsquo;s decision.
           </p>
         </section>
