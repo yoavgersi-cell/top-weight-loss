@@ -13,6 +13,7 @@ import {
   NOINDEX_ARTICLE_SLUGS,
   NOINDEX_WL_REVIEW_SLUGS,
   NOINDEX_WL_BATTLE_SLUGS,
+  NOINDEX_BATTLE_SLUGS,
   VERTICAL_IDS,
   DEFAULT_VERTICAL,
   isPublishedVertical,
@@ -268,6 +269,7 @@ function verticalEntries(base: string, config: SiteConfig, isWeightLoss: boolean
   entries.push(
     ...(config.battles ?? [])
       .filter((b) => !(isWeightLoss && NOINDEX_WL_BATTLE_SLUGS.has(b.slug)))
+      .filter((b) => !NOINDEX_BATTLE_SLUGS.has(b.slug))
       .filter((b) => servesBattle(config, verticalId, b))
       .map((b) => ({
         url: P(`/${b.slug}`),
@@ -422,6 +424,7 @@ export async function legacySitemap(): Promise<MetadataRoute.Sitemap> {
 
   const battlePages: MetadataRoute.Sitemap = (config.battles ?? [])
     .filter((battle) => !NOINDEX_WL_BATTLE_SLUGS.has(battle.slug))
+    .filter((battle) => !NOINDEX_BATTLE_SLUGS.has(battle.slug))
     .map((battle) => ({
       url: `${BASE_URL}/${battle.slug}`,
       lastModified: itemLastModified(battle.updatedAt, battle.publishedAt),
