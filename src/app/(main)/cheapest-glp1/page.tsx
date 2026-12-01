@@ -34,6 +34,19 @@ export const metadata: Metadata = {
   },
 };
 
+const SRC = {
+  fdaConcerns: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
+  wegovy: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+  zepbound: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b",
+  ozempic: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+  rybelsus: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",
+  mounjaro: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+  step1: "https://pubmed.ncbi.nlm.nih.gov/33567185/",
+  surmount1: "https://pubmed.ncbi.nlm.nih.gov/35658024/",
+  surmount5: "https://pubmed.ncbi.nlm.nih.gov/40353578/",
+  oasis4: "https://pubmed.ncbi.nlm.nih.gov/40934115/",
+};
+
 const faqs: { question: string; answer: string }[] = [
   {
     question: "What is the cheapest GLP-1 medication in 2026?",
@@ -43,12 +56,12 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "What is the cheapest tirzepatide?",
     answer:
-      "welludr lists compounded tirzepatide from $65/month (promotional price, read Nov 26, 2026), the lowest published tirzepatide price we track. embody lists a flat monthly rate of $99/month (it says you can pause or adjust at any time), and DirectMeds lists $249/month for sublingual semaglutide and $297/month for injections (no tirzepatide price is published).",
+      "welludr lists compounded tirzepatide from $65/month (promotional price, read Nov 26, 2026), the lowest published tirzepatide price we track. embody lists a flat monthly rate of $99/month (it says you can pause or adjust at any time), and DirectMeds lists $249/month for sublingual semaglutide and $297/month for injections (no tirzepatide price is published). Sublingual semaglutide drops are not FDA-approved and lack robust clinical evidence; the only approved oral semaglutide for weight loss is the Wegovy tablet.",
   },
   {
     question: "Why are these so much cheaper than Ozempic?",
     answer:
-      "Brand-name Ozempic, Wegovy and Zepbound list for roughly $1,149-$1,599/month on our providers' own brand shelves. The programs on this page prescribe compounded semaglutide or tirzepatide instead - the same active ingredients, prepared by state-licensed compounding pharmacies and sold cash-pay at a flat monthly rate. Compounded medications are not FDA-approved brand drugs, which is why the provider's pharmacy standards (LegitScript certification, licensed 503A pharmacies) matter more than the price alone.",
+      "Brand-name Ozempic, Wegovy and Zepbound list for roughly $1,149-$1,599/month on our providers' own brand shelves. The programs on this page prescribe compounded semaglutide or tirzepatide instead - products that contain semaglutide or tirzepatide, prepared by state-licensed compounding pharmacies and sold cash-pay at a flat monthly rate. Compounded medications are not FDA-approved and have not been shown to match the brand drugs in efficacy, absorption, purity or safety, which is why the provider's pharmacy standards (LegitScript certification, licensed 503A pharmacies) matter more than the price alone.",
   },
   {
     question: "Do I need insurance for any of these?",
@@ -64,6 +77,16 @@ const faqs: { question: string; answer: string }[] = [
     question: "Are cheap compounded GLP-1s safe?",
     answer:
       "Price doesn't determine safety - the pharmacy and the clinical process do. Every provider in this index requires a medical intake reviewed by a licensed clinician, and the ones we rank highest work with state-licensed 503A compounding pharmacies (embody and HealthRx are LegitScript-certified). Compounded medications are not FDA-approved brand drugs, so avoid any site that skips the medical review or won't name its pharmacy standards. Always consult a licensed clinician about whether GLP-1 treatment is appropriate for you.",
+  },
+  {
+    question: "Is compounded semaglutide the same as Wegovy?",
+    answer:
+      "No one has shown that. Compounded semaglutide and tirzepatide are not FDA-approved. The FDA says it does not review compounded drugs for safety, effectiveness or quality before they are marketed, and that they should only be used in patients whose medical needs cannot be met by an FDA-approved drug (FDA, content current as of 10/01/2026, read Dec 1, 2026). FDA-approved Wegovy, Zepbound and Foundayo are the preferred option where one is suitable and available. The FDA also notes that salt forms such as semaglutide sodium and semaglutide acetate are different active ingredients.",
+  },
+  {
+    question: "Which of these drugs are approved for weight loss?",
+    answer:
+      "Wegovy (injection and tablet) and Zepbound are FDA-approved for weight management in adults with obesity, or overweight plus a weight-related condition (Zepbound also for moderate-to-severe obstructive sleep apnea in adults with obesity). Ozempic, Rybelsus and Mounjaro are approved for type 2 diabetes, not for weight loss; prescribing them for weight loss is off-label (labels read Dec 1, 2026).",
   },
 ];
 
@@ -141,6 +164,16 @@ export default async function CheapestGlp1Page() {
             lists <strong className="text-[#191919]">$249/month</strong> (injections $297/month). Brand-name
             Ozempic and Zepbound list at $1,149-$1,599/month by comparison.
           </p>
+          <p className="mt-3 text-[14px] leading-[1.8] text-gray-600">
+            Compounded semaglutide and tirzepatide are not FDA-approved. The FDA says it{" "}
+            &ldquo;does not review compounded drugs for safety, effectiveness or quality before they are marketed&rdquo;
+            and that they &ldquo;should only be used in patients whose medical needs cannot be met by an FDA-approved drug&rdquo;
+            (<a href={SRC.fdaConcerns} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">FDA, content current as of 10/01/2026</a>, read Dec 1, 2026).
+            FDA-approved Wegovy, Zepbound and Foundayo are the preferred option where one is suitable and available;
+            compounded versions have not been shown to match them in efficacy, absorption, purity or safety.
+            Sublingual (under-the-tongue) drops are not FDA-approved and lack robust clinical evidence. The only approved oral
+            semaglutide for weight loss is the Wegovy tablet, which needs an empty stomach and a 30-minute wait.
+          </p>
         </div>
 
         {/* Shopping carousel - product-led entry point above the index */}
@@ -195,7 +228,7 @@ export default async function CheapestGlp1Page() {
                   ["Medvi", "from $99 x 12 - all-inclusive", "$1,188", "$12,600"],
                   ["HealthRx", "$39 first month + $125 x 11 (monthly plan, until canceled)", "$1,414", "$12,374"],
                   ["SHED", "$139 first month (30% off, read Nov 26, 2026) + $199 x 11", "$2,328", "$11,460"],
-                  ["DirectMeds", "$249 x 12 (sublingual semaglutide; injections $297)", "$2,988", "$10,800"],
+                  ["DirectMeds", "$249 x 12 (sublingual semaglutide, not FDA-approved, lacks robust clinical evidence; injections $297)", "$2,988", "$10,800"],
                 ].map(([name, math, total, saved], i) => (
                   <tr key={i} className="border-b border-gray-100 last:border-0">
                     <td className="px-4 py-3.5 font-bold text-[#191919]">{name}</td>
@@ -242,13 +275,23 @@ export default async function CheapestGlp1Page() {
               <tbody className="text-[13.5px]">
                 {[
                   ["Mechanism", "GLP-1 receptor agonist", "Dual GIP + GLP-1 receptor agonist"],
-                  ["Brand names", "Ozempic, Wegovy (injection); Rybelsus (oral)", "Mounjaro, Zepbound"],
+                  ["Brand names", "Wegovy (injection and tablet); Ozempic (injection) and Rybelsus (tablet)", "Zepbound; Mounjaro"],
                   [
-                    "Pivotal trial result",
-                    "~15% average body-weight loss at 68 weeks (STEP 1, 2.4 mg)",
-                    "~21% average body-weight loss at 72 weeks (SURMOUNT-1, 15 mg)",
+                    "Approved for",
+                    "Obesity: Wegovy injection and Wegovy tablet (weight reduction and maintenance in adults with obesity, or overweight plus a weight-related condition). Type 2 diabetes: Ozempic and Rybelsus (not approved for weight loss)",
+                    "Obesity: Zepbound (weight reduction in adults with obesity, or overweight plus a weight-related condition; also moderate-to-severe sleep apnea in adults with obesity). Type 2 diabetes: Mounjaro (not approved for weight loss)",
                   ],
-                  ["Dosing", "One injection per week", "One injection per week"],
+                  [
+                    "Separate trials (not head to head)",
+                    "Wegovy injection: 14.9% mean weight loss at 68 weeks (2.4 mg weekly, STEP 1, 1,961 adults with obesity or overweight and a weight-related condition, without diabetes; placebo 2.4%). Wegovy tablet: 13.6% at 64 weeks (25 mg daily, OASIS 4, 307 adults, same population; placebo 2.2% in NEJM, 2.4% in the FDA label)",
+                    "Zepbound: 20.9% mean weight loss at 72 weeks (15 mg weekly, SURMOUNT-1, 2,539 adults with obesity or overweight and a weight-related condition, without diabetes; 5 mg 15.0%, 10 mg 19.5%; placebo 3.1%)",
+                  ],
+                  [
+                    "Head to head (SURMOUNT-5)",
+                    "13.7% mean weight loss at 72 weeks (semaglutide 1.7 or 2.4 mg weekly, maximum tolerated dose)",
+                    "20.2% mean weight loss at 72 weeks (tirzepatide 10 or 15 mg weekly, maximum tolerated dose); P<0.001, a 6.5-point gap",
+                  ],
+                  ["Dosing", "Injection: once weekly. Wegovy tablet: once daily on an empty stomach, then wait at least 30 minutes", "Once weekly injection"],
                   ["Cheapest compounded price", "$35/mo (promotional price, read Nov 26, 2026)", "$65/mo (welludr, promotional price, read Nov 26, 2026)"],
                   ["embody flat monthly rate", "$49/mo (embody)", "$99/mo (embody)"],
                   ["Month to month, $39 first month", "$125/mo after month one (HealthRx)", "$199/mo after month one (HealthRx)"],
@@ -263,10 +306,23 @@ export default async function CheapestGlp1Page() {
             </table>
           </div>
           <p className="mt-3 text-[12.5px] leading-relaxed text-gray-400">
-            Trial figures are from the published STEP 1 (NEJM, 2021) and SURMOUNT-1 (NEJM, 2022)
-            studies, cited in the sources below; results are trial averages at the highest studied
-            doses, not guarantees. Which medication is appropriate for you is your prescribing
-            clinician&rsquo;s decision.
+            SURMOUNT-5 (NEJM, 2025) is the only head-to-head trial: 751 adults with obesity and
+            without type 2 diabetes, open-label, 72 weeks, funded by Eli Lilly. The 20.2% and 13.7%
+            figures are for the maximum tolerated dose, so they do not apply to lower doses. The STEP 1,
+            OASIS 4 and SURMOUNT-1 rows are separate trials with different lengths, so we do not treat the
+            Wegovy injection and tablet as equivalent; the Wegovy label notes that semaglutide blood
+            concentrations are lower and more variable with the tablets. Trial figures are averages, not
+            guarantees. Sources:{" "}
+            <a href={SRC.surmount5} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">SURMOUNT-5</a>,{" "}
+            <a href={SRC.step1} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">STEP 1</a>,{" "}
+            <a href={SRC.surmount1} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">SURMOUNT-1</a>,{" "}
+            <a href={SRC.oasis4} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">OASIS 4</a>, and the labels for{" "}
+            <a href={SRC.wegovy} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Wegovy</a>,{" "}
+            <a href={SRC.zepbound} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Zepbound</a>,{" "}
+            <a href={SRC.ozempic} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Ozempic</a>,{" "}
+            <a href={SRC.rybelsus} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Rybelsus</a> and{" "}
+            <a href={SRC.mounjaro} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Mounjaro</a> (all read Dec 1, 2026).
+            Which medication is appropriate for you is your prescribing clinician&rsquo;s decision.
           </p>
         </section>
 
@@ -279,8 +335,9 @@ export default async function CheapestGlp1Page() {
                 Already on Ozempic, Wegovy or Zepbound?
               </h2>
               <p className="text-[14px] leading-relaxed text-gray-600">
-                If you&rsquo;re paying brand prices today, switching to the compounded version of the
-                same active ingredient is usually a $1,000+/month difference. We wrote a dedicated
+                If you&rsquo;re paying brand prices today, switching to a compounded product that contains
+                the same drug is usually a $1,000+/month difference, though compounded products are not FDA-approved
+                and have not been shown to match the brand drug. We wrote a dedicated
                 guide to how the switch actually works - and what to check first.
               </p>
             </div>
@@ -290,6 +347,33 @@ export default async function CheapestGlp1Page() {
             >
               Read the switching guide
             </Link>
+          </div>
+        </section>
+
+        {/* Safety */}
+        <section className="mt-12">
+          <h2 className="mb-3 text-[22px] font-bold text-[#191919]">Safety: who should not use a GLP-1</h2>
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 text-[14px] leading-[1.75] text-gray-600 shadow-sm">
+            <p className="mb-3">
+              Price does not change the warnings. The Wegovy, Zepbound and Foundayo labels (read Dec 1, 2026) say:
+            </p>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li><strong>Thyroid tumors (boxed warning).</strong> Contraindicated with a personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia syndrome type 2 (MEN 2).</li>
+              <li><strong>Pregnancy.</strong> May cause fetal harm; stop when pregnancy is recognized. Wegovy should be stopped at least 2 months before a planned pregnancy.</li>
+              <li><strong>Pancreatitis.</strong> Acute pancreatitis has been reported; stop the drug if it is suspected.</li>
+              <li><strong>Severe gastroparesis.</strong> &ldquo;Not recommended in patients with severe gastroparesis&rdquo; (a warning, not a contraindication).</li>
+              <li><strong>Dehydration and kidney injury.</strong> Acute kidney injury has been reported, mostly after nausea, vomiting or diarrhea caused dehydration.</li>
+              <li><strong>Anesthesia.</strong> The drugs delay gastric emptying; rare cases of pulmonary aspiration during general anesthesia or deep sedation have been reported. Tell every clinician and the procedure team before surgery or sedation.</li>
+            </ul>
+            <p className="mt-3">
+              Microdosing (a fraction of the labelled dose) and twice-weekly injection schedules are not FDA-approved regimens.
+              The Wegovy and Zepbound labels give once-weekly dosing with step-wise escalation, and no randomized trial has tested a dose
+              below the starting dose, so they lack robust evidence. A prescriber&rsquo;s off-label judgment is not evidence of benefit; see our{" "}
+              <Link href="/weight-loss/articles/glp1-microdosing-complete-guide" className="font-medium text-[#0C4B75] hover:underline">microdosing guide</Link>.
+              Labels: <a href={SRC.wegovy} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Wegovy</a>,{" "}
+              <a href={SRC.zepbound} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0C4B75] hover:underline">Zepbound</a>.
+              This is general information, not medical advice.
+            </p>
           </div>
         </section>
 
