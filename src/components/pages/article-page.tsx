@@ -164,10 +164,11 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
     description:
       "embody pricing explained: what its compounded semaglutide and tirzepatide plans include, how billing works and how it compares to other GLP-1 providers.",
   },
+  // Dec 1, 2026 verdict-led pass: title and description carry the dated finding.
   "trimrx-alternatives": {
-    title: "6 TrimRx Alternatives 2026: Price, Speed & Brand-Name",
+    title: "TrimRx Alternatives: 4 Priced Below Its $149 Floor (2026)",
     description:
-      "TrimRx plans start at $149 a month (site, read Nov 26, 2026). Six alternatives sorted by what you want fixed: price, delivery speed, brand-name or support.",
+      "TrimRx's floor is $149 a month (site, read Nov 26, 2026). welludr $35, embody $49, Collective $59 and altRx $89 publish lower semaglutide prices.",
   },
   "glp1-with-insurance": {
     title: "Tirzepatide With Insurance Online (2026): Coverage & PA",
