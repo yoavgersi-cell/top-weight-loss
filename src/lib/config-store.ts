@@ -674,7 +674,7 @@ const defaultReviews: ReviewData[] = [
       "Backed by a weight-loss warranty; cancel anytime"
     ],
     cons: [
-      "Standard delivery is slower - about 3-5 business days vs 1-2 at embody or DirectMeds",
+      "Ships in 3-5 business days per welludr's site (read Nov 20, 2026); we did not compare delivery times with other providers",
       "The lowest price is a promotional price with no end date stated (read Nov 26, 2026)",
       "US shipping only (no international)"
     ],

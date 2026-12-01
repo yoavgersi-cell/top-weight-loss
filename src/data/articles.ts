@@ -2698,7 +2698,7 @@ export const articles: Article[] = [
     slug: "foundayo-vs-wegovy-pill",
     title: "Foundayo vs Wegovy Pill: Results, Price & the Catch (2026)",
     description:
-      "Two FDA-approved GLP-1 pills: one lost more weight in trials, the other has no food rules. Reported prices from $149, $25 with coverage, $50 on Medicare.",
+      "The Wegovy pill has the larger published result (13.6% at 64 weeks, 25 mg, OASIS 4) than Foundayo (11.1% at 72 weeks, 17.2 mg): a 2.5-point difference in separate trials, not a head-to-head (labels read Dec 1, 2026).",
     category: "Guide",
     readTime: "15 min read",
     publishedAt: "2026-10-09",
