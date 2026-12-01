@@ -4281,6 +4281,9 @@ const CODE_NEWER_ARTICLE_SLUGS = new Set([
   "emotional-eating-and-weight-loss",
   "exercise-while-on-glp1-medication",
   "first-month-weight-loss-medication",
+  // Dec 1, 2026: reviewer corrections (OASIS 4 / STEP 1 shown as separate trials, 11.1% at 17.2 mg,
+  // Foundayo contraceptive and class warnings). A stored copy must not shadow them.
+  "foundayo-vs-wegovy-pill",
   "glp1-and-mental-health",
   "glp1-weight-loss-for-women",
   "glp1-weight-loss-over-40",
