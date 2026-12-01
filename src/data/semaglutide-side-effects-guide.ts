@@ -27,6 +27,11 @@ const REFS: Record<string, Ref> = {
     url: `${DM}ee06186f-2aa3-4990-a760-757579d8f77b`,
     note: "Label effective Jun 18, 2026 (version 19).",
   },
+  qsymia: {
+    text: "Qsymia (phentermine and topiramate extended-release) capsules, prescribing information, Vivus",
+    url: `${DM}40dd5602-53da-45ac-bb4b-15789aba40f9`,
+    note: "Label revised 03/2026 (effective Apr 22, 2026); read Dec 1, 2026.",
+  },
   zepbound: {
     text: "Zepbound (tirzepatide) injection, prescribing information and Medication Guide, Eli Lilly",
     url: `${DM}487cd7e7-434c-4925-99fa-aa80b1cc776b`,
@@ -329,7 +334,7 @@ export const semaglutideSideEffectsGuideArticle: Article = {
     {
       heading: "What do the labels say about pregnancy and birth control?",
       body: `<p>Wegovy, Zepbound and Foundayo labels each say that weight loss offers no benefit to a pregnant patient and may cause fetal harm, and that the drug should be stopped when a pregnancy is recognized. The Wegovy Medication Guide says: "You should stop using WEGOVY 2 months before you plan to become pregnant" ${c("wegovy", "zepbound", "foundayo")}. If you are pregnant or planning a pregnancy, talk with your prescriber before changing anything.</p>
-<p>Only the Zepbound label gives birth control advice that we found: people using oral hormonal contraceptives should switch to a non-oral method, or add a barrier method, for 4 weeks after starting Zepbound and for 4 weeks after each dose increase ${c("zepbound")}. We did not find the same advice in the Wegovy label, so we do not extend it to semaglutide. For breastfeeding, the Wegovy tablet label says it is not recommended during treatment; the injection label has no human milk data ${c("wegovy")}.</p>`,
+<p>Three labels give birth control or pregnancy-test advice. Zepbound: people using oral hormonal contraceptives should switch to a non-oral method, or add a barrier method, for 4 weeks after starting and for 4 weeks after each dose increase ${c("zepbound")}. Foundayo: the label says the effect on the absorption of oral contraceptives has not been evaluated in a clinical trial, and gives the same advice for 30 days after starting and for 30 days after each dose increase ${c("foundayo")}. Qsymia (not a GLP-1; phentermine and topiramate): a negative pregnancy test is recommended before starting and monthly during treatment, with effective contraception, and it is dispensed only through a REMS ${c("qsymia")}. We did not find contraceptive advice in the Wegovy label, so we do not extend it to semaglutide. For breastfeeding, the Wegovy tablet label says it is not recommended during treatment; the injection label has no human milk data ${c("wegovy")}.</p>`,
     },
     {
       heading: "What are the risks of compounded semaglutide and tirzepatide?",
