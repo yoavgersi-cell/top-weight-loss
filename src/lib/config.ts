@@ -476,6 +476,37 @@ export const NOINDEX_WL_REVIEW_SLUGS = new Set<string>([
 
 export const NOINDEX_WL_BATTLE_SLUGS = new Set<string>([]);
 
+// Dec 1, 2026, operator-approved "Quality Phase 1": the dead, templated 2-way
+// provider-vs clusters in TRT, hair-loss and ED (near-zero Bing traffic, ~80-93%
+// duplicate between siblings, no first-hand data). Served noindex,follow and
+// dropped from the sitemap so crawl budget and the site-quality signal concentrate
+// on the money pages; pages stay live and internally linked (no 404s, no lost
+// equity). Vertical-agnostic (slug strings are unique across verticals; checked no
+// collision with weight-loss battles). /hair-loss/hims-vs-keeps was EXCLUDED (24
+// Bing impressions, >5 threshold). Editorial /{vertical}/articles/*-vs-* pages are
+// NOT here - they are real articles, not provider-vs doorways.
+export const NOINDEX_BATTLE_SLUGS = new Set<string>([
+  // TRT (27)
+  "dudemeds-vs-brightmeds", "dudemeds-vs-fridays", "dudemeds-vs-petermd",
+  "fountain-trt-vs-petermd", "fridays-vs-brightmeds", "hims-vs-male-excel",
+  "hone-health-vs-maximus", "hone-vs-brightmeds", "hone-vs-dudemeds",
+  "hone-vs-fridays", "hone-vs-maleexcel", "hone-vs-taurus", "hone-vs-tmates",
+  "maleexcel-vs-brightmeds", "maleexcel-vs-dudemeds", "maleexcel-vs-fridays",
+  "maleexcel-vs-taurus", "marek-health-vs-dudemeds", "maximus-vs-hims",
+  "taurus-vs-brightmeds", "taurus-vs-dudemeds", "taurus-vs-fridays",
+  "tmates-vs-brightmeds", "tmates-vs-dudemeds", "tmates-vs-fridays",
+  "tmates-vs-maleexcel", "tmates-vs-taurus",
+  // Hair-loss (13; hims-vs-keeps excluded, it has Bing traffic)
+  "happyhead-vs-petermd", "hims-vs-happy-head", "hims-vs-maximus",
+  "hims-vs-nutrafol", "hims-vs-ro", "keeps-vs-happy-head", "keeps-vs-maximus",
+  "keeps-vs-ro", "maximus-vs-happy-head", "maximus-vs-nutrafol",
+  "maximus-vs-petermd", "ro-vs-happy-head", "ro-vs-maximus",
+  // ED (8)
+  "directmeds-vs-rexmd", "dudemeds-vs-braverx", "hims-vs-braverx",
+  "hims-vs-dudemeds", "quad-vs-braverx", "quad-vs-directmeds",
+  "quad-vs-dudemeds", "quad-vs-hims",
+]);
+
 export interface SiteConfig {
   providers: Provider[];
   faqs: FaqItem[];
