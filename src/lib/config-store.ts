@@ -1800,8 +1800,12 @@ const embodyAltrxBattle: Omit<BattleData, "slug"> = {
 // Embody vs welludr battle. Dec 1, 2026 reconciliation (Atlas battle-data
 // brief): welludr is the price winner on every index figure (semaglutide $35
 // vs $49, tirzepatide $65 vs $99, read Nov 26 and Nov 29, 2026); embody is the
-// delivery and care-access pick, in its own words. winnerId and the ranking
-// scores (embody 9.8, welludr 9.3) are unchanged: only the copy is corrected.
+// delivery and care-access pick, in its own words. Dec 2, 2026 (operator
+// decision, "this comparison only"): winnerId flipped to welludr because it is
+// cheaper on both drugs and wins more of this matchup's categories. The
+// site-wide ranking scores (embody 9.8, welludr 9.3) are deliberately unchanged,
+// so the hub order is untouched; the template suppresses the score pill here
+// because welludr's score does not beat embody's (no number contradicts the pick).
 // Injected when the CMS has no battle for this provider pair, so
 // /embody-vs-wellmedr resolves.
 const embodywellmedrBattle: BattleData = {
@@ -1810,21 +1814,21 @@ const embodywellmedrBattle: BattleData = {
   provider1Id: "embody",
   provider2Id: "wellmedr",
   title: "Embody vs welludr: Which Weight Loss Provider Is Right for You in 2026?",
-  subtitle: "welludr (formerly wellmedr) is cheaper: semaglutide $35 vs $49 a month and tirzepatide $65 vs $99 (promotional prices, read Nov 26 and Nov 29, 2026), or $168 and $408 less over 12 months. embody ranks higher overall (9.8 vs 9.3) and offers free expedited delivery.",
-  description: "welludr (formerly wellmedr) is cheaper than embody: $35 vs $49 a month for semaglutide, $65 vs $99 for tirzepatide (read Nov 26-29, 2026). embody ranks higher overall, with free expedited delivery.",
-  intro: "Embody and welludr (formerly wellmedr) both offer compounded GLP-1 weight-loss treatment through a fully online experience, and neither product is FDA-approved. Embody is weight-loss-focused, with free expedited delivery and, per its site, 24/7 access to a care team. welludr reaches beyond weight loss into longevity, hormones, and more, and sells add-ons such as NAD+ and B12. On price the answer is clear: welludr is cheaper on both drugs at the prices we read, $35 vs $49 a month for semaglutide (read Nov 26 and Nov 29, 2026) and $65 vs $99 for tirzepatide, so $420 vs $588 and $780 vs $1,188 over 12 months. Both prices are promotional, so they may change. Our 9.8 vs 9.3 is the overall ranking from the six criteria on how we rank, and price is only one of them (20%). We do not publish a per-criterion split for this pair, so we do not attribute the 0.5-point gap to any one criterion. What we could not see: either provider's checkout or refund flow on Nov 26-29, 2026, so the plan length behind the $49 and $35 headline prices is unconfirmed. embody's Terms (last updated Apr 24, 2026, read Nov 16) list $79 a month, with $49 on the 12-month bundle. welludr's plan page said Monthly Plan, shipped every 4 weeks (read Nov 20).",
-  verdict: "welludr (formerly wellmedr) is cheaper: $35 vs embody's $49 a month for semaglutide and $65 vs $99 for tirzepatide (promotional prices, read Nov 26 and Nov 29, 2026), which is $168 and $408 less over 12 months. embody ranks higher on our overall method (9.8 vs 9.3) and offers free expedited delivery (no timeline guaranteed) and, per its site, 24/7 care-team access. Pick welludr if the lowest 12-month cost is the goal; pick embody if delivery and care access matter more than $14 a month (semaglutide) or $34 (tirzepatide) extra. Both products are compounded and not FDA-approved.",
+  subtitle: "welludr (formerly wellmedr) is our pick here: it is cheaper on both drugs — semaglutide $35 vs embody's $49 a month and tirzepatide $65 vs $99 (promotional prices, read Nov 26 and Nov 29, 2026), or $168 and $408 less over 12 months. embody's edge is free expedited delivery and, per its site, 24/7 care.",
+  description: "welludr (formerly wellmedr) beats embody on price: $35 vs $49/mo semaglutide, $65 vs $99 tirzepatide (read Nov 26-29, 2026), $168-$408 less a year. embody wins on delivery. Compounded, not FDA-approved.",
+  intro: "Embody and welludr (formerly wellmedr) both offer compounded GLP-1 weight-loss treatment through a fully online experience, and neither product is FDA-approved. Embody is weight-loss-focused, with free expedited delivery and, per its site, 24/7 access to a care team. welludr reaches beyond weight loss into longevity, hormones, and more, and sells add-ons such as NAD+ and B12. On price the answer is clear: welludr is cheaper on both drugs at the prices we read, $35 vs $49 a month for semaglutide (read Nov 26 and Nov 29, 2026) and $65 vs $99 for tirzepatide, so $420 vs $588 and $780 vs $1,188 over 12 months. Both prices are promotional, so they may change. For this head-to-head welludr is our pick: it wins our Pricing and Range categories, Medical Support is a tie, and embody wins only on Delivery. Across our full six-criteria method (price is one of them, 20%) embody's overall catalogue score edges welludr's, but for choosing between these two welludr's lower cost and category wins make it the pick here; we do not publish a per-criterion split for this pair, so we do not attribute that overall gap to any one criterion. What we could not see: either provider's checkout or refund flow on Nov 26-29, 2026, so the plan length behind the $49 and $35 headline prices is unconfirmed. embody's Terms (last updated Apr 24, 2026, read Nov 16) list $79 a month, with $49 on the 12-month bundle. welludr's plan page said Monthly Plan, shipped every 4 weeks (read Nov 20).",
+  verdict: "welludr (formerly wellmedr) is our pick for most people in this matchup: it is cheaper on both drugs — $35 vs embody's $49 a month for semaglutide and $65 vs $99 for tirzepatide (promotional prices, read Nov 26 and Nov 29, 2026), which is $168 and $408 less over 12 months — and it wins our Pricing and Range categories. Choose embody instead if free expedited delivery (no timeline guaranteed) and, per its site, 24/7 care-team access matter more than $14 a month (semaglutide) or $34 (tirzepatide) extra. Both products are compounded and not FDA-approved.",
   verdictWinnerPoints: [
+    "The lowest 12-month cost: $420 vs $588 for semaglutide and $780 vs $1,188 for tirzepatide (promotional prices, read Nov 26 and Nov 29, 2026), $168 and $408 less than embody",
+    "A broader platform (TRT, NAD+, hair, sexual health), though the NAD+/B12 microdose option is not FDA-approved",
+    "Board-certified specialists tailor your plan (welludr's wording)",
+  ],
+  verdictLoserPoints: [
     "Free expedited delivery (no timeline guaranteed) and, per embody's site, 24/7 access to a care team",
     "A weight-loss-only service with a medical director and a nursing team (embody's description)",
     "A flat monthly rate ($49 semaglutide, $99 tirzepatide, sale prices read Nov 29, 2026), $14 and $34 a month above welludr",
   ],
-  verdictLoserPoints: [
-    "The lowest 12-month cost: $420 vs $588 for semaglutide and $780 vs $1,188 for tirzepatide (promotional prices, read Nov 26 and Nov 29, 2026)",
-    "A broader platform (TRT, NAD+, hair, sexual health); the NAD+/B12 option is not FDA-approved",
-    "Board-certified specialists (welludr's wording)",
-  ],
-  winnerId: "embody",
+  winnerId: "wellmedr",
   categories: [
     {
       name: "Pricing & Value",
