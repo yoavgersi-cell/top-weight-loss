@@ -6,6 +6,7 @@ import productsJson from "@/data/products.json";
 import faqsJson from "@/data/faqs.json";
 import { articles as defaultArticlesData } from "@/data/articles";
 import { brandClusterArticles } from "@/data/brand-cluster-articles";
+import { ALTRX_SIGNUP_FIGURE, EDEN_SIGNUP_FIGURE_1, EDEN_SIGNUP_FIGURE_2, EDEN_SIGNUP_FIGURE_3 } from "@/data/signup-walkthroughs";
 import { buildSeedTrustpilot } from "@/data/reviews";
 import { hairLossSeed } from "./seeds/hair-loss";
 import { trtSeed } from "./seeds/trt";
@@ -261,6 +262,20 @@ const defaultReviews: ReviewData[] = [
         timing: "Free shipping, about 4-5 business days",
         title: "Start your journey",
         detail: "If prescribed, your treatment ships from a state-licensed 503A pharmacy, with ongoing support.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What signing up looks like (December 2026)",
+        body: `<p>We walked altRx's real sign-up funnel ourselves on December 3, 2026, entering no personal data and stopping at the first health question. Here is what the funnel showed.</p>
+<ol>
+<li>altrx.com/consultation redirects to the consultation app and opens straight on an eligibility step, headed "Let's check your eligibility for GLP-1 treatment."</li>
+<li>That first screen asks for your height in feet and inches, your current weight and your goal weight, and says the numbers are used to calculate your BMI and build your treatment profile. A progress bar lists the stages ahead: Preliminary, Health, Details and Eligibility.</li>
+<li>The price altRx showed on this funnel was from $89 a month, "same price at every dose." Compounded semaglutide and tirzepatide sold this way are not FDA-approved.</li>
+<li>We stopped here. Weight and goal weight are free-text health entries, so we entered nothing further and did not reach checkout.</li>
+</ol>
+${ALTRX_SIGNUP_FIGURE}
+<p>What this screen settles that the marketing pages do not: the funnel opens on a height-and-weight BMI gate, not a price or account step, and the fine print names OpenLoop Healthcare Partners, PC as the prescriber rather than altRx itself. We could not see checkout, so plan lengths and the total due are still unread. The full price map is in <a href="/weight-loss/articles/altrx-cost">altRx cost</a>, and the company, pharmacy and refund checks are in <a href="/weight-loss/articles/is-altrx-legit">is altRx legit?</a></p>`,
       },
     ],
   },
@@ -1135,6 +1150,19 @@ const defaultReviews: ReviewData[] = [
 <p><strong>Boxed warning and contraindications.</strong> Both semaglutide and tirzepatide carry a boxed warning for thyroid C-cell tumors, which were observed in rodents; whether this applies to humans is unknown. They are contraindicated in anyone with a personal or family history of medullary thyroid carcinoma (MTC) or Multiple Endocrine Neoplasia syndrome type 2 (MEN 2), and in anyone who has had a serious allergic reaction to the drug.</p>
 <p><strong>Situations that need specific clinical consideration.</strong> Pregnancy and planned pregnancy (the Wegovy label advises stopping semaglutide at least two months before a planned pregnancy; tirzepatide can reduce the effectiveness of oral contraceptives, so a non-oral or added barrier method is advised for four weeks after starting and after each dose increase); severe gastroparesis, in which these medicines are not recommended; and concurrent glucose-lowering medicines such as insulin or a sulfonylurea, whose doses may need review because of the risk of low blood sugar.</p>
 <p>Sources: <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b" target="_blank" rel="noopener noreferrer">Wegovy label</a> (revised June 2026) and <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b" target="_blank" rel="noopener noreferrer">Zepbound label</a> (revised August 2026), both read November 15, 2026. For how compounded doses are measured and the FDA's reports of dosing errors, see our guide to <a href="/weight-loss/articles/compounded-semaglutide-units-to-mg">reading a compounded vial</a>. This section is general information from the labels, not medical advice.</p>`,
+      },
+      {
+        heading: "What signing up looks like (December 2026)",
+        body: `<p>We walked Eden's real intake ourselves on December 3, 2026 at app.eden.health, entering no personal data and stopping at the height-and-weight screen. Here is the order it ran in.</p>
+<ol>
+<li>The intake opens at app.eden.health (we started from tryeden.com, which redirects to eden.health). Step one asks "Which GLP-1 option fits your goals?" with two choices: "Weight loss (standard dose GLP-1)" and "Microdose (lower dose GLP-1)."</li>
+<li>Step two asks "Have you taken a GLP-1 medication in the past 2 months?" with Yes and No answers and the examples Ozempic, Wegovy, Mounjaro, Zepbound and Saxenda.</li>
+<li>Then a height-and-weight screen headed "Enter your height and weight," which Eden says helps your provider calculate your BMI and confirm your care plan. We stopped here and entered nothing.</li>
+</ol>
+${EDEN_SIGNUP_FIGURE_1}
+${EDEN_SIGNUP_FIGURE_2}
+${EDEN_SIGNUP_FIGURE_3}
+<p>Eden's funnel listed compounded semaglutide at $99 a month and tirzepatide at $129, "at every dose," alongside a "lifetime price guarantee," free expedited shipping and no insurance required (Eden, observed December 3, 2026). Both compounded medicines are not FDA-approved. The intake starts with the dose question, not a price or account step, and we did not reach checkout, so the membership wording Eden's Terms place there is still unread. Month-by-month totals are in <a href="/weight-loss/articles/eden-cost">Eden cost</a>, and the company, pharmacy and refund checks are in <a href="/weight-loss/articles/is-eden-legit">Is TryEden legit?</a></p>`,
       },
     ],
     howItWorks: [

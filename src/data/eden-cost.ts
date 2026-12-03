@@ -1,5 +1,6 @@
 import type { Article } from "./articles";
 import { PRICE_INDEX, priceValue } from "@/lib/price-index";
+import { EDEN_SIGNUP_FIGURE_1, EDEN_SIGNUP_FIGURE_2, EDEN_SIGNUP_FIGURE_3 } from "./signup-walkthroughs";
 
 // ───── Eden (TryEden) cost (Nov 27, 2026) ─────
 // Built only from the Nov 27, 2026 evidence file (Atlas): Eden's own pages on eden.health and tryeden.com (read Nov 27, 2026), the FDA
@@ -192,6 +193,19 @@ export const edenCostArticle: Article = {
 <tr><td><a href="/weight-loss/reviews/wellmedr">welludr</a> (sale price)</td><td>${usd(WELLUDR.sema)}</td><td>${usd(WELLUDR.tirz)}</td><td>${months(WELLUDR.sema, 12)}</td><td>${months(WELLUDR.tirz, 12)}</td></tr>
 </tbody></table>
 <p>Source: <a href="/weight-loss/glp1-price-changes">our GLP-1 price index</a>, verified Nov 26, 2026; 12-month figures are the monthly price times 12. ${stickerNote} Eden's terms differ: it says every dose costs the same and there is no long-term contract, and it offers a 15% warranty that carries conditions. How the two cheaper providers handle plans and billing is in <a href="/weight-loss/articles/embody-cost">embody cost</a> and <a href="/weight-loss/articles/wellmedr-cost">welludr cost</a>, and our <a href="/weight-loss/eden-vs-embody">Eden vs embody</a> page sets the two side by side.</p>`,
+    },
+    {
+      heading: "What signing up looks like (December 2026)",
+      body: `<p>We walked Eden's real intake ourselves on December 3, 2026 at app.eden.health, entering no personal data and stopping at the height-and-weight screen, to see where the $99 and $129 prices sit in the sign-up path.</p>
+<ol>
+<li>The intake opens at app.eden.health (we started from tryeden.com, which redirects to eden.health). Step one asks "Which GLP-1 option fits your goals?" with "Weight loss (standard dose GLP-1)" and "Microdose (lower dose GLP-1)."</li>
+<li>Step two asks "Have you taken a GLP-1 medication in the past 2 months?" with Yes and No answers and the examples Ozempic, Wegovy, Mounjaro, Zepbound and Saxenda.</li>
+<li>Then a height-and-weight screen headed "Enter your height and weight." We stopped here and entered nothing.</li>
+</ol>
+${EDEN_SIGNUP_FIGURE_1}
+${EDEN_SIGNUP_FIGURE_2}
+${EDEN_SIGNUP_FIGURE_3}
+<p>Eden's funnel listed compounded semaglutide at $99 a month and tirzepatide at $129, "at every dose," with a "lifetime price guarantee," free expedited shipping and no insurance required (Eden, observed December 3, 2026), the same figures the product pages and Terms show. The intake asks the dose and health questions first and never showed a price field; the number due, any tax and the "membership" wording the Terms place at checkout sit past the BMI screen we stopped at, so this walk does not settle the checkout total, as noted next. Both compounded medicines are not FDA-approved.</p>`,
     },
     {
       heading: "What could we not verify?",
