@@ -26,6 +26,14 @@ export default function EditorialStandardsPage() {
           standards every page is held to.
         </p>
 
+        <p>
+          <strong className="text-[#191919]">Who is responsible for this content:</strong> the Treatments Hub
+          Research Team is the accountable editorial owner and publisher of the content on this site. It is a
+          collective team byline, not a single named individual, and it is separate from the medical reviewers, who
+          only check medical statements and do not decide which providers appear or how they rank. Reach the team at{" "}
+          <a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>.
+        </p>
+
         <h2 className="pt-4 text-xl font-semibold text-[#191919]">How we verify facts</h2>
         <ul className="list-disc space-y-1.5 pl-6">
           <li>

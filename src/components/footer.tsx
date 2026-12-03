@@ -180,8 +180,9 @@ export async function Footer() {
             <Link href="/weight-loss/affiliate-disclosure" className="font-bold text-gray-500 underline underline-offset-2">Affiliate Disclosure</Link>:{" "}
             {!WEIGHT_LOSS_MIGRATED && <span className="legacy-name">TopWeightLoss</span>}
             <span className="hub-name">Treatments Hub</span> may earn a commission
-            when you click on links and make a purchase. This does not affect our
-            rankings or reviews. We are committed to providing honest, independent
+            when you click on links and make a purchase. Commissions may affect
+            which providers appear and their order and placement, but never our
+            scores, prices, or medical content. We are committed to providing honest, independent
             comparisons to help you make informed decisions.
           </p>
           <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
