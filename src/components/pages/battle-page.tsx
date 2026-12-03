@@ -29,8 +29,6 @@ import { BattleStickyCta } from "@/components/battle-sticky-cta";
 import { getReviewRecord } from "@/data/reviews";
 import { ReviewFaceoff } from "@/components/review-faceoff";
 import { LicensedTelehealthBadge } from "@/components/licensed-badge";
-import { PromoPopup } from "@/components/promo-popup";
-import { resolvePromoPopup } from "@/lib/promo-popups";
 import { TrustDisclosure } from "@/components/medical-sources";
 import { MedicalDisclaimer } from "@/components/medical-disclaimer";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
@@ -652,11 +650,6 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
     { provider: p1, review: p1Review, bestForFallback: p1VerdictPoints },
     { provider: p2, review: p2Review, bestForFallback: p2VerdictPoints },
   ];
-
-  // Mobile promo popup - the highest-priority featured provider that has a
-  // creative (registry + priority in @/lib/promo-popups). Each popup's link and
-  // offer come from that provider's own real affiliate data.
-  const promoPopup = resolvePromoPopup([p1, p2]);
 
   // CRO layer (rolled out to all battles after the embody-vs-ro prototype):
   // quick answer, fit finder, Reddit synthesis, read-more accordions (content
@@ -1702,17 +1695,6 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
         p2={{ id: p2.id, name: p2.name, affiliateUrl: p2.affiliateUrl }}
         recommendedId={verdictWinner?.id}
       />
-
-      {/* Mobile-only promo popup - the highest-priority featured provider that
-          has a creative (e.g. Embody outranks TrimRx on an Embody-vs-TrimRx
-          page, so TrimRx shows on all its other comparisons but not that one) */}
-      {promoPopup && (
-        <PromoPopup
-          spec={promoPopup}
-          href={(promoPopup.providerId === p1.id ? p1 : p2).affiliateUrl}
-          position={promoPopup.providerId === p1.id ? 1 : 2}
-        />
-      )}
     </>
   );
 }

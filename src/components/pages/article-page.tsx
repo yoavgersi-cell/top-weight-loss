@@ -15,6 +15,7 @@ import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { pageReviewSchema } from "@/data/reviewers";
 import { medicalWebPageFields } from "@/lib/medical-schema";
 import { MedicalSources } from "@/components/medical-sources";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import { MedicalDisclaimer } from "@/components/medical-disclaimer";
 import { ProductCarousel } from "@/components/product-carousel";
 import { TOP_TWO_PICK_IDS, TopProvidersBlock, TopThreePicks } from "@/components/top-providers-block";
@@ -1165,6 +1166,13 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                       </div>
                     </div>
                   </div>
+                )}
+
+                {/* Inline newsletter signup, once, after a mid-article section
+                    (never above the H1/answer). Static form, no JS, no modal.
+                    ESP pending: see newsletter-signup.tsx. Dec 3, 2026. */}
+                {article.sections.length >= 4 && i === Math.min(2, article.sections.length - 2) && (
+                  <NewsletterSignup id="newsletter-article" className="my-8" />
                 )}
 
                 {/* The inline "Top-Rated Providers" strip that sat here after
