@@ -14,6 +14,8 @@ const SHARED_ONE_OFF_PAGES = new Set([
   "find-your-match-weight-loss",
   "about",
   "how-we-rank",
+  "affiliate-disclosure",
+  "editorial-standards",
   "disclaimer",
   "privacy",
   "terms",

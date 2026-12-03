@@ -146,6 +146,8 @@ export async function GET() {
   parts.push("");
   parts.push(line("How we rank", `/${DEFAULT_VERTICAL}/how-we-rank`, "Our comparison methodology, the six weighted factors, and how we stay objective"));
   parts.push(line("About Treatments Hub", `/${DEFAULT_VERTICAL}/about`, "Who we are, how prices are verified, and how our editorial process works"));
+  parts.push(line("How we make money", `/${DEFAULT_VERTICAL}/affiliate-disclosure`, "Affiliate commissions: what they can affect and what they never change"));
+  parts.push(line("Editorial standards and corrections", `/${DEFAULT_VERTICAL}/editorial-standards`, "How facts are verified and dated, and how errors are corrected"));
   parts.push(line("Medical review policy", "/medical-review-policy", "What our named reviewer checks in health content, and what stays editorial"));
   if (reviewer) {
     parts.push(line(reviewerDisplayName(reviewer), reviewerPath(reviewer), `${reviewer.jobTitle} - credentials, background and the pages reviewed`));

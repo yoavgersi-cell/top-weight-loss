@@ -55,7 +55,7 @@ const PORT = Number(process.env.AUDIT_PORT || 4310);
 const BASE = process.env.AUDIT_BASE || `http://localhost:${PORT}`;
 const SECURE = new URL(BASE).protocol === "https:";
 const VERTICALS = ["weight-loss", "hair-loss", "trt", "hrt", "online-therapy"];
-const SHARED_PAGES = ["disclaimer", "how-we-rank", "find-your-match", "about", "privacy", "terms"];
+const SHARED_PAGES = ["disclaimer", "how-we-rank", "find-your-match", "about", "affiliate-disclosure", "editorial-standards", "privacy", "terms"];
 // Internal links that are allowed to point outside the sitemap.
 const LINK_ALLOW = [/^\/weight-loss\/articles\/noom-/, /^\/verification\//, /\.(webp|png|jpg|svg|pdf)$/i, /^\/_next\//, /^\/api\//];
 
