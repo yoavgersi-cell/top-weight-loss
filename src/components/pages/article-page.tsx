@@ -511,6 +511,31 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   // "is <brand> legit" pages with operator-verified trust blocks (see
   // LEGIT_PAGES): checklist under the quick answer, dated pricing capture
   // after the cost section, verdict CTA after the last section.
+  // Community blocks on legitimacy pages (operator-verified Reddit threads,
+  // anonymised Facebook group voices). Dec 3, 2026: moved below the verdict;
+  // they render after the opening section instead of above everything.
+  const legitCommunityBlocks = (
+    <>
+      {isLegitArticle && subjectReddit && (
+        <div className="mb-8">
+          <RedditThreadCarousel
+            providers={[subjectReddit]}
+            reviewHrefFor={(id) => hubLink(ctx, `/reviews/${id}`)}
+          />
+        </div>
+      )}
+      {isLegitArticle && subjectProvider && FACEBOOK_COMMUNITY_FEEDBACK[subjectProvider.id] && (
+        <FacebookCommunityBlock providerId={subjectProvider.id} providerName={subjectProvider.name} vertical={ctx.vertical} className="mb-8" cta={subjectProvider} />
+      )}
+    </>
+  );
+  // Lift the opening short-answer box out of section 0 on weight-loss
+  // legitimacy pages (pages with a code-injected quick answer already lead with one).
+  const openingQaMatch =
+    isLegitArticle && ctx.vertical === "weight-loss" && !ARTICLE_QUICK_ANSWERS[slug]
+      ? article.sections[0]?.body.match(/^\s*<div class="qa">(?:(?!<\/?div)[\s\S])*<\/div>/)
+      : null;
+  const liftedQa = openingQaMatch ? openingQaMatch[0] : null;
   const legitData = isWeightLoss ? LEGIT_PAGES[slug] : undefined;
   const legitProvider = legitData ? config.providers.find((p) => p.id === legitData.providerId) : undefined;
   const legitCaptureAfter = legitData ? article.sections.findIndex((s) => /^how much does/i.test(s.heading)) : -1;
@@ -740,22 +765,13 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
         {/* Article body */}
         <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6">
           <div>
-          {/* On a brand legitimacy article ("is-<brand>-legit"), real user
-              experiences answer the reader's core question first - so the
-              operator-verified Reddit threads lead the page, above everything
-              else. Other articles keep it mid-body (rendered in the loop). */}
-          {isLegitArticle && subjectReddit && (
-            <div className="mb-8">
-              <RedditThreadCarousel
-                providers={[subjectReddit]}
-                reviewHrefFor={(id) => hubLink(ctx, `/reviews/${id}`)}
-              />
-            </div>
-          )}
-          {/* Facebook group voices on legitimacy pages (Nov 10, 2026): same
-              idea as the Reddit block, transcribed and anonymised. */}
-          {isLegitArticle && subjectProvider && FACEBOOK_COMMUNITY_FEEDBACK[subjectProvider.id] && (
-            <FacebookCommunityBlock providerId={subjectProvider.id} providerName={subjectProvider.name} vertical={ctx.vertical} className="mb-8" cta={subjectProvider} />
+          {/* Answer-first on "is-<brand>-legit" pages (Dec 3, 2026): the direct
+              verdict (the opening section's short-answer box, lifted out of
+              that section and rendered here, not duplicated) is the first
+              content under the H1. The Reddit and Facebook community blocks
+              now follow the opening section (see below). */}
+          {liftedQa && (
+            <div className="article-body mb-8 text-[16px] leading-[1.75] text-gray-800" dangerouslySetInnerHTML={{ __html: enhanceArticleHtml(liftedQa) }} />
           )}
           {/* Direct answer up top (featured-snippet target) - code-injected so
               it also covers articles whose body lives in the CMS blob. */}
@@ -845,7 +861,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                       lists, tables, callouts - styled via .article-body css */}
                   <div
                     className="article-body text-[16px] leading-[1.75] text-gray-800 [&_a]:text-[#0C4B75] [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-[#093d61]"
-                    dangerouslySetInnerHTML={{ __html: enhanceArticleHtml(section.body) }}
+                    dangerouslySetInnerHTML={{ __html: enhanceArticleHtml(i === 0 && openingQaMatch ? section.body.slice(openingQaMatch[0].length) : section.body) }}
                   />
                 </section>
 
@@ -880,6 +896,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                 {/* "A peek at the provider's own site" right after the opening
                     "What is <brand>?" section, before the legitimacy analysis. */}
                 {legitData && legitProvider && i === 0 && <ProviderPeek data={legitData} provider={legitProvider} />}
+                {i === 0 && legitCommunityBlocks}
                 {legitData && legitProvider && i === legitCaptureAfter && (
                   <PricingCapture data={legitData} provider={legitProvider} />
                 )}

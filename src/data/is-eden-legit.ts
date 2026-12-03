@@ -53,7 +53,7 @@ export const isEdenLegitArticle: Article = {
   sections: [
     {
       heading: "Is TryEden legit?",
-      body: `<div class="qa"><strong>The short answer</strong>Eden is run by Eden Health International Inc., names its own pharmacy (Eden Pharmacy, Albuquerque, NM) and publishes cancel and refund terms, all of which we read on Nov 24, 2026. Compounded semaglutide is $99 a month and tirzepatide $129; neither is FDA-approved. We could not verify the prescribing medical group, partner pharmacies or licence numbers. The FDA's June 2026 letter concerned website wording.</div>
+      body: `<div class="qa"><strong>The short answer</strong>Yes, on the paper trail we could check (read Nov 24, 2026), with two caveats: the FDA sent Eden a warning letter dated June 8, 2026 about its website and label wording, not product quality, and its compounded semaglutide and tirzepatide are not FDA-approved. Eden is run by Eden Health International Inc., names its own pharmacy (Eden Pharmacy, Albuquerque, NM) and publishes cancel and refund terms. Compounded semaglutide is $99 a month and tirzepatide $129. We could not verify the prescribing medical group, partner pharmacies or licence numbers.</div>
 <p>TryEden is the older name of the website. Eden's pages now sit at eden.health: tryeden.com pages redirect there (as read Nov 24, 2026), covered below. This page records what Eden's own documents say and where they stop. It uses no customer reviews, and it does not say whether the program suits you. That depends on your health history, which a licensed clinician reviews. For the product itself, see our <a href="/weight-loss/reviews/eden">Eden (TryEden) review</a>.</p>`,
     },
     {
