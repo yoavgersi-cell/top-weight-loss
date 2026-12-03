@@ -38,9 +38,8 @@ export type PriceIndexRow = {
 // (plan-level row, see the change log); trimrx's starting price read November 26, 2026
 // ($149, down from $179 on Nov 22; see the change log); welludr's $35/$65 Black Friday sale read November 26, 2026
 // (moved from $39/$69 on Nov 20; see the change log); shed's 30% first-month offer noted Nov 26, 2026
-// (no price shown); altrx's $89 starting price re-read November 26,
-// 2026 (unchanged; tirzepatide $149 and the Nov 20 banner note keep their
-// read date); healthrx and directmeds re-read
+// (no price shown); altrx's $89 and $149 starting prices re-read December 3,
+// 2026 (unchanged; the Nov 20 Black Friday banner is no longer displayed); healthrx and directmeds re-read
 // November 18, 2026; eden re-read November 24, 2026 on eden.health and November 26, 2026
 // (prices unchanged at $99 and $129, so no change-log entry; see the change log).
 export const PRICE_INDEX: PriceIndexRow[] = [
@@ -63,10 +62,10 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "altrx",
     edge: "Low starting prices, plus a real brand-name shelf",
-    semaglutide: { price: "from $89", note: "starting price (\"Start for $89/mo\", altRx's site, read Nov 26, 2026; the page also says HSA/FSA approved, no insurance required and free shipping); a site banner showed \"Black Friday Sale - 15% Off Use Code FRIDAY15\" (read Nov 20, 2026; not re-read Nov 26, the screenshot shows only the hero), terms and end date not stated" },
-    tirzepatide: { price: "from $149", note: "starting price; site banner also shows \"Black Friday Sale - 15% Off Use Code FRIDAY15\" (read Nov 20, 2026), terms and end date not stated" },
-    shipping: "Free shipping in 5-7 days",
-    commitment: "None - pause or cancel anytime; Buy Now, Pay Later",
+    semaglutide: { price: "from $89", note: "starting price (\"Start for $89 /mo\", altRx's site, read Dec 3, 2026); compounded, not FDA-approved; flat at every dose; the page also says HSA/FSA approved, no insurance required and free shipping; no promo banner was displayed Dec 3 (a \"Black Friday Sale - 15% Off Use Code FRIDAY15\" banner was seen Nov 20, 2026 and is no longer shown)" },
+    tirzepatide: { price: "from $149", note: "starting price (\"$149/mo\", altRx's product page, read Dec 3, 2026); compounded, not FDA-approved; no promo banner displayed Dec 3 (the Nov 20, 2026 Black Friday banner is no longer shown)" },
+    shipping: "Free shipping, about 4-5 business days (altRx site, read Dec 3, 2026)",
+    commitment: "Cancel at least 72 hours before the next billing date; all payments final and non-refundable (altRx refund policy, updated Aug 25, 2026)",
   },
   {
     providerId: "healthrx",

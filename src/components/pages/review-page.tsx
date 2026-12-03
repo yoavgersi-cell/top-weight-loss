@@ -237,13 +237,14 @@ const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
   },
   altrx: {
     verdict:
-      "Yes - altRx is a legitimate self-pay telehealth service. A licensed provider (physician, PA, or nurse practitioner) reviews your assessment before any prescription is issued, and medication is filled by a licensed pharmacy.",
+      "Yes - as of Dec 3, 2026, altRx is a legitimate, operating self-pay telehealth membership. Clinical care comes from OpenLoop Healthcare Partners, PC, and prescriptions are filled by four named state-licensed 503A pharmacies. Its compounded semaglutide and tirzepatide are not FDA-approved, an FDA marketing warning letter dated June 8, 2026 is on record, and all payments are non-refundable (altRx site, read Dec 3, 2026).",
     signals: [
-      "Licensed providers review every assessment (physician, PA, or NP)",
-      "Prescriptions filled by licensed pharmacies",
-      "Transparent, flat pricing - no hidden fees, no insurance required",
-      "No long-term contract; pause or cancel anytime",
-      "Buy Now, Pay Later available",
+      "Medical services by OpenLoop Healthcare Partners, PC; a prescription is never guaranteed (altRx site, read Dec 3, 2026)",
+      "Four named 503A pharmacies: RedRock (UT), Health Warehouse (KY), Precision Medicine (NY), Triad Rx (AL)",
+      "Available in all 50 states and DC (altRx terms, May 6, 2026)",
+      "Prices published: $89/mo semaglutide, $149/mo tirzepatide; no insurance required",
+      "FDA warning letter to Trinity HealthCare Supply, LLC dba altRx, June 8, 2026, still posted Dec 3, 2026",
+      "Cancel 72 hours before billing; all payments final and non-refundable (refund policy, Aug 25, 2026)",
     ],
   },
   trimrx: {
@@ -485,17 +486,22 @@ const REVIEW_EXTRA_FAQS: Record<string, { question: string; answer: string }[]> 
     {
       question: "How fast does altRx ship?",
       answer:
-        "Shipping is free and takes about 5-7 days. That's the main trade-off against 1-2 day providers like DirectMeds - altRx compensates on price ($89/month semaglutide, $149/month tirzepatide) and its brand-name shelf.",
+        "Shipping is free and takes about 4-5 business days for processing and delivery (altRx site, read Dec 3, 2026). That is slower than the one-to-two-day providers on our comparison page; altRx competes on price ($89/month semaglutide, $149/month tirzepatide, both compounded and not FDA-approved) and its brand-name shelf.",
     },
     {
-      question: "Can you pause or cancel altRx?",
+      question: "Can you cancel altRx and get a refund?",
       answer:
-        "Yes - altRx is self-pay with no long-term contract, and you can pause or cancel anytime. Buy Now, Pay Later options are also available if you'd rather split the monthly cost.",
+        "You can cancel by email, phone or the patient portal, but the request must reach altRx at least 72 hours before your next billing date. Its refund policy (updated Aug 25, 2026) says all payments are final and non-refundable, with an exception only if a provider disqualifies you medically (altRx site, read Dec 3, 2026).",
+    },
+    {
+      question: "Did the FDA send altRx a warning letter?",
+      answer:
+        "Yes. The FDA dated a warning letter June 8, 2026 to Trinity HealthCare Supply, LLC dba altRx about its website marketing: labels naming altRx on compounded products and the phrase \"clinically proven\". It was still posted when we read the FDA page on Dec 3, 2026, with no close-out shown. Compounded drugs are not FDA-approved.",
     },
     {
       question: "Does altRx offer brand-name medication?",
       answer:
-        "Yes - alongside compounded semaglutide ($89/month) and tirzepatide ($149/month), altRx lists brand-name Ozempic at $1,149, Zepbound at $1,249 and Wegovy at $1,579 per month, making it one of the few providers in our ranking with a genuine brand-name shelf.",
+        "Yes - alongside compounded semaglutide ($89/month) and tirzepatide ($149/month), altRx lists brand-name Ozempic at $1,149, Zepbound at $1,249 and Wegovy at $1,579 per month (altRx's product pages, read Dec 3, 2026). Ozempic is approved for type 2 diabetes, not weight loss.",
     },
   ],
   trimrx: [

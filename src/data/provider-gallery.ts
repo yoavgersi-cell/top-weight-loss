@@ -246,7 +246,7 @@ const GALLERIES: Record<string, ProviderGallery> = {
         height: 565,
         title: "The homepage price",
         caption:
-          "altRx's homepage on November 26, 2026: \"Start for $89/mo\" under a list that reads \"HSA/FSA Approved!\", \"No price hike! Everything you need is included\" and \"No insurance required + free shipping\", with a \"Get Started Today\" button. Those are altRx's words, not ours. Cropped to the price block; the rest of the page is not shown. The screenshot is of the hero only, so it says nothing about the sitewide banner we read on November 20.",
+          "altRx's homepage on November 26, 2026: \"Start for $89/mo\" under a list that reads \"HSA/FSA Approved!\", \"No price hike! Everything you need is included\" and \"No insurance required + free shipping\", with a \"Get Started Today\" button. Those are altRx's words, not ours. Cropped to the price block; the rest of the page is not shown. The screenshot is of the hero only, so it says nothing about the sitewide banner we read on November 20. We re-read the page on December 3, 2026: the $89 price was unchanged and no banner was displayed.",
         alt: "altRx homepage price block: HSA/FSA Approved, No price hike, No insurance required plus free shipping, Start for $89 per month and a Get Started Today button",
         price: { semaglutide: 89 },
       },
@@ -267,7 +267,7 @@ const GALLERIES: Record<string, ProviderGallery> = {
         height: 808,
         title: "What the delivery looks like",
         caption:
-          "How altRx presents its delivery box: compounded GLP-1 and GLP-1/GIP vials alongside a printed treatment plan with injection steps.",
+          "How altRx presents its delivery box: compounded GLP-1 and GLP-1/GIP vials alongside a printed treatment plan with injection steps. On December 3, 2026 altRx's product pages listed the kit as \"syringes, needles & alcohol swabs\" and did not mention vials, so treat this image as altRx's marketing picture, not a packing list.",
         alt: "altRx branded delivery box holding compounded GLP-1 and GLP-1/GIP vials and a printed treatment plan card",
       },
       {

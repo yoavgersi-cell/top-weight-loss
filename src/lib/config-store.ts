@@ -169,65 +169,64 @@ const defaultReviews: ReviewData[] = [
   {
     slug: "altrx",
     providerId: "altrx",
-    updatedAt: "2026-09-14",
-    shortSummary: "Affordable GLP-1 program from $89/month - compounded semaglutide and tirzepatide plus brand-name options - with clinician-guided, self-pay care and no insurance required.",
-    reviewIntro: "altRx bills itself as \"the #1 most affordable GLP-1 program,\" and its published prices largely back that up: compounded GLP-1 (semaglutide) from $89/month and GLP-1 + GIP (tirzepatide) from $149/month - flat at every dose, so the price doesn't climb as you titrate up - alongside one of the few genuine brand-name shelves in this space (Ozempic $1,149, Zepbound $1,249, Wegovy $1,579 per month). It's a self-pay telehealth service: you complete a short assessment, a licensed provider (physician, PA, or nurse practitioner) reviews it, and if appropriate a prescription goes to a licensed US pharmacy, with free shipping in about 5-7 days. No insurance is required, Buy Now, Pay Later is available, and you can pause or cancel anytime. One thing to know before the details: shipping is slower than 1-2 day providers like DirectMeds.",
+    updatedAt: "2026-12-03",
+    shortSummary: "Self-pay GLP-1 membership: compounded semaglutide $89/month and tirzepatide $149/month (altRx site, read Dec 3, 2026), not FDA-approved. FDA warning letter on record; payments non-refundable.",
+    reviewIntro: "altRx sells compounded GLP-1 (semaglutide) at $89/month and GLP-1 + GIP (tirzepatide) at $149/month, flat at every dose, plus brand-name Ozempic ($1,149), Zepbound ($1,249) and Wegovy ($1,579) per month, all read on altRx's own pages on Dec 3, 2026. The compounded medicines are not FDA-approved. Over 12 months the entry prices come to $1,068 for semaglutide ($89 x 12) and $1,788 for tirzepatide ($149 x 12). At the monthly prices shown, a year of Ozempic is $13,788, Zepbound $14,988 and Wegovy $18,948. That is our arithmetic, it assumes monthly billing and no promo, and compounded and brand-name products are not a like-for-like comparison. Ozempic is approved for type 2 diabetes, not weight loss. The process is self-pay and online. You complete a short assessment, and a licensed provider in your state reviews it. Medical services come from OpenLoop Healthcare Partners, PC and its affiliated practices, and altRx says a prescription is never guaranteed. Prescriptions are filled by independently owned, state-licensed 503A compounding pharmacies in altRx's network, which altRx names as RedRock Pharmacy (UT), Health Warehouse (KY), Precision Medicine (NY) and Triad Rx (AL); its list is not exclusive. altRx says it does not manufacture or compound medications itself. Service covers all 50 states and DC (altRx terms, May 6, 2026). Shipping is free and takes about 4-5 business days for processing and delivery (altRx site, read Dec 3, 2026), slower than the one-to-two-day providers on our comparison page. The kit is listed as syringes, needles and alcohol swabs; altRx's pages do not mention vials. Cancel by email, phone or the patient portal at least 72 hours before your next billing date. altRx's refund policy (updated Aug 25, 2026) says all payments are final and non-refundable, with one exception: a refund of the unused portion, less services rendered, if a provider disqualifies you medically. Multi-month plans are non-refundable in whole and in part, and medications are non-returnable. altRx's About page also says you may pause your membership. The FDA posted a warning letter dated June 8, 2026 (MARCS-CMS 728236) to Trinity HealthCare Supply, LLC dba altRx. It was still posted when we read the FDA page on Dec 3, 2026 (page content current as of 06/16/2026), with no close-out shown on that page. The letter concerns website marketing: product images with labels naming altRx, which the FDA said suggest altRx is the compounder when it is not, and the phrase \"clinically proven\". We did not see altRx's response, and the phrase \"clinically proven\" did not appear on the altRx pages we read on Dec 3. The FDA also states that compounded drug products are not FDA-approved. What we could not verify: we did not enter checkout, so plan lengths, multi-month prices, tax and the checkout total are unconfirmed, and altRx's pages do not say whether $89 and $149 are first-month or ongoing prices. No promo was displayed on Dec 3. A banner reading \"Black Friday Sale - 15% Off Use Code FRIDAY15\" was visible on Nov 20, 2026 and was gone by Dec 3; we did not test the code. altRx's own pages also describe \"on-staff licensed clinicians\" while its terms say altRx \"does not employ healthcare providers\" and name OpenLoop Health, Inc. as the site operator, so we do not describe them as altRx's doctors. altRx does not state its clinicians' credentials. Nothing here is medical advice.",
     keyFeatures: [
-      "Compounded GLP-1 from $89/mo, GLP-1 + GIP from $149/mo",
-      "Brand-name options too: Zepbound and Wegovy",
-      "Clinician-guided - physician, PA, or nurse practitioner",
-      "Free shipping (about 5-7 days)",
-      "No insurance required; Buy Now, Pay Later available"
+      "Compounded semaglutide $89/mo, tirzepatide $149/mo; not FDA-approved (altRx site, read Dec 3, 2026)",
+      "Brand-name Ozempic, Zepbound and Wegovy also sold",
+      "Clinicians from OpenLoop Healthcare Partners, PC; all 50 states and DC",
+      "Free shipping, about 4-5 business days",
+      "No insurance required; cancel 72 hours before billing; payments non-refundable"
     ],
-    pricingSummary: "altRx uses flat, transparent pricing - the same price at every dose: compounded GLP-1 (semaglutide) from $89/month (\"Start for $89/mo\" on altRx's site, read November 26, 2026) and GLP-1 + GIP (tirzepatide) from $149/month. Brand-name options are also available (Zepbound and Wegovy at higher price points). It's a self-pay service with no insurance required, flexible Buy Now, Pay Later payment options, and the ability to pause or cancel anytime.",
+    pricingSummary: "altRx lists the same price at every dose: compounded semaglutide at $89/month (\"Start for $89 /mo\", altRx's site, read Dec 3, 2026) and compounded tirzepatide at $149/month (altRx's product page, read Dec 3, 2026), both not FDA-approved. Twelve months at those prices is $1,068 and $1,788 (our arithmetic, assuming monthly billing). Brand-name Ozempic is $1,149, Zepbound $1,249 and Wegovy $1,579 per month. No promo was displayed on Dec 3. It is a self-pay service with no insurance required and HSA/FSA approved; cancel at least 72 hours before the next billing date, and all payments are non-refundable.",
     treatmentOptions: [
-      "Compounded semaglutide (GLP-1) injection",
-      "Compounded tirzepatide (GLP-1 + GIP) injection",
-      "Brand-name Zepbound and Wegovy",
+      "Compounded semaglutide (GLP-1) injection, not FDA-approved",
+      "Compounded tirzepatide (GLP-1 + GIP) injection, not FDA-approved",
+      "Brand-name Zepbound, Wegovy and Ozempic",
       "One simple injection per week"
     ],
     pros: [
-      "Affordable - from $89/mo, same price at every dose",
-      "Broad selection, incl. brand-name Zepbound & Wegovy",
-      "No insurance required; Buy Now, Pay Later available",
-      "Clinician-guided support; pause or cancel anytime",
-      "Everything included - vials, syringes, prep pads, guidance"
+      "Low entry prices: $89 and $149 a month, same price at every dose",
+      "Brand-name Zepbound, Wegovy and Ozempic also sold",
+      "No insurance required; HSA/FSA approved",
+      "Four named 503A pharmacies; all 50 states and DC",
+      "Kit lists syringes, needles and alcohol swabs"
     ],
     cons: [
-      "Shipping is slower - about 5-7 days vs 1-2 days at DirectMeds",
-      "Compounded medications at the entry price; brand-name starts at $1,149/mo",
-      "Injectable options only - no oral or drops format"
+      "FDA warning letter on record (June 8, 2026); compounded medicines are not FDA-approved",
+      "All payments final and non-refundable; cancel 72 hours before billing",
+      "Shipping about 4-5 business days, slower than one-to-two-day providers",
+      "Injectable only; plan lengths and multi-month prices not published"
     ],
     bestFor: [
-      "People who want the most affordable GLP-1 access",
-      "Anyone who wants brand-name options (Zepbound, Wegovy) too",
-      "Those who prefer flexible, Buy Now, Pay Later payment"
+      "Price-driven buyers comfortable with compounded medication",
+      "Anyone who also wants brand-name options at the prices shown",
+      "Readers who will cancel 72 hours before billing and do not expect refunds"
     ],
-    finalVerdict: "altRx earns its \"most affordable\" positioning where it counts: $89/month semaglutide and $149/month tirzepatide, flat at every dose, plus a genuine brand-name shelf (Ozempic $1,149, Zepbound $1,249, Wegovy $1,579) that most compounded-first rivals don't offer, with Buy Now, Pay Later and pause-anytime billing on top. The main trade-off is 5-7 day shipping instead of 1-2. If price and medication selection are your deciding factors, altRx is one of the strongest offers in our ranking; if shipping speed matters more, weigh it against embody head-to-head before choosing.",
+    finalVerdict: "As of Dec 3, 2026, altRx is a legitimate, operating self-pay telehealth membership: OpenLoop clinicians, four named 503A pharmacies, 50 states and DC. It sells compounded semaglutide at $89/month and tirzepatide at $149/month, which are not FDA-approved. An FDA marketing warning letter dated June 8, 2026 is on record, and altRx's policy is strict: all payments are final and non-refundable. Best for price-driven buyers comfortable with compounded medication (altRx site, read Dec 3, 2026).",
     trustBadges: [
       "Transparent pricing",
       "No insurance required",
-      "Buy Now, Pay Later",
-      "Clinician-guided support",
+      "HSA/FSA approved",
+      "Clinician-guided support"
     ],
     pricingPlans: [
       {
         name: "GLP-1",
-        medication: "Compounded Semaglutide",
+        medication: "Compounded Semaglutide (not FDA-approved)",
         cadence: "Weekly",
         price: "$89",
-        regularPrice: "$199",
         unit: "/month",
-        highlights: ["One simple injection per week", "In stock - no insurance required"],
+        highlights: ["One simple injection per week", "Same price at every dose; no insurance required"],
       },
       {
         name: "GLP-1 + GIP",
-        medication: "Compounded Tirzepatide",
+        medication: "Compounded Tirzepatide (not FDA-approved)",
         cadence: "Weekly",
         price: "$149",
-        regularPrice: "$299",
         unit: "/month",
-        highlights: ["One simple injection per week", "In stock - no insurance required"],
+        highlights: ["One simple injection per week", "Same price at every dose; no insurance required"],
       },
       {
         name: "Zepbound",
@@ -256,12 +255,12 @@ const defaultReviews: ReviewData[] = [
       },
       {
         title: "Get your personalized plan",
-        detail: "A licensed clinician reviews your information and builds a treatment plan tailored to you.",
+        detail: "A licensed provider reviews your information; a prescription is never guaranteed.",
       },
       {
-        timing: "Free 5-7 day shipping",
+        timing: "Free shipping, about 4-5 business days",
         title: "Start your journey",
-        detail: "Your treatment ships to your door, with ongoing support from licensed clinicians the whole way.",
+        detail: "If prescribed, your treatment ships from a state-licensed 503A pharmacy, with ongoing support.",
       },
     ],
   },

@@ -55,11 +55,11 @@ export const PROVIDER_AUDITS: Record<string, ProviderAuditEntry> = {
   },
   "weight-loss:altrx": {
     rows: [
-      { label: "Semaglutide price", value: "$89/month starting price, flat at every dose (starting price read Nov 26, 2026)" },
-      { label: "Tirzepatide price", value: "$149/month" },
+      { label: "Semaglutide price", value: "$89/month, compounded and not FDA-approved, flat at every dose (altRx's site, read Dec 3, 2026)" },
+      { label: "Tirzepatide price", value: "$149/month, compounded and not FDA-approved (altRx's product page, read Dec 3, 2026)" },
       { label: "Brand-name shelf", value: "Ozempic $1,149 / Zepbound $1,249 / Wegovy $1,579" },
-      { label: "Payment options", value: "Buy Now, Pay Later available" },
-      { label: "Commitment", value: "Monthly, no contract" },
+      { label: "Shipping", value: "Free, about 4-5 business days (altRx's site, read Dec 3, 2026)" },
+      { label: "Commitment", value: "Cancel at least 72 hours before the next billing date; all payments final and non-refundable (refund policy, Aug 25, 2026)" },
     ],
   },
   "weight-loss:healthrx": {
