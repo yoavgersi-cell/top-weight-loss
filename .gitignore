@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local dev newsletter store (prod uses Vercel Blob; see src/lib/newsletter-store.ts)
+/.data/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

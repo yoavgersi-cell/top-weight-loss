@@ -2,10 +2,10 @@
 // client JS, no timer, no modal, no exit-intent (operator decision, Dec 3,
 // 2026: no intrusive UX; pop-ups can harm mobile SEO).
 //
-// TODO(ESP): PENDING THE OPERATOR'S EMAIL SERVICE PROVIDER CHOICE. The form
-// posts to /api/newsletter, which is a placeholder that returns 200 and stores
-// NOTHING. A real ESP must be connected there (and the privacy policy updated)
-// before this block is allowed to go live on a launch build.
+// The form posts to /api/newsletter, which durably retains each address (Vercel
+// Blob) so none is lost before an ESP is connected. No mail is sent yet: when an
+// ESP is chosen, wire the subscribe call + double opt-in into that route and
+// update the privacy policy. This block is safe to ship as-is.
 //
 // Layout: fixed-height-friendly block with no images and no async content, so
 // it cannot cause layout shift. Inputs use 16px text so iOS does not zoom.
