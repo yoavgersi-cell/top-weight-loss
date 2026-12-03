@@ -521,7 +521,6 @@ const REVIEWED_2026_10_04: string[] = [
   "/weight-loss/ozempic-for-weight-loss",
   "/weight-loss/retatrutide-weight-loss",
   "/weight-loss/reviews",
-  "/weight-loss/reviews/altrx",
   "/weight-loss/reviews/bmimd",
   "/weight-loss/reviews/directmeds",
   "/weight-loss/reviews/embody",
@@ -1101,7 +1100,6 @@ const REVIEWED_2026_10_30: string[] = [
   "/weight-loss/review-analysis/trimrx",
   "/weight-loss/review-analysis/wellmedr",
   "/weight-loss/reviews",
-  "/weight-loss/reviews/altrx",
   "/weight-loss/reviews/bmimd",
   "/weight-loss/reviews/bodybuildinghealth",
   "/weight-loss/reviews/calibrate",
@@ -1216,6 +1214,10 @@ const HRT_PORTED_2026_10_06 = [
 // from a short guide into a referenced, label-based rewrite (rate tables, 22
 // numbered sources), so its Oct 4 and Oct 30 entries are dropped. The reviewer
 // has not seen the new text. Add the page back when the review happens.
+// Dec 3, 2026: /weight-loss/reviews/altrx was rewritten from Atlas's Dec 3 re-verification
+// (prices, shipping, cancel/refund terms, FDA warning letter, removed unverified claims), so
+// its Oct 4 and Oct 30 entries are dropped. The reviewer has not seen the new text. Add the
+// page back when the review happens.
 export const REVIEW_LOG: Record<string, PageReview> = {
   ...Object.fromEntries(REVIEWED_2026_10_04.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-04" }])),
   ...Object.fromEntries(ED_REVIEWED_2026_10_14.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-14" }])),

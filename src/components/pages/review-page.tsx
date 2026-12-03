@@ -144,7 +144,7 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // is-altrx-legit owns "legit / scam". Description trimmed to 155 or less.
     title: "altRx Reviews & Complaints 2026: Is the $89 Plan Worth It?",
     description:
-      "altRx (alt rx) reviews: plans from $89 semaglutide and $149 tirzepatide (site, read Nov 20, 2026), brand-name Ozempic, shipping and the complaints.",
+      "altRx (alt rx) reviews: plans from $89 semaglutide and $149 tirzepatide (site, read Dec 3, 2026), brand-name Ozempic, shipping and the complaints.",
   },
   ro: {
     // Nov 30, 2026 CTR pass (Bing: 330 impressions, 0.61% CTR): review-seeker
