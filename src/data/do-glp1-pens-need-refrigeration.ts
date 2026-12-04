@@ -127,12 +127,12 @@ export const doGlp1PensNeedRefrigerationArticle: Article = {
     },
     {
       heading: "Can I leave my pen out overnight, and what if it got warm?",
-      body: `<p>Leaving a pen out overnight is usually within the allowance, but the clock is cumulative, not nightly. The labels count total time at room temperature across the life of that pen or vial. Mounjaro spells it out: "Discard MOUNJARO if left at room temperature for more than a total of 21 days" ${c("mounjaro")}; Zepbound says "Throw away single-dose pen or single-dose vial after a total of 21 days at room temperature" ${c("zepbound")}. A few hours on the counter here and there add up toward that total.</p>
+      body: `<p>Leaving a pen out overnight is usually within the allowance, but the clock is cumulative, not nightly. The labels count total time at room temperature across the life of that pen or vial. Mounjaro spells it out: "Discard the single-dose pen or single-dose vial after a total of 21 days at room temperature" ${c("mounjaro")}; Zepbound says "Throw away single-dose pen or single-dose vial after a total of 21 days at room temperature" ${c("zepbound")}. A few hours on the counter here and there add up toward that total.</p>
 <p>Three rules hold for all four:</p>
 <ul>
 <li><strong>Do not freeze.</strong> The Ozempic, Mounjaro and Zepbound labels say so outright, and Ozempic adds "do not use OZEMPIC if it has been frozen" ${c("ozempic", "mounjaro", "zepbound")}. A fridge that runs too cold, or a pen pressed against the back wall, can freeze the liquid.</li>
 <li><strong>Protect from light.</strong> Keep the pen in its original carton until you use it; Zepbound names the carton explicitly ${c("zepbound", "wegovy", "mounjaro")}.</li>
-<li><strong>Mind the ceiling.</strong> The room-temperature allowance tops out at 30 C (86 F). A hot car, a sunny windowsill or a beach bag can pass that fast, and "not above 30C" is a hard limit in the Mounjaro text ${c("mounjaro")}.</li>
+<li><strong>Mind the ceiling.</strong> The room-temperature allowance tops out at 30 C (86 F). A hot car, a sunny windowsill or a beach bag can pass that fast, and the Mounjaro text sets the room-temperature allowance at "temperatures not to exceed 30C (86F)" ${c("mounjaro")}.</li>
 </ul>
 <p>If a dose has been warmer than 30 C, frozen, or out longer than its window, do not guess. Call the pharmacy that filled it or the prescriber. That is also the moment to check whether a replacement is covered, which ties into the <a href="/weight-loss/articles/weight-loss-medication-cost-guide">real monthly cost of GLP-1 treatment</a>.</p>`,
     },
