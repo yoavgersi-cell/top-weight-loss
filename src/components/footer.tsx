@@ -50,6 +50,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Company",
     links: [
       { label: "About", href: "/weight-loss/about" },
+      { label: "How We Make Money", href: "/weight-loss/affiliate-disclosure" },
+      { label: "Editorial Standards & Corrections", href: "/weight-loss/editorial-standards" },
       { label: "Medical Review Policy", href: "/medical-review-policy" },
       { label: "Medical Reviewer: Francheska Capistrano", href: "/reviewers/francheska-capistrano" },
       { label: "Medical Reviewer: Dr. B. Dolapihilla", href: "/reviewers/buddhini-dolapihilla" },
@@ -175,11 +177,12 @@ export async function Footer() {
 
         <div className="mt-8 border-t border-gray-100 pt-5">
           <p className="mb-4 text-xs text-gray-400">
-            <strong className="text-gray-500">Affiliate Disclosure:</strong>{" "}
+            <Link href="/weight-loss/affiliate-disclosure" className="font-bold text-gray-500 underline underline-offset-2">Affiliate Disclosure</Link>:{" "}
             {!WEIGHT_LOSS_MIGRATED && <span className="legacy-name">TopWeightLoss</span>}
             <span className="hub-name">Treatments Hub</span> may earn a commission
-            when you click on links and make a purchase. This does not affect our
-            rankings or reviews. We are committed to providing honest, independent
+            when you click on links and make a purchase. Commissions may affect
+            which providers appear and their order and placement, but never our
+            scores, prices, or medical content. We are committed to providing honest, independent
             comparisons to help you make informed decisions.
           </p>
           <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
