@@ -4,6 +4,7 @@ import { threeWayBySlug } from "@/lib/three-way";
 import { WEIGHT_LOSS_MIGRATED } from "@/lib/site-context";
 import { SOCIAL_PROFILES } from "@/lib/social";
 import { SocialLinks } from "@/components/social-links";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 
 // Umbrella-brand footer. Links point at real routes only; category links are
 // absolute (brand-level) rather than scoped to the current vertical. The brand
@@ -174,6 +175,9 @@ export async function Footer() {
             </div>
           ))}
         </div>
+
+        {/* Static inline newsletter signup (no pop-up). ESP pending. */}
+        <NewsletterSignup id="newsletter-footer" className="mt-8 max-w-xl" />
 
         <div className="mt-8 border-t border-gray-100 pt-5">
           <p className="mb-4 text-xs text-gray-400">

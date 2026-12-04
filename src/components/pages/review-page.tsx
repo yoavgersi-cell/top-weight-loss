@@ -776,8 +776,6 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
   const editorialFullStars = Math.floor(editorialStars);
   const editorialHasHalf = editorialStars % 1 >= 0.5;
 
-  // Promo popup for this provider, if it has a registered creative.
-
   // Operator-verified promo banner, surfaced prominently under the hero on the
   // provider's own review page. Bold segments render emphasized. Keyed by
   // provider id so only providers with a confirmed standing offer show one.
@@ -1665,12 +1663,9 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
         <MedicalSources vertical={ctx.vertical} />
       </div>
 
-      {/* Mobile-only promo popup - shown on the provider's own review page when
-          it has a registered creative (same once-per-session behavior as on
-          comparisons). */}
-      {/* Mobile-only sticky logo + CTA bar (operator request, Nov 4, 2026).
-          It replaces the mobile promo popup on review pages: one quiet,
-          dismissible bar instead of a timed overlay. */}
+      {/* Mobile-only sticky logo + CTA bar (operator request, Nov 4, 2026):
+          one quiet, dismissible bar. Promo pop-ups were removed site-wide
+          Dec 3, 2026 (operator decision: no intrusive UX). */}
       <ReviewStickyCta
         providerId={provider.id}
         name={provider.name}

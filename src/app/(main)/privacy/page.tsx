@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/privacy";
-const UPDATED = "2026-10-04";
+const UPDATED = "2026-12-03";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -20,16 +20,17 @@ export default function PrivacyPage() {
       <p className="mb-8 text-[13px] text-gray-400">Last updated {UPDATED}</p>
       <div className="space-y-4 text-gray-600 leading-relaxed">
         <p>
-          Treatments Hub is an information and comparison website. It has no accounts, no sign-up, no newsletter and
-          no forms that send us your details. This policy describes the small amount of data that is collected when
-          you visit, and how to limit it.
+          Treatments Hub is an information and comparison website. It has no accounts and no sign-up. The only detail
+          you can choose to send us is your email address, if you sign up for price-drop alerts (see below). This
+          policy describes that, the small amount of data collected automatically when you visit, and how to limit it.
         </p>
 
         <h2 className="pt-4 text-xl font-semibold text-[#191919]">What we do not collect</h2>
         <p>
-          We do not ask for or store your name, email address, phone number, health information, payment details or
-          account credentials. The provider-matching quiz runs in your browser; your answers are used to show results
-          on the page and are not sent to or stored by us. We do not sell personal information.
+          Other than an email address you choose to give us for price-drop alerts (see below), we do not ask for or
+          store your name, email address, phone number, health information, payment details or account credentials.
+          The provider-matching quiz runs in your browser; your answers are used to show results on the page and are
+          not sent to or stored by us. We do not sell personal information.
         </p>
 
         <h2 className="pt-4 text-xl font-semibold text-[#191919]">What is collected automatically</h2>
@@ -63,6 +64,18 @@ export default function PrivacyPage() {
           actions.
         </p>
 
+        <h2 className="pt-4 text-xl font-semibold text-[#191919]">Price-drop alert emails</h2>
+        <p>
+          If you enter your email address in the price-drop alert form, we store that email address, the date and time
+          you submitted it, and which page you signed up from. We use it only to email you when verified GLP-1 prices
+          change. We do not sell it or use it for anything else. It is stored privately and is not published or
+          accessible from the public site.
+        </p>
+        <p>
+          You can unsubscribe at any time, and you can ask us to delete your email and the related record, at{" "}
+          <a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>.
+        </p>
+
         <h2 className="pt-4 text-xl font-semibold text-[#191919]">Your choices</h2>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
@@ -71,7 +84,7 @@ export default function PrivacyPage() {
             The site works fully without analytics cookies.
           </li>
           <li>Use your browser&rsquo;s Global Privacy Control or Do Not Track setting; we do not sell or share personal information for targeted advertising in any case.</li>
-          <li>Residents of US states with privacy laws may request access to or deletion of personal information; because we hold none that identifies you, there is normally nothing to return or delete, but you can ask at <a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>.</li>
+          <li>Residents of US states with privacy laws may request access to or deletion of personal information; unless you gave us a price-alert email, we normally hold nothing that identifies you, so there is usually nothing to return or delete. Either way you can ask at <a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>.</li>
         </ul>
 
         <h2 className="pt-4 text-xl font-semibold text-[#191919]">Children</h2>
