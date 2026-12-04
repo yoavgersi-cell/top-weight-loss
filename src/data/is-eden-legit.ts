@@ -124,7 +124,7 @@ export const isEdenLegitArticle: Article = {
       body: `<p>Per the Terms (revised Nov 16, 2026) and FAQ, read Nov 24, 2026:</p>
 <ol>
 <li>Cancel "through your Account Settings or by contacting Customer Support." The FAQ on the tirzepatide page says you can pause or cancel "from your patient portal."</li>
-<li>Do it at least 48 hours before renewal. Section 14.3 says: "For the Eden Membership Program, cancellations must be submitted at least forty-eight (48) hours before your next renewal date, as further described at checkout if applicable." The California clause repeats the 48 hours.</li>
+<li>Do it at least 48 hours before renewal. Section 3 says: "For the Eden Membership Program, cancellations must be submitted at least forty-eight (48) hours before your next renewal date, as further described at checkout if applicable." The California clause repeats the 48 hours.</li>
 <li>Know what cancelling does not reach. "Cancellations apply to future billing cycles and do not apply to orders already processed or shipped." The same FAQ adds that orders already sent to the pharmacy "may not be cancellable, but if an order is still pending, Eden support can help."</li>
 </ol>
 <p>Billing is automatic. The Terms say you authorize Eden "to charge your payment method automatically at the frequency disclosed at checkout," and the California clause says the plan "renews automatically each month at the price shown at checkout (currently $99.00 per month for compounded semaglutide and $129.00 per month for compounded tirzepatide) until you cancel." That matches the prices on the product pages. Note the date of your next renewal when you sign up. Our guide to <a href="/weight-loss/articles/how-to-cancel-telehealth-glp1-subscription">cancelling a GLP-1 telehealth subscription</a> sets other providers' cutoffs side by side.</p>`,
@@ -136,7 +136,7 @@ export const isEdenLegitArticle: Article = {
 <tr><td>No prescription is issued after your intake</td><td>"You will receive a full refund of your initial membership fee" (California clause; elsewhere as shown at checkout); the Terms' general refund section (14.4) makes this exception only "as provided at checkout"</td></tr>
 <tr><td>The order has been fulfilled</td><td>Section 14.4: "all charges are non-refundable"; section 14: fees are "generally non-refundable, in whole or in part, once the order has been fulfilled"; "We cannot accept returns of prescription products"</td></tr>
 <tr><td>Eden cannot fulfill the plan (supply shortage, FDA regulations or other factors outside its control)</td><td>Section 15: a prorated refund for the unshipped part of the prepaid plan, less the monthly cost of treatment already provided, or a credit to switch plans; "within 30 days of an approved request"</td></tr>
-<tr><td>The order was cancelled after it shipped</td><td>Cancellation does not apply to "orders already processed or shipped" (section 14.3)</td></tr>
+<tr><td>The order was cancelled after it shipped</td><td>Cancellation does not apply to "orders already processed or shipped" (section 3)</td></tr>
 <tr><td>A shipment arrives damaged or is lost</td><td>Section 14.4 points to "our full Refund Policy for specific exceptions regarding damaged or lost shipments." The refund policy page we read has no damaged or lost shipment text, so we could not find the rule</td></tr>
 </tbody></table>
 <p>Eden's separate weight-loss warranty is covered next.</p>`,
