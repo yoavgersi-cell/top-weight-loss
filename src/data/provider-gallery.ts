@@ -197,10 +197,10 @@ const GALLERIES: Record<string, ProviderGallery> = {
       {
         src: "/provider-gallery/embody/embody-signup-01-homepage.webp",
         width: 1400,
-        height: 1205,
+        height: 438,
         title: "The funnel opens",
         caption:
-          "The first screen of embody's sign-up funnel on December 4, 2026, under its \"em\" logo: \"Reach your goal weight fast without restrictive diets and exercise.\" It then reads \"Please answer the following questions so we can qualify you for medical weight loss.\" Those are embody's words. A stock photo sits above the headline. We walked the public funnel with test values and entered no personal data.",
+          "The first screen of embody's sign-up funnel on December 4, 2026, under its \"em\" logo: \"Reach your goal weight fast without restrictive diets and exercise.\" It then reads \"Please answer the following questions so we can qualify you for medical weight loss.\" Those are embody's words. embody's screen shows a stock model photo here, which we cropped out; this slide keeps only its logo, progress bar and headline. We walked the public funnel with test values and entered no personal data.",
         alt: "embody sign-up funnel opening screen with the em logo, a progress bar and the headline Reach your goal weight fast without restrictive diets and exercise",
       },
       {
@@ -281,7 +281,7 @@ const GALLERIES: Record<string, ProviderGallery> = {
         height: 1041,
         title: "Affordability or potency?",
         caption:
-          "embody's funnel asks \"Which of these is more important to you?\" and offers \"Affordability - Lowest price\" or \"Potency - Stronger dose\". The answer feeds the medication it recommends on the next screens.",
+          "embody's funnel asks \"Which of these is more important to you?\" and offers \"Affordability – Lowest price\" or \"Potency – Stronger dose\". The answer feeds the medication it recommends on the next screens.",
         alt: "embody screen asking which is more important, Affordability lowest price or Potency stronger dose",
       },
       {
@@ -290,7 +290,7 @@ const GALLERIES: Record<string, ProviderGallery> = {
         height: 902,
         title: "A live activity counter",
         caption:
-          "embody's funnel says \"Embody doctors review every patient within 12 hours\" and shows a \"LIVE\" widget reading \"Right now - 24 doctors reviewing 175 patients\" with four sets of initials. A live-looking activity counter is a social-proof device; we could not verify the figures behind it. The screen also asks if there is anything else the medical team should know.",
+          "embody's funnel says \"Embody doctors review every patient within 12 hours\" and shows a \"LIVE\" widget reading \"Right now — 24 doctors reviewing 175 patients\" with four sets of initials. A live-looking activity counter is a social-proof device; we could not verify the figures behind it. The screen also asks if there is anything else the medical team should know.",
         alt: "embody screen stating doctors review every patient within 12 hours with a live widget reading 24 doctors reviewing 175 patients",
       },
       {
