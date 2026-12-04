@@ -230,11 +230,17 @@ html[data-legacy] .legacy-name {
   }
   .article-body table {
     background:
-      linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 32px 100% no-repeat local,
-      linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 32px 100% no-repeat local,
-      linear-gradient(to right, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0)) left center / 12px 100% no-repeat scroll,
-      linear-gradient(to left, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0)) right center / 12px 100% no-repeat scroll,
+      linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 28px 100% no-repeat local,
+      linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 28px 100% no-repeat local,
+      linear-gradient(to right, rgba(15, 23, 42, 0.28), rgba(15, 23, 42, 0)) left center / 20px 100% no-repeat scroll,
+      linear-gradient(to left, rgba(15, 23, 42, 0.28), rgba(15, 23, 42, 0)) right center / 20px 100% no-repeat scroll,
       #fff;
+  }
+  /* The scroll shadow is painted on the table's own background, which the
+     opaque cells can cover. Let it show through on the body cells so a wide
+     table (e.g. the 4-column storage table) signals it scrolls at 390px. */
+  .article-body table td {
+    background-color: transparent;
   }
   .article-body table caption {
     white-space: normal;
