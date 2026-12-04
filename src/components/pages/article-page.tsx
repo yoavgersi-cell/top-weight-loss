@@ -453,9 +453,9 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
     CAROUSEL_AT[slug] ?? (midTopThree ? Math.max(0, article.sections.length - 2) : midIndex),
     Math.max(0, article.sections.length - 1),
   );
-  const hrtCarouselAt = Math.max(0, Math.ceil(article.sections.length / 2) - 1);
-  let topThreeAt = midTopThree ? midIndex : Math.min(1, article.sections.length - 1);
-  if (isHrtArticle && topThreeAt === hrtCarouselAt && topThreeAt > 0) topThreeAt = midTopThree ? topThreeAt + 1 : 0;
+  // (The old `topThreeAt` section-index slot is gone: the top-picks cards no
+  // longer render between sections but above the article body - see
+  // topPicksBlock below. The product carousel slot is unchanged.)
   const showTopProvidersCro = isWeightLoss && TOP_PROVIDERS_CRO_SLUGS.has(slug);
 
   // The tirzepatide buyer guide is tuned as a topic page (Oct 2026 CRO pass):
@@ -557,6 +557,82 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   // provider costs.
   const showTopTwo =
     isWeightLoss && !midTopThree && !showTopProvidersCro && !showPartnerCro && !/^is-.+-legit$/.test(slug) && !/-cost$/.test(slug);
+
+  // Provider top-picks cards block, hoisted (operator request, Dec 4, 2026):
+  // the ranked top-picks cards now render ONCE, directly under the opening
+  // answer-first / short-answer box and above the article body, for maximum
+  // above-the-fold prominence - instead of between body sections. The variants
+  // below are mutually exclusive (a page fires at most one), so this is the
+  // single provider top-picks block on the page. The subject-provider "at a
+  // glance" single-provider card, the Reddit/Facebook community blocks, the
+  // tirzepatide price table and the sticky CTA bars are separate and stay where
+  // they are. On pages with none of these gates this is null (e.g. "is X legit"
+  // and "<provider>-cost" pages carry a different, contextual block).
+  const topPicksBlock = showTopProvidersCro ? (
+    // Tirzepatide buyer guide: the three top-ranked providers with a verified
+    // compounded tirzepatide price, that price printed on each card.
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={3}
+      providerIds={TIRZ_TOP_IDS}
+      order="given"
+      priceNotes={tirzPriceNotes}
+      introMode="short"
+      title="Our top 3 tirzepatide providers"
+      subtitle="Our highest-ranked providers with a verified compounded tirzepatide price - the same cards as our full comparison, with the tirzepatide rate shown under each starting price."
+    />
+  ) : slug === "ro-cost" ? (
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={2}
+      providerIds={[...TOP_TWO_PICK_IDS]}
+      order="given"
+      introMode="short"
+      title="Paying cash? Our top 2 picks"
+      subtitle="Two all-inclusive compounded semaglutide plans (compounded medication is not FDA-approved) at a fraction of Ro's cash price - the same cards, verified pricing and ratings as our full comparison."
+    />
+  ) : showTopTwo ? (
+    <TopThreePicks config={config} linkPrefix={ctx.prefix} />
+  ) : isWeightLoss && midTopThree ? (
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={3}
+      introMode="short"
+      title="Our top 3 GLP-1 providers"
+      subtitle="Our highest-ranked providers - the same cards, scores and verified prices as our full comparison."
+    />
+  ) : showVerticalTopTwo ? (
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={2}
+      introMode="short"
+      title={`Our top 2 ${TOP_THREE_LABEL[ctx.vertical]} providers`}
+      subtitle="Our two highest-ranked providers - the same cards, scores and verified details as our full comparison."
+    />
+  ) : topThreeVertical ? (
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={3}
+      introMode="short"
+      title={`Our top 3 ${topThreeVertical} providers`}
+      subtitle="Our highest-ranked providers - the same cards, scores and verified details as our full comparison."
+    />
+  ) : showPartnerCro ? (
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={3}
+      providerIds={["embody", "altrx", "trimrx"]}
+      introMode="short"
+      title="Our top-rated GLP-1 providers"
+      subtitle="Our recommended telehealth providers - the same cards from our full comparison."
+    />
+  ) : null;
 
   // Byline author: match the article's author to a team member, else the lead
   const author = experts.find((e) => e.name === article.author) ?? experts[0];
@@ -797,6 +873,11 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
               </div>
             </div>
           )}
+          {/* Provider top-picks cards: hoisted to directly below the answer-first
+              box and above the article body (operator request, Dec 4, 2026) for
+              above-the-fold prominence. Exactly one block renders (see
+              topPicksBlock); null on pages whose provider block is contextual. */}
+          {topPicksBlock && <div className="mb-8">{topPicksBlock}</div>}
           {legitData && legitProvider && (
             <LegitChecklist data={legitData} provider={legitProvider} linkPrefix={ctx.prefix} />
           )}
@@ -868,30 +949,11 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
 
                 {/* Tirzepatide guide: code-rendered price table (CTAs, review
                     links) right under the "cheapest" section. */}
+                {/* The tirzepatide top-picks cards moved above the article body
+                    (operator request, Dec 4, 2026; see topPicksBlock). The
+                    price table stays here under the "cheapest" section. */}
                 {isTirzGuide && i === 1 && (
-                  <>
-                    <TirzepatidePriceTable providers={config.providers} linkPrefix={ctx.prefix} />
-                    {/* Top-providers conversion block: the ranked comparison-page
-                        cards + CTAs on an otherwise-prose buyer guide. Oct 22,
-                        2026 (operator request): moved up one notch, from under
-                        the third section to here, directly after the price
-                        table, so the cards follow the prices without a section
-                        of prose in between. Gated per slug (see
-                        showTopProvidersCro). */}
-                    {showTopProvidersCro && (
-                      <TopProvidersBlock
-                        config={config}
-                        linkPrefix={ctx.prefix}
-                        limit={3}
-                        providerIds={TIRZ_TOP_IDS}
-                        order="given"
-                        priceNotes={tirzPriceNotes}
-                        introMode="short"
-                        title="Our top 3 tirzepatide providers"
-                        subtitle="Our highest-ranked providers with a verified compounded tirzepatide price - the same cards as our full comparison, with the tirzepatide rate shown under each starting price."
-                      />
-                    )}
-                  </>
+                  <TirzepatidePriceTable providers={config.providers} linkPrefix={ctx.prefix} />
                 )}
 
                 {/* "A peek at the provider's own site" right after the opening
@@ -972,71 +1034,11 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                   </div>
                 )}
 
-                {i === 0 && showTopTwo && <TopThreePicks config={config} linkPrefix={ctx.prefix} />}
-                {/* ro-cost (operator request, Nov 12, 2026): the top-2 cards in
-                    the middle of the page, right after the year-one totals and
-                    before the route-vs-route comparison, where a cash payer has
-                    just seen that the medication line dominates the bill. */}
-                {slug === "ro-cost" && i === 2 && (
-                  <TopProvidersBlock
-                    config={config}
-                    linkPrefix={ctx.prefix}
-                    limit={2}
-                    providerIds={[...TOP_TWO_PICK_IDS]}
-                    order="given"
-                    introMode="short"
-                    title="Paying cash? Our top 2 picks"
-                    subtitle="Two all-inclusive compounded semaglutide plans (compounded medication is not FDA-approved) at a fraction of Ro's cash price - the same cards, verified pricing and ratings as our full comparison."
-                  />
-                )}
-
-                {/* Non-weight-loss guides: the vertical's top 3 ranked provider
-                    cards between sections (operator request, Nov 3, 2026) -
-                    after the second section, or the first on short guides. */}
-                {isWeightLoss && midTopThree && i === topThreeAt && (
-                  <TopProvidersBlock
-                    config={config}
-                    linkPrefix={ctx.prefix}
-                    limit={3}
-                    introMode="short"
-                    title="Our top 3 GLP-1 providers"
-                    subtitle="Our highest-ranked providers - the same cards, scores and verified prices as our full comparison."
-                  />
-                )}
-                {showVerticalTopTwo && i === 0 && (
-                  <TopProvidersBlock
-                    config={config}
-                    linkPrefix={ctx.prefix}
-                    limit={2}
-                    introMode="short"
-                    title={`Our top 2 ${TOP_THREE_LABEL[ctx.vertical]} providers`}
-                    subtitle="Our two highest-ranked providers - the same cards, scores and verified details as our full comparison."
-                  />
-                )}
-                {topThreeVertical && i === topThreeAt && (
-                  <TopProvidersBlock
-                    config={config}
-                    linkPrefix={ctx.prefix}
-                    limit={3}
-                    introMode="short"
-                    title={`Our top 3 ${topThreeVertical} providers`}
-                    subtitle="Our highest-ranked providers - the same cards, scores and verified details as our full comparison."
-                  />
-                )}
-
-                {/* Provider-"alternatives" guides: CRO block of our three GLP-1
-                    partners with the comparison-page cards (see showPartnerCro). */}
-                {i === 0 && showPartnerCro && (
-                  <TopProvidersBlock
-                    config={config}
-                    linkPrefix={ctx.prefix}
-                    limit={3}
-                    providerIds={["embody", "altrx", "trimrx"]}
-                    introMode="short"
-                    title="Our top-rated GLP-1 providers"
-                    subtitle="Our recommended telehealth providers - the same cards from our full comparison."
-                  />
-                )}
+                {/* The provider top-picks cards (standard top-3, ro-cost top-2,
+                    mid-guide top-3, per-vertical top-2/top-3, and the
+                    alternatives partner block) were hoisted above the article
+                    body on Dec 4, 2026 (operator request; see topPicksBlock),
+                    so they no longer render between sections here. */}
 
                 {/* Subject-provider social proof, high on the page: Reddit
                     carousel after the second section (or first, on very short
