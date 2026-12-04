@@ -249,13 +249,14 @@ const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
   },
   trimrx: {
     verdict:
-      "Yes - TrimRx is a legitimate telehealth GLP-1 provider. Licensed clinicians guide treatment, medications are compounded semaglutide and tirzepatide prescribed after a medical review, and pricing is transparent with no long-term contract.",
+      "Yes - TrimRx is a US telehealth GLP-1 company (San Diego, California). Its page says \"An independent licensed provider\" reviews your intake and that \"TrimRx does not practice medicine or prescribe medications\"; the medicines are compounded semaglutide and tirzepatide, which are not FDA-approved. \"TrimRx does not sell, dispense, or ship any branded medications,\" so there is no Wegovy pill. TrimRx does not name its pharmacy, describing only \"a state-licensed sterile compounding pharmacy,\" and \"No Hidden Fees\" is its own marketing line (TrimRx /glp1, read December 4, 2026).",
     signals: [
-      "Licensed clinical guidance throughout treatment",
-      "Compounded semaglutide & tirzepatide, prescribed after review",
-      "Transparent, competitive pricing with multi-month discounts",
-      "No long-term contract required",
-      "100% online - no clinic visit needed",
+      "US company: address 12636 High Bluff Drive Ste 400, San Diego, California; markets \"State-Licensed U.S. Pharmacies\"",
+      "Prescribing by \"an independent licensed provider\"; \"TrimRx does not practice medicine or prescribe medications\"",
+      "Compounded semaglutide & tirzepatide only; \"TrimRx does not sell, dispense, or ship any branded medications\" - no Wegovy pill",
+      "\"Compounded medications are not FDA-approved and are not evaluated by the FDA for safety or efficacy\" (TrimRx's disclaimer)",
+      "Pharmacy not publicly named: \"a state-licensed sterile compounding pharmacy\"",
+      "\"No Hidden Fees\" is TrimRx's marketing claim; its written cancel/refund pages did not render for us (JS app; HTTP 429, Dec 4, 2026)",
     ],
   },
   medvi: {
@@ -506,6 +507,26 @@ const REVIEW_EXTRA_FAQS: Record<string, { question: string; answer: string }[]> 
   ],
   trimrx: [
     {
+      question: "Is TrimRx an American company?",
+      answer:
+        "Yes, by what its own page shows. TrimRx lists a US address, 12636 High Bluff Drive Ste 400, San Diego, California, 92130, and markets \"State-Licensed U.S. Pharmacies\" (trimrx.com/glp1, read December 4, 2026). The compounded medication is \"prepared and shipped by a state-licensed sterile compounding pharmacy\" in the US. We did not independently verify the corporate registration behind the address.",
+    },
+    {
+      question: "Does TrimRx sell a Wegovy pill or any branded medication?",
+      answer:
+        "No. \"TrimRx does not sell, dispense, or ship any branded medications\" (trimrx.com/glp1, read December 4, 2026), so there is no Wegovy pill, no Wegovy or Zepbound pen and no Ozempic through TrimRx. Its program is compounded semaglutide and compounded tirzepatide, and TrimRx's own disclaimer says \"Compounded medications are not FDA-approved and are not evaluated by the FDA for safety or efficacy.\" For a branded, FDA-approved option, altRx stocks a brand-name shelf.",
+    },
+    {
+      question: "Which pharmacy does TrimRx use?",
+      answer:
+        "TrimRx does not name it. Its page says the compounded medication is \"prepared and shipped by a state-licensed sterile compounding pharmacy\" and markets \"State-Licensed U.S. Pharmacies\" without naming a pharmacy (trimrx.com/glp1, read December 4, 2026). It also says \"An independent licensed provider\" prescribes and that \"TrimRx does not practice medicine or prescribe medications.\" If the specific pharmacy matters to you, ask support before you pay and check its licence on the state board's site.",
+    },
+    {
+      question: "Does TrimRx have hidden fees?",
+      answer:
+        "TrimRx's page says no, in its own words: \"No Insurance Needed. No Hidden Fees\" and \"No Surprise Fees\" (trimrx.com/glp1, read December 4, 2026). Treat those as marketing claims, not verified terms. The page states no membership-fee figure, the plan prices sit in a part of the site we could not read, and TrimRx's written cancel and refund pages did not render for us (a JavaScript app that returned HTTP 429 on December 4, 2026). Confirm the amount due today, the renewal amount and the cancellation rule at checkout.",
+    },
+    {
       question: "How fast does TrimRx ship?",
       answer:
         "Delivery is free and tracked, often arriving as soon as the next day after your prescription is issued. The process starts with a free 2-minute online assessment, and the consultation itself costs nothing.",
@@ -518,7 +539,7 @@ const REVIEW_EXTRA_FAQS: Record<string, { question: string; answer: string }[]> 
     {
       question: "What medications does TrimRx offer?",
       answer:
-        "Compounded semaglutide (GLP-1) and compounded tirzepatide (GLP-1 + GIP), both weekly injections with dosing customized by your provider. There's no brand-name or oral option - if you want those, compare altRx (brand-name shelf) or Medvi (dissolving tablets).",
+        "Compounded semaglutide (GLP-1) and compounded tirzepatide (GLP-1 + GIP), both weekly injections with dosing customized by your provider, which are not FDA-approved. There's no branded or oral option and no Wegovy pill - if you want branded medication, compare altRx (brand-name shelf) or Medvi (dissolving tablets).",
     },
   ],
   shed: [

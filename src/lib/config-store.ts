@@ -360,9 +360,9 @@ ${ALTRX_SIGNUP_FIGURE}
   {
     slug: "trimrx",
     providerId: "trimrx",
-    updatedAt: "2026-11-26",
-    shortSummary: "Telehealth GLP-1 program built around custom dosing and unlimited provider check-ins - plans from $149/month on TrimRx's site (read Nov 26, 2026); compounded, not FDA-approved.",
-    reviewIntro: "TrimRx (Trim Rx) is a telehealth GLP-1 program built around custom dosing. Its own site shows plans from $149/month (read Nov 26, 2026), with no promotion banner shown that day; on Nov 22, 2026 it read $179 with an \"Exclusive Promotion Applied! $120 Off\" banner. TrimRx does not publish a per-drug semaglutide or tirzepatide price we could read. The medications are compounded and not FDA-approved. The consultation, tracked delivery, and unlimited provider check-ins are all included in the price. The flow is the standard cash-pay one - a free 2-minute assessment, review by a qualified doctor (with a telehealth call if more information is needed), then free tracked shipping that often arrives as soon as the next day. Weigh the price against the $35-$89 (the $35 is a promotional price, read Nov 26, 2026) entry tier at welludr, embody and altRx before signing up.",
+    updatedAt: "2026-12-04",
+    shortSummary: "US telehealth GLP-1 program (San Diego, California) built around custom dosing - plans from $149/month on TrimRx's site (read Nov 26, 2026). Compounded semaglutide and tirzepatide only, not FDA-approved; no branded medications.",
+    reviewIntro: "TrimRx (Trim Rx) is a US telehealth GLP-1 program built around custom dosing. Its page lists a San Diego, California address (12636 High Bluff Drive Ste 400) and markets \"State-Licensed U.S. Pharmacies\" (read December 4, 2026). It sells compounded medication only: \"TrimRx does not sell, dispense, or ship any branded medications,\" so there is no Wegovy pill or other branded drug, and \"Compounded medications are not FDA-approved and are not evaluated by the FDA for safety or efficacy\" (TrimRx's own disclaimer). The pharmacy is not named - TrimRx describes \"a state-licensed sterile compounding pharmacy\" - and \"An independent licensed provider\" prescribes after review. Its own site shows plans from $149/month (read Nov 26, 2026), with no promotion banner shown that day; on Nov 22, 2026 it read $179 with an \"Exclusive Promotion Applied! $120 Off\" banner. TrimRx does not publish a per-drug semaglutide or tirzepatide price we could read, and \"No Insurance Needed. No Hidden Fees\" is its own marketing line rather than a term we could verify. The flow is the standard cash-pay one - a free 2-minute assessment, review by a qualified doctor (with a telehealth call if more information is needed), then free tracked shipping that often arrives as soon as the next day. Weigh the price against the $35-$89 (the $35 is a promotional price, read Nov 26, 2026) entry tier at welludr, embody and altRx before signing up.",
     keyFeatures: [
       "Plans from $149/month (TrimRx site, read Nov 26, 2026)",
       "No per-drug semaglutide or tirzepatide price published that we could read",
@@ -382,12 +382,14 @@ ${ALTRX_SIGNUP_FIGURE}
       "Unlimited check-ins included in the price",
       "Free consultation and free tracked delivery - often next-day",
       "No long-term contracts; straightforward cash-pay enrollment",
-      "HIPAA-compliant, US-made compounded medication"
+      "US company (San Diego, California); markets \"State-Licensed U.S. Pharmacies\" (read Dec 4, 2026)"
     ],
     cons: [
       "Mid-tier pricing: plans from $149 vs $35-$89 (the $35 is a promotional price, read Nov 26, 2026) semaglutide at welludr, embody and altRx",
-      "No per-drug price published: we could not read a semaglutide or tirzepatide price on Nov 22, 2026",
-      "Compounded only - no brand-name Ozempic/Wegovy/Zepbound option",
+      "No per-drug price published: we could not read a semaglutide or tirzepatide price on Nov 26, 2026",
+      "Compounded only - no branded medications, so no Wegovy pill, Ozempic or Zepbound; compounded drugs are not FDA-approved",
+      "Pharmacy not publicly named - described only as \"a state-licensed sterile compounding pharmacy\" (read Dec 4, 2026)",
+      "\"No Hidden Fees\" is TrimRx's marketing claim; its written cancel and refund pages did not render for us (JavaScript app; HTTP 429, Dec 4, 2026)",
       "No formal coaching or dietician layer - support is provider check-ins"
     ],
     bestFor: [
@@ -395,7 +397,7 @@ ${ALTRX_SIGNUP_FIGURE}
       "Anyone who values unlimited provider check-ins between refills",
       "Those who value the care model over price"
     ],
-    finalVerdict: "trimrx's real differentiator is the care model - custom dosing with unlimited provider check-ins, a free consultation, and tracked delivery that often lands next-day - not the sticker price, which at plans from $149/month sits above the $35-$89 (the $35 is a promotional price, read Nov 26, 2026) semaglutide tier at welludr, embody and altRx. If tailored dosing and hands-on check-ins are what you're paying for, TrimRx delivers them; if price decides it, compare it against embody and welludr head-to-head first.",
+    finalVerdict: "trimrx's real differentiator is the care model - custom dosing with unlimited provider check-ins, a free consultation, and tracked delivery that often lands next-day - not the sticker price, which at plans from $149/month sits above the $35-$89 (the $35 is a promotional price, read Nov 26, 2026) semaglutide tier at welludr, embody and altRx. It is a US company (San Diego, California) selling compounded semaglutide and tirzepatide only - no branded medications and no Wegovy pill - which are not FDA-approved. One honest gap: we could not read its written cancel or refund terms (JavaScript app; HTTP 429, Dec 4, 2026), so confirm the fees and exit terms at checkout. If tailored dosing and hands-on check-ins are what you're paying for, TrimRx delivers them; if price decides it, compare it against embody and welludr head-to-head first.",
     trustBadges: [
       "HIPAA compliant",
       "Made in USA",
