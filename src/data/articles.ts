@@ -17,6 +17,7 @@ import { howToCancelTelehealthGlp1SubscriptionArticle } from "./how-to-cancel-te
 import { isEdenLegitArticle } from "./is-eden-legit";
 import { edenCostArticle } from "./eden-cost";
 import { semaglutideSideEffectsGuideArticle } from "./semaglutide-side-effects-guide";
+import { doGlp1PensNeedRefrigerationArticle } from "./do-glp1-pens-need-refrigeration";
 import { trueCostTable, budgetList } from "@/lib/true-cost";
 
 export interface Article {
@@ -2817,4 +2818,5 @@ export const articles: Article[] = [
   howToCancelTelehealthGlp1SubscriptionArticle,
   isEdenLegitArticle,
   edenCostArticle,
+  doGlp1PensNeedRefrigerationArticle,
 ];
