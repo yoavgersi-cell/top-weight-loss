@@ -1,4 +1,5 @@
 import type { Article } from "./articles";
+import { EDEN_SIGNUP_FIGURE_1, EDEN_SIGNUP_FIGURE_2, EDEN_SIGNUP_FIGURE_3 } from "./signup-walkthroughs";
 
 // ───── Is Eden (TryEden) legit or a scam? (Nov 24, 2026) ─────
 // Built only from ops/research/2026-11-24-eden-evidence.md (UPDATE 2, Eden's own
@@ -178,6 +179,19 @@ export const isEdenLegitArticle: Article = {
 </ul>
 <p>The places where a buyer can be caught out are also in writing. Billing renews automatically. Charges are non-refundable once an order is fulfilled. The price can change, and the "same price" promise excludes new member discounts and specific plans. The 15% warranty depends on 26 uninterrupted doses, a weekly group post and two scale videos, and Eden decides eligibility. The pages call the plan "no membership fee" while the Terms describe a membership program. Read those sections before you pay, not after.</p>
 <p>Gaps remain in what we could verify, listed next. A missing detail is not evidence of wrongdoing, and it is not evidence of safety either.</p>`,
+    },
+    {
+      heading: "What signing up looks like (December 2026)",
+      body: `<p>We walked Eden's real intake ourselves on December 3, 2026 at app.eden.health, entering no personal data and stopping at the height-and-weight screen. It is the first-hand version of the sign-up path, past the first question we had read in November.</p>
+<ol>
+<li>The intake opens at app.eden.health (we started from tryeden.com, which redirects to eden.health). Step one asks "Which GLP-1 option fits your goals?" with two choices: "Weight loss (standard dose GLP-1)" and "Microdose (lower dose GLP-1)."</li>
+<li>Step two asks "Have you taken a GLP-1 medication in the past 2 months?" with Yes and No answers and the examples Ozempic, Wegovy, Mounjaro, Zepbound and Saxenda.</li>
+<li>Then a height-and-weight screen headed "Enter your height and weight," which Eden says helps your provider calculate your BMI and confirm your care plan. We stopped here and entered nothing.</li>
+</ol>
+${EDEN_SIGNUP_FIGURE_1}
+${EDEN_SIGNUP_FIGURE_2}
+${EDEN_SIGNUP_FIGURE_3}
+<p>Eden's funnel listed compounded semaglutide at $99 a month and tirzepatide at $129, "at every dose," with a "lifetime price guarantee," free expedited shipping and no insurance required (Eden, observed December 3, 2026). Both compounded medicines are not FDA-approved. The intake starts with the dose question and the health screens, not an account or payment step; we did not go past the BMI screen, so the checkout, the "membership" wording the Terms place there and the renewal date are still unread, as noted next.</p>`,
     },
     {
       heading: "What could we not verify?",
