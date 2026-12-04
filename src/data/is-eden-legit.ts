@@ -133,11 +133,11 @@ export const isEdenLegitArticle: Article = {
       heading: "Does Eden give refunds?",
       body: `<p>Mostly not once an order is fulfilled. The Terms and the ${ext(S.refund, "refund policy page")} set out these cases (read Nov 24, 2026):</p>
 <table><thead><tr><th>Situation</th><th>What the Terms say</th></tr></thead><tbody>
-<tr><td>No prescription is issued after your intake</td><td>"You will receive a full refund of your initial membership fee" (California clause; elsewhere as shown at checkout); the Terms' general refund section (14.4) makes this exception only "as provided at checkout"</td></tr>
-<tr><td>The order has been fulfilled</td><td>Section 14.4: "all charges are non-refundable"; section 14: fees are "generally non-refundable, in whole or in part, once the order has been fulfilled"; "We cannot accept returns of prescription products"</td></tr>
+<tr><td>No prescription is issued after your intake</td><td>"You will receive a full refund of your initial membership fee" (California clause; elsewhere as shown at checkout); the Terms' general refund clause (section 4) makes this exception only "as provided at checkout"</td></tr>
+<tr><td>The order has been fulfilled</td><td>Section 4: "all charges are non-refundable"; section 14: fees are "generally non-refundable, in whole or in part, once the order has been fulfilled"; "We cannot accept returns of prescription products"</td></tr>
 <tr><td>Eden cannot fulfill the plan (supply shortage, FDA regulations or other factors outside its control)</td><td>Section 15: a prorated refund for the unshipped part of the prepaid plan, less the monthly cost of treatment already provided, or a credit to switch plans; "within 30 days of an approved request"</td></tr>
 <tr><td>The order was cancelled after it shipped</td><td>Cancellation does not apply to "orders already processed or shipped" (section 3)</td></tr>
-<tr><td>A shipment arrives damaged or is lost</td><td>Section 14.4 points to "our full Refund Policy for specific exceptions regarding damaged or lost shipments." The refund policy page we read has no damaged or lost shipment text, so we could not find the rule</td></tr>
+<tr><td>A shipment arrives damaged or is lost</td><td>Section 4 points to "our full Refund Policy for specific exceptions regarding damaged or lost shipments." The refund policy page we read has no damaged or lost shipment text, so we could not find the rule</td></tr>
 </tbody></table>
 <p>Eden's separate weight-loss warranty is covered next.</p>`,
     },
