@@ -873,11 +873,6 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
               </div>
             </div>
           )}
-          {/* Provider top-picks cards: hoisted to directly below the answer-first
-              box and above the article body (operator request, Dec 4, 2026) for
-              above-the-fold prominence. Exactly one block renders (see
-              topPicksBlock); null on pages whose provider block is contextual. */}
-          {topPicksBlock && <div className="mb-8">{topPicksBlock}</div>}
           {legitData && legitProvider && (
             <LegitChecklist data={legitData} provider={legitProvider} linkPrefix={ctx.prefix} />
           )}
@@ -896,6 +891,16 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
               </ul>
             </div>
           )}
+          {/* Provider top-picks cards: rendered after the full answer-first
+              region - i.e. after BOTH the lifted short-answer box AND the Key
+              Takeaways box - and before the TOC/body (operator request, Dec 4,
+              2026, SEO-safe placement). The cards must never precede the
+              answer-first content, so on pages that LEAD WITH a Key Takeaways
+              box (no lifted short-answer, e.g. do-glp1-pens-need-refrigeration)
+              they sit below it, not above. Exactly one block renders (see
+              topPicksBlock); null on pages whose provider block is contextual
+              (e.g. "is X legit" and "<provider>-cost"). */}
+          {topPicksBlock && <div className="mb-8">{topPicksBlock}</div>}
           {/* Table of contents - anchor jump-links. Signals structure to Google
               (eligible for "jump to" sitelinks) and improves navigation on long
               articles. Rendered only when there are enough sections to warrant it. */}
