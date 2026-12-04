@@ -375,29 +375,31 @@ export const brandClusterArticles: Article[] = [
     description:
       "TrimRx (Trim Rx) sells GLP-1 treatment with no long-term contract. We checked its clinical gate, its plans from $149 (read Nov 26, 2026) and where it fits.",
     category: "Guide",
-    readTime: "7 min read",
+    readTime: "8 min read",
     publishedAt: "2026-08-07",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-04",
     heroColor: "#F0FAF5",
     author: "Treatments Hub Staff",
     keyTakeaways: [
-      "TrimRx's defining feature is no long-term contract, ever - month-to-month is always available, and multi-month plans exist only as optional discounts.",
-      "The clinical gate is real: an online health assessment reviewed by a licensed clinician who can decline, then compounded semaglutide or tirzepatide with support continuing through dose changes.",
-      "Pricing: TrimRx's site shows plans from $149 a month (read Nov 26, 2026; the site read plans from $179 with a \"$120 Off\" banner on Nov 22, and showed no banner on Nov 26). It does not publish a per-drug semaglutide or tirzepatide price we could read. Self-pay, no insurance; compounded drugs are not FDA-approved.",
-      "Fair criticisms: the same semaglutide runs $35-$125 (the $35 is a promotional price, read Nov 26, 2026) at welludr, embody and HealthRx, it is compounded-only, and we could not read its refund terms on Nov 22, 2026.",
+      "TrimRx is a US company: its page lists the address 12636 High Bluff Drive Ste 400, San Diego, California, and markets \"State-Licensed U.S. Pharmacies\" (TrimRx /glp1, read December 4, 2026).",
+      "Compounded medication only. \"TrimRx does not sell, dispense, or ship any branded medications,\" so there is no Wegovy pill or any branded drug through TrimRx. \"Compounded medications are not FDA-approved and are not evaluated by the FDA for safety or efficacy\" (TrimRx's own disclaimer).",
+      "The pharmacy is not named: TrimRx describes \"a state-licensed sterile compounding pharmacy,\" and says \"An independent licensed provider\" prescribes while \"TrimRx does not practice medicine or prescribe medications.\"",
+      "\"No Insurance Needed. No Hidden Fees\" and \"No Surprise Fees\" are TrimRx's own marketing lines, not terms we could verify: its written cancel and refund pages still did not render for us (JavaScript app; HTTP 429 on December 4, 2026), so confirm the fees and the exit terms at checkout.",
+      "Defining feature: no long-term contract. Month-to-month is always available and multi-month plans are optional discounts. TrimRx's site shows plans from $149 a month (read Nov 26, 2026) and no per-drug semaglutide or tirzepatide price we could read.",
     ],
     sections: [
       {
         heading: "Is TrimRx legit?",
-        body: `<div class="qa"><strong>The short answer</strong>Yes. TrimRx's defining feature is no long-term contract, ever: month-to-month is always available and multi-month plans are optional discounts. The clinical gate is real, with an online health assessment reviewed by a licensed clinician who can decline, then compounded semaglutide or tirzepatide on plans from $149 a month (TrimRx site, read Nov 26, 2026; TrimRx does not publish a per-drug price we could read), with consultations and ongoing support included. Compounded drugs are not FDA-approved. The fair criticisms are that the same semaglutide runs $35 to $99 (the $35 is a promotional price, read Nov 26, 2026) elsewhere, it is compounded-only, and we could not read its refund terms on Nov 22, 2026.</div><p>Here's a useful heuristic for judging telehealth weight-loss companies: look at what happens when you try to leave. Operations built on trapping customers hide terms, auto-renew aggressively, and make cancellation a phone maze. TrimRx's (Trim Rx) answer to the leave question is its defining feature: <strong>no long-term contract, ever</strong>. Month-to-month is always available; multi-month plans exist purely as optional discounts.</p><p>A company that lets you leave freely is betting you'll stay because treatment works. That structural honesty is the first legitimacy signal - and the rest of the operation backs it up.</p>`,
+        body: `<div class="qa"><strong>The short answer</strong>Yes. TrimRx is a US company (San Diego, California) and its defining feature is no long-term contract. A licensed clinician reviews your intake and can decline, then prescribes compounded semaglutide or tirzepatide on plans from $149 a month (TrimRx site, read Nov 26, 2026; no per-drug price we could read). It sells compounded medication only - "TrimRx does not sell, dispense, or ship any branded medications," so there is no Wegovy pill - and compounded medications are not FDA-approved. The pharmacy is not named ("a state-licensed sterile compounding pharmacy"), "No Hidden Fees" is its own marketing line, and we could not read its written cancel or refund terms (JavaScript app; HTTP 429, December 4, 2026).</div><p>Here's a useful heuristic for judging telehealth weight-loss companies: look at what happens when you try to leave. Operations built on trapping customers hide terms, auto-renew aggressively, and make cancellation a phone maze. TrimRx's (Trim Rx) answer to the leave question is its defining feature: <strong>no long-term contract, ever</strong>. Month-to-month is always available; multi-month plans exist purely as optional discounts.</p><p>A company that lets you leave freely is betting you'll stay because treatment works. That structural honesty is the first legitimacy signal - and the rest of the operation backs it up.</p>`,
       },
       {
         heading: "Is TrimRx the same company as altRx?",
         body: `<p>No. TrimRx describes itself as a technology and administrative services platform whose consumers are seen by independent, affiliated physician groups, with prescriptions sent to a participating pharmacy (<a href="https://trimrx.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">TrimRx terms</a>). altRx is a different company, operated by Trinity HealthCare Supply, LLC (<a href="https://www.altrx.com/about" target="_blank" rel="noopener noreferrer">altRx about page</a>). The full side-by-side of the best-known GLP-1 brands is in <a href="/weight-loss/articles/are-altrx-embody-welludr-same-company">are altRx, embody and welludr the same company?</a></p>`,
       },
       {
-        heading: "Who prescribes at TrimRx?",
-        body: `<p>TrimRx runs the full clinical pipeline a legitimate prescriber must: an online health assessment covering history, medications and <a href="https://medlineplus.gov/druginfo/meds/a618008.html" target="_blank" rel="noopener">contraindications</a>; review by a licensed clinician with genuine authority to decline; and - if appropriate - <a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener">a prescription for compounded semaglutide or tirzepatide</a> with clinical support continuing through dose changes. The process is 100% online with no clinic visit, and support isn't a one-time consult: guidance continues as you titrate, which is when most questions actually arise.</p>`,
+        heading: "Who prescribes at TrimRx, and which pharmacy fills it?",
+        body: `<p>TrimRx runs the full clinical pipeline a legitimate prescriber must: an online health assessment covering history, medications and <a href="https://medlineplus.gov/druginfo/meds/a618008.html" target="_blank" rel="noopener">contraindications</a>; review by a licensed clinician with genuine authority to decline; and - if appropriate - <a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener">a prescription for compounded semaglutide or tirzepatide</a> with clinical support continuing through dose changes. In TrimRx's own words, "An independent licensed provider will review your information and decide if treatment fits you," and "TrimRx does not practice medicine or prescribe medications" (<a href="https://trimrx.com/glp1" target="_blank" rel="noopener noreferrer">trimrx.com/glp1</a>, read December 4, 2026). The medication is "prepared and shipped by a state-licensed sterile compounding pharmacy." TrimRx does not name that pharmacy on the page we could read, so if the specific pharmacy matters to you, ask support before you pay and check its licence on the state board's site. The process is 100% online with no clinic visit, and guidance continues as you titrate.</p>`,
+
       },
       {
         heading: "What does TrimRx's $149 starting price include?",
@@ -405,11 +407,23 @@ export const brandClusterArticles: Article[] = [
       },
       {
         heading: "What are the fair criticisms of TrimRx?",
-        body: `<p>The budget tier undercuts TrimRx significantly: the same semaglutide runs $35-$125 (the $35 is a promotional price, read Nov 26, 2026) at <a href="/weight-loss/reviews/wellmedr">welludr</a>, <a href="/weight-loss/reviews/embody">embody</a> and <a href="/weight-loss/reviews/healthrx">HealthRx</a> - though each asks for either commitment or a leaner service in exchange. TrimRx is compounded-only, so brand-name shoppers need <a href="/weight-loss/reviews/altrx">altRx</a>. We could not read its refund terms on Nov 22, 2026, so check them before you pay; SHED and embody publish theirs.</p>`,
+        body: `<p>The budget tier undercuts TrimRx significantly: the same semaglutide runs $35-$125 (the $35 is a promotional price, read Nov 26, 2026) at <a href="/weight-loss/reviews/wellmedr">welludr</a>, <a href="/weight-loss/reviews/embody">embody</a> and <a href="/weight-loss/reviews/healthrx">HealthRx</a> - though each asks for either commitment or a leaner service in exchange. TrimRx is compounded-only, so brand-name shoppers need <a href="/weight-loss/reviews/altrx">altRx</a>. We still could not read its written cancel or refund terms: the pages render through a JavaScript app that showed no readable text and returned HTTP 429 on December 4, 2026, so check them on TrimRx's own site before you pay; SHED and embody publish theirs.</p>`,
+      },
+      {
+        heading: "Is TrimRx an American company?",
+        body: `<p>Yes, by what its own page shows. TrimRx lists a US address, 12636 High Bluff Drive Ste 400, San Diego, California, 92130, and markets "State-Licensed U.S. Pharmacies" (<a href="https://trimrx.com/glp1" target="_blank" rel="noopener noreferrer">trimrx.com/glp1</a>, read December 4, 2026). The compounded medication is "prepared and shipped by a state-licensed sterile compounding pharmacy" in the US. We did not independently verify the corporate registration behind the San Diego address; this is what TrimRx's own page states.</p>`,
+      },
+      {
+        heading: "Does TrimRx sell a Wegovy pill or any branded medication?",
+        body: `<p>No. "TrimRx does not sell, dispense, or ship any branded medications" (<a href="https://trimrx.com/glp1" target="_blank" rel="noopener noreferrer">trimrx.com/glp1</a>, read December 4, 2026). There is no Wegovy pill, no Wegovy or Zepbound pen and no Ozempic through TrimRx. Its program is compounded semaglutide (a GLP-1) and compounded tirzepatide (a GLP-1 and GIP), and TrimRx's own disclaimer says "Compounded medications are not FDA-approved and are not evaluated by the FDA for safety or efficacy." If you want a branded, FDA-approved medication, TrimRx says "you are responsible for filling the prescription at your chosen pharmacy"; <a href="/weight-loss/reviews/altrx">altRx</a> is the provider in our ranking that stocks a brand-name shelf.</p>`,
+      },
+      {
+        heading: "Does TrimRx have hidden fees?",
+        body: `<p>TrimRx's page says no, in its own words: "No Insurance Needed. No Hidden Fees" and "No Surprise Fees" (<a href="https://trimrx.com/glp1" target="_blank" rel="noopener noreferrer">trimrx.com/glp1</a>, read December 4, 2026). Treat those as marketing claims, not verified terms. The page states no membership-fee figure, and the plan prices sit in a part of the site we could not read. We also could not read TrimRx's written cancel or refund pages: they render through a JavaScript app that showed no text and returned HTTP 429 on December 4, 2026. So confirm the amount due today, the renewal amount and the cancellation rule on the checkout screen before you pay. Our <a href="/weight-loss/articles/how-to-cancel-telehealth-glp1-subscription">cancel-and-refund guide</a> covers the providers whose terms we could quote.</p>`,
       },
       {
         heading: "Verdict: legit, and specifically for whom",
-        body: `<p>TrimRx is a legitimate mid-market GLP-1 provider - licensed clinical gate, real ongoing support, transparent pricing, and the market's cleanest exit terms. Its natural customer is someone who values flexibility enough to pay mid-tier prices for it, and doesn't need hand-holding. If that's you, it earns its spot. If price rules, the budget tier wins; if support rules, <a href="/weight-loss/medvi-vs-trimrx">Medvi - currently cheaper at its from-$99 price - makes a different offer</a> - that comparison is the most instructive one in TrimRx's bracket.</p><p class="cta-row"><a href="/weight-loss/reviews/trimrx">→ Full TrimRx review: plans, discounts and fine print</a></p><p>This article is general information, not medical advice.</p>`,
+        body: `<p>TrimRx is a legitimate, US-based mid-market GLP-1 provider - licensed clinical gate, real ongoing support, and a no-long-term-contract model it markets as "No Hidden Fees". It sells compounded semaglutide and tirzepatide only, which are not FDA-approved, and no branded medication. The honest gap is that we could not read its written cancel or refund terms (JavaScript app; HTTP 429, December 4, 2026), so confirm those at checkout. Its natural customer is someone who values flexibility enough to pay mid-tier prices for it, and doesn't need hand-holding. If that's you, it earns its spot. If price rules, the budget tier wins; if support rules, <a href="/weight-loss/medvi-vs-trimrx">Medvi - currently cheaper at its from-$99 price - makes a different offer</a> - that comparison is the most instructive one in TrimRx's bracket.</p><p class="cta-row"><a href="/weight-loss/reviews/trimrx">→ Full TrimRx review: plans, discounts and fine print</a></p><p>This article is general information, not medical advice.</p>`,
       },
     ],
   },
@@ -510,7 +524,7 @@ export const brandClusterArticles: Article[] = [
     category: "Guide",
     readTime: "7 min read",
     publishedAt: "2026-08-08",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-04",
     heroColor: "#EEF7FB",
     author: "Treatments Hub Staff",
     keyTakeaways: [
@@ -547,6 +561,10 @@ export const brandClusterArticles: Article[] = [
       {
         heading: "What are the catches with altRx?",
         body: `<p>altRx is not the cheapest compounded option - <a href="/weight-loss/reviews/wellmedr">welludr ($35, promotional price, read Nov 26, 2026)</a> and <a href="/weight-loss/reviews/embody">embody ($49)</a> both undercut the $89 plan. Its service model is self-serve: no dietician, no coaching layer, no video-visit culture - you're buying medication access with clinical oversight, not a support program. And no guarantee backs the treatment: altRx\'s refund policy (Last Updated: August 25, 2026, read Nov 22, 2026) says all payments are final and non-refundable, with one exception, a refund of the unused part of the current term if its provider finds you not clinically eligible, less services already used. Price-first shoppers and support-first shoppers both have better homes; altRx wins on <em>optionality</em>. For ending a plan, see our guide on <a href="/weight-loss/articles/how-to-cancel-telehealth-glp1-subscription">how to cancel altRx</a>.</p>`,
+      },
+      {
+        heading: "How do I cancel altRx and get a refund?",
+        body: `<p>Cancel by email (care@altrx.com), phone (+1 607-601-6969) or the patient portal, and send the request "at least 72 hours prior to your next billing date in order to stop the next charge" (altRx refund and cancellation policy, Last Updated August 25, 2026; re-confirmed live December 4, 2026, so current as of December 2026). A request inside that 72-hour window is charged once more and that charge is non-refundable. On refunds the same policy is blunt: "ALL PAYMENTS FOR THE SUBSCRIPTION SERVICES ARE FINAL AND NON-REFUNDABLE AT THE TIME OF PURCHASE," with one exception, a refund of "any unused portion of the amount paid for the then-current term" if altRx's provider finds you not clinically eligible, less services already used. Medications are "non-returnable and non-refundable under all circumstances." The full cancel-and-refund table, with the other verified brands, is in our <a href="/weight-loss/articles/how-to-cancel-telehealth-glp1-subscription">guide to cancelling a GLP-1 telehealth subscription</a>.</p>`,
       },
       {
         heading: "I saw altRx on Instagram. Is it a real company?",
