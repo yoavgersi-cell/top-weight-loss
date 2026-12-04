@@ -1,13 +1,17 @@
 import type { Article } from "./articles";
 
-// ───── How to cancel a GLP-1 telehealth subscription (Nov 22, 2026) ─────
-// Built only from the seven providers' own terms, refund policies and FAQs,
-// read Nov 22, 2026. Research: the cancel-guide evidence file dated Nov 22,
-// 2026 (sections 2.1 to 2.7, 7 and 8). TrimRx, Medvi, Eden, Shed, Sprout,
-// bmiMD and Hims could not be read and are named on the page. No consumer-
-// protection rule or card-dispute guidance is stated: no primary source was
-// read. Compounded semaglutide and tirzepatide are not FDA-approved. Nothing
-// on this page is medical advice.
+// ───── How to cancel a GLP-1 telehealth subscription (refreshed Dec 4, 2026) ─────
+// Built only from the eight providers' own terms, refund policies and FAQs.
+// The original seven were read Nov 22, 2026; Eden was added Dec 4, 2026 from
+// ops/research/2026-12-04-keyword-p1-evidence.md item 1 (Eden Terms of Service
+// revised Nov 16, 2026, read Nov 24, 2026). altRx, embody, welludr and Eden
+// each have a dated per-brand section, current as of December 2026, with the
+// providers' pages re-confirmed live Dec 4, 2026. TrimRx, Medvi, Shed, Sprout,
+// bmiMD and Hims could not be read and are named on the page; TrimRx's own
+// cancel/refund terms returned HTTP 429 on Dec 4, 2026 and are left unverified.
+// No consumer-protection rule or card-dispute guidance is stated: no primary
+// source was read. Compounded semaglutide and tirzepatide are not FDA-approved.
+// Nothing on this page is medical advice.
 
 const ext = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
