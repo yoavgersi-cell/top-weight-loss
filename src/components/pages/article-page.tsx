@@ -30,6 +30,20 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { relatedArticles as pickRelatedArticles } from "@/lib/related-content";
 import { GuideCluster, ED_GUIDES } from "@/components/guide-cluster";
 import { imgDims } from "@/lib/image-dims";
+import { ProviderGallery } from "@/components/provider-gallery";
+import { getGallery } from "@/data/provider-gallery";
+
+// Funnel walkthrough carousels keyed by article slug: the ordered sign-up
+// screenshots render after the named section on one page only (no duplication
+// across review/cost pages). The heading is matched exactly so the slide set
+// sits with its lead-in prose.
+const FUNNEL_WALKTHROUGH: Record<string, { galleryId: string; providerName: string; afterHeading: string }> = {
+  "is-embody-legit": {
+    galleryId: "embody-signup",
+    providerName: "Embody",
+    afterHeading: "What signing up for Embody looks like",
+  },
+};
 
 // Guides whose top-3 provider cards sit in the middle of the article rather
 // than after the second section (operator request, Nov 6, 2026: the
@@ -539,6 +553,10 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   const liftedQa = openingQaMatch ? openingQaMatch[0] : null;
   const legitData = isWeightLoss ? LEGIT_PAGES[slug] : undefined;
   const legitProvider = legitData ? config.providers.find((p) => p.id === legitData.providerId) : undefined;
+  // Sign-up funnel walkthrough carousel for this slug, if any (e.g. the embody
+  // funnel on is-embody-legit). Price slides self-hide against the price index.
+  const funnelWalkthrough = FUNNEL_WALKTHROUGH[slug];
+  const funnelGallery = funnelWalkthrough ? getGallery(funnelWalkthrough.galleryId) : null;
   const legitCaptureAfter = legitData ? article.sections.findIndex((s) => /^how much does/i.test(s.heading)) : -1;
   // Text-link CTAs on every "is <brand> legit" page whose subject is a ranked
   // provider with an outbound link (operator request, Nov 12, 2026), whether or
@@ -951,6 +969,17 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                     dangerouslySetInnerHTML={{ __html: enhanceArticleHtml(i === 0 && openingQaMatch ? section.body.slice(openingQaMatch[0].length) : section.body) }}
                   />
                 </section>
+
+                {/* Sign-up funnel walkthrough carousel: the ordered screenshot
+                    gallery renders right after its lead-in section, on this page
+                    only. Price slides self-hide against the verified price. */}
+                {funnelWalkthrough && funnelGallery && section.heading.toLowerCase() === funnelWalkthrough.afterHeading.toLowerCase() && (
+                  <ProviderGallery
+                    providerName={funnelWalkthrough.providerName}
+                    gallery={funnelGallery}
+                    pageUrl={canonicalUrl(ctx, `/articles/${slug}`)}
+                  />
+                )}
 
                 {/* Tirzepatide guide: code-rendered price table (CTAs, review
                     links) right under the "cheapest" section. */}
