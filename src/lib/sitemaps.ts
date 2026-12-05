@@ -80,7 +80,9 @@ const WL_STATIC_PATHS: { path: string; priority: number; changeFrequency: "weekl
   { path: "/glp1-bmi-calculator", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-27" },
   { path: "/glp1-cost-calculator", priority: 0.8, changeFrequency: "weekly", lastModified: PRICE_DATA_UPDATED },
   { path: "/glp1-dose-schedule", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-27" },
-  { path: "/black-friday-glp1-deals", priority: 0.8, changeFrequency: "weekly", lastModified: blackFridayLatestVerified() },
+  // Archived Dec 5, 2026 (a record of past offers): lower priority, monthly.
+  // Restore 0.8 / weekly when the 2027 season opens.
+  { path: "/black-friday-glp1-deals", priority: 0.4, changeFrequency: "monthly", lastModified: blackFridayLatestVerified() },
   { path: "/how-we-rank", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.3, changeFrequency: "monthly" },
   { path: "/affiliate-disclosure", priority: 0.3, changeFrequency: "monthly", lastModified: "2026-12-03" },

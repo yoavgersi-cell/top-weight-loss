@@ -22,11 +22,6 @@ export type GuideLink = {
 
 export const WEIGHT_LOSS_GUIDES: GuideLink[] = [
   {
-    slug: "black-friday-glp1-deals",
-    title: "Black Friday GLP-1 Deals",
-    blurb: "Every verified holiday offer by provider, dated, next to the regular price it has to beat.",
-  },
-  {
     slug: "glp1-cost-calculator",
     title: "GLP-1 Cost Calculator",
     blurb: "Pick a provider, a medication and a number of months; totals from the verified price index.",
@@ -135,6 +130,15 @@ export const WEIGHT_LOSS_GUIDES: GuideLink[] = [
     slug: "cheapest-weight-loss-medication",
     title: "Most Affordable Weight Loss Medication",
     blurb: "The lowest verified prices for prescription weight-loss medication online.",
+  },
+  // Archived Dec 5, 2026: the season is over, so the entry sits last (it led
+  // the list while the sale ran) and says the offers are past. This entry also
+  // feeds the page's line in /llms.txt. Move it back up and reword it when the
+  // 2027 season opens.
+  {
+    slug: "black-friday-glp1-deals",
+    title: "Black Friday GLP-1 Deals 2026 (Ended)",
+    blurb: "The 2026 sale period has ended. A dated record of each offer we verified, kept as history.",
   },
 ];
 
