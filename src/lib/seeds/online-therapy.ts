@@ -46,8 +46,8 @@ const providers: Provider[] = [
       "Match with a licensed therapist in as little as 2 days",
       "Switch therapists or cancel anytime",
     ],
-    // Direct site link until an affiliate link exists - CTAs must work.
-    affiliateUrl: "https://www.betterhelp.com",
+    // Partner link supplied by the operator, Dec 5, 2026.
+    affiliateUrl: "https://track.revoffers.com/aff_c?offer_id=1660&aff_id=12904",
     ctaText: "Visit Site",
     trustpilotRating: "3.9",
     trustpilotReviewCount: "9,652",
@@ -92,8 +92,8 @@ const providers: Provider[] = [
       "Therapy and psychiatry (medication management) on one platform",
       "App-based care with 24/7 access - sessions plus messaging",
     ],
-    // Direct site link until an affiliate link exists - CTAs must work.
-    affiliateUrl: "https://www.talkspace.com",
+    // Partner link supplied by the operator, Dec 5, 2026.
+    affiliateUrl: "https://track.revoffers.com/aff_c?offer_id=892&aff_id=12904",
     ctaText: "Visit Site",
     trustpilotRating: "4.4",
     trustpilotReviewCount: "2,370",
@@ -146,8 +146,8 @@ const providers: Provider[] = [
       "Online therapy that accepts insurance - coverage check on its site",
       "HSA/FSA eligible; app subscription separate from therapy",
     ],
-    // Direct site link until an affiliate link exists - CTAs must work.
-    affiliateUrl: "https://www.headspace.com",
+    // Partner link supplied by the operator, Dec 5, 2026.
+    affiliateUrl: "https://track.revoffers.com/aff_c?offer_id=1113&aff_id=12904",
     ctaText: "Visit Site",
     trustpilotRating: "1.5",
     trustpilotReviewCount: "770",
