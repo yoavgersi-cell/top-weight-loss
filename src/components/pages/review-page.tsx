@@ -32,6 +32,7 @@ import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { pageReviewSchema } from "@/data/reviewers";
 import { medicalWebPageFields } from "@/lib/medical-schema";
 import { LastUpdated } from "@/components/last-updated";
+import { reviewFirstPublished } from "@/data/review-publish-dates";
 import { TrustDisclosure, MedicalSources } from "@/components/medical-sources";
 import { PopularGuides } from "@/components/popular-guides";
 import { MedicalDisclaimer } from "@/components/medical-disclaimer";
@@ -821,6 +822,7 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
   // reviewed provider so the entity relationship is explicit for LLM/AI
   // answer engines without requesting review stars.
   const reviewUpdatedAt = latestUpdate(review.updatedAt);
+  const reviewPublishedAt = reviewFirstPublished(ctx.vertical, slug);
   const author = config.experts?.[0];
   const reviewArticleSchema = {
     "@context": "https://schema.org",
@@ -830,6 +832,13 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
     // Google's Article guidelines want an image; the branded 1200x630 default
     // stands in because provider logos are small and not ours (Nov 13, 2026).
     image: [DEFAULT_OG_IMAGE.url],
+    // First-publish date from git history (src/data/review-publish-dates.ts);
+    // omitted, never guessed, for a review with no entry there. It is also
+    // withheld while the review's dateModified is earlier than that date
+    // (16 reviews on Dec 5, 2026, listed in that file): a published date
+    // later than the modified date is an invalid pair, and dateModified is
+    // the review's own record, not ours to move here.
+    ...(reviewPublishedAt && reviewPublishedAt <= reviewUpdatedAt && { datePublished: reviewPublishedAt }),
     dateModified: reviewUpdatedAt,
     ...pageReviewSchema(`/${ctx.vertical}/reviews/${slug}`),
     // The research team is a group, so it is an Organization, not a Person.
