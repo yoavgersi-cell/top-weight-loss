@@ -1055,7 +1055,6 @@ const REVIEWED_2026_10_30: string[] = [
   "/weight-loss/articles/zepbound-vs-wegovy-vs-ozempic",
   "/weight-loss/best-online-weight-loss-programs",
   "/weight-loss/best-weight-loss-injections",
-  "/weight-loss/black-friday-glp1-deals",
   "/weight-loss/calibrate-vs-embody",
   "/weight-loss/calibrate-vs-medvi",
   "/weight-loss/cheapest-glp1",
@@ -1218,6 +1217,10 @@ const HRT_PORTED_2026_10_06 = [
 // (prices, shipping, cancel/refund terms, FDA warning letter, removed unverified claims), so
 // its Oct 4 and Oct 30 entries are dropped. The reviewer has not seen the new text. Add the
 // page back when the review happens.
+// Dec 5, 2026: /weight-loss/black-friday-glp1-deals was rewritten as an archive of the 2026
+// offers (past-tense record, new "what we could not verify" section, countdown and offer CTAs
+// removed), so its Oct 30 entry is dropped. The reviewer has not seen the new text, so the page
+// shows no reviewer until she does. Add the page back when the review happens.
 export const REVIEW_LOG: Record<string, PageReview> = {
   ...Object.fromEntries(REVIEWED_2026_10_04.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-04" }])),
   ...Object.fromEntries(ED_REVIEWED_2026_10_14.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-14" }])),
