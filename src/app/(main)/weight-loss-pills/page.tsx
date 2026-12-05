@@ -343,6 +343,7 @@ export default async function WeightLossPillsPage() {
                 providerSlug={p.id}
                 pageType="listing"
                 sourceFlow="main_comparison"
+                placement="inline"
                 className="inline-flex h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#0C4B75] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
               >
                 Visit {p.name}

@@ -180,6 +180,7 @@ export function NativeFunnel({ providers, verifiedOn }: { providers: FunnelProvi
       position={1}
       pageType="quiz_results"
       sourceFlow="matching_flow"
+      placement="quiz_result"
       className={className}
     >
       Check availability at {p.name}

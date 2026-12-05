@@ -78,6 +78,7 @@ function VerificationStrip({ byId, linkPrefix }: { byId: Map<string, Provider>; 
                   providerSlug={t.id}
                   pageType="listing"
                   sourceFlow="main_comparison"
+                  placement="table"
                   className="inline-flex items-center gap-1 text-[#0C4B75] hover:underline"
                 >
                   Visit site
@@ -148,6 +149,7 @@ export function TirzepatidePriceTable({ providers, linkPrefix = "" }: { provider
                     position={r.position}
                     pageType="listing"
                     sourceFlow="main_comparison"
+                    placement="table"
                     className={cta}
                   >
                     Check availability
@@ -186,6 +188,7 @@ export function TirzepatidePriceTable({ providers, linkPrefix = "" }: { provider
                 position={r.position}
                 pageType="listing"
                 sourceFlow="main_comparison"
+                placement="table"
                 className={cta}
               >
                 Check availability

@@ -3,6 +3,7 @@ import { Check, ArrowUpRight, Star, ShieldCheck, BadgeCheck } from "lucide-react
 import Link from "next/link";
 import { ProviderCta } from "./provider-cta";
 import type { ReviewData } from "@/lib/config";
+import type { CtaPlacement } from "@/lib/analytics";
 
 export interface RichCardProduct {
   id: string;
@@ -33,6 +34,7 @@ export function RichComparisonCard({
   review,
   linkPrefix = "",
   introMode = "full",
+  placement = "ranking_card",
 }: {
   product: RichCardProduct;
   review?: ReviewData;
@@ -42,6 +44,8 @@ export function RichComparisonCard({
    *  difference is ~150 fewer words of review text repeated in the HTML of
    *  every page that embeds the card (Oct 2026 duplicate-text pass). */
   introMode?: "full" | "short";
+  /** GA4 placement of the card's CTA: the ranking list by default, "top_picks" when embedded in an article. */
+  placement?: CtaPlacement;
 }) {
   const stars = product.starRating ?? Math.round(product.rating / 2);
   const treatments = review?.treatmentOptions ?? [];
@@ -213,6 +217,7 @@ export function RichComparisonCard({
                 position={product.rank}
                 pageType="listing"
                 sourceFlow="main_comparison"
+                placement={placement}
                 className="flex h-[48px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0C4B75] text-[15px] font-bold text-white transition-colors hover:bg-[#093d61] sm:h-[50px]"
               >
                 Visit Site

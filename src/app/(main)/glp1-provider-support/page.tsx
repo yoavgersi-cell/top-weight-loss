@@ -258,6 +258,7 @@ export default async function ProviderSupportPage() {
                         providerSlug={r.provider.id}
                         pageType="listing"
                         sourceFlow="main_comparison"
+                        placement="table"
                         className="inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-[#0C4B75] hover:underline"
                       >
                         Visit site <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />

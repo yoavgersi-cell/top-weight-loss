@@ -8,6 +8,7 @@ import { DisclosureBar } from "@/components/disclosure-bar";
 import { Header } from "@/components/header";
 import { HeroSection } from "@/components/hero-section";
 import { Sidebar } from "@/components/sidebar";
+import { providerCtaAttrs } from "@/components/provider-cta";
 import productsJson from "@/data/products.json";
 
 // ───── Paid-social landing page: /<vertical>/go/top-5 ─────
@@ -281,6 +282,7 @@ export default async function TopFivePage({ params }: { params: Promise<{ battle
                   href={c.href}
                   target="_blank"
                   rel="sponsored noopener noreferrer"
+                  {...(/^https?:\/\//i.test(c.href) && providerCtaAttrs({ providerSlug: c.id, providerName: c.name, placement: "landing_page", position: c.rank, vertical, pageType: "listing", sourceFlow: "main_comparison" }))}
                   className="flex h-[50px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] text-[17px] font-bold text-white transition-colors hover:bg-[#093d61]"
                 >
                   Visit Site <ArrowRight className="h-4 w-4" strokeWidth={2.5} />

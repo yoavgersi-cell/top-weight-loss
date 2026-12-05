@@ -627,7 +627,7 @@ export default async function Glp1ProviderComparisonPage() {
                           )}
                         </Link>
                         {p && (
-                          <ProviderCta href={p.affiliateUrl} providerName={r.name} providerSlug={r.id} pageType="comparison" sourceFlow="provider_comparison" className={`${ctaClass} mt-3 h-[34px] whitespace-nowrap px-3 text-[12.5px]`}>
+                          <ProviderCta href={p.affiliateUrl} providerName={r.name} providerSlug={r.id} pageType="comparison" sourceFlow="provider_comparison" placement="table" className={`${ctaClass} mt-3 h-[34px] whitespace-nowrap px-3 text-[12.5px]`}>
                             Check pricing <ArrowRight className="h-3 w-3" strokeWidth={2.5} />
                           </ProviderCta>
                         )}
@@ -678,7 +678,7 @@ export default async function Glp1ProviderComparisonPage() {
                     {cell("Limitation", r.limitation)}
                   </div>
                   {p && (
-                    <ProviderCta href={p.affiliateUrl} providerName={r.name} providerSlug={r.id} pageType="comparison" sourceFlow="provider_comparison" className={`${ctaClass} mt-4 w-full`}>
+                    <ProviderCta href={p.affiliateUrl} providerName={r.name} providerSlug={r.id} pageType="comparison" sourceFlow="provider_comparison" placement="table" className={`${ctaClass} mt-4 w-full`}>
                       Check pricing <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </ProviderCta>
                   )}
@@ -769,7 +769,7 @@ export default async function Glp1ProviderComparisonPage() {
 
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                     {p && (
-                      <ProviderCta href={p.affiliateUrl} providerName={r.name} providerSlug={s.id} pageType="comparison" sourceFlow="provider_comparison" className={`${ctaClass} h-[44px] px-5 text-[14px]`}>
+                      <ProviderCta href={p.affiliateUrl} providerName={r.name} providerSlug={s.id} pageType="comparison" sourceFlow="provider_comparison" placement="inline" className={`${ctaClass} h-[44px] px-5 text-[14px]`}>
                         {r.cta} <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.5} />
                       </ProviderCta>
                     )}

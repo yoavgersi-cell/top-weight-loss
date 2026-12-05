@@ -135,7 +135,7 @@ export function TopProvidersBlock({
       </div>
       <div className="space-y-4">
         {items.map(({ product, review }) => (
-          <RichComparisonCard key={product.id} product={product} review={review} linkPrefix={linkPrefix} introMode={introMode} />
+          <RichComparisonCard key={product.id} product={product} review={review} linkPrefix={linkPrefix} introMode={introMode} placement="top_picks" />
         ))}
       </div>
     </section>

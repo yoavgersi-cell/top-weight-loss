@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { TaboolaPixel } from "@/components/taboola-pixel";
+import { ProviderClickTracker } from "@/components/provider-click-tracker";
 import { WEIGHT_LOSS_MIGRATED } from "@/lib/site-context";
 import "./globals.css";
 
@@ -155,6 +156,8 @@ export default function RootLayout({
         />
         <GoogleAnalytics />
         <TaboolaPixel />
+        {/* Fires the GA4 provider_click event for every affiliate CTA (one delegated listener). */}
+        <ProviderClickTracker />
         <Analytics />
         <SpeedInsights />
         {/* Chrome (header/footer) is provided per-region by the route-group

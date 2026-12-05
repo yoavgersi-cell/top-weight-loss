@@ -78,6 +78,7 @@ function ProductCard({
         position={position}
         pageType={pageType}
         sourceFlow="main_comparison"
+        placement="carousel"
         className="flex flex-1 flex-col"
       >
         {/* Product image - or logo tile when no real product shot exists */}

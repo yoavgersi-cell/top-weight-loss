@@ -1045,6 +1045,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                               position={2}
                               pageType="listing"
                               sourceFlow="main_comparison"
+                              placement="inline"
                               className="font-semibold text-[#0C4B75] hover:underline"
                             >
                               {tirzWellmedr.name} at {PRICE_INDEX.find((r) => r.providerId === "wellmedr")?.tirzepatide?.price}/mo →
@@ -1060,6 +1061,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                       position={1}
                       pageType="listing"
                       sourceFlow="main_comparison"
+                      placement="inline"
                       className="mt-4 inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0C4B75] px-6 text-[14.5px] font-bold text-white transition-colors hover:bg-[#093d61] sm:mt-0 sm:w-auto"
                     >
                       Check availability at {tirzEmbody.name}

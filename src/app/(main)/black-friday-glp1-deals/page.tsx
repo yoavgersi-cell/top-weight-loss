@@ -199,7 +199,7 @@ export default async function BlackFridayDealsPage() {
         </dl>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           {p && (
-            <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" className="inline-flex items-center rounded-lg bg-[#0C4B75] px-4 py-2 text-[14px] font-bold text-white hover:bg-[#093d61]">
+            <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="inline" className="inline-flex items-center rounded-lg bg-[#0C4B75] px-4 py-2 text-[14px] font-bold text-white hover:bg-[#093d61]">
               See the offer at {p.name}
             </ProviderCta>
           )}

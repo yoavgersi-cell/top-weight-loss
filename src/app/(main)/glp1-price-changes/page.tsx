@@ -336,7 +336,7 @@ export default async function PriceTrackerPage() {
                         {last ? <a href={`#${changeId(last)}`} className="hover:text-[#0C4B75] hover:underline">{shortDate(last.date)}</a> : <span className="text-gray-400">None logged</span>}
                       </td>
                       <td className="px-4 py-4">
-                        <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#0C4B75] hover:underline">
+                        <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#0C4B75] hover:underline">
                           Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                         </ProviderCta>
                       </td>
@@ -355,7 +355,7 @@ export default async function PriceTrackerPage() {
                 <li key={r.providerId} className="rounded-xl border border-gray-200 bg-white p-4">
                   <div className="flex items-baseline justify-between gap-3">
                     <Link href={`/weight-loss/reviews/${p.id}`} className="text-[16px] font-bold text-[#191919]">{p.name}</Link>
-                    <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#0C4B75]">
+                    <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#0C4B75]">
                       Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </ProviderCta>
                   </div>

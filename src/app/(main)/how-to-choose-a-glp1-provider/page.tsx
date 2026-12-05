@@ -643,6 +643,7 @@ export default async function HowToChooseGlp1ProviderPage() {
                       position={product.rank}
                       pageType="listing"
                       sourceFlow="main_comparison"
+                      placement="inline"
                       className="inline-flex h-[40px] items-center gap-1.5 rounded-lg bg-[#0C4B75] px-4 text-[13.5px] font-bold text-white transition-colors hover:bg-[#093d61]"
                     >
                       Visit provider

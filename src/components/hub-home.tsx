@@ -314,6 +314,8 @@ function ProviderMiniCard({
         position={rank}
         pageType="listing"
         sourceFlow="main_comparison"
+        placement="ranking_card"
+        vertical={DEFAULT_VERTICAL}
         className="flex h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0C4B75] text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
       >
         Visit Site
