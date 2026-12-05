@@ -14,7 +14,9 @@
 // The season block is reused year to year: change the dates and the label.
 //  - After the season the page is an archive (HOLIDAY_SEASON.archivedOn).
 //    Offers stay as a dated record, written in the past tense. An offer is
-//    called ended only when `ended` records the evidence and its date;
+//    called ended only when `ended` records evidence we observed, with its
+//    date. A provider's own stated end date (endsOn) that we never re-read is
+//    not evidence: the card shows it as the provider's stated end;
 //    every other offer reads "last verified on verifiedOn, not confirmed
 //    since". To reopen for a new season: clear archivedOn, replace the
 //    offers and checks, and restore the in-season page from git history
@@ -46,7 +48,12 @@ export interface HolidayOffer {
    * when we have none: the archive then says only when we last verified the
    * offer, and claims neither that it ended nor that it continues.
    */
-  ended?: { on: string; evidence: string };
+  ended?: {
+    on: string;
+    evidence: string;
+    /** Chip wording when "Ended" would overstate the evidence (a banner that was gone, a code not tested). Defaults to "Ended". */
+    label?: string;
+  };
   /**
    * A later read of the same offer recorded elsewhere in the repo (the price
    * index or a review), with its date and what it showed. The archive then
@@ -79,7 +86,7 @@ export const HOLIDAY_OFFERS: HolidayOffer[] = [
     source: "welludr homepage, operator screenshot",
     reread: {
       on: "2026-11-29",
-      found: "welludr's plan page still showed the \"BLACK FRIDAY SALE DISCOUNT APPLIED!\" banner at $35 and $65, with no end date and no countdown",
+      found: "welludr's plan page still showed the \"BLACK FRIDAY SALE DISCOUNT APPLIED!\" banner at $35 and $65, with no end date and no countdown; the banner was on the plan page, and the home page showed no sale banner or dollar price that day",
     },
   },
   {
@@ -92,10 +99,6 @@ export const HOLIDAY_OFFERS: HolidayOffer[] = [
     endsOn: "2026-12-01",
     verifiedOn: "2026-11-26",
     source: "Medvi site, operator screenshot (text read; the image was not saved)",
-    ended: {
-      on: "2026-12-01",
-      evidence: "Medvi's own banner, read November 26, 2026, said the offer ends December 1. We have not re-read Medvi's site since November 26, so the end date is Medvi's statement, not our observation",
-    },
   },
   {
     vertical: "weight-loss",
@@ -140,6 +143,7 @@ export const HOLIDAY_OFFERS: HolidayOffer[] = [
     source: "altRx website banner, operator screenshot",
     ended: {
       on: "2026-12-03",
+      label: "No longer advertised",
       evidence: "the banner and the FRIDAY15 code were no longer displayed when we read altRx's site on December 3, 2026. We do not know the day the sale stopped, and we did not test the code at checkout",
     },
   },

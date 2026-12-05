@@ -22,10 +22,12 @@ export const revalidate = 3600;
 // (December 5, 2026): the sale period is over, so the page is now a dated
 // record of what each offer was, not a list of live offers.
 //  - Every offer is labelled a past offer, with the date we read it.
-//  - An offer is called ended only where the registry records the evidence
-//    (HolidayOffer.ended). The others say when we last verified them and that
-//    we have not confirmed them since; the page claims neither that they ended
-//    nor that they continue.
+//  - An offer is called ended (or "no longer advertised") only where the
+//    registry records evidence we observed (HolidayOffer.ended). A provider's
+//    own stated end date that we never re-read (Medvi, December 1) is shown as
+//    the provider's stated end, not as "Ended". The others say when we last
+//    verified them and that we have not confirmed them since; the page claims
+//    neither that they ended nor that they continue.
 //  - No countdown, no promo CTA, no Offer structured data: an expired
 //    promotion is not an offer a search engine should show.
 //  - Prices shown as listed now come from the price index only; sale prices
@@ -63,7 +65,7 @@ const FAQS: { question: string; answer: string }[] = [
   },
   {
     question: `Are the ${YEAR} Black Friday GLP-1 deals still available?`,
-    answer: `Do not assume so. This page was archived on ${longDate(ARCHIVED)}. We have dated evidence that ${ENDED_COUNT} of the ${OFFER_COUNT} offers ended, and the evidence is stated on each card. For the rest, the card gives the last date we verified the offer, and we have not confirmed it since, so we do not say that it ended or that it continues. Current listed prices are on our cheapest GLP-1 page and our GLP-1 price tracker.`,
+    answer: `Do not assume so. This page was archived on ${longDate(ARCHIVED)}. We have dated evidence that ${ENDED_COUNT} of the ${OFFER_COUNT} offers ended or were no longer advertised, and the evidence is stated on each card. One more had an end date stated by the provider that we did not re-read. For the rest, the card gives the last date we verified the offer, and we have not confirmed it since, so we do not say that it ended or that it continues. Current listed prices are on our cheapest GLP-1 page and our GLP-1 price tracker.`,
   },
   {
     question: `When were Black Friday and Cyber Monday ${YEAR}?`,
@@ -150,6 +152,8 @@ export default async function BlackFridayDealsPage() {
   const th = "px-3 py-2.5 text-left text-[11.5px] font-bold uppercase tracking-wide text-gray-500";
   const chip = "inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold";
 
+  const endedChip = (e: NonNullable<HolidayOffer["ended"]>) => (e.label ? `${e.label} (${shortDate(e.on)})` : `Ended (as of ${shortDate(e.on)})`);
+
   const OfferCard = ({ o }: { o: HolidayOffer }) => {
     const p = providerIn(o.vertical, o.providerId);
     const name = p?.name ?? o.providerId;
@@ -163,7 +167,9 @@ export default async function BlackFridayDealsPage() {
           <div className="flex flex-wrap gap-2">
             <span className={`${chip} bg-gray-200 text-gray-700`}>Past offer</span>
             {o.ended ? (
-              <span className={`${chip} bg-gray-800 text-white`}>Ended (as of {shortDate(o.ended.on)})</span>
+              <span className={`${chip} bg-gray-800 text-white`}>{endedChip(o.ended)}</span>
+            ) : o.endsOn ? (
+              <span className={`${chip} bg-amber-100 text-amber-800`}>Provider&rsquo;s stated end: {shortDate(o.endsOn)}</span>
             ) : (
               <span className={`${chip} bg-amber-100 text-amber-800`}>Not confirmed since {shortDate(o.reread?.on ?? o.verifiedOn)}</span>
             )}
@@ -172,7 +178,11 @@ export default async function BlackFridayDealsPage() {
         <p className="mt-3 rounded-lg bg-gray-50 px-3 py-2 text-[14px] leading-relaxed text-gray-700">
           {o.ended ? (
             <>
-              <strong className="text-[#191919]">Ended:</strong> {o.ended.evidence}.
+              <strong className="text-[#191919]">{o.ended.label ?? "Ended"}:</strong> {o.ended.evidence}.
+            </>
+          ) : o.endsOn ? (
+            <>
+              <strong className="text-[#191919]">Last verified {longDate(o.reread?.on ?? o.verifiedOn)}.</strong> {name}&rsquo;s banner said the offer ends {monthDay(o.endsOn)}; we have not re-read {name}&rsquo;s site since. Treat it as history, not as a price you can get.
             </>
           ) : (
             <>
@@ -244,7 +254,7 @@ export default async function BlackFridayDealsPage() {
             <h2 id="offers-heading" className="text-[22px] font-bold text-[#191919]">The {YEAR} offers as we verified them ({OFFER_COUNT} past offers)</h2>
           </div>
           <p className="mb-5 max-w-[860px] text-[15px] text-gray-600">
-            Each card is a past offer with the date we read it. Where we have dated evidence that an offer ended, the card says what the evidence is. Where we do not, the card says when we last verified the offer and that we have not confirmed it since. Where an offer covers compounded semaglutide or tirzepatide, those medicines are not FDA-approved.
+            Each card is a past offer with the date we read it. Where we have dated evidence that an offer ended or was no longer advertised, the card says what the evidence is. Where we do not, the card says when we last verified the offer and that we have not confirmed it since; a provider's own stated end date is shown as stated, not as confirmed. Where an offer covers compounded semaglutide or tirzepatide, those medicines are not FDA-approved.
           </p>
           <div className="mb-8 space-y-8">
             {byVertical.filter((g) => g.offers.length > 0).map((g) => (
@@ -266,7 +276,7 @@ export default async function BlackFridayDealsPage() {
             <h2 id="now-heading" className="text-[22px] font-bold text-[#191919]">What our price index lists, next to each provider&rsquo;s {YEAR} holiday record</h2>
           </div>
           <p className="mb-4 max-w-[860px] text-[15px] text-gray-600">
-            The price columns come from our verified price index (last full pass {indexVerified}); the note under each price gives the date that price was read. Several were last read during the sale period and are sale prices by the provider&rsquo;s own label, so they may have changed. The{" "}
+            The price columns come from our verified price index (last full pass {indexVerified}); where a note gives a read date, that is the date the price was read; prices without one were last read in the index pass. Several were last read during the sale period and are sale prices by the provider&rsquo;s own label, so they may have changed. The{" "}
             <Link href="/weight-loss/glp1-price-changes" className={ext}>price tracker</Link> logs every change we verify, and{" "}
             <Link href="/weight-loss/cheapest-glp1" className={ext}>cheapest GLP-1 online</Link> ranks the listed prices. Compounded medicines are not FDA-approved.
           </p>
@@ -301,7 +311,7 @@ export default async function BlackFridayDealsPage() {
                             <span className={`${chip} bg-gray-200 text-gray-700`}>Past offer</span>
                             {offers.map((o) => (
                               <span key={o.headline} className="mt-1 block text-[12px] text-gray-500">
-                                Read {shortDate(o.verifiedOn)}: {o.headline}. {o.ended ? `Ended (as of ${shortDate(o.ended.on)}).` : `Not confirmed since ${shortDate(o.reread?.on ?? o.verifiedOn)}.`}
+                                Read {shortDate(o.verifiedOn)}: {o.headline}. {o.ended ? `${endedChip(o.ended)}.` : o.endsOn ? `Provider's stated end: ${shortDate(o.endsOn)}; not re-read since ${shortDate(o.reread?.on ?? o.verifiedOn)}.` : `Not confirmed since ${shortDate(o.reread?.on ?? o.verifiedOn)}.`}
                               </span>
                             ))}
                           </>
@@ -322,7 +332,7 @@ export default async function BlackFridayDealsPage() {
         <section className="mb-12 rounded-2xl border border-gray-200 bg-white p-6" aria-labelledby="limits-heading">
           <h2 id="limits-heading" className="mb-3 text-[20px] font-bold text-[#191919]">What we could not verify</h2>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
-            <li><strong className="text-[#191919]">Whether most offers ended, and when.</strong> Only one provider, Medvi, published an end date for its offer. For the offers with no evidence either way, the card gives the last date we verified the offer and nothing more.</li>
+            <li><strong className="text-[#191919]">Whether most offers ended, and when.</strong> Only one provider, Medvi, published an end date for its offer, and we did not re-read its site to confirm it. For the offers with no evidence either way, the card gives the last date we verified the offer and nothing more.</li>
             <li><strong className="text-[#191919]">The day altRx&rsquo;s sale stopped.</strong> We saw the FRIDAY15 banner on November 20, 2026 and found it no longer displayed on December 3, 2026. We did not read the banner in between and did not test the code at checkout.</li>
             <li><strong className="text-[#191919]">Medvi&rsquo;s end date.</strong> December 1 is the date Medvi&rsquo;s own banner gave. We have not re-read Medvi&rsquo;s site since November 26, 2026.</li>
             <li><strong className="text-[#191919]">What embody&rsquo;s countdown led to.</strong> On November 26, 2026 the homepage countdown read under five days until a price increase. On November 29 embody&rsquo;s pricing section still read $49 and $99 a month; that screenshot did not show the banner or the countdown, and we have no later read.</li>
