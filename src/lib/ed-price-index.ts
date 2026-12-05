@@ -77,11 +77,11 @@ export const ED_PRICE_INDEX: EdPriceIndexRow[] = [
   {
     providerId: "rexmd",
     edge: "Per-dose pricing on generics, with brand-name Viagra and Cialis also listed",
-    generic: { price: "$2", unit: "dose", note: "Generic Viagra (sildenafil) and daily generic Cialis 'from $2 per use' during the Black Friday sale ('save up to 95%'); generic Cialis (tadalafil) from $6 per use" },
+    generic: { price: "$2", unit: "dose", note: "Generic Viagra (sildenafil) and daily generic Cialis 'from $2 per use', shown as a Black Friday sale price ('save up to 95%') on RexMD's site when read Nov 11, 2026, with no end date recorded and not re-read since; generic Cialis (tadalafil) from $6 per use" },
     compounded: null,
     products: [
-      { name: "Generic Viagra (sildenafil)", price: "$2", unit: "dose", note: "from; Black Friday sale price" },
-      { name: "Daily Generic Cialis (tadalafil)", price: "$2", unit: "dose", note: "from; Black Friday sale price" },
+      { name: "Generic Viagra (sildenafil)", price: "$2", unit: "dose", note: "from; shown as a Black Friday sale price on RexMD's site, read Nov 11, 2026" },
+      { name: "Daily Generic Cialis (tadalafil)", price: "$2", unit: "dose", note: "from; shown as a Black Friday sale price on RexMD's site, read Nov 11, 2026" },
       { name: "Generic Cialis (tadalafil)", price: "$6", unit: "dose", note: "from" },
       { name: "Branded Cialis", price: "$29", unit: "dose", note: "from" },
       { name: "Branded Viagra", price: "$96", unit: "dose", note: "from" },

@@ -16,7 +16,9 @@ import {
   PRICE_CHANGELOG,
   PRICE_CHANGES_NEWEST,
   PRICE_DATA_UPDATED,
+  PRICE_INDEX_LATEST_READ,
   PRICE_INDEX_VERIFIED,
+  priceReadOn,
   changeId,
   changeKind,
   type ChangeKind,
@@ -139,8 +141,17 @@ export default async function PriceTrackerPage() {
   const historyProviders = [...history.keys()];
   const semaNow = new Map(rows.filter((r) => r.semaValue !== null).map((r) => [r.providerId, r.semaValue as number]));
   const trend = buildCheapestSeries(PRICE_CHANGELOG, semaNow, PRICE_DATA_UPDATED);
-  const saleCut = entries.find((e) => e.date === PRICE_DATA_UPDATED && /black friday/i.test(e.change) && e.moves?.some((m) => m.drug === "semaglutide" && m.from !== null && m.to < m.from && m.to === sema?.min));
-  const saleNote = saleCut ? `it just dropped to ${usd(sema!.min)} in a Black Friday sale` : undefined;
+  // The newest logged cut that set today's lowest semaglutide price under a
+  // provider's own Black Friday label. The sentence is dated at both ends (the
+  // day the cut was logged, the newest read of that row) and gives the label to
+  // the provider; it never says the sale is running today or that it ended.
+  const saleCut = entries.find((e) => /black friday/i.test(e.change) && e.moves?.some((m) => m.drug === "semaglutide" && m.from !== null && m.to < m.from && m.to === sema?.min));
+  const saleRead = saleCut ? priceReadOn(saleCut.providerId) : undefined;
+  const saleNote = saleCut
+    ? `the lowest price moved to ${usd(sema!.min)} on ${longDate(saleCut.date)}, when ${name(saleCut.providerId)} labelled it a Black Friday sale${
+        saleRead && saleRead > saleCut.date ? `, and it was still shown under that label when we read ${name(saleCut.providerId)}'s site on ${longDate(saleRead)}, with no end date shown` : ", with no end date shown"
+      }`
+    : undefined;
 
   const shortAnswer =
     sema && tirz && cheapestSema && cheapestTirz
@@ -166,7 +177,7 @@ export default async function PriceTrackerPage() {
     },
     {
       question: "How are these prices verified?",
-      answer: `Each figure is read on the provider's own website or taken from a pricing notice the provider sent us, and the condition attached to it (a promotion, a plan length, a prepaid term) is recorded with it. A change is logged only after it is verified. The full index was last verified ${longDate(PRICE_INDEX_VERIFIED)}.`,
+      answer: `Each figure is read on the provider's own website or taken from a pricing notice the provider sent us, and the condition attached to it (a promotion, a plan length, a prepaid term) is recorded with it. A change is logged only after it is verified. Providers are not all read on the same day: each price shows its own read date, the newest read of any provider was ${longDate(PRICE_INDEX_LATEST_READ)}, and a price with no later date in its condition was last checked on or before ${longDate(PRICE_INDEX_VERIFIED)}.`,
     },
     {
       question: "Can I download or subscribe to this price data?",
@@ -286,7 +297,7 @@ export default async function PriceTrackerPage() {
             <h2 id="current-prices" className="text-[22px] font-bold text-[#191919]">Current GLP-1 prices by provider</h2>
           </div>
           <p className="mb-5 text-[14px] text-gray-500">
-            Listed monthly price for compounded medication, cheapest semaglutide first. Index verified {longDate(PRICE_INDEX_VERIFIED)}.
+            Listed monthly price for compounded medication, cheapest semaglutide first. Providers are not all read on the same day: the newest read of any provider was {longDate(PRICE_INDEX_LATEST_READ)}, each price&rsquo;s own read date is in the condition beside it, and a price with no later date there was last checked on or before {longDate(PRICE_INDEX_VERIFIED)}.
           </p>
           <div className="relative hidden overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm md:block">
             <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">

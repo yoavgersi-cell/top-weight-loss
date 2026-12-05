@@ -393,7 +393,7 @@ export const glp1WeightLossMedicationsGuideArticle: Article = {
     },
     {
       heading: "How do welludr (wellmedr), Ro and TrimRx compare?",
-      body: `<p>welludr (formerly wellmedr) is built around the lowest ongoing compounded prices plus a coach; Ro is an established telehealth brand with an in-house pharmacy and brand-name options including the Wegovy pill; TrimRx focuses on custom dosing with unlimited provider check-ins. Each is a credible option with a different strength.</p>
+      body: `<p>welludr (formerly wellmedr) is built around the lowest listed compounded prices in our index plus a coach; Ro is an established telehealth brand with an in-house pharmacy and brand-name options including the Wegovy pill; TrimRx focuses on custom dosing with unlimited provider check-ins. Each is a credible option with a different strength.</p>
 <h3>welludr, formerly wellmedr (ranked #4)</h3>
 <p><a href="/weight-loss/reviews/wellmedr">welludr</a> offers compounded semaglutide and tirzepatide shipped every four weeks at the same price whatever your dose, plus brand-name Ozempic and Zepbound. Board-certified specialists tailor the plan, treatment is fully online, a Medical Weight-Care Coach is included on every plan, and the program is backed by a weight-loss warranty. welludr's site says its GLP-1 medications have been used by 100,000 patients across the U.S. (read Nov 26, 2026). Its lowest price is tied to a 12-month plan, standard delivery takes about 3-5 business days, and it ships within the US only. See <a href="/weight-loss/articles/is-wellmedr-legit">is welludr legit?</a>, <a href="/weight-loss/articles/wellmedr-cost">welludr cost</a> and <a href="/weight-loss/embody-vs-wellmedr">embody vs welludr</a>.</p>
 <h3>Ro (ranked #5)</h3>
@@ -427,7 +427,7 @@ export const glp1WeightLossMedicationsGuideArticle: Article = {
 <ul>
 <li><strong>embody</strong> for a flat monthly rate and free expedited delivery (no timeline guaranteed).</li>
 <li><strong>altRx</strong> for low starting prices that stay the same at every dose, flexible payment and a brand-name shelf.</li>
-<li><strong>welludr</strong> for the lowest ongoing price, plus an included coach and a weight-loss warranty.</li>
+<li><strong>welludr</strong> for the lowest listed price in our index, plus an included coach and a weight-loss warranty.</li>
 </ul>
 <p>Whichever you choose, a licensed clinician reviews your intake and decides whether to prescribe. If you are considering moving from one to another, tell the new provider exactly what you were taking and at what dose, so the prescriber can plan the switch safely.</p>`,
     },
@@ -565,7 +565,7 @@ export const glp1WeightLossMedicationsGuideArticle: Article = {
 <h3>"I am on Medicare."</h3>
 <p>Ask about the GLP-1 Bridge before anything else. If you meet its BMI and condition criteria, $50 a month for an FDA-approved brand is the best price in this guide. See <a href="/weight-loss/articles/glp1-after-65-medicare">GLP-1s after 65</a>.</p>
 <h3>"I am paying cash and want the most for my money."</h3>
-<p>Compounded semaglutide or tirzepatide from a licensed provider is the lowest-cost route, with the limits explained above. Compare plan structure as well as price: embody for a flat monthly rate and fast shipping, Eden for one flat price at every dose, altRx for low starting prices and a brand-name option, welludr for the lowest ongoing price. <a href="/weight-loss/articles/what-100-to-200-a-month-gets-you-glp1">What $100 to $200 a month gets you</a> lays out the tiers.</p>
+<p>Compounded semaglutide or tirzepatide from a licensed provider is the lowest-cost route, with the limits explained above. Compare plan structure as well as price: embody for a flat monthly rate and fast shipping, Eden for one flat price at every dose, altRx for low starting prices and a brand-name option, welludr for the lowest listed price in our index. <a href="/weight-loss/articles/what-100-to-200-a-month-gets-you-glp1">What $100 to $200 a month gets you</a> lays out the tiers.</p>
 <h3>"I don't want needles."</h3>
 <p>The Wegovy pill (more weight loss on average, strict morning routine) or Foundayo (no food or water timing). Read <a href="/weight-loss/articles/foundayo-vs-wegovy-pill">Foundayo vs Wegovy pill</a> and <a href="/weight-loss/glp1-pills-vs-injections">pills vs injections</a>.</p>
 <h3>"I want the strongest effect."</h3>

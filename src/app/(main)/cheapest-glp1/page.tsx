@@ -51,7 +51,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "What is the cheapest GLP-1 medication in 2026?",
     answer:
-      "The cheapest GLP-1 program among the providers we track is welludr, at $35/month (promotional price, read Nov 26, 2026) for compounded semaglutide - the same price at every dose. embody lists a flat monthly rate of $49/month on its Black Friday sale (read Nov 26, 2026), and says you can pause or adjust at any time. All prices on this page are the providers' real published rates, with their conditions disclosed.",
+      "The cheapest GLP-1 program among the providers we track is welludr, at $35/month (promotional price, read Nov 26, 2026) for compounded semaglutide - the same price at every dose. embody lists a flat monthly rate of $49/month (read Dec 4, 2026; its homepage carried a Black Friday sale banner on Nov 26, 2026), and says you can pause or adjust at any time. All prices on this page are the providers' real published rates, with their conditions disclosed.",
   },
   {
     question: "What is the cheapest tirzepatide?",
@@ -71,7 +71,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "What's the catch with the lowest prices?",
     answer:
-      "Commitment and speed. The headline price at welludr is a promotional price (read Nov 26, 2026), and HealthRx's $125/month semaglutide is its monthly plan after a $39 first month. A flat monthly rate costs a little more (embody at $49/$99 on its Black Friday sale, read Nov 26, 2026; embody says you can pause or adjust at any time). Slower shipping is the other trade: altRx at $89 ships in about 5-7 days versus 1-2 days at DirectMeds. Every condition is listed under each price above - there are no unlisted catches we're aware of.",
+      "Commitment and speed. The headline price at welludr is a promotional price (read Nov 26, 2026), and HealthRx's $125/month semaglutide is its monthly plan after a $39 first month. A flat monthly rate costs a little more (embody at $49/$99, read Dec 4, 2026; embody says you can pause or adjust at any time). Slower shipping is the other trade: altRx at $89 ships in about 5-7 days versus 1-2 days at DirectMeds. Every condition is listed under each price above - there are no unlisted catches we're aware of.",
   },
   {
     question: "Are cheap compounded GLP-1s safe?",
@@ -158,7 +158,7 @@ export default async function CheapestGlp1Page() {
             <strong className="text-[#191919]">$65/month</strong>{" "}(promotional price, read Nov 26, 2026). If you want a flat
             monthly rate,{" "}
             <Link href="/weight-loss/reviews/embody" className="font-semibold text-[#0C4B75] hover:underline">embody</Link>{" "}
-            lists <strong className="text-[#191919]">$49/$99</strong> on its pre-Black Friday sale and says you can pause or adjust at any time,{" "}
+            lists <strong className="text-[#191919]">$49/$99</strong> (read Dec 4, 2026) and says you can pause or adjust at any time,{" "}
             with free expedited delivery (no timeline guaranteed). For needle-free sublingual semaglutide,{" "}
             <Link href="/weight-loss/reviews/directmeds" className="font-semibold text-[#0C4B75] hover:underline">DirectMeds</Link>{" "}
             lists <strong className="text-[#191919]">$249/month</strong> (injections $297/month). Brand-name

@@ -191,10 +191,11 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // "wellmedr reviews" still match this page.
     // Nov 30, 2026 CTR pass (Bing: 3,122 impressions, 1.5% CTR): review-seeker
     // hook (prices, catches, verdict). "Legit or a Scam?" stays with
-    // is-wellmedr-legit. Prices from the verified index (read Nov 26, 2026).
+    // is-wellmedr-legit. Prices from the verified index (first read at $35/$65
+    // Nov 26, 2026; re-read Dec 4, 2026, still under welludr's own sale banner).
     title: "welludr (wellmedr) Reviews 2026: Prices, Catches & Verdict",
     description:
-      "welludr (formerly wellmedr): $35 semaglutide, $65 tirzepatide in its Black Friday sale (read Nov 26, 2026), plus the catches. Compounded, not FDA-approved.",
+      "welludr (formerly wellmedr): $35 semaglutide and $65 tirzepatide a month on its site (read Dec 4, 2026), plus the catches. Compounded, not FDA-approved.",
   },
   healthrx: {
     title: `HealthRx Reviews 2026: Is It Legit? ${indexPrice("healthrx", "semaglutide")}/mo GLP-1 Examined`,
@@ -649,14 +650,16 @@ const REVIEW_EXTRA_FAQS: Record<string, { question: string; answer: string }[]> 
 
 // Operator-verified standing promos, shown as a prominent banner under the hero
 // on the provider's review page. Segments flagged bold render emphasized.
+// Wording rule (Dec 5, 2026): the price first, then the date we read it; any
+// sale label is quoted as the provider's own, with that date, and the banner
+// never says a sale is running today or that it ended.
 const REVIEW_PROMOS: Record<string, { segments: { text: string; bold?: boolean }[] }> = {
   wellmedr: {
     segments: [
-      { text: "Black Friday sale: " },
       { text: "$35/mo", bold: true },
       { text: " semaglutide and " },
       { text: "$65/mo", bold: true },
-      { text: " tirzepatide, per welludr's site (read Nov 26, 2026)." },
+      { text: " tirzepatide, shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026; no end date shown. Compounded, not FDA-approved." },
     ],
   },
 };
