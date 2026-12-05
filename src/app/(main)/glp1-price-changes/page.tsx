@@ -149,7 +149,7 @@ export default async function PriceTrackerPage() {
   const saleRead = saleCut ? priceReadOn(saleCut.providerId) : undefined;
   const saleNote = saleCut
     ? `the lowest price moved to ${usd(sema!.min)} on ${longDate(saleCut.date)}, when ${name(saleCut.providerId)} labelled it a Black Friday sale${
-        saleRead && saleRead > saleCut.date ? `, and it was still shown under that label when we read ${name(saleCut.providerId)}'s site on ${longDate(saleRead)}, with no end date published` : ", with no end date published"
+        saleRead && saleRead > saleCut.date ? `, and it was still shown under that label when we read ${name(saleCut.providerId)}'s site on ${longDate(saleRead)}, with no end date shown` : ", with no end date shown"
       }`
     : undefined;
 

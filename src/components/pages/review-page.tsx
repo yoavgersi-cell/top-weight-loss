@@ -659,7 +659,7 @@ const REVIEW_PROMOS: Record<string, { segments: { text: string; bold?: boolean }
       { text: "$35/mo", bold: true },
       { text: " semaglutide and " },
       { text: "$65/mo", bold: true },
-      { text: " tirzepatide, shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026; no end date published. Compounded, not FDA-approved." },
+      { text: " tirzepatide, shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026; no end date shown. Compounded, not FDA-approved." },
     ],
   },
 };

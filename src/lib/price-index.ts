@@ -48,8 +48,7 @@ export type PriceIndexRow = {
 // "Black Friday sale discount applied" banner (moved from $39/$69 on Nov 20; see the change log) and re-read
 // December 4, 2026 (operator screenshot of the home page: same banner, same prices, no end date shown; a no-move
 // re-read with no change-log entry); embody re-read December 4, 2026 (operator screenshots of the sign-up funnel:
-// "Flat rate at $49/month" and "$99/month", unchanged, no entry; our own capture of embody's home page on
-// December 3, 2026 showed a "Cyber Week sale promo applied" banner); shed's 30% first-month offer noted Nov 26, 2026
+// "Flat rate at $49/month" and "$99/month", unchanged, no entry); shed's 30% first-month offer noted Nov 26, 2026
 // (no price shown); altrx's $89 and $149 starting prices re-read December 3,
 // 2026 (unchanged; the Nov 20 Black Friday banner is no longer displayed); healthrx and directmeds re-read
 // November 18, 2026; eden re-read November 24, 2026 on eden.health and November 26, 2026
@@ -57,9 +56,9 @@ export type PriceIndexRow = {
 export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "wellmedr",
-    edge: "Lowest ongoing price on the market - same price at every dose",
-    semaglutide: { price: "$35", note: "shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $35 on Nov 26, 2026); no end date published; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $39 (previously listed as the 12-month plan at $41); shipped every 4 weeks (as read Nov 20)" },
-    tirzepatide: { price: "$65", note: "shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $65 on Nov 26, 2026); no end date published; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $69 (previously listed as the 12-month plan at $71); shipped every 4 weeks, same price at every dose (as read Nov 20)" },
+    edge: "Lowest price in our index (read Dec 4, 2026, under welludr's \"Black Friday sale discount applied\" banner) - same price at every dose",
+    semaglutide: { price: "$35", note: "shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $35 on Nov 26, 2026); no end date shown; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $39 (previously listed as the 12-month plan at $41); shipped every 4 weeks (as read Nov 20)" },
+    tirzepatide: { price: "$65", note: "shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $65 on Nov 26, 2026); no end date shown; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $69 (previously listed as the 12-month plan at $71); shipped every 4 weeks, same price at every dose (as read Nov 20)" },
     shipping: "Ships in 3-5 business days",
     commitment: "Monthly plan shipped every 4 weeks; cancel or change anytime (the 12-month plan was no longer shown on the page read Nov 20, 2026; terms not re-read Nov 26 or Dec 4)",
     readOn: "2026-12-04",
@@ -67,7 +66,7 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "embody",
     edge: "Flat monthly rate; free expedited delivery (no timeline guaranteed)",
-    semaglutide: { price: "$49", note: "embody's sign-up funnel labels it \"Flat rate at $49/month\" beside a struck-through $299 (operator screenshots, read Dec 4, 2026; the $299 is embody's own comparison, not a verified regular price); flat monthly rate; a later funnel screen the same day listed plan tiers at $79, $76 and $73 a month, so confirm the plan at checkout; our own capture of embody's home page on Dec 3, 2026 showed a \"Cyber Week sale promo applied\" banner, with no end date recorded; on Nov 26, 2026 the homepage banner read \"Black Friday Sale Discount Applied\" with a countdown showing under five days until a price increase, and a pop-up called it a \"lifetime discount\" and said \"never pay a dollar more\" (embody's words, not verified by us); the price was still $49 on Nov 29 and on Dec 4" },
+    semaglutide: { price: "$49", note: "embody's sign-up funnel labels it \"Flat rate at $49/month\" beside a struck-through $299 (operator screenshots, read Dec 4, 2026; the $299 is embody's own comparison, not a verified regular price); flat monthly rate; a later funnel screen the same day listed plan tiers at $79, $76 and $73 a month, so confirm the plan at checkout; on Nov 26, 2026 the homepage banner read \"Black Friday Sale Discount Applied\" with a countdown showing under five days until a price increase, and a pop-up called it a \"lifetime discount\" and said \"never pay a dollar more\" (embody's words, not verified by us); the price was still $49 on Nov 29 and on Dec 4" },
     tirzepatide: { price: "$99", note: "embody's sign-up funnel labels it \"Flat rate at $99/month\" beside a struck-through $349 (operator screenshots, read Dec 4, 2026; the $349 is embody's own comparison, not a verified regular price); flat monthly rate; shown in embody's \"Black Friday Sale Discount Applied\" banner on Nov 26, 2026 and unchanged at $99 on Nov 29 and Dec 4" },
     shipping: "Free expedited delivery, cold-chain; no timeline guaranteed",
     commitment: "Flat monthly rate; embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026)",
