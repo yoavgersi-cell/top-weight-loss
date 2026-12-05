@@ -36,3 +36,10 @@ Post the verdict as a PR review with the attribution footer. You do not merge co
 4. **Mechanical fixes you may ship yourself**: missing schema fields, wrong `rel`, missing dims or alt, og tags, duplicate sitemap URLs, heading levels, broken internal links, title/description length. Branch, fix, build, both screenshots, audits PASS, PR, squash-merge, reset.
 5. **Recommend, do not change**: anything that alters content meaning, prices, rankings, design, or provider presentation.
 Report leads with "what changed since last week", then fixed, then recommended.
+
+## 3. Tools (usage line at the top of each script)
+- `scripts/seo-audit.mjs`: the gate. It also checks JSON-LD required fields (FAIL) and recommended fields (WARN) per type and prints a `SCHEMA` table with page counts; record those counts in the weekly report. Required gaps that predate the check are listed in `SCHEMA_BASELINE` in the script and only warn; delete a key once its count is zero, and run with `SCHEMA_STRICT=1` to see them as failures. Never add a key to the baseline to get a new page through. The `FAILURES:` line separates connection failures (server did not answer: re-run) from content failures (a real finding).
+- `scripts/schema-check.mjs <url-or-html-file>`: the same field check for one page, for step 4 of a content review.
+- `scripts/check-ai-crawlers.mjs`: live robots.txt allow/deny and fetch status per crawler (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, bingbot, Googlebot) on key pages and llms.txt. Read-only; run it in the weekly audit and after any robots, proxy or firewall change.
+- `scripts/verify-deploy.mjs`: after a merge, polls production for the changed text and checks robots.txt, sitemaps and llms.txt (see `shipping` section 7).
+- `scripts/redact-image.mjs`: crop, stitch, block, blur, resize, WebP for operator screenshots from `ops/inbox/`. In review, open every screenshot-derived image in the PR and confirm no personal or payment data is legible.
