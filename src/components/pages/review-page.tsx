@@ -1036,6 +1036,7 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
               providerSlug={provider.id}
               pageType="review"
               sourceFlow="provider_review"
+              placement="review_cta"
               className="flex h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-6 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61] sm:shrink-0"
             >
               Visit {provider.name}
@@ -1367,6 +1368,7 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
             providerSlug={provider.id}
             pageType="review"
             sourceFlow="provider_review"
+            placement="review_cta"
             className="inline-flex h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-8 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
           >
             Visit {provider.name}
@@ -1523,6 +1525,7 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
               providerSlug={provider.id}
               pageType="review"
               sourceFlow="provider_review"
+              placement="review_cta"
               className="mt-5 flex h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#0C4B75] text-[15px] font-bold text-white transition-colors hover:bg-[#093d61] sm:w-auto sm:px-8"
             >
               Visit {provider.name}

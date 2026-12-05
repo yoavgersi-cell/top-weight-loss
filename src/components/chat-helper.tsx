@@ -123,6 +123,8 @@ function MatchCard({ m, med }: { m: ChatMatch; med: string }) {
           position={m.rank}
           pageType="quiz_results"
           sourceFlow="chat_helper"
+          placement="chat_helper"
+          vertical="weight-loss"
           className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0C4B75] text-[15px] font-bold text-white transition-colors hover:bg-[#093d61] active:bg-[#093d61]"
         >
           Visit {m.name}

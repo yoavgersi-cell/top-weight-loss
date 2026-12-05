@@ -56,6 +56,7 @@ export function ContentSidebar({ config, providers, articles, pageType, sourceFl
                           position={pi + 1}
                           pageType={pageType}
                           sourceFlow={sourceFlow}
+                          placement="sidebar"
                           className="shrink-0 rounded-lg bg-[#0C4B75] px-3 py-1.5 text-[12px] font-bold text-white transition-colors hover:bg-[#093d61]"
                         >
                           Visit
@@ -162,6 +163,7 @@ export function ContentSidebar({ config, providers, articles, pageType, sourceFl
                         position={pi + 1}
                         pageType={pageType}
                         sourceFlow={sourceFlow}
+                        placement="sidebar"
                         className="shrink-0 rounded-lg bg-[#0C4B75] px-3 py-1.5 text-[12px] font-bold text-white"
                       >
                         Visit

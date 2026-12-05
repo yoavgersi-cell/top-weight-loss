@@ -85,6 +85,7 @@ export function ReviewStickyCta({
             position={position}
             pageType="review"
             sourceFlow="provider_review"
+            placement="sticky_bar"
             className="flex h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0C4B75] px-5 text-[14px] font-bold text-white transition-colors active:bg-[#093d61]"
           >
             Visit {name}

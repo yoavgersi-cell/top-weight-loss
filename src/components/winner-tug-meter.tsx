@@ -113,6 +113,7 @@ export function WinnerTugMeter({
               providerSlug={winnerSlug}
               pageType="battle"
               sourceFlow="battle_page"
+              placement="battle_verdict"
               className="inline-flex h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0C4B75] px-6 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
             >
               Visit {winnerName}

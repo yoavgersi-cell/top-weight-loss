@@ -219,7 +219,7 @@ export default async function ShippingTimesPage() {
                     <td className={`${cell} font-bold text-[#191919]`}>{pct(r.pos, r.mentions.length)}%</td>
                     <td className={cell}>{r.neg}</td>
                     <td className={cell}>
-                      <ProviderCta href={r.provider.affiliateUrl} providerName={r.provider.name} providerSlug={r.provider.id} pageType="listing" sourceFlow="main_comparison" className="inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-[#0C4B75] hover:underline">
+                      <ProviderCta href={r.provider.affiliateUrl} providerName={r.provider.name} providerSlug={r.provider.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-[#0C4B75] hover:underline">
                         Visit site <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                       </ProviderCta>
                     </td>

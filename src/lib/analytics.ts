@@ -1,4 +1,5 @@
 import { TABOOLA_EVENTS, taboolaEvent } from "@/lib/taboola";
+import { VERTICAL_IDS } from "@/lib/config";
 
 /**
  * Analytics helper - fires events to GA4 and mirrors the conversion events
@@ -47,20 +48,115 @@ export function trackEvent(
   if (tb) taboolaEvent(tb);
 }
 
+// ───── Provider (affiliate) CTA clicks ─────
+// Every outbound provider link on the site reports through ONE path:
+// <ProviderCta> (or an <a> carrying providerCtaAttrs) renders the link, and
+// the delegated listener in components/provider-click-tracker.tsx calls
+// trackProviderClick() when it is clicked. Nothing else should call gtag for
+// a provider click.
+
+/** Where on the page the CTA sits. Add a value here before using a new one. */
+export type CtaPlacement =
+  | "ranking_card" // ranked provider cards on a listing / comparison page / the hub
+  | "top_picks" // the "Our top picks" card block embedded in articles and guides
+  | "review_cta" // CTAs in the body of a provider review page
+  | "battle_cta" // per-provider CTAs on an X-vs-Y (or three-way) page
+  | "battle_verdict" // the verdict / winner box on an X-vs-Y page
+  | "sticky_bar" // the fixed bottom bar on review and battle pages
+  | "table" // a row or column of a price / comparison table
+  | "inline" // a CTA inside article or guide body content
+  | "sidebar" // sidebar provider list and featured-provider image
+  | "carousel" // product carousel cards
+  | "quiz_result" // find-your-match results and the landing-page funnel result
+  | "chat_helper" // the chat helper's match card
+  | "landing_page" // paid-traffic landing page provider buttons
+  | "promo_popup" // promo creative overlay
+  | "untagged"; // a sponsored link that reached the page without data attributes
+
+export type CtaPageType = "listing" | "review" | "battle" | "quiz_results" | "comparison";
+export type CtaSourceFlow =
+  | "main_comparison"
+  | "provider_review"
+  | "battle_page"
+  | "matching_flow"
+  | "provider_comparison"
+  | "chat_helper";
+
+/** The GA4 event to mark as a key event. snake_case; the Taboola pixel already uses the same name. */
+export const PROVIDER_CLICK_EVENT = "provider_click";
+
+// Root-level pages that belong to the hub, not to a vertical. Any other bare
+// path is weight-loss content served without the /weight-loss prefix (the
+// same rule the price ticker uses).
+const HUB_ROOTS = new Set(["hub", "reviewers", "medical-review-policy"]);
+
+/** The vertical a public path belongs to: a vertical id, "uk" or "hub". */
+export function verticalFromPath(pathname: string): string {
+  const first = pathname.split("/").filter(Boolean)[0];
+  if (!first || HUB_ROOTS.has(first)) return "hub";
+  if (first === "uk") return "uk";
+  return VERTICAL_IDS.includes(first) ? first : "weight-loss";
+}
+
+const defined = (o: Record<string, string | number | undefined>) =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "")) as Record<string, string | number>;
+
 /**
  * Track a provider CTA click. Fire-and-forget - never blocks the redirect.
+ *
+ * One click sends two GA4 events:
+ *   provider_click - provider_id, provider_name, placement, position,
+ *                    vertical, page_path, page_type, source_flow
+ *   ProviderClick  - the original parameters, unchanged (provider_name,
+ *                    provider_slug, provider_position, page_type, source_flow,
+ *                    page_path), plus placement and vertical
+ * and one Taboola conversion (mirrored from ProviderClick, as before).
+ *
+ * No personal data: every value is a provider id or name, a fixed label, or
+ * the page path without its query string. The link URL is never sent
+ * (affiliate URLs can carry click ids).
  */
 export function trackProviderClick(params: {
+  provider_id: string;
   provider_name: string;
-  provider_slug: string;
-  provider_position?: number;
-  page_type: "listing" | "review" | "battle" | "quiz_results" | "comparison";
-  source_flow: "main_comparison" | "provider_review" | "battle_page" | "matching_flow" | "provider_comparison" | "chat_helper";
+  placement: CtaPlacement;
+  position?: number;
+  /** Defaults to the vertical the current path belongs to. */
+  vertical?: string;
+  page_type?: CtaPageType;
+  source_flow?: CtaSourceFlow;
 }) {
-  trackEvent("ProviderClick", {
-    ...params,
-    page_path: typeof window !== "undefined" ? window.location.pathname : "",
-  });
+  if (typeof window === "undefined") return;
+  const page_path = window.location.pathname;
+  const vertical = params.vertical || verticalFromPath(page_path);
+
+  // fireGA rather than trackEvent: GA4 only, so Taboola counts the click once (below).
+  fireGA(
+    PROVIDER_CLICK_EVENT,
+    defined({
+      provider_id: params.provider_id,
+      provider_name: params.provider_name,
+      placement: params.placement,
+      position: params.position,
+      vertical,
+      page_path,
+      page_type: params.page_type,
+      source_flow: params.source_flow,
+    }),
+  );
+  trackEvent(
+    "ProviderClick",
+    defined({
+      provider_name: params.provider_name,
+      provider_slug: params.provider_id,
+      provider_position: params.position,
+      page_type: params.page_type,
+      source_flow: params.source_flow,
+      page_path,
+      placement: params.placement,
+      vertical,
+    }),
+  );
 }
 
 /**

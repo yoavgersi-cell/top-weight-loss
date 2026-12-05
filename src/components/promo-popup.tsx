@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
-import { trackProviderClick } from "@/lib/analytics";
+import { providerCtaAttrs } from "@/components/provider-cta";
 import type { PromoPopupSpec } from "@/lib/promo-popups";
 import { imgDims } from "@/lib/image-dims";
 
@@ -84,15 +84,7 @@ export function PromoPopup({
         href={href}
         target="_blank"
         rel="noopener noreferrer nofollow sponsored"
-        onClick={() =>
-          trackProviderClick({
-            provider_name: spec.providerName,
-            provider_slug: spec.providerId,
-            provider_position: position,
-            page_type: "battle",
-            source_flow: "battle_page",
-          })
-        }
+        {...providerCtaAttrs({ providerSlug: spec.providerId, providerName: spec.providerName, placement: "promo_popup", position, pageType: "battle", sourceFlow: "battle_page" })}
         className="relative block"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -146,6 +146,7 @@ export async function ThreeWayPageView({ trio, ctx }: { trio: ThreeWayComparison
                 providerSlug={p.id}
                 pageType="battle"
                 sourceFlow="battle_page"
+                placement="battle_cta"
                 className="flex h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#0C4B75] text-[13.5px] font-bold text-white transition-colors hover:bg-[#093d61]"
               >
                 Visit {p.name}

@@ -134,6 +134,7 @@ export function HowItWorksShowcase({
           providerSlug={providerId}
           pageType="review"
           sourceFlow="provider_review"
+          placement="review_cta"
           className="flex h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#093d61] sm:mx-auto sm:w-auto sm:min-w-[340px]"
         >
           {spec.ctaLabel}

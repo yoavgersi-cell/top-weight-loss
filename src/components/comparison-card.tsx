@@ -3,6 +3,7 @@ import { RatingBadge } from "./rating-badge";
 import { ProviderCta } from "./provider-cta";
 import { SocialProofBubble } from "./social-proof-bubble";
 import { imgDims } from "@/lib/image-dims";
+import type { CtaPlacement } from "@/lib/analytics";
 
 // The "Free & Discreet Shipping" line on the #1 card is a factual claim, so it
 // shows only for providers whose shipping terms we have verified as such. A
@@ -32,11 +33,13 @@ interface ComparisonCardProps {
   sourceFlow?: "main_comparison" | "provider_review" | "battle_page" | "matching_flow";
   socialProof?: { number: string; text: string };
   linkPrefix?: string;
+  /** GA4 placement of the CTA. Defaults from the page: quiz results or the ranking list. */
+  placement?: CtaPlacement;
 }
 
 const arrowSvg = <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>;
 
-export function ComparisonCard({ product, hideRank, pageType = "listing", sourceFlow = "main_comparison", socialProof, linkPrefix = "" }: ComparisonCardProps) {
+export function ComparisonCard({ product, hideRank, pageType = "listing", sourceFlow = "main_comparison", socialProof, linkPrefix = "", placement = pageType === "quiz_results" ? "quiz_result" : "ranking_card" }: ComparisonCardProps) {
   const showBubble = product.rank === 1 && !!socialProof;
   return (
     <article className="relative rounded-md border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md overflow-hidden">
@@ -101,6 +104,7 @@ export function ComparisonCard({ product, hideRank, pageType = "listing", source
               position={product.rank}
               pageType={pageType}
               sourceFlow={sourceFlow}
+              placement={placement}
               className="flex h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#0C4B75] text-[15px] font-bold text-white transition-colors hover:bg-[#093d61]"
             >
               Visit Site
@@ -156,6 +160,7 @@ export function ComparisonCard({ product, hideRank, pageType = "listing", source
           position={product.rank}
           pageType={pageType}
           sourceFlow={sourceFlow}
+          placement={placement}
           className="mt-5 flex h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#0C4B75] text-[16px] font-bold text-white transition-colors hover:bg-[#093d61]"
         >
           Visit Site

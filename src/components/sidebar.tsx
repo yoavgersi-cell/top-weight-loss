@@ -3,6 +3,7 @@ import { Shield, Users, Award, Info } from "lucide-react";
 import type { SidebarConfig, Provider } from "@/lib/config";
 import { SIDEBAR_IMAGE_DIMS, sidebarWebp } from "@/lib/sidebar-images";
 import { imgDims } from "@/lib/image-dims";
+import { providerCtaAttrs } from "@/components/provider-cta";
 
 const ALL_BLOCKS = ["socialProof", "secureBadge", "featuredImage", "editorialReviews", "rankingMethodology", "disclosure"] as const;
 
@@ -69,6 +70,7 @@ export function Sidebar({ config, providers, linkPrefix = "" }: { config: Sideba
             key="featuredImage"
             href={href}
             {...(external && { rel: "sponsored nofollow noopener" })}
+            {...(external && featured && providerCtaAttrs({ providerSlug: featured.id, providerName: featured.name, placement: "sidebar", position: 1, pageType: "listing", sourceFlow: "main_comparison" }))}
             className="block overflow-hidden rounded-xl border border-[#EAEAEA]"
           >
             <picture>

@@ -157,6 +157,7 @@ export function FacebookCommunityBlock({
               position={1}
               pageType="listing"
               sourceFlow="main_comparison"
+              placement="inline"
               className="font-semibold text-[#0C4B75] underline underline-offset-2 hover:text-[#093d61]"
             >
               Visit {cta.name}&rsquo;s site →

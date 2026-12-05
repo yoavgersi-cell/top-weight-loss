@@ -116,6 +116,7 @@ export function PriceIndex({
                 position={i + 1}
                 pageType="listing"
                 sourceFlow="main_comparison"
+                placement="table"
                 className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#0C4B75] hover:underline"
               >
                 Visit {p.name}

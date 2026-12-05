@@ -1042,6 +1042,7 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
                   providerSlug={provider.id}
                   pageType="battle"
                   sourceFlow="battle_page"
+                  placement="battle_cta"
                   className="mt-auto flex h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0C4B75] text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
                 >
                   Visit {provider.name}
@@ -1110,6 +1111,7 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
                           providerSlug={provider.id}
                           pageType="battle"
                           sourceFlow="battle_page"
+                          placement="battle_cta"
                           className="inline-flex h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#0C4B75] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
                         >
                           Visit {provider.name}
@@ -1272,6 +1274,7 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
                         providerSlug={provider.id}
                         pageType="battle"
                         sourceFlow="battle_page"
+                        placement="battle_cta"
                         className="flex h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0C4B75] text-[15px] font-bold text-white transition-colors hover:bg-[#093d61]"
                       >
                         Get started with {provider.name}
@@ -1495,6 +1498,7 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
                 providerSlug={provider.id}
                 pageType="battle"
                 sourceFlow="battle_page"
+                placement="battle_verdict"
                 className={`group flex flex-col items-center gap-3 rounded-2xl border border-gray-200 bg-gradient-to-b ${color} px-4 py-6 transition-all ${hoverColor} hover:shadow-md`}
               >
                 <div className="flex h-[36px] w-[100px] items-center justify-center">

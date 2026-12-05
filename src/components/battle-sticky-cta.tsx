@@ -98,6 +98,7 @@ export function BattleStickyCta({
                     providerSlug={p.id}
                     pageType="battle"
                     sourceFlow="battle_page"
+                    placement="sticky_bar"
                     className={
                       isOther
                         ? "flex h-[48px] items-center justify-center gap-1.5 rounded-xl border-2 border-[#0C4B75] bg-white px-2 text-[14px] font-bold text-[#0C4B75] transition-transform active:scale-[0.98]"

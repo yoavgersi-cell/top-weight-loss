@@ -154,6 +154,7 @@ export function LegitChecklist({ data, provider, linkPrefix = "" }: { data: Legi
             position={1}
             pageType="listing"
             sourceFlow="main_comparison"
+            placement="inline"
             className={`${ctaClass} h-[42px] px-5 text-[13.5px]`}
           >
             Check eligibility at {provider.name}
@@ -189,6 +190,7 @@ export function LegitVerdictCta({ data, provider, linkPrefix = "" }: { data: Leg
         position={1}
         pageType="listing"
         sourceFlow="main_comparison"
+        placement="inline"
         className={`${ctaClass} mt-4 w-full shrink-0 sm:mt-0 sm:w-auto`}
       >
         Check eligibility at {provider.name}
@@ -225,6 +227,7 @@ export function LegitInlineCta({
         position={position}
         pageType="listing"
         sourceFlow="main_comparison"
+        placement="inline"
         className="font-semibold text-[#0C4B75] underline underline-offset-2 hover:text-[#093d61]"
       >
         {linkText} →
@@ -266,6 +269,7 @@ export function PricingCapture({ data, provider }: { data: LegitPageData; provid
           position={1}
           pageType="listing"
           sourceFlow="main_comparison"
+          placement="inline"
           className="font-semibold text-[#0C4B75] hover:underline"
         >
           See today&rsquo;s price on {provider.name}&rsquo;s site →
