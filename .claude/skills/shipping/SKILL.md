@@ -45,6 +45,7 @@ Run with `node /tmp/shot.mjs`, then open the PNGs with the Read tool and look at
 AUDIT_BASE=http://localhost:4201 node scripts/seo-audit.mjs | tail -3      # must end with RESULT: PASS
 AUDIT_BASE=http://localhost:4201 node scripts/deep-seo-audit.mjs            # for structural changes; compare counts
 ```
+The gate crawls two pages at a time by default (one local server times out under more); `--concurrency=N`, `--timeout=MS`, `--retries=N` or `AUDIT_CONCURRENCY` / `AUDIT_TIMEOUT_MS` / `AUDIT_RETRIES` change that. Read the `FAILURES:` line above `RESULT`: "connection" failures mean the server did not answer (restart it, re-run), "content" failures mean a page is wrong. The gate also checks JSON-LD required and recommended fields per type and prints a `SCHEMA` table; for one page use `node scripts/schema-check.mjs <url-or-html-file>`.
 
 ## 5. Commit and push
 Commit message: what changed and why, sources and dates for content, then the attribution trailers given in the conversation. Never a model identifier in the body.
@@ -56,19 +57,35 @@ for i in 1 2 3 4; do git push -u origin claude/<agent>-<task> && break; sleep $(
 If the push is rejected because `main` moved, `git fetch origin main && git rebase origin/main`, re-run tsc, then push again.
 
 ## 6. Pull request
-Use the GitHub MCP tool `create_pull_request` (owner `yoavgersi-cell`, repo `top-weight-loss`, base `main`). Body: Summary, Verification (tsc, build, screenshots, audit result), then the footer:
+PRs and merges are done with `gh api` REST calls (owner `yoavgersi-cell`, repo `top-weight-loss`, base `main`). The GitHub MCP tools (`create_pull_request`, `merge_pull_request`) are retired, and `gh pr ...` porcelain is refused in this environment. Body: Summary, Verification (tsc, build, screenshots, audit result), then the footer:
 ```
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 <session URL>
 ```
-Merge with `merge_pull_request` (squash) only if your agent file allows it. Otherwise post the PR link and stop.
+```bash
+R=repos/yoavgersi-cell/top-weight-loss
+# open: body read from a file, prints the PR number and link
+gh api $R/pulls -f title='<title>' -f head='claude/<agent>-<task>' -f base=main -F body=@<scratchpad>/pr-body.md --jq '.number, .html_url'
+# look at a PR, its files and its checks
+gh api $R/pulls/<n> --jq '.state, .mergeable, .head.sha'
+gh api $R/pulls/<n>/files --jq '.[].filename'
+gh api $R/commits/<sha>/check-runs --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"'
+# post a review verdict
+gh api $R/pulls/<n>/reviews -f event=COMMENT -F body=@<scratchpad>/verdict.md
+# merge (squash)
+gh api -X PUT $R/pulls/<n>/merge -f merge_method=squash
+```
+Merge (squash) only if your agent file allows it. Otherwise post the PR link and stop.
 
 ## 7. After a merge
 Delete the task branch (`git push origin --delete claude/<agent>-<task>`) and start the next task from a fresh `origin/main`. Do not keep a long-lived personal branch.
 GitHub occasionally answers 503 on push or fetch; retry with backoff, do not change anything else.
+Then confirm the change is live: `node scripts/verify-deploy.mjs --url <path> --expect "<text from the change>" [--not "<text that was removed>"]` polls production (cache-busted) until it matches or times out and prints a pass/fail table, plus robots.txt, the sitemaps and llms.txt. With `VERCEL_TOKEN` set and `--sha <merge commit>` it also reports the Vercel deployment state; it works without the token.
 
 ## Environment notes
 - Node fetch needs the proxy: `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`.
 - Image work uses `sharp` from the project's `node_modules` (Python PIL is broken here).
+- Operator screenshots arrive in `ops/inbox/` (ignored by git, see its README). Crop and redact a copy with `node scripts/redact-image.mjs <in> <out> --crop x,y,w,h --block x,y,w,h --resize W --webp` (also `--stitch`, `--blur`; prints the final width and height). Solid `--block` over personal or payment data, never a blur alone.
+- `scripts/cloud-setup.sh` (draft, not installed): run from the directory that contains the checkout; installs dependencies when `node_modules` is missing, prunes `.next` caches in agent worktrees and removes worktrees whose branch is already merged. `DRY_RUN=1` shows what it would do.
 - Image dimensions table: regenerate with the dims script in the scratchpad or re-create it from `src/lib/image-dims.ts`'s comment after adding files under `public/`.

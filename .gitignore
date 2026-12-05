@@ -43,3 +43,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .shot-*.mjs
+
+# operator screenshots (may show personal or payment data): only the README is tracked
+/ops/inbox/*
+!/ops/inbox/README.md

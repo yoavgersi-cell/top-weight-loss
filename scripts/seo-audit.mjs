@@ -44,9 +44,29 @@
 //   - sitemap URLs without a medical review (reviewedBy) - count only
 //   - Article schema without datePublished - count only
 //   - HTML over 1 MB
+//   - a JSON-LD node missing a recommended field (one line per type.field)
+//
+// Schema fields (scripts/schema-check.mjs): a missing required field on
+// Article, FAQPage, BreadcrumbList, Organization, ItemList, ImageObject,
+// Product, Review, Offer, Dataset or WebSite is a FAIL, unless that
+// type.field is in SCHEMA_BASELINE below (known gaps on the day the check
+// was added, reported as WARN until fixed). SCHEMA_STRICT=1 ignores the
+// baseline. A SCHEMA table with per-type counts is printed before RESULT.
+//
+// Crawl settings (flag or env):
+//   --concurrency=N  AUDIT_CONCURRENCY   parallel page fetches (default 2
+//                                        local: one `next start` times out
+//                                        under more; 4 over https)
+//   --timeout=MS     AUDIT_TIMEOUT_MS    per request (default 60000)
+//   --retries=N      AUDIT_RETRIES       extra attempts after a network
+//                                        error or timeout (default 2)
+// A request that never got an HTTP answer is printed as "FAIL [connection]"
+// and counted apart from content failures on the FAILURES line, so a busy or
+// dead server is not mistaken for broken pages.
 import { spawn } from "node:child_process";
 import http from "node:http";
 import { setTimeout as sleep } from "node:timers/promises";
+import { checkSchema } from "./schema-check.mjs";
 
 const HOST = "www.treatmentshub.com";
 const ORIGIN = `https://${HOST}`;
@@ -59,9 +79,33 @@ const SHARED_PAGES = ["disclaimer", "how-we-rank", "find-your-match", "about", "
 // Internal links that are allowed to point outside the sitemap.
 const LINK_ALLOW = [/^\/weight-loss\/articles\/noom-/, /^\/verification\//, /\.(webp|png|jpg|svg|pdf)$/i, /^\/_next\//, /^\/api\//];
 
+const flag = (name, env, def) => {
+  const arg = process.argv.find((a) => a.startsWith(`--${name}=`));
+  const n = Number(arg ? arg.split("=")[1] : process.env[env]);
+  return Number.isFinite(n) && n >= 0 && (arg || process.env[env]) ? n : def;
+};
+const TIMEOUT_MS = flag("timeout", "AUDIT_TIMEOUT_MS", 60_000) || 60_000;
+const RETRIES = flag("retries", "AUDIT_RETRIES", 2);
+// Required-field gaps that existed when the schema check was added (Dec 5,
+// 2026, 426 pages). They warn instead of failing until fixed; remove a key
+// once its count reaches zero so a regression fails. SCHEMA_STRICT=1 fails
+// them now.
+//   Article.datePublished      57 pages: provider reviews in every vertical
+//                              (already the "no datePublished" count warning)
+//   ItemList.itemListElement    5 pages: empty list on is-trimrx-legit,
+//                              is-healthrx-legit, trimrx-vs-ro,
+//                              found-vs-trimrx, sequence-vs-trimrx
+//   Offer price / currency      1 page: /weight-loss/black-friday-glp1-deals
+const SCHEMA_BASELINE = new Set(
+  process.env.SCHEMA_STRICT === "1" ? [] : ["Article.datePublished", "ItemList.itemListElement", "Offer.price|priceSpecification", "Offer.priceCurrency|priceSpecification"],
+);
+
 const fails = [];
+const connFails = [];
 const warns = [];
-const fail = (m) => fails.push(m);
+// A response with status 0 never reached the application: connection refused,
+// reset, timeout. Those are kept apart from content failures.
+const fail = (m, r) => (r && r.status === 0 ? connFails.push(`${m}${r.error && !m.includes(r.error) ? ` (${r.error})` : ""}`) : fails.push(m));
 const warn = (m) => warns.push(m);
 
 // Local: node:http rather than fetch, because undici silently drops a
@@ -75,7 +119,7 @@ function get(path, { host = HOST, ua = "Mozilla/5.0 (compatible; Googlebot/2.1; 
   const once = SECURE
     ? async () => {
         try {
-          const r = await fetch(`https://${host}${path}`, { redirect: "manual", headers: { "User-Agent": ua }, signal: AbortSignal.timeout(60_000) });
+          const r = await fetch(`https://${host}${path}`, { redirect: "manual", headers: { "User-Agent": ua }, signal: AbortSignal.timeout(TIMEOUT_MS) });
           return { status: r.status, location: r.headers.get("location") || "", body: await r.text(), headers: Object.fromEntries(r.headers) };
         } catch (e) {
           return failed(e);
@@ -100,13 +144,21 @@ function get(path, { host = HOST, ua = "Mozilla/5.0 (compatible; Googlebot/2.1; 
               );
             },
           );
-          req.setTimeout(60_000, () => req.destroy(new Error("timeout")));
+          req.setTimeout(TIMEOUT_MS, () => req.destroy(new Error(`timeout after ${TIMEOUT_MS} ms`)));
           req.on("error", (e) => resolve(failed(e)));
           req.end();
         });
-  // A network error (unreachable host, reset, timeout) is retried once, then
-  // reported as status 0 - a FAIL line, never a crash of the whole crawl.
-  return once().then((r) => (r.status === 0 ? sleep(1500).then(once) : r));
+  // A network error (unreachable host, reset, timeout) is retried RETRIES
+  // times with a growing pause, then reported as status 0 - a
+  // "FAIL [connection]" line, never a crash of the whole crawl.
+  return (async () => {
+    let r = await once();
+    for (let i = 1; i <= RETRIES && r.status === 0; i++) {
+      await sleep(1500 * i);
+      r = await once();
+    }
+    return r;
+  })();
 }
 
 let server = null;
@@ -175,14 +227,14 @@ async function main() {
 
   // robots.txt and sitemaps
   const robots = await get("/robots.txt");
-  if (robots.status !== 200 || !robots.body.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail("robots.txt: missing or no hub Sitemap line");
+  if (robots.status !== 200 || !robots.body.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail("robots.txt: missing or no hub Sitemap line", robots);
   const index = await get("/sitemap.xml");
   const subs = [...index.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, ""));
   for (const v of VERTICALS) if (!subs.includes(`/sitemap-${v}.xml`)) fail(`sitemap index: missing /sitemap-${v}.xml`);
   const urls = new Map(); // path -> sitemap
   for (const s of subs) {
     const r = await get(s);
-    if (r.status !== 200) fail(`${s}: status ${r.status}`);
+    if (r.status !== 200) fail(`${s}: status ${r.status}`, r);
     for (const m of r.body.matchAll(/<loc>([^<]+)<\/loc>/g)) urls.set(m[1].replace(ORIGIN, "") || "/", s);
   }
   console.log(`${urls.size} sitemap URLs across ${subs.length} sitemaps`);
@@ -190,9 +242,12 @@ async function main() {
   // crawl
   const pages = new Map();
   const paths = [...urls.keys()];
-  // Lower by default over https: a shared egress proxy resets connections
-  // under eight parallel streams. AUDIT_CONCURRENCY overrides either way.
-  const CONCURRENCY = Number(process.env.AUDIT_CONCURRENCY || (SECURE ? 4 : 8));
+  // Two against a local server: a single `next start` process stalls into
+  // timeouts under eight parallel streams. Four over https: a shared egress
+  // proxy resets connections above that. --concurrency / AUDIT_CONCURRENCY
+  // overrides either way.
+  const CONCURRENCY = Math.max(1, flag("concurrency", "AUDIT_CONCURRENCY", SECURE ? 4 : 2));
+  console.log(`concurrency ${CONCURRENCY}, timeout ${TIMEOUT_MS} ms, retries ${RETRIES}`);
   let next = 0;
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
@@ -209,9 +264,11 @@ async function main() {
   let noPublished = 0;
   const sitemapSet = new Set(paths);
   const linkTargets = new Map(); // non-sitemap internal link -> first source
+  const schemaTypes = {}; // type -> { nodes, pages }
+  const schemaGaps = new Map(); // "level type.field" -> [paths]
   for (const [p, pg] of pages) {
     if (pg.status !== 200) {
-      fail(`${p}: status ${pg.status}${pg.location ? ` -> ${pg.location}` : ""}${pg.error ? ` (${pg.error})` : ""}`);
+      fail(`${p}: status ${pg.status}${pg.location ? ` -> ${pg.location}` : ""}${pg.error ? ` (${pg.error})` : ""}`, pg);
       continue;
     }
     const want = ORIGIN + (p === "/" ? "" : p);
@@ -239,6 +296,16 @@ async function main() {
       }
     }
     if (!reviewed) noReview++;
+    const schema = checkSchema(pg.ld);
+    for (const [t, n] of Object.entries(schema.types)) {
+      const row = (schemaTypes[t] ??= { nodes: 0, pages: 0 });
+      row.nodes += n;
+      row.pages++;
+    }
+    for (const key of new Set(schema.findings.map((f) => `${f.level} ${f.type}.${f.field}`))) {
+      if (!schemaGaps.has(key)) schemaGaps.set(key, []);
+      schemaGaps.get(key).push(p);
+    }
     for (const l of new Set(pg.links)) {
       if (sitemapSet.has(l) || LINK_ALLOW.some((re) => re.test(l))) continue;
       if (!linkTargets.has(l)) linkTargets.set(l, p);
@@ -246,7 +313,17 @@ async function main() {
   }
   for (const [l, src] of linkTargets) {
     const r = await get(l);
-    if (r.status !== 200) fail(`link to ${l} (from ${src}) answers ${r.status}${r.location ? ` -> ${r.location}` : ""}`);
+    if (r.status !== 200) fail(`link to ${l} (from ${src}) answers ${r.status}${r.location ? ` -> ${r.location}` : ""}`, r);
+  }
+  // schema fields: required gaps fail per page unless baselined, recommended
+  // gaps and baselined gaps warn once per type.field with a page count.
+  const schemaLines = [];
+  for (const [key, where] of [...schemaGaps].sort()) {
+    const [level, field] = key.split(" ");
+    const sample = `${where.length} page${where.length === 1 ? "" : "s"}, e.g. ${where.slice(0, 3).join(" ")}`;
+    if (level === "required" && !SCHEMA_BASELINE.has(field)) for (const p of where) fail(`${p}: schema ${field} missing (required)`);
+    else warn(`schema ${field} missing (${level}${level === "required" ? ", baselined" : ""}): ${sample}`);
+    schemaLines.push(`  ${level.padEnd(11)} ${field.padEnd(44)} ${String(where.length).padStart(4)} pages${level === "required" && SCHEMA_BASELINE.has(field) ? "  (baselined: warn)" : ""}`);
   }
   if (noReview) warn(`${noReview} sitemap URLs carry no medical review (reviewedBy)`);
   if (noPublished) warn(`${noPublished} Article schemas have no datePublished`);
@@ -259,45 +336,54 @@ async function main() {
     ["/articles/is-embody-legit", "/weight-loss/articles/is-embody-legit"],
   ]) {
     const r = await get(from, { host: LEGACY_HOST });
-    if (r.status !== 301 || r.location !== ORIGIN + to) fail(`legacy ${from}: ${r.status} ${r.location} (want 301 ${ORIGIN + to})`);
+    if (r.status !== 301 || r.location !== ORIGIN + to) fail(`legacy ${from}: ${r.status} ${r.location} (want 301 ${ORIGIN + to})`, r);
   }
   const legacyMap = await get("/sitemap.xml", { host: LEGACY_HOST });
-  if (legacyMap.status !== 200 || !legacyMap.body.includes(`https://${LEGACY_HOST}/`)) fail("legacy sitemap not serving the old URLs");
+  if (legacyMap.status !== 200 || !legacyMap.body.includes(`https://${LEGACY_HOST}/`)) fail("legacy sitemap not serving the old URLs", legacyMap);
   // apex -> www, one permanent hop. Live, Vercel's domain redirect answers 308
   // before the proxy's 301 can run; both are permanent, both are accepted.
   const apex = await get("/weight-loss", { host: "treatmentshub.com" });
-  if (![301, 308].includes(apex.status) || apex.location !== `${ORIGIN}/weight-loss`) fail(`apex: ${apex.status} ${apex.location}`);
+  if (![301, 308].includes(apex.status) || apex.location !== `${ORIGIN}/weight-loss`) fail(`apex: ${apex.status} ${apex.location}`, apex);
   // cross-vertical copies of shared pages must redirect
   for (const v of VERTICALS.filter((v) => v !== "weight-loss")) {
     for (const s of SHARED_PAGES) {
       const r = await get(`/${v}/${s}`);
       // Same-host redirects come back as a path or as the local origin.
       const loc = r.location.replace(/^https?:\/\/[^/]+/, "");
-      if (r.status !== 301 || loc !== `/weight-loss/${s}`) fail(`/${v}/${s}: ${r.status} ${r.location}`);
+      if (r.status !== 301 || loc !== `/weight-loss/${s}`) fail(`/${v}/${s}: ${r.status} ${r.location}`, r);
     }
   }
 
   // llms.txt
   const llms = await get("/llms.txt");
-  if (llms.status !== 200) fail(`llms.txt: status ${llms.status}`);
+  if (llms.status !== 200) fail(`llms.txt: status ${llms.status}`, llms);
   const llmsLinks = [...llms.body.matchAll(/\]\((https:\/\/www\.treatmentshub\.com[^)]*)\)/g)].map((m) => m[1].replace(ORIGIN, ""));
   for (const l of llmsLinks) {
     const r = pages.get(l) ?? (await get(l));
-    if (r.status !== 200) fail(`llms.txt link ${l} answers ${r.status}`);
+    if (r.status !== 200) fail(`llms.txt link ${l} answers ${r.status}`, r);
   }
 
   // AI crawlers get the same page
   for (const ua of ["GPTBot/1.2", "OAI-SearchBot/1.0", "PerplexityBot/1.0", "ClaudeBot/1.0", "Claude-SearchBot/1.0", "bingbot/2.0"]) {
     const r = await get("/weight-loss/reviews/wellmedr", { ua: `Mozilla/5.0 (compatible; ${ua})` });
-    if (r.status !== 200 || !/<h1[\s>]/.test(r.body)) fail(`${ua}: status ${r.status} or no content`);
+    if (r.status !== 200 || !/<h1[\s>]/.test(r.body)) fail(`${ua}: status ${r.status} or no content`, r);
   }
 
   // report
+  for (const f of connFails) console.log(`FAIL [connection] ${f}`);
   for (const f of fails) console.log(`FAIL ${f}`);
   for (const w of warns) console.log(`WARN ${w}`);
-  console.log(`\nRESULT: ${fails.length ? "FAIL" : "PASS"} (${fails.length} fails, ${warns.length} warns, ${pages.size} pages)`);
+  console.log("\nSCHEMA nodes by type (nodes / pages):");
+  console.log(`  ${Object.entries(schemaTypes).sort().map(([t, c]) => `${t} ${c.nodes}/${c.pages}`).join(", ") || "none"}`);
+  console.log(schemaLines.length ? `SCHEMA missing fields:\n${schemaLines.join("\n")}` : "SCHEMA missing fields: none");
+  const total = fails.length + connFails.length;
+  console.log(
+    `\nFAILURES: ${connFails.length} connection (no HTTP answer: server down, overloaded or unreachable host), ${fails.length} content (the page answered and is wrong)` +
+      (connFails.length ? `\n  connection failures say nothing about the pages: check the server, lower --concurrency or raise --timeout, and re-run` : ""),
+  );
+  console.log(`RESULT: ${total ? "FAIL" : "PASS"} (${total} fails, ${warns.length} warns, ${pages.size} pages)`);
   stopServer();
-  process.exit(fails.length ? 1 : 0);
+  process.exit(total ? 1 : 0);
 }
 
 main().catch((e) => {
