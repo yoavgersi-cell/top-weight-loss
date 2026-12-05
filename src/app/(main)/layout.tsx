@@ -3,7 +3,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PriceTicker, type TickerItem, type TickerStrip } from "@/components/price-ticker";
 import { getConfig } from "@/lib/config-store";
-import { PRICE_INDEX, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
+import { PRICE_INDEX, PRICE_INDEX_LATEST_READ } from "@/lib/price-index";
 import { ED_PRICE_INDEX_VERIFIED } from "@/lib/ed-price-index";
 import { ED_TRACKER_PATH, edTickerItems } from "@/lib/ed-price-feed";
 import { ChatHelper } from "@/components/chat-helper";
@@ -40,8 +40,17 @@ export default async function MainLayout({ children }: { children: React.ReactNo
   const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   // One price strip per vertical with a verified index: weight loss (GLP-1)
   // and, since Nov 11, 2026, ED. Each reads its own index and tracker.
+  //
+  // Dec 5, 2026: the weight-loss label is "Latest price read <date>", not
+  // "Prices verified <date>". GLP-1 providers are read on different days
+  // (welludr and embody Dec 4, altRx Dec 3, others back to Nov 3), so no single
+  // date is true for every price in the strip. The label gives the newest read
+  // of any provider and links to the tracker, where each price carries its own
+  // read date. The ED label was not part of this change (no new ED read);
+  // each ED row carries its own verifiedAt on the ED tracker.
+  const glp1DateLabel = `Latest price read ${fmt(PRICE_INDEX_LATEST_READ)}`;
   const strips: Record<string, TickerStrip> = {
-    "/weight-loss": { items, verifiedLabel: `Prices verified ${fmt(PRICE_INDEX_VERIFIED)}`, trackerHref: "/weight-loss/glp1-price-changes", ariaLabel: "Verified GLP-1 starting prices" },
+    "/weight-loss": { items, verifiedLabel: glp1DateLabel, trackerHref: "/weight-loss/glp1-price-changes", ariaLabel: "Verified GLP-1 starting prices" },
     "/ed": { items: await edTickerItems(), verifiedLabel: `Prices verified ${fmt(ED_PRICE_INDEX_VERIFIED)}`, trackerHref: ED_TRACKER_PATH, ariaLabel: "Verified ED treatment starting prices" },
   };
   return (
@@ -51,7 +60,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
       <PriceTicker strips={strips} />
       <main className="flex-1">{children}</main>
       <Footer />
-      <ChatHelper matches={chatMatches} verifiedLabel={`Prices verified ${fmt(PRICE_INDEX_VERIFIED)}`} />
+      <ChatHelper matches={chatMatches} verifiedLabel={`${glp1DateLabel}; each price has its own read date`} />
     </>
   );
 }

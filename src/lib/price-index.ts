@@ -26,6 +26,14 @@ export type PriceIndexRow = {
   plan?: { price: string; note: string };
   shipping: string;
   commitment: string;
+  /**
+   * ISO date of the newest first-hand read of this row's listed prices, set
+   * only when that read is later than PRICE_INDEX_VERIFIED. The reader-facing
+   * date stays in each cell's note; this field only feeds
+   * PRICE_INDEX_LATEST_READ and the tracker's dated sentences. Never set it
+   * without a read on record (operator screenshot or our own capture).
+   */
+  readOn?: string;
   /** Always null since Nov 16, 2026 (review-platform data is no longer shown). */
 };
 
@@ -36,8 +44,12 @@ export type PriceIndexRow = {
 // terms re-read November 26, 2026 (unchanged; tirzepatide and membership
 // keep their Nov 11 read); medvi's $99 / $166 offer read November 26, 2026
 // (plan-level row, see the change log); trimrx's starting price read November 26, 2026
-// ($149, down from $179 on Nov 22; see the change log); welludr's $35/$65 Black Friday sale read November 26, 2026
-// (moved from $39/$69 on Nov 20; see the change log); shed's 30% first-month offer noted Nov 26, 2026
+// ($149, down from $179 on Nov 22; see the change log); welludr's $35/$65 read November 26, 2026 under its
+// "Black Friday sale discount applied" banner (moved from $39/$69 on Nov 20; see the change log) and re-read
+// December 4, 2026 (operator screenshot of the home page: same banner, same prices, no end date shown; a no-move
+// re-read with no change-log entry); embody re-read December 4, 2026 (operator screenshots of the sign-up funnel:
+// "Flat rate at $49/month" and "$99/month", unchanged, no entry; our own capture of embody's home page on
+// December 3, 2026 showed a "Cyber Week sale promo applied" banner); shed's 30% first-month offer noted Nov 26, 2026
 // (no price shown); altrx's $89 and $149 starting prices re-read December 3,
 // 2026 (unchanged; the Nov 20 Black Friday banner is no longer displayed); healthrx and directmeds re-read
 // November 18, 2026; eden re-read November 24, 2026 on eden.health and November 26, 2026
@@ -46,18 +58,20 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "wellmedr",
     edge: "Lowest ongoing price on the market - same price at every dose",
-    semaglutide: { price: "$35", note: "Black Friday sale discount applied (welludr's site, read Nov 26, 2026); no end date shown; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $39 (previously listed as the 12-month plan at $41); shipped every 4 weeks (as read Nov 20)" },
-    tirzepatide: { price: "$65", note: "Black Friday sale discount applied (welludr's site, read Nov 26, 2026); no end date shown; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $69 (previously listed as the 12-month plan at $71); shipped every 4 weeks, same price at every dose (as read Nov 20)" },
+    semaglutide: { price: "$35", note: "shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $35 on Nov 26, 2026); no end date published; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $39 (previously listed as the 12-month plan at $41); shipped every 4 weeks (as read Nov 20)" },
+    tirzepatide: { price: "$65", note: "shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $65 on Nov 26, 2026); no end date published; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $69 (previously listed as the 12-month plan at $71); shipped every 4 weeks, same price at every dose (as read Nov 20)" },
     shipping: "Ships in 3-5 business days",
-    commitment: "Monthly plan shipped every 4 weeks; cancel or change anytime (the 12-month plan was no longer shown on the page read Nov 20, 2026; terms not re-read Nov 26)",
+    commitment: "Monthly plan shipped every 4 weeks; cancel or change anytime (the 12-month plan was no longer shown on the page read Nov 20, 2026; terms not re-read Nov 26 or Dec 4)",
+    readOn: "2026-12-04",
   },
   {
     providerId: "embody",
     edge: "Flat monthly rate; free expedited delivery (no timeline guaranteed)",
-    semaglutide: { price: "$49", note: "embody's pricing section labels it \"Flat rate at $49/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat monthly rate; on Nov 26, 2026 the homepage banner read \"Black Friday Sale Discount Applied\" and a countdown showed under five days until a price increase, and the pop-up called it a \"lifetime discount\" and said \"never pay a dollar more\" (embody's words, not verified by us); the Nov 29 screenshot crops do not show the banner or countdown, so we do not know their status; the \"was $299\" shown on Nov 26 is embody's own comparison, not a verified regular price; our earlier read, Nov 16, showed a pre-Black Friday banner with no countdown" },
-    tirzepatide: { price: "$99", note: "embody's pricing section labels it \"Flat rate at $99/month\" (embody's site, operator screenshot, read Nov 29, 2026); sale price, flat monthly rate; on Nov 26, 2026 it was shown in the Black Friday banner (homepage read Nov 26, 2026)" },
+    semaglutide: { price: "$49", note: "embody's sign-up funnel labels it \"Flat rate at $49/month\" beside a struck-through $299 (operator screenshots, read Dec 4, 2026; the $299 is embody's own comparison, not a verified regular price); flat monthly rate; a later funnel screen the same day listed plan tiers at $79, $76 and $73 a month, so confirm the plan at checkout; our own capture of embody's home page on Dec 3, 2026 showed a \"Cyber Week sale promo applied\" banner, with no end date recorded; on Nov 26, 2026 the homepage banner read \"Black Friday Sale Discount Applied\" with a countdown showing under five days until a price increase, and a pop-up called it a \"lifetime discount\" and said \"never pay a dollar more\" (embody's words, not verified by us); the price was still $49 on Nov 29 and on Dec 4" },
+    tirzepatide: { price: "$99", note: "embody's sign-up funnel labels it \"Flat rate at $99/month\" beside a struck-through $349 (operator screenshots, read Dec 4, 2026; the $349 is embody's own comparison, not a verified regular price); flat monthly rate; shown in embody's \"Black Friday Sale Discount Applied\" banner on Nov 26, 2026 and unchanged at $99 on Nov 29 and Dec 4" },
     shipping: "Free expedited delivery, cold-chain; no timeline guaranteed",
     commitment: "Flat monthly rate; embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026)",
+    readOn: "2026-12-04",
   },
   {
     providerId: "altrx",
@@ -66,6 +80,7 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     tirzepatide: { price: "from $149", note: "starting price (\"$149/mo\", altRx's product page, read Dec 3, 2026); compounded, not FDA-approved; no promo banner displayed Dec 3 (the Nov 20, 2026 Black Friday banner is no longer shown)" },
     shipping: "Free shipping, about 4-5 business days (altRx site, read Dec 3, 2026)",
     commitment: "Cancel at least 72 hours before the next billing date; all payments final and non-refundable (altRx refund policy, updated Aug 25, 2026)",
+    readOn: "2026-12-03",
   },
   {
     providerId: "healthrx",
@@ -146,7 +161,25 @@ export const PRICE_INDEX: PriceIndexRow[] = [
 // Date of the last operator verification pass over the index above. Bump it
 // whenever a row is re-checked or changed - the statistics page prints it as
 // the dataset's "verified as of" date and emits it as schema dateModified.
+//
+// What this date is and is not (Dec 5, 2026): it was last moved on Nov 18,
+// 2026, when the healthrx, directmeds and embody rows were re-read (#649). The
+// last check of every provider's site in one pass was Nov 3, 2026 (#530).
+// Single-row reads since Nov 18 (Nov 20 to Dec 4) are dated in each row's note
+// and did not move it, and it must not be moved to a date on which only some
+// rows were read: pages print it as "Prices verified <date>", which a reader
+// takes to cover every row. Move it only after a pass over all rows. For the
+// newest read of any single row use PRICE_INDEX_LATEST_READ below.
 export const PRICE_INDEX_VERIFIED = "2026-11-18";
+
+// Newest first-hand read of any row's prices: the latest `readOn` above, never
+// earlier than PRICE_INDEX_VERIFIED. Derived, so it cannot be set by hand. It
+// says that at least one provider was read that day, not that all were; label
+// it "latest price read", never "prices verified".
+export const PRICE_INDEX_LATEST_READ: string = [PRICE_INDEX_VERIFIED, ...PRICE_INDEX.map((r) => r.readOn ?? "")].sort().at(-1)!;
+
+/** Newest first-hand read of one provider's listed prices, when it is later than the verification pass. */
+export const priceReadOn = (providerId: string): string | undefined => PRICE_INDEX.find((r) => r.providerId === providerId)?.readOn;
 
 // ───── Public change log ─────
 // One entry per operator-verified change, newest first, describing what our
