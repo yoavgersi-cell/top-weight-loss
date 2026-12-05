@@ -14,7 +14,7 @@ import { DealChecker, type CheckerRow } from "@/components/tools/deal-checker";
 import { getConfig } from "@/lib/config-store";
 import { VERTICALS } from "@/lib/config";
 import { medicalWebPageFields } from "@/lib/medical-schema";
-import { PRICE_INDEX, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
+import { PRICE_INDEX, PRICE_INDEX_VERIFIED, priceValue } from "@/lib/price-index";
 import { HOLIDAY_OFFERS, HOLIDAY_SEASON, latestCheck, latestVerified, offerStatus, type HolidayOffer, type HolidayVertical } from "@/lib/holiday-offers";
 
 export const revalidate = 3600;
@@ -114,12 +114,29 @@ export default async function BlackFridayDealsPage() {
     publisher: { "@type": "Organization", name: "Treatments Hub", url: "https://www.treatmentshub.com", logo: { "@type": "ImageObject", url: "https://www.treatmentshub.com/treatmentshub.png" } },
     mainEntityOfPage: medicalWebPageFields("weight-loss", CANONICAL, PATH),
   };
-  const offersSchema = count
+  // Offer nodes need a price (Google's Offer requirements; schema-check
+  // fails without one). The price is the offer's own stated monthly figure,
+  // or, for an offer with none, the provider's verified price-index figure
+  // when the offer's headline quotes that same figure (TrimRx's "Plans
+  // starting at $149" is the index row). An offer with no price of its own
+  // that the index cannot supply (a percentage off, a code) gets no Offer
+  // node: the index price there is the price before the discount, not the
+  // offer's price. Its card on the page is unaffected.
+  const offerSchemaPrice = (o: HolidayOffer): number | null => {
+    if (o.offerMonthly?.semaglutide) return o.offerMonthly.semaglutide;
+    if (o.vertical !== "weight-loss") return null;
+    const row = PRICE_INDEX.find((r) => r.providerId === o.providerId);
+    const indexed = [row?.plan, row?.semaglutide, row?.tirzepatide].map((c) => priceValue(c)).filter((n): n is number => n !== null);
+    return indexed.find((n) => new RegExp(`\\$${n}(?!\\d|[,.]\\d)`).test(o.headline)) ?? null;
+  };
+  const pricedOffers = HOLIDAY_OFFERS.map((o) => ({ o, price: offerSchemaPrice(o) })).filter((x): x is { o: HolidayOffer; price: number } => x.price !== null);
+  const offersSchema = pricedOffers.length
     ? {
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: `${HOLIDAY_SEASON.label}: verified GLP-1 offers`,
-        itemListElement: HOLIDAY_OFFERS.map((o, i) => ({
+        numberOfItems: pricedOffers.length,
+        itemListElement: pricedOffers.map(({ o, price }, i) => ({
           "@type": "ListItem",
           position: i + 1,
           item: {
@@ -129,7 +146,8 @@ export default async function BlackFridayDealsPage() {
             seller: { "@type": "Organization", name: providerIn(o.vertical, o.providerId)?.name ?? o.providerId },
             ...(o.startsOn && { validFrom: o.startsOn }),
             ...(o.endsOn && { validThrough: o.endsOn }),
-            ...(o.offerMonthly?.semaglutide && { price: String(o.offerMonthly.semaglutide), priceCurrency: "USD" }),
+            price: String(price),
+            priceCurrency: "USD",
           },
         })),
       }

@@ -130,6 +130,8 @@ export default async function BattlePage({
       },
       mainEntity: {
         "@type": "ItemList",
+        name: vConfig.hero.h1,
+        numberOfItems: vConfig.ranking.providerOrder.length,
         itemListElement: vConfig.ranking.providerOrder.map((id, i) => {
           const p = vConfig.providers.find((pr) => pr.id === id);
           return { "@type": "ListItem", position: i + 1, name: p?.name ?? id, url: canonicalUrl(ctx, `/reviews/${id}`) };

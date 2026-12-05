@@ -70,10 +70,13 @@ export function ProviderGallery({
     };
   }, [open, n]);
 
-  const schema = {
+  // Null when there are no slides (getGallery can hide every price slide), so
+  // an ItemList with an empty itemListElement is never emitted.
+  const schema = n > 0 && {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `${providerName}'s website, step by step`,
+    numberOfItems: n,
     itemListElement: gallery.slides.map((s, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -98,7 +101,7 @@ export function ProviderGallery({
 
   return (
     <section className="mb-8" aria-labelledby="provider-gallery-title">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
       <div className="mb-4 flex items-end justify-between gap-4">
         <div>
           <h2 id="provider-gallery-title" className="text-[20px] font-bold text-[#191919] sm:text-[22px]">

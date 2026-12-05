@@ -49,8 +49,8 @@
 // Schema fields (scripts/schema-check.mjs): a missing required field on
 // Article, FAQPage, BreadcrumbList, Organization, ItemList, ImageObject,
 // Product, Review, Offer, Dataset or WebSite is a FAIL, unless that
-// type.field is in SCHEMA_BASELINE below (known gaps on the day the check
-// was added, reported as WARN until fixed). SCHEMA_STRICT=1 ignores the
+// type.field is in SCHEMA_BASELINE below (known, reported gaps: WARN until
+// fixed). SCHEMA_STRICT=1 ignores the
 // baseline. A SCHEMA table with per-type counts is printed before RESULT.
 //
 // Crawl settings (flag or env):
@@ -86,19 +86,27 @@ const flag = (name, env, def) => {
 };
 const TIMEOUT_MS = flag("timeout", "AUDIT_TIMEOUT_MS", 60_000) || 60_000;
 const RETRIES = flag("retries", "AUDIT_RETRIES", 2);
-// Required-field gaps that existed when the schema check was added (Dec 5,
-// 2026, 426 pages). They warn instead of failing until fixed; remove a key
-// once its count reaches zero so a regression fails. SCHEMA_STRICT=1 fails
-// them now.
-//   Article.datePublished      57 pages: provider reviews in every vertical
-//                              (already the "no datePublished" count warning)
-//   ItemList.itemListElement    5 pages: empty list on is-trimrx-legit,
-//                              is-healthrx-legit, trimrx-vs-ro,
-//                              found-vs-trimrx, sequence-vs-trimrx
-//   Offer price / currency      1 page: /weight-loss/black-friday-glp1-deals
-const SCHEMA_BASELINE = new Set(
-  process.env.SCHEMA_STRICT === "1" ? [] : ["Article.datePublished", "ItemList.itemListElement", "Offer.price|priceSpecification", "Offer.priceCurrency|priceSpecification"],
-);
+// Known required-field gaps that are not fixed yet: a "Type.field" key listed
+// here warns instead of failing. Remove a key once its count reaches zero so
+// a regression fails. SCHEMA_STRICT=1 ignores the list.
+// Four keys were baselined when the check was added (Dec 5, 2026, 426
+// pages). Three were fixed the same day, removed, and now fail:
+//   ItemList.itemListElement    5 pages. The product carousel emitted an
+//                              empty list when every card was imageless.
+//   Offer price / currency      /weight-loss/black-friday-glp1-deals. An
+//                              offer with no price gets no Offer node.
+// One is still baselined:
+//   Article.datePublished      16 provider reviews, down from 57. Dates
+//                              come from src/data/review-publish-dates.ts
+//                              (a new review needs an entry there). These 16
+//                              have a dateModified earlier than their first
+//                              publish date on this site (13 ported from the
+//                              predecessor sites, 3 hair-loss), so the date
+//                              is withheld until the operator decides how
+//                              dateModified should read. See that file.
+// Add a key only for a gap that has been reported to the operator and cannot
+// be fixed in the same change.
+const SCHEMA_BASELINE = new Set(process.env.SCHEMA_STRICT === "1" ? [] : ["Article.datePublished"]);
 
 const fails = [];
 const connFails = [];

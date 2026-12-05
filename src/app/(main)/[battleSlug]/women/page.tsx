@@ -214,6 +214,8 @@ export default async function WomenHairLossPage({ params }: { params: Promise<{ 
     isPartOf: { "@type": "WebSite", name: "Treatments Hub", url: SITE_URL },
     mainEntity: {
       "@type": "ItemList",
+      name: "Best Hair Loss Treatments for Women 2026: Top Providers",
+      numberOfItems: providers.length,
       itemListElement: providers.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,

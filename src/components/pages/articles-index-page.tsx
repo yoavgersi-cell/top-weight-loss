@@ -118,7 +118,8 @@ export async function ArticlesIndexView({ ctx }: { ctx: SiteContext }) {
     url: canonicalUrl(ctx, "/articles"),
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: articles.length + comparisons.length,
+      name: `${vName} Articles - Research, Guides & Expert Insights`,
+      numberOfItems: articles.length + guides.length + comparisons.length,
       itemListElement: [
         ...articles.map((a, i) => ({
           "@type": "ListItem",

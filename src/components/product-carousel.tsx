@@ -213,16 +213,23 @@ export function ProductCarousel({
 
   if (items.length === 0) return null;
 
+  // Merchant listings require a product image, so imageless catalog entries
+  // (logo-tile fallback cards) are excluded from the schema entirely -
+  // emitting them only produces GSC "missing image" criticals. They rejoin
+  // automatically once a real shot is added.
+  const schemaItems = items.filter((p) => p.image);
+  // No ItemList at all when nothing qualifies: a strip restricted to one
+  // provider whose products are all imageless (TrimRx, HealthRx on Dec 5,
+  // 2026) still renders its cards, but an ItemList with an empty
+  // itemListElement is invalid, so the node is dropped instead.
   const schema =
-    withSchema && pageUrl
+    withSchema && pageUrl && schemaItems.length > 0
       ? {
           "@context": "https://schema.org",
           "@type": "ItemList",
-          // Merchant listings require a product image, so imageless catalog
-          // entries (logo-tile fallback cards) are excluded from the schema
-          // entirely - emitting them only produces GSC "missing image"
-          // criticals. They rejoin automatically once a real shot is added.
-          itemListElement: items.filter((p) => p.image).map((p, i) => {
+          name: title,
+          numberOfItems: schemaItems.length,
+          itemListElement: schemaItems.map((p, i) => {
             const provider = byId.get(p.providerId)!;
             // Transit time comes only from the catalog's own verified shipping
             // copy ("Free 1-2 day shipping", "Free overnight shipping") - no

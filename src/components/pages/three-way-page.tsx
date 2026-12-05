@@ -71,6 +71,8 @@ export async function ThreeWayPageView({ trio, ctx }: { trio: ThreeWayComparison
     publisher: { "@type": "Organization", name: ctx.brandName, url: ctx.origin },
     mainEntity: {
       "@type": "ItemList",
+      name: trio.title,
+      numberOfItems: providers.length,
       itemListElement: providers.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
