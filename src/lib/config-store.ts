@@ -1817,7 +1817,7 @@ const embodyAltrxBattle: Omit<BattleData, "slug"> = {
     },
   ],
   features: [
-    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide (pre-Black Friday sale)", provider2Value: "$89/mo GLP-1 · $149 GLP-1+GIP", highlight: "provider1" },
+    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide (read Dec 4, 2026)", provider2Value: "$89/mo GLP-1 · $149 GLP-1+GIP", highlight: "provider1" },
     { feature: "Medical Visit", provider1Value: "100% online", provider2Value: "100% online", highlight: "both" },
     { feature: "Shipping", provider1Value: "Free expedited delivery (tracked, insured); no timeline guaranteed", provider2Value: "Free, 5-7 days", highlight: "provider1" },
     { feature: "Medications", provider1Value: "Compounded semaglutide & tirzepatide", provider2Value: "Compounded + brand-name (Zepbound, Wegovy)", highlight: "provider2" },
@@ -2437,7 +2437,7 @@ const embodyRoBattle: BattleData = {
     },
   ],
   features: [
-    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide (pre-Black Friday sale)", provider2Value: "$39 first mo membership, then $74-149/mo + medication", highlight: "provider1" },
+    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide (read Dec 4, 2026)", provider2Value: "$39 first mo membership, then $74-149/mo + medication", highlight: "provider1" },
     { feature: "Shipping", provider1Value: "Free expedited delivery (tracked, insured); no timeline guaranteed", provider2Value: "Standard home delivery", highlight: "provider1" },
     { feature: "Medications", provider1Value: "Compounded semaglutide & tirzepatide", provider2Value: "GLP-1 treatment options", highlight: "both" },
     { feature: "Pharmacy", provider1Value: "LegitScript-certified 503A pharmacies", provider2Value: "Integrated in-house pharmacy", highlight: "both" },
@@ -3219,7 +3219,7 @@ const foundEmbodyBattle: BattleData = {
     },
   ],
   features: [
-    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide, all-in (pre-Black Friday sale)", provider2Value: "Membership + medication (varies)", highlight: "provider1" },
+    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide, all-in (read Dec 4, 2026)", provider2Value: "Membership + medication (varies)", highlight: "provider1" },
     { feature: "Shipping", provider1Value: "Free expedited delivery (tracked, insured); no timeline guaranteed", provider2Value: "Standard delivery", highlight: "provider1" },
     { feature: "Coaching", provider1Value: "Medical oversight", provider2Value: "Dedicated health coaching", highlight: "provider2" },
     { feature: "Medications", provider1Value: "Compounded semaglutide & tirzepatide", provider2Value: "GLP-1 and non-GLP-1 options", highlight: "both" },
@@ -3387,7 +3387,7 @@ const calibrateEmbodyBattle: BattleData = {
     },
   ],
   features: [
-    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide, all-in (pre-Black Friday sale)", provider2Value: "Program fee + insurance-covered medication", highlight: "provider1" },
+    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide, all-in (read Dec 4, 2026)", provider2Value: "Program fee + insurance-covered medication", highlight: "provider1" },
     { feature: "Insurance", provider1Value: "Not needed", provider2Value: "Central to the model (prior-auths handled)", highlight: "both" },
     { feature: "Medication", provider1Value: "Compounded semaglutide & tirzepatide", provider2Value: "Brand-name GLP-1s", highlight: "both" },
     { feature: "Coaching", provider1Value: "Medical oversight", provider2Value: "1:1 video coaching, full curriculum", highlight: "provider2" },
@@ -3801,7 +3801,7 @@ const embodySproutBattle: BattleData = {
     },
   ],
   features: [
-    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide (pre-Black Friday sale)", provider2Value: "From $99/mo semaglutide · $149 tirzepatide (12-month plan)", highlight: "provider1" },
+    { feature: "Starting Price", provider1Value: "$49/mo semaglutide · $99 tirzepatide (read Dec 4, 2026)", provider2Value: "From $99/mo semaglutide · $149 tirzepatide (12-month plan)", highlight: "provider1" },
     { feature: "Brand-name option", provider1Value: "None", provider2Value: "Wegovy from $1,799/mo", highlight: "provider2" },
     { feature: "Shipping", provider1Value: "Free expedited delivery, cold-chain, insured; no timeline guaranteed", provider2Value: "Ships within 2 days", highlight: "both" },
     { feature: "Certifications", provider1Value: "LegitScript, US 503A pharmacies", provider2Value: "Licensed provider review", highlight: "provider1" },
