@@ -85,7 +85,7 @@ const MAXIMUS_TRUSTPILOT_REVIEWS = [
     date: "Aug 22, 2026",
   },
 ];
-const HAPPYHEAD_URL = "https://track.revoffers.com/aff_c?offer_id=1389&aff_id=13399&url_id=12477";
+const HAPPYHEAD_URL = "https://track.revoffers.com/aff_c?offer_id=1389&aff_id=12904";
 const UPDATED = "2026-08-18";
 
 const providers: Provider[] = [
@@ -163,7 +163,7 @@ const providers: Provider[] = [
       "Follicure RX: minoxidil + finasteride + ketoconazole in one spray",
       "Physician-prescribed, discreet, delivered to your door",
     ],
-    affiliateUrl: "https://getpetermd.com/",
+    affiliateUrl: "https://track.revoffers.com/aff_c?offer_id=1344&aff_id=12904",
     ctaText: "Visit Site",
   },
   // Competitor brands (Hims, Keeps, Ro) - included only to power "X vs …"
