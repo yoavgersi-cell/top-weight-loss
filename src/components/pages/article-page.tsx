@@ -139,9 +139,12 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
       "The legitimate route: online intake, licensed-provider review, medication shipped. Brand-name and compounded semaglutide options, explained. Not FDA-approved.",
   },
   "semaglutide-cost-per-month": {
-    title: "Semaglutide Cost Per Month (2026): $49 vs $1,150+",
+    // Dec 6, 2026 CTR pass (ops/briefs/2026-12-06-embody-altrx-reviews-ctr.md):
+    // the three index prices as read Dec 6, 2026; no brand-name list price in
+    // the meta until it is re-read from a primary source.
+    title: "Semaglutide Cost Per Month 2026: $35, $49 or $89 Compounded",
     description:
-      "Compounded semaglutide costs far less per month via telehealth; brand-name Ozempic or Wegovy runs $1,150-$1,600 without insurance. Full real-price breakdown.",
+      "Compounded semaglutide per month: welludr $35, embody $49, altRx $89 on each site Dec 6, 2026 (the $35 and $49 are promo prices). Not FDA-approved.",
   },
   // Nov 5, 2026 keyword pass: the searcher types "GLP-1" / "semaglutide"
   // with "without insurance" / "no insurance", so the title names both.
@@ -165,9 +168,11 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
   // Nov 25, 2026 CTR pass (ops: Cleo, 2026-11-25-ctr-titles). Meta only; the
   // stored article titles and bodies are untouched.
   "wellmedr-cost": {
-    title: "welludr (formerly wellmedr) Cost 2026: Plans and Billing",
+    // Dec 6, 2026 CTR pass (same brief): the number is back in the title and
+    // the old name leads; $35 and $65 as read Dec 6, 2026 (price-index).
+    title: "wellmedr (now welludr) Cost 2026: $35/mo Price & Billing",
     description:
-      "What welludr (formerly wellmedr) charges for compounded semaglutide and tirzepatide, how billing and plan terms work, and what to check before you pay.",
+      "What wellmedr, now welludr, costs: $35/mo semaglutide and $65 tirzepatide on its site Dec 6, 2026 (promo prices), plus billing terms. Not FDA-approved.",
   },
   "wellmedr-alternatives": {
     title: "welludr (formerly wellmedr) Alternatives 2026, Compared",
@@ -265,7 +270,7 @@ const ARTICLE_QUICK_ANSWERS: Record<string, string> = {
   "how-to-get-ozempic-online":
     "Three steps: complete an online health intake, have a licensed provider review it (required by law), and receive medication by mail if prescribed. Brand-name Ozempic runs $1,150+/month; compounded semaglutide with the same active ingredient starts at $35-$89 (the $35 is a promotional price, read Nov 26, 2026).",
   "semaglutide-cost-per-month":
-    "Compounded semaglutide costs $35-$199 per month all-in through licensed telehealth providers (welludr $35 (the $35 is a promotional price, read Nov 26, 2026), embody $49, altRx $89). Brand-name Ozempic or Wegovy runs roughly $1,150-$1,600 per month without insurance coverage.",
+    "Compounded semaglutide costs $35-$199 per month all-in through licensed telehealth providers (welludr $35, embody $49, altRx $89, each read on the provider's own site Dec 6, 2026; the $35 and $49 are shown as promotional prices). Brand-name Ozempic or Wegovy runs roughly $1,150-$1,600 per month without insurance coverage.",
   "weight-loss-medication-without-insurance":
     "You don't need insurance: self-pay compounded GLP-1 plans include the provider visit and medication from $35/month (welludr, promotional price, read Nov 26, 2026), $49 (embody) or $89 (altRx). Brand-name without coverage runs $1,150+ - which is exactly why the compounded route exists.",
   "compounded-semaglutide-vs-brand-name":

@@ -205,7 +205,7 @@ const defaultReviews: ReviewData[] = [
       "Anyone who also wants brand-name options at the prices shown",
       "Readers who will cancel 72 hours before billing and do not expect refunds"
     ],
-    finalVerdict: "As of Dec 3, 2026, altRx is a legitimate, operating self-pay telehealth membership: OpenLoop clinicians, four named 503A pharmacies, 50 states and DC. It sells compounded semaglutide at $89/month and tirzepatide at $149/month, which are not FDA-approved. An FDA marketing warning letter dated June 8, 2026 is on record, and altRx's policy is strict: all payments are final and non-refundable. Best for price-driven buyers comfortable with compounded medication (altRx site, read Dec 3, 2026).",
+    finalVerdict: "As of Dec 3, 2026, altRx is a legitimate, operating self-pay telehealth membership: OpenLoop clinicians, four named 503A pharmacies, 50 states and DC. It sells compounded semaglutide at $89/month and tirzepatide at $149/month (prices re-read Dec 6, 2026, unchanged), which are not FDA-approved. An FDA marketing warning letter dated June 8, 2026 is on record, and altRx's policy is strict: all payments are final and non-refundable. Best for price-driven buyers comfortable with compounded medication (altRx site, read Dec 3, 2026).",
     trustBadges: [
       "Transparent pricing",
       "No insurance required",
@@ -546,7 +546,7 @@ ${ALTRX_SIGNUP_FIGURE}
       "Anyone who prefers a fully online process with no insurance",
       "Readers who have read the refund rule and are comfortable with it"
     ],
-    finalVerdict: "embody is a real telehealth operation. The price is low and flat: $49/month semaglutide and $99/month tirzepatide on the homepage on November 26, 2026 and in embody's pricing section on November 29, 2026 (the same as on November 16), with embody's Terms listing $79 and $129 monthly and $49 and $99 on the 12-month bundle, so confirm the plan at checkout. Both medicines are compounded and not FDA-approved. The money rule matters most: payments are non-refundable, bundles are sold as one purchase, and if you are not approved you get back the unused portion less the consult and review. If you accept those terms and start the cancellation clock 72 hours before each billing date, embody is one of the cheapest ways to start compounded GLP-1 treatment. Compare it in embody vs welludr and altRx vs embody before deciding.",
+    finalVerdict: "embody is a real telehealth operation. The price is low and flat: $49/month semaglutide and $99/month tirzepatide on the homepage on November 26, 2026 and in embody's pricing section on November 29, 2026 (the same as on November 16), and on its home page again on December 6, 2026, with embody's Terms listing $79 and $129 monthly and $49 and $99 on the 12-month bundle, so confirm the plan at checkout. Both medicines are compounded and not FDA-approved. The money rule matters most: payments are non-refundable, bundles are sold as one purchase, and if you are not approved you get back the unused portion less the consult and review. If you accept those terms and start the cancellation clock 72 hours before each billing date, embody is one of the cheapest ways to start compounded GLP-1 treatment. Compare it in embody vs welludr and altRx vs embody before deciding.",
     trustBadges: [
       "Free expedited delivery",
       "No hidden fees",
