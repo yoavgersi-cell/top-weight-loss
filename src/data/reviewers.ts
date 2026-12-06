@@ -1339,6 +1339,11 @@ export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: s
   // same change. Logged as a real, dated review.
   "/weight-loss/articles/is-embody-legit": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-01", lead: true }],
   "/weight-loss/cheapest-glp1": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-01", lead: true }],
+  // Dec 6, 2026: Dr. Dolapihilla reviewed the HRT black-box explainer and
+  // returned clinical corrections (dementia removed from the whole label;
+  // systemic-vs-vaginal progestogen need; compounded-cream absorption caveat;
+  // Divigel dry-before-covering), applied in the same change.
+  "/hrt/articles/hrt-black-box-warning-removed": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-06", lead: true }],
 };
 
 export function getExtraPageReviewers(path: string): (Reviewer & { reviewedAt?: string; lead?: boolean })[] {
