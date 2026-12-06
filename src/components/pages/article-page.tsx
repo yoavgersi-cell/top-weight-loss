@@ -284,6 +284,12 @@ const QUICK_ANSWER_STAMPS: Record<string, string> = {
     "Ro's prices are its own published figures, verified August 2026. Manufacturer prices are as reported by the dated sources linked in the article and are not verified by us.",
   "foundayo-vs-wegovy-pill":
     "Ro's prices are its own published figures, verified August 2026. Manufacturer prices are as reported by the dated sources linked in the article and are not verified by us.",
+  // Dec 6, 2026 (QA of the CTR pass): the quick answer dates its three named
+  // prices to the Dec 6 read, so the default stamp ("Prices verified ... as of"
+  // the index date) read as a second, conflicting date for the same prices.
+  // The index date is built from PRICE_INDEX_VERIFIED and moves with it; the
+  // Dec 6 date must be edited together with the quick answer above.
+  "semaglutide-cost-per-month": `The three named prices were read on each provider's site on December 6, 2026. The rest of our price index was last verified on ${new Date(PRICE_INDEX_VERIFIED).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}.`,
 };
 
 // Same idea for the hair-loss vertical (code-authoritative, so no stored copy
