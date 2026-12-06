@@ -127,9 +127,13 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // say delivery timelines are not guaranteed (Atlas read, Nov 16, 2026).
     // Nov 27, 2026 CTR pass: "$49 Sale Price" (price-index labels $49 a sale
     // price; the figure is the index value, read Nov 26, 2026).
-    title: "embody Weight Loss Reviews 2026: Complaints & $49 Sale Price",
+    // Dec 6, 2026 CTR pass (ops/briefs/2026-12-06-embody-altrx-reviews-ctr.md,
+    // operator-approved Title A + Description A): states the price and the
+    // date read (price-index readOn 2026-12-06), no "sale" wording, and no
+    // "complaints" promise until the page has a complaints section.
+    title: "embody GLP-1 Reviews 2026: $49/mo Price, Refund Rule, Reddit",
     description:
-      "embody weight loss reviews: we checked the $49 sale price (read Nov 26, 2026), the refund rule in its Terms and sorted the complaints. The catches first.",
+      "embody reviews for GLP-1 weight loss: $49/mo semaglutide and $99 tirzepatide on its site (read Dec 6, 2026), the refund rule and what Reddit users say.",
   },
   medvi: {
     // Decoupled from the "is medvi legit" query (Sep 2026): that phrase lived in
@@ -148,9 +152,11 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
   altrx: {
     // Nov 27, 2026 CTR pass: the review owns "reviews / complaints / price";
     // is-altrx-legit owns "legit / scam". Description trimmed to 155 or less.
-    title: "altRx Reviews & Complaints 2026: Is the $89 Plan Worth It?",
+    // Dec 6, 2026 CTR pass (same brief, operator-approved Title A +
+    // Description A): prices as re-read Dec 6, 2026 (price-index).
+    title: "altRx Reviews & Complaints 2026: $89/mo Plan & Refund Rules",
     description:
-      "altRx (alt rx) reviews: plans from $89 semaglutide and $149 tirzepatide (site, read Dec 3, 2026), brand-name Ozempic, shipping and the complaints.",
+      "altRx reviews and complaints: $89/mo semaglutide and $149 tirzepatide (read Dec 6, 2026), non-refundable payments, the 72-hour cancel rule and Reddit.",
   },
   ro: {
     // Nov 30, 2026 CTR pass (Bing: 330 impressions, 0.61% CTR): review-seeker
