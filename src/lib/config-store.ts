@@ -1442,19 +1442,19 @@ ${EDEN_SIGNUP_FIGURE_3}
     slug: "healthrx",
     providerId: "healthrx",
     shortSummary:
-      "A GLP-1 telehealth program with a $39 first month, then $125/month for semaglutide on its monthly plan, overnight cold-chain shipping, and LegitScript certification.",
+      "A GLP-1 telehealth program at $139/month for semaglutide month to month, or a $39 first month and then $125/month on a 3-month agreement, with overnight cold-chain shipping and LegitScript certification.",
     reviewIntro:
-      "HealthRx runs its GLP-1 program on a simple promise: one price with everything in it. An independent US-licensed clinician reviews every request (approval is never automatic), a licensed 503A pharmacy prepares the medication, and it ships overnight in temperature-controlled, lot-tracked packaging - free on every plan. The monthly plan is $39 for the first month, then $125/month for semaglutide or $199/month for tirzepatide until canceled (prices read November 18, 2026). This review covers exactly what's included and who the plan fits.",
+      "HealthRx runs its GLP-1 program on a simple promise: one price with everything in it. An independent US-licensed clinician reviews every request (approval is never automatic), a licensed 503A pharmacy prepares the medication, and it ships overnight in temperature-controlled, lot-tracked packaging - free on every plan. Month to month it is $139/month for semaglutide or $244/month for tirzepatide with no agreement; a 3-month agreement is $39 for the first month, then $125 or $199 a month, and 6- and 12-month agreements cost less per month (prices read December 6, 2026). This review covers exactly what's included and who the plan fits.",
     keyFeatures: [
-      "Semaglutide $125/month after a $39 first month (monthly plan)",
-      "Tirzepatide $199/month after a $39 first month (monthly plan)",
+      "Semaglutide $139/month month to month; $39 first month, then $125, on a 3-month agreement",
+      "Tirzepatide $244/month month to month; $39 first month, then $199, on a 3-month agreement",
       "Independent US-licensed clinician reviews every request",
       "Free overnight cold-chain shipping, lot-tracked",
       "Price doesn't change when your dose does",
       "LegitScript certified (cert. 50087439)",
     ],
     pricingSummary:
-      "HealthRx's monthly plan is $39 for the first month, then $125/month for compounded semaglutide or $199/month for compounded tirzepatide, until canceled. Its pages say longer plans have a lower monthly price but do not show the tiers, and the pricing page states \"Prices current as of October 15, 2026\" (read November 18, 2026). Check the plan terms at checkout. The price is all-inclusive: medication, the provider consult, overnight cold-chain shipping, dose adjustments (no price change as your dose increases), and ongoing check-ins with the care team. It's cash-pay with no insurance and no prior authorization, and there's no consultation fee or shipping charge. The free 60-second assessment requires no payment to start.",
+      "HealthRx has two ways to pay (HealthRx's site, read December 6, 2026). Month to month, with no agreement, compounded semaglutide is $139/month and compounded tirzepatide is $244/month, the same every month. With an agreement the first month is $39, then $125/month (semaglutide) or $199/month (tirzepatide) on a 3-month agreement, $115 or $179 on 6 months and $105 or $159 on 12 months; the page states that the selected plan \"requires a 3-month agreement\". HealthRx shows the agreement rates with \"10% member savings already applied\" and a further 5% off for paying upfront (its wording), and its pricing page states \"Prices current as of November 27, 2026\". Our earlier listing gave $125 and $199 as a monthly plan with no commitment; that was wrong, they are the 3-month agreement rates. Check the agreement length and billing at checkout. The price is all-inclusive: medication, the provider consult, overnight cold-chain shipping, dose adjustments (no price change as your dose increases), and ongoing check-ins with the care team. It's cash-pay with no insurance and no prior authorization, and there's no consultation fee or shipping charge. The free 60-second assessment requires no payment to start.",
     treatmentOptions: [
       "Compounded semaglutide (weekly GLP-1 injection)",
       "Compounded tirzepatide (weekly GLP-1 + GIP injection)",
@@ -1468,31 +1468,31 @@ ${EDEN_SIGNUP_FIGURE_3}
       "No insurance or prior authorization needed",
     ],
     cons: [
-      "The lower monthly rates on longer plans are not shown on its pages, so the cheapest tier cannot be priced",
+      "The $39 first month and the lower monthly rates require a 3-, 6- or 12-month agreement; month to month is $139 (semaglutide) or $244 (tirzepatide)",
       "Newer, less-established brand than the big telehealth names",
       "Compounded only - no brand-name Ozempic/Wegovy/Zepbound shelf",
     ],
     bestFor: [
-      "People who want a monthly plan with a low first month",
+      "People who are ready for a 3-month agreement in exchange for a $39 first month",
       "Anyone who values overnight, temperature-controlled delivery",
       "Cash-pay patients who want one predictable all-in price",
     ],
     finalVerdict:
-      "HealthRx earns a spot on the shortlist for people who want one price with everything included, delivered overnight, and a $39 first month to start. The monthly rate is higher than embody or welludr for semaglutide, and the lower longer-plan rates are not shown on its pages. Confirm current plan terms on HealthRx's site.",
+      "HealthRx earns a spot on the shortlist for people who want one price with everything included, delivered overnight. Month to month it is $139 for semaglutide, higher than embody or welludr; the $39 first month and the $125, $115 and $105 rates require a 3-, 6- or 12-month agreement (read December 6, 2026). Confirm current plan terms on HealthRx's site.",
     pricingPlans: [
       {
         name: "GLP-1",
         medication: "Compounded Semaglutide",
         cadence: "Weekly injection",
-        price: "$125/mo",
-        unit: "monthly plan, $39 first month",
+        price: "$139/mo",
+        unit: "month to month; $39 first month, then $125/mo, on a 3-month agreement",
       },
       {
         name: "GLP-1 + GIP",
         medication: "Compounded Tirzepatide",
         cadence: "Weekly injection",
-        price: "$199/mo",
-        unit: "monthly plan, $39 first month",
+        price: "$244/mo",
+        unit: "month to month; $39 first month, then $199/mo, on a 3-month agreement",
       },
     ],
     howItWorks: [
@@ -1513,7 +1513,7 @@ ${EDEN_SIGNUP_FIGURE_3}
       },
     ],
     trustBadges: ["LegitScript certified", "Licensed 503A pharmacies", "Overnight cold-chain shipping"],
-    updatedAt: "2026-09-02",
+    updatedAt: "2026-12-06",
   },
   {
     slug: "calibrate",
@@ -3652,24 +3652,24 @@ const sequenceMedviBattle: BattleData = {
 // Both sides' facts are their real published program details.
 const healthrxMedviBattle: BattleData = {
   slug: "healthrx-vs-medvi",
-  updatedAt: "2026-09-02",
+  updatedAt: "2026-12-06",
   provider1Id: "medvi",
   provider2Id: "healthrx",
-  title: "HealthRx vs Medvi (2026): $125 vs $99 Semaglutide",
+  title: "HealthRx vs Medvi (2026): $139 vs $99 Semaglutide",
   matchupLabel: "HealthRx vs Medvi",
-  subtitle: "A monthly plan with overnight shipping vs month-to-month all-inclusive care.",
+  subtitle: "Overnight shipping at $139 month to month, or less on an agreement, vs month-to-month all-inclusive care.",
   description:
-    "HealthRx ($125/mo semaglutide after a $39 first month, overnight shipping) vs Medvi ($99/mo promo all-inclusive, dietician and coaching included). Real numbers, honest verdict.",
+    "HealthRx ($139/mo semaglutide month to month, or $125 after a $39 first month on a 3-month agreement) vs Medvi ($99/mo promo, all-inclusive). Real numbers.",
   intro:
-    "This is a genuinely close matchup, because the two providers price the same medication in opposite ways. HealthRx charges $39 for the first month, then $125/month on its monthly plan (longer plans cost less per month, but its pages do not show the tiers), and backs it with overnight cold-chain shipping and LegitScript certification. Medvi is $26 lower at $99/month (Medvi's site, read Nov 26, 2026, says the offer ends December 1; \"Was $199\" is its own comparison) with no prepay at all, and bundles everything in. The right answer depends on how much the promotion, the first-month price and overnight delivery matter to you.",
+    "This is a genuinely close matchup, because the two providers price the same medication in opposite ways. HealthRx charges $139/month month to month with no agreement, or $39 for the first month and then $125/month on a 3-month agreement (6- and 12-month agreements are $115 and $105 a month; HealthRx's site, read Dec 6, 2026), and backs it with overnight cold-chain shipping and LegitScript certification. Medvi is $40 lower than HealthRx's month-to-month price at $99/month (Medvi's site, read Nov 26, 2026, says the offer ends December 1; \"Was $199\" is its own comparison) with no prepay at all, and bundles everything in. The right answer depends on how much the promotion, the first-month price and overnight delivery matter to you.",
   verdict:
-    "Medvi is our pick for most people: month-to-month flexibility and everything included - you're not committing a year to a newer brand. HealthRx makes sense if overnight shipping, its LegitScript pedigree or the $39 first month matters most to you: with Medvi's promo at $99/month and no commitment, HealthRx's $125 after month one is a harder sell - just remember Medvi's regular rate is $199 if the promo ends. Confirm current terms on both sites.",
+    "Medvi is our pick for most people: month-to-month flexibility and everything included - you're not committing a year to a newer brand. HealthRx makes sense if overnight shipping, its LegitScript pedigree or the $39 first month matters most to you: with Medvi's promo at $99/month and no commitment, HealthRx's $139 month to month, or $125 after month one on a 3-month agreement, is a harder sell - just remember Medvi's regular rate is $199 if the promo ends. Confirm current terms on both sites.",
   verdictWinnerPoints: [
     "Month-to-month - no prepay",
     "All-inclusive $99/mo (offer ends Dec 1 per Medvi) with dietician & care coaching",
   ],
   verdictLoserPoints: [
-    "$39 first month, then $125/mo semaglutide on the monthly plan",
+    "$139/mo semaglutide month to month; $39 first month, then $125/mo, on a 3-month agreement",
     "Free overnight cold-chain shipping",
     "LegitScript-certified, 503A pharmacy fulfillment",
   ],
@@ -3679,10 +3679,10 @@ const healthrxMedviBattle: BattleData = {
       name: "Commitment & Flexibility",
       winner: "provider1",
       explanation:
-        "Medvi bills monthly and you can stop when your situation changes. HealthRx's monthly plan renews until canceled, and its longer plans cost less per month but their tiers are not shown on its pages. If GLP-1 treatment is new territory for you, a promotional rate with no prepay is worth real money.",
+        "Medvi bills monthly and you can stop when your situation changes. HealthRx's month-to-month price ($139 semaglutide) has no agreement, but its $39 first month and lower rates require a 3-, 6- or 12-month agreement (read Dec 6, 2026). If GLP-1 treatment is new territory for you, a promotional rate with no prepay is worth real money.",
       supportingPoints: [
         "Monthly billing, adjust anytime (Medvi)",
-        "Monthly plan until canceled; longer plan tiers not shown (HealthRx)",
+        "Month to month at $139, or a 3-, 6- or 12-month agreement for the lower rates (HealthRx)",
         "No prepay needed to start (Medvi)",
       ],
     },
@@ -3690,10 +3690,10 @@ const healthrxMedviBattle: BattleData = {
       name: "Price",
       winner: "provider1",
       explanation:
-        "On semaglutide Medvi is $26 a month lower: $99/month via an offer Medvi says ends December 1 (read Nov 26, 2026) against HealthRx's $125/month after a $39 first month. On tirzepatide, Medvi's $166 (read Nov 26, 2026) undercuts HealthRx's $199. HealthRx's edge is the $39 first month; Medvi's promo could end.",
+        "On semaglutide Medvi is $40 a month lower than HealthRx's month-to-month price: $99/month via an offer Medvi says ends December 1 (read Nov 26, 2026) against HealthRx's $139/month (read Dec 6, 2026), or $26 lower than the $125/month HealthRx charges after a $39 first month on a 3-month agreement. On tirzepatide, Medvi's $166 (read Nov 26, 2026) undercuts HealthRx's $244 month to month and $199 on a 3-month agreement. HealthRx's edge is the $39 first month, which requires an agreement; Medvi's promo could end.",
       supportingPoints: [
-        "$125 after a $39 first month (HealthRx) vs $99 promo rate (Medvi)",
-        "Tirzepatide: Medvi $166 promo vs $199 (HealthRx)",
+        "$139 month to month, or $125 after a $39 first month on a 3-month agreement (HealthRx), vs $99 promo rate (Medvi)",
+        "Tirzepatide: Medvi $166 promo vs $244 month to month or $199 on a 3-month agreement (HealthRx)",
         "Medvi's regular rate is $199 if the promo ends",
       ],
     },
@@ -3720,8 +3720,8 @@ const healthrxMedviBattle: BattleData = {
     },
   ],
   features: [
-    { feature: "Starting Price", provider1Value: "$99/mo semaglutide · $166 tirzepatide (Medvi's site, Nov 26, 2026)", provider2Value: "$39 first month, then $125/mo semaglutide · $199/mo tirzepatide", highlight: "provider1" },
-    { feature: "Billing", provider1Value: "Monthly, all-inclusive", provider2Value: "Monthly plan until canceled; longer plans cheaper per month, tiers not shown", highlight: "provider1" },
+    { feature: "Starting Price", provider1Value: "$99/mo semaglutide · $166 tirzepatide (Medvi's site, Nov 26, 2026)", provider2Value: "$139/mo semaglutide · $244/mo tirzepatide month to month (HealthRx's site, Dec 6, 2026)", highlight: "provider1" },
+    { feature: "Billing", provider1Value: "Monthly, all-inclusive", provider2Value: "Month to month, or a 3-, 6- or 12-month agreement: $39 first month, then $125 / $115 / $105 semaglutide", highlight: "provider1" },
     { feature: "Shipping", provider1Value: "Free, standard", provider2Value: "Free, overnight cold-chain", highlight: "provider2" },
     { feature: "Support", provider1Value: "Provider + dietician & care coaching", provider2Value: "Care-team check-ins", highlight: "provider1" },
     { feature: "Certifications", provider1Value: "Licensed providers, HSA/FSA approved", provider2Value: "LegitScript certified, 503A pharmacies", highlight: "both" },

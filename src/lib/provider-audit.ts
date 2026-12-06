@@ -64,8 +64,8 @@ export const PROVIDER_AUDITS: Record<string, ProviderAuditEntry> = {
   },
   "weight-loss:healthrx": {
     rows: [
-      { label: "Semaglutide price", value: "$125/month on the monthly plan after a $39 first month" },
-      { label: "Tirzepatide price", value: "$199/month on the monthly plan after a $39 first month" },
+      { label: "Semaglutide price", value: "$139/month month to month; $39 first month, then $125/month, on a 3-month agreement (HealthRx's site, read Dec 6, 2026)" },
+      { label: "Tirzepatide price", value: "$244/month month to month; $39 first month, then $199/month, on a 3-month agreement (HealthRx's site, read Dec 6, 2026)" },
       { label: "Shipping", value: "Free overnight cold-chain delivery" },
       { label: "Certification", value: "LegitScript-certified" },
     ],

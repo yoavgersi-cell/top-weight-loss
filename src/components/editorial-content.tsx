@@ -109,7 +109,7 @@ export function EditorialContent({ midSlot }: { midSlot?: React.ReactNode }) {
               ["embody", "$49/mo", "$99/mo", "Flat monthly rate; pause or adjust any time (embody's words)"],
               ["altRx", "$89/mo", "$149/mo", "Flat at every dose, BNPL"],
               ["Medvi", "from $99/mo", "Not listed", "All-inclusive + dietician"],
-              ["HealthRx", `${indexPrice("healthrx", "semaglutide")}/mo`, `${indexPrice("healthrx", "tirzepatide")}/mo`, "Monthly plan, $39 first month"],
+              ["HealthRx", `${indexPrice("healthrx", "semaglutide")}/mo`, `${indexPrice("healthrx", "tirzepatide")}/mo`, "Month to month; $39 first month, then $125 / $199 on a 3-month agreement (read Dec 6, 2026)"],
               ["DirectMeds", `${indexPrice("directmeds", "semaglutide")}/mo (sublingual)`, indexPrice("directmeds", "tirzepatide"), "No subscriptions; injections $297/mo"],
               ["Sprout", "from $99/mo", "from $149/mo", "12-month plan for best rate; monthly $149/$199"],
               ["trimrx", "Plans from $149/mo (site, Nov 26, 2026)", "Not published per drug", "No contract"],

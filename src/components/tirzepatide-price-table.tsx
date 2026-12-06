@@ -16,7 +16,7 @@ type RowNote = { id: string; condition: string; standout: string };
 
 // Article order = cheapest first, matching the index's tirzepatide prices.
 const ROWS: RowNote[] = [
-  { id: "wellmedr", condition: "Shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026, no end date shown; how often the plan is charged is not stated", standout: "Same price at every dose" },
+  { id: "wellmedr", condition: "Shown under welludr's \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner on Dec 6, 2026 (under its \"Black Friday sale discount applied\" banner on Dec 4, 2026), no end date shown; the plan card says Monthly Plan, shipped every 4 weeks", standout: "Same price at every dose" },
   { id: "embody", condition: "Flat monthly rate; pause or adjust any time (embody's words)", standout: "Free expedited delivery; partial refund if not approved" },
   { id: "eden", condition: "Flat every month, no membership", standout: "Same price at every dose; 24/7 human support" },
   { id: "altrx", condition: "Pause or cancel anytime; BNPL", standout: "Brand-name shelf alongside" },

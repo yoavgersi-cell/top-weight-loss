@@ -16,6 +16,7 @@ import {
   PRICE_CHANGELOG,
   PRICE_CHANGES_NEWEST,
   PRICE_DATA_UPDATED,
+  PRICE_INDEX,
   PRICE_INDEX_LATEST_READ,
   PRICE_INDEX_VERIFIED,
   priceReadOn,
@@ -145,11 +146,17 @@ export default async function PriceTrackerPage() {
   // provider's own Black Friday label. The sentence is dated at both ends (the
   // day the cut was logged, the newest read of that row) and gives the label to
   // the provider; it never says the sale is running today or that it ended.
+  // When the row records a newer banner (promoLabel), the sentence says when the
+  // Black Friday label was last seen and quotes the banner read on the newer date.
   const saleCut = entries.find((e) => /black friday/i.test(e.change) && e.moves?.some((m) => m.drug === "semaglutide" && m.from !== null && m.to < m.from && m.to === sema?.min));
   const saleRead = saleCut ? priceReadOn(saleCut.providerId) : undefined;
+  const saleLabel = saleCut ? PRICE_INDEX.find((r) => r.providerId === saleCut.providerId)?.promoLabel : undefined;
+  const saleRelabelled = saleLabel?.previous && !/black friday/i.test(saleLabel.label) ? saleLabel : undefined;
   const saleNote = saleCut
     ? `the lowest price moved to ${usd(sema!.min)} on ${longDate(saleCut.date)}, when ${name(saleCut.providerId)} labelled it a Black Friday sale${
-        saleRead && saleRead > saleCut.date ? `, and it was still shown under that label when we read ${name(saleCut.providerId)}'s site on ${longDate(saleRead)}, with no end date shown` : ", with no end date shown"
+        saleRelabelled
+          ? `; that label was last seen on ${longDate(saleRelabelled.previous!.lastSeen)}, and on ${longDate(saleRelabelled.readOn)} ${name(saleCut.providerId)}'s site showed the same price under a "${saleRelabelled.label}" banner, with no end date shown`
+          : saleRead && saleRead > saleCut.date ? `, and it was still shown under that label when we read ${name(saleCut.providerId)}'s site on ${longDate(saleRead)}, with no end date shown` : ", with no end date shown"
       }`
     : undefined;
 

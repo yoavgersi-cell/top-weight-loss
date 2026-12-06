@@ -71,7 +71,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "What's the catch with the lowest prices?",
     answer:
-      "Commitment and speed. The headline price at welludr is a promotional price (read Nov 26, 2026), and HealthRx's $125/month semaglutide is its monthly plan after a $39 first month. A flat monthly rate costs a little more (embody at $49/$99, read Dec 4, 2026; embody says you can pause or adjust at any time). Slower shipping is the other trade: altRx at $89 ships in about 5-7 days versus 1-2 days at DirectMeds. Every condition is listed under each price above - there are no unlisted catches we're aware of.",
+      "Commitment and speed. The headline price at welludr is a promotional price (read Nov 26, 2026), and HealthRx's $139/month semaglutide is its month-to-month price; its $39 first month and $125 rate require a 3-month agreement (read Dec 6, 2026). A flat monthly rate costs a little more (embody at $49/$99, read Dec 4, 2026; embody says you can pause or adjust at any time). Slower shipping is the other trade: altRx at $89 ships in about 5-7 days versus 1-2 days at DirectMeds. Every condition is listed under each price above - there are no unlisted catches we're aware of.",
   },
   {
     question: "Are cheap compounded GLP-1s safe?",
@@ -226,7 +226,7 @@ export default async function CheapestGlp1Page() {
                   ["embody", "$49 x 12 (promo), flat monthly rate", "$588", "$13,200"],
                   ["altRx", "$89 x 12, flat at every dose", "$1,068", "$12,720"],
                   ["Medvi", "from $99 x 12 - all-inclusive", "$1,188", "$12,600"],
-                  ["HealthRx", "$39 first month + $125 x 11 (monthly plan, until canceled)", "$1,414", "$12,374"],
+                  ["HealthRx", "$139 x 12, month to month (read Dec 6, 2026; a 12-month agreement is $39 + $105 x 11 = $1,194)", "$1,668", "$12,120"],
                   ["SHED", "$139 first month (30% off, read Nov 26, 2026) + $199 x 11", "$2,328", "$11,460"],
                   ["DirectMeds", "$249 x 12 (sublingual semaglutide, not FDA-approved, lacks robust clinical evidence; injections $297)", "$2,988", "$10,800"],
                 ].map(([name, math, total, saved], i) => (
@@ -294,7 +294,7 @@ export default async function CheapestGlp1Page() {
                   ["Dosing", "Injection: once weekly. Wegovy tablet: once daily on an empty stomach, then wait at least 30 minutes", "Once weekly injection"],
                   ["Cheapest compounded price", "$35/mo (promotional price, read Nov 26, 2026)", "$65/mo (welludr, promotional price, read Nov 26, 2026)"],
                   ["embody flat monthly rate", "$49/mo (embody)", "$99/mo (embody)"],
-                  ["Month to month, $39 first month", "$125/mo after month one (HealthRx)", "$199/mo after month one (HealthRx)"],
+                  ["HealthRx month to month (read Dec 6, 2026)", "$139/mo; $39 first month, then $125/mo, on a 3-month agreement", "$244/mo; $39 first month, then $199/mo, on a 3-month agreement"],
                 ].map(([label, sema, tirz], i) => (
                   <tr key={i} className="border-b border-gray-100 align-top last:border-0">
                     <td className="px-4 py-3.5 text-[12.5px] font-semibold text-gray-500">{label}</td>
