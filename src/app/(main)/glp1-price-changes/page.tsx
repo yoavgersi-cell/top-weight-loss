@@ -9,7 +9,7 @@ import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { TrustDisclosure } from "@/components/medical-sources";
 import { MarketTrendChart, PriceSparkline, buildCheapestSeries } from "@/components/price-trend-chart";
 import { ProviderCta } from "@/components/provider-cta";
-import { pageReviewSchema } from "@/data/reviewers";
+import { getPageReview, pageReviewSchema } from "@/data/reviewers";
 import { getConfig } from "@/lib/config-store";
 import {
   CHANGE_KIND_LABEL,
@@ -50,8 +50,12 @@ export const revalidate = 60;
 // the copy cannot drift from the data. A change exists only when a verified row
 // actually changed - this is a record, not a render timestamp or a prediction.
 //
-// The URL stays /glp1-price-changes (linked sitewide, in the sitemap and the
-// review log since Oct 2026); the page grew from the change log into the tracker.
+// The URL stays /glp1-price-changes (linked sitewide and in the sitemap since
+// Oct 2026); the page grew from the change log into the tracker on Nov 3, 2026.
+// Dec 6, 2026: that rebuild came after the reviewer's Oct 26 and Oct 30 reviews,
+// so the page is out of the review log (src/data/reviewers.ts) and shows no
+// medical-review stamp; MedicalReviewBar and pageReviewSchema stay wired and
+// render nothing until a review of the tracker is logged.
 
 const PUBLISHED = "2026-10-06";
 const earliest = PRICE_CHANGES_NEWEST[PRICE_CHANGES_NEWEST.length - 1]?.date ?? PRICE_INDEX_VERIFIED;
@@ -69,6 +73,10 @@ export const metadata: Metadata = {
     canonical: TRACKER_URL,
   },
   openGraph: { images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: TRACKER_URL, type: "article" },
+  // Metadata merges shallowly, so without this the page inherited the root
+  // layout's sitewide twitter:title and twitter:description. `card` is repeated
+  // because this object replaces the root one whole.
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 const KIND_STYLE: Record<ChangeKind, string> = {
@@ -163,14 +171,36 @@ export default async function PriceTrackerPage() {
   // Dated wording (Dec 6, 2026): PRICE_DATA_UPDATED is the day the index last changed, not a day on which
   // every provider was read. Prose says so, with how many providers were read on the newest read date;
   // dateModified, the sitemap and the feed keep using PRICE_DATA_UPDATED.
-  const readOnLatest = rows.filter((r) => r.readOn === PRICE_INDEX_LATEST_READ).length;
+  //
+  // Dec 6, 2026: every row now shows its own "Price read" date (PRICE_INDEX readOn), and three rows were last
+  // read on Nov 3, before PRICE_INDEX_VERIFIED. The sentences therefore say when the other rows were read
+  // instead of "on or before" the verification date, which was true of a Nov 3 read but read as Nov 18. All
+  // counts and dates below are derived from the rows; a row with no dated read falls back to "on or before".
+  const isOlderRead = (r: { readOn?: string }) => r.readOn !== PRICE_INDEX_LATEST_READ;
+  const readOnLatest = rows.filter((r) => !isOlderRead(r)).length;
+  const olderRows = rows.filter(isOlderRead);
+  const olderDates = olderRows.flatMap((r) => (r.readOn ? [r.readOn] : [])).sort();
+  const undatedRows = olderRows.length - olderDates.length;
+  const oldestRead = rows.flatMap((r) => (r.readOn ? [r.readOn] : [])).sort()[0];
+  const undatedNote = undatedRows > 0 ? ` A row with no exact date was last checked on or before ${longDate(PRICE_INDEX_VERIFIED)}.` : "";
+  const olderScope =
+    olderRows.length === 0
+      ? ""
+      : undatedRows > 0
+        ? `the other ${olderRows.length} were last read earlier (on or before ${longDate(PRICE_INDEX_VERIFIED)} where a row shows no exact date)`
+        : olderDates[0] === olderDates.at(-1)
+          ? `the other ${olderRows.length} ${olderRows.length === 1 ? "was" : "were"} last read on ${longDate(olderDates[0])}`
+          : `the other ${olderRows.length} were last read between ${longDate(olderDates[0])} and ${longDate(olderDates.at(-1)!)}`;
   const readScope = readOnLatest > 0
-    ? `${readOnLatest} of ${rows.length} providers were read ${PRICE_INDEX_LATEST_READ === PRICE_DATA_UPDATED ? "that day" : `on ${longDate(PRICE_INDEX_LATEST_READ)}`}, and each price carries its own read date`
-    : "each price carries its own read date";
+    ? `${readOnLatest} of ${rows.length} providers were read ${PRICE_INDEX_LATEST_READ === PRICE_DATA_UPDATED ? "that day" : `on ${longDate(PRICE_INDEX_LATEST_READ)}`}${olderScope ? `, and ${olderScope}` : ""}`
+    : "providers are read on different days";
+  // The page shows a "Written by" credit of its own: the review bar carries one only on desktop and only when
+  // a review is logged. With a logged review the bar's desktop credit is used and this one is phone-only.
+  const hasLoggedReview = getPageReview(TRACKER_PATH) !== null;
 
   const shortAnswer =
     sema && tirz && cheapestSema && cheapestTirz
-      ? `Our index was last changed on ${longDate(PRICE_DATA_UPDATED)}; ${readScope}. Listed compounded semaglutide prices run from ${usd(sema.min)} to ${usd(sema.max)} a month across the ${semaCount} providers that publish one, and compounded tirzepatide from ${usd(tirz.min)} to ${usd(tirz.max)} a month across ${tirzCount}. The lowest semaglutide price is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month, and the lowest tirzepatide price is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month. ${planNote} Every price is read on the provider's own site, and the condition attached to it is shown next to it.`
+      ? `Our index was last changed on ${longDate(PRICE_DATA_UPDATED)}; ${readScope}. Each row in the table shows the date its price was last read. Listed compounded semaglutide prices run from ${usd(sema.min)} to ${usd(sema.max)} a month across the ${semaCount} providers that publish one, and compounded tirzepatide from ${usd(tirz.min)} to ${usd(tirz.max)} a month across ${tirzCount}. The lowest semaglutide price is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month, and the lowest tirzepatide price is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month. ${planNote} Every price is read on the provider's own site, and the condition attached to it is shown next to it.`
       : "";
 
   const faqs: { question: string; answer: string }[] = [
@@ -192,7 +222,7 @@ export default async function PriceTrackerPage() {
     },
     {
       question: "How are these prices verified?",
-      answer: `Each figure is read on the provider's own website or taken from a pricing notice the provider sent us, and the condition attached to it (a promotion, a plan length, a prepaid term) is recorded with it. A change is logged only after it is verified. Providers are not all read on the same day: each price shows its own read date, the newest read of any provider was ${longDate(PRICE_INDEX_LATEST_READ)}, and a price with no later date in its condition was last checked on or before ${longDate(PRICE_INDEX_VERIFIED)}.`,
+      answer: `Each figure is read on the provider's own website or taken from a pricing notice the provider sent us, and the condition attached to it (a promotion, a plan length, a prepaid term) is recorded with it. A change is logged only after it is verified. Providers are not all read on the same day: each row shows the date its price was last read, the newest read of any provider was ${longDate(PRICE_INDEX_LATEST_READ)}${oldestRead ? `, and the oldest read still in the table is ${longDate(oldestRead)}` : ""}.${undatedNote}`,
     },
     {
       question: "Can I download or subscribe to this price data?",
@@ -283,13 +313,22 @@ export default async function PriceTrackerPage() {
             only after it is verified.
           </p>
           <LastUpdated date={PRICE_DATA_UPDATED} className="mt-4" />
+          <p className={`mt-1.5 text-[12.5px] leading-[1.45] text-gray-500 ${hasLoggedReview ? "sm:hidden" : ""}`}>
+            Written by{" "}
+            <Link href="/weight-loss/about" className="font-medium text-gray-600 hover:text-[#0C4B75] hover:underline">Treatments Hub Research Team</Link>
+          </p>
           <MedicalReviewBar path={TRACKER_PATH} className="mt-4 max-w-[760px]" />
           <div className="mt-5 flex flex-wrap gap-2">
             <a href={FEED_PATH} className={dataLink}><Rss className="h-4 w-4" strokeWidth={2.25} />RSS feed</a>
             <a href={CURRENT_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Current prices (CSV)</a>
             <a href={CHANGES_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Change log (CSV)</a>
           </div>
-          <TrustDisclosure disclaimerHref="/weight-loss/disclaimer" />
+          {/* data-chat-teaser-avoid: on phones the chat helper holds its teaser bubble back while this
+              disclosure is where the bubble would sit (see chat-helper.tsx). The right padding on phones
+              keeps the text out of the column the round chat launcher floats in, at any scroll position. */}
+          <div data-chat-teaser-avoid className="pr-16 sm:pr-0">
+            <TrustDisclosure disclaimerHref="/weight-loss/disclaimer" />
+          </div>
         </div>
       </div>
 
@@ -312,7 +351,13 @@ export default async function PriceTrackerPage() {
             <h2 id="current-prices" className="text-[22px] font-bold text-[#191919]">Current GLP-1 prices by provider</h2>
           </div>
           <p className="mb-5 text-[14px] text-gray-500">
-            Listed monthly price for compounded medication. The rows are not sorted by price. Providers are not all read on the same day: the newest read of any provider was {longDate(PRICE_INDEX_LATEST_READ)}, each price&rsquo;s own read date is in the condition beside it, and a price with no later date there was last checked on or before {longDate(PRICE_INDEX_VERIFIED)}.
+            {/* Compounded statement (Dec 6, 2026). True of every row today: no row lists a brand-name product
+                (brand list prices live on the statistics page), every per-medication price is a compounded
+                product (DirectMeds' sublingual semaglutide included: its weight-loss page says the prescription
+                "is compounded at a certified U.S. pharmacy" and that compounded medications are not FDA-approved,
+                read Dec 6, 2026), and the "Plans" rows (Medvi, TrimRx) are starting prices the provider does not
+                tie to one medication. Reword this sentence before adding a brand-name row to PRICE_INDEX. */}
+            Listed monthly price for compounded medication. The semaglutide and tirzepatide prices in this table are for compounded versions of those medicines, and compounded medicines are not FDA-approved; a row that shows a single &ldquo;Plans&rdquo; price is a starting price the provider does not tie to one medication. The rows are not sorted by price. Providers are not all read on the same day: each row shows the date its price was last read (&ldquo;Price read&rdquo;). The newest read is {longDate(PRICE_INDEX_LATEST_READ)}{oldestRead && oldestRead !== PRICE_INDEX_LATEST_READ ? <> and the oldest is {longDate(oldestRead)}</> : null}.{olderRows.length > 0 && <> A row marked &ldquo;older read&rdquo; was last read before {longDate(PRICE_INDEX_LATEST_READ)}, and its price may have changed since.</>}{undatedNote}
           </p>
           <div className="relative hidden overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm md:block">
             <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
@@ -323,6 +368,7 @@ export default async function PriceTrackerPage() {
                   <th scope="col" className="px-4 py-3">Semaglutide</th>
                   <th scope="col" className="px-4 py-3">Tirzepatide</th>
                   <th scope="col" className="px-4 py-3">Commitment</th>
+                  <th scope="col" className="whitespace-nowrap px-4 py-3">Price read</th>
                   <th scope="col" className="px-4 py-3">Last change</th>
                   <th scope="col" className="px-4 py-3"><span className="sr-only">Link</span></th>
                 </tr>
@@ -358,6 +404,14 @@ export default async function PriceTrackerPage() {
                         </td>
                       ))}
                       <td className="max-w-[180px] px-4 py-4 text-[13px] leading-snug text-gray-600">{r.commitment}</td>
+                      <td className="px-4 py-4 text-[13px] leading-snug text-gray-600">
+                        {r.readOn ? (
+                          <time dateTime={r.readOn} className={`whitespace-nowrap ${isOlderRead(r) ? "font-semibold text-amber-800" : ""}`}>{shortDate(r.readOn)}</time>
+                        ) : (
+                          <span className="font-semibold text-amber-800">On or before {shortDate(PRICE_INDEX_VERIFIED)}</span>
+                        )}
+                        {isOlderRead(r) && <span className="mt-1 block w-fit whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
+                      </td>
                       <td className="px-4 py-4 text-[13px] text-gray-600">
                         {last ? <a href={`#${changeId(last)}`} className="hover:text-[#0C4B75] hover:underline">{shortDate(last.date)}</a> : <span className="text-gray-400">None logged</span>}
                       </td>
@@ -405,6 +459,15 @@ export default async function PriceTrackerPage() {
                     ))}
                   </dl>
                   <p className="mt-3 border-t border-gray-100 pt-2 text-[12.5px] leading-snug text-gray-600">
+                    <span className="font-semibold text-gray-700">Price read</span>{" "}
+                    {r.readOn ? (
+                      <time dateTime={r.readOn} className={isOlderRead(r) ? "font-semibold text-amber-800" : ""}>{shortDate(r.readOn)}</time>
+                    ) : (
+                      <span className="font-semibold text-amber-800">on or before {shortDate(PRICE_INDEX_VERIFIED)}</span>
+                    )}
+                    {isOlderRead(r) && <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
+                  </p>
+                  <p className="mt-1.5 text-[12.5px] leading-snug text-gray-600">
                     {r.commitment}
                     {last && (
                       <>
@@ -504,8 +567,8 @@ export default async function PriceTrackerPage() {
           <h2 id="use-data" className="mb-3 text-[20px] font-bold text-[#191919]">Use this data</h2>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">RSS feed.</strong> Subscribe at <a href={FEED_PATH} className={`${ext} break-all`}>{HUB}{FEED_PATH}</a> to get each verified change as it is logged.</li>
-            <li><strong className="text-[#191919]">CSV downloads.</strong> <a href={CURRENT_CSV_PATH} className={ext}>Current prices</a> (one row per provider) and the <a href={CHANGES_CSV_PATH} className={ext}>change log</a> (one row per price move, with previous price, new price and percent change).</li>
-            <li><strong className="text-[#191919]">Citing it.</strong> If you quote these figures, please link to this page and give the date, for example: &ldquo;Treatments Hub GLP-1 Price Tracker, index last changed {longDate(PRICE_DATA_UPDATED)}.&rdquo; Providers are not all read on the same day ({readScope}), so for one provider&rsquo;s price give the read date shown beside it.</li>
+            <li><strong className="text-[#191919]">CSV downloads.</strong> <a href={CURRENT_CSV_PATH} className={ext}>Current prices</a> (one row per provider) and the <a href={CHANGES_CSV_PATH} className={ext}>change log</a> (one row per price move, with previous price, new price and percent change). In the current-prices file, <code className="text-[13.5px]">price_read_on</code> is the date that provider&rsquo;s listed price was last read{undatedRows > 0 ? <> (blank where no exact date is on record)</> : null}. <code className="text-[13.5px]">index_verified_on</code> is a single date for the whole index ({longDate(PRICE_INDEX_VERIFIED)}), repeated on every row and kept for people already using the file; it is not the date that row was read, and rows were last read earlier or later than it.</li>
+            <li><strong className="text-[#191919]">Citing it.</strong> If you quote these figures, please link to this page and give the date, for example: &ldquo;Treatments Hub GLP-1 Price Tracker, index last changed {longDate(PRICE_DATA_UPDATED)}.&rdquo; Providers are not all read on the same day ({readScope}), so for one provider&rsquo;s price give the &ldquo;Price read&rdquo; date shown in its row.</li>
           </ul>
         </section>
 
@@ -528,6 +591,7 @@ export default async function PriceTrackerPage() {
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">One entry per verified change.</strong> A change is logged only after we have read the new figure on the provider&rsquo;s own site or received it in the provider&rsquo;s pricing notice. The entry records what our listing said before and after; the index, every page built from it, the feed and the CSV files update in the same step.</li>
             <li><strong className="text-[#191919]">What &ldquo;listed price&rdquo; means.</strong> The headline monthly rate for compounded medication with its condition: a 12-month plan, a promotion, a flat month-to-month figure. A promotion being extended is logged as a terms change even when the number does not move.</li>
+            <li><strong className="text-[#191919]">Compounded, not brand-name.</strong> The semaglutide and tirzepatide prices in the current-prices table are for compounded versions of those medicines, not the brand-name products, and compounded medicines are not FDA-approved.</li>
             <li><strong className="text-[#191919]">What is not here.</strong> Prices we have not verified, rumours, and figures from other comparison sites. Brand-name list prices are on the <Link href="/weight-loss/glp1-weight-loss-statistics" className={ext}>GLP-1 price index and statistics</Link> page. If a price on a provider&rsquo;s site differs from ours, email{" "}<a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>{" "}and we will verify and log it.</li>
             <li><strong className="text-[#191919]">Not medical advice.</strong> Price is one factor. A licensed clinician decides whether a medication and dose are right for you.</li>
           </ul>

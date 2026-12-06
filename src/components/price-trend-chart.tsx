@@ -117,7 +117,10 @@ function TrendSvg({
   for (let mo = d0.getUTCMonth() + 1; ; mo++) {
     const t = Date.UTC(d0.getUTCFullYear(), mo, 1);
     if (t >= series.endT - 10 * DAY) break;
-    if (t > series.firstChange + 10 * DAY) xTicks.push({ t, anchor: "middle" });
+    // A month tick is dropped when its label would run into the first or last date label. The test is in
+    // drawn pixels, not days: on the phone chart 17 days is narrower than the two labels ("Sep 14Oct 1").
+    const clear = font * 5.5;
+    if (t > series.firstChange + 10 * DAY && x(t) - x(series.firstChange) >= clear && x(series.endT) - x(t) >= clear) xTicks.push({ t, anchor: "middle" });
   }
   xTicks.push({ t: series.endT, anchor: "end" });
   const last = points[points.length - 1];
@@ -182,12 +185,14 @@ export function MarketTrendChart({
       <TrendSvg series={series} w={820} h={400} font={13} id="trend-w" className="hidden h-auto w-full sm:block" />
       <p className="mt-3 text-[12.5px] leading-relaxed text-gray-500 [font-variant-numeric:tabular-nums]">
         Lowest by date:{" "}
-        {points.map((p, i) => (
+        {/* Only the dates on which the lowest price moved: a logged change at another provider that left the
+            lowest price where it was is not repeated here ("$41 → $41 → $41"). The chart keeps every point. */}
+        {points.map((p, i) => (i > 0 && p.v === points[i - 1].v ? null : (
           <span key={p.t}>
             {i > 0 && " → "}
             <strong className="text-gray-700">{money(p.v)}</strong> {i === 0 ? "before the first change" : fmtDay(p.t)}
           </span>
-        ))}
+        )))}
         . Now {money(last.v)}.
       </p>
     </figure>
