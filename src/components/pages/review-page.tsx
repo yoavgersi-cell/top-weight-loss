@@ -63,6 +63,11 @@ import { FdaSafetyUpdate } from "@/components/fda-safety-update";
 // claims. Weight-loss vertical only.
 
 const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  oak: {
+    title: "Oak Review 2026: Hair Loss for Men & Women, Cost & Verdict",
+    description:
+      "Oak hair-loss reviews: oral minoxidil and finasteride from $56/mo, a compounded finasteride + minoxidil + tretinoin spray, free provider review. Men & women.",
+  },
   // Collective (weight loss), added Nov 11, 2026; figures from collective.org.
   collective: {
     title: "Collective Review 2026: $59 Semaglutide, $69 Tirzepatide",
@@ -712,11 +717,14 @@ export async function reviewMetadata(slug: string, ctx: SiteContext): Promise<Me
   const HRT_OVERRIDE_SLUGS = new Set(["winona", "gala", "midi"]);
   // Nov 25, 2026: Marek Health exists only on /trt.
   const TRT_OVERRIDE_SLUGS = new Set(["marek"]);
+  // Dec 6, 2026: Oak exists only on /hair-loss.
+  const HAIR_LOSS_OVERRIDE_SLUGS = new Set(["oak"]);
   const override =
     ctx.vertical === "weight-loss" ||
     (ctx.vertical === "ed" && ED_OVERRIDE_SLUGS.has(slug)) ||
     (ctx.vertical === "hrt" && HRT_OVERRIDE_SLUGS.has(slug)) ||
-    (ctx.vertical === "trt" && TRT_OVERRIDE_SLUGS.has(slug))
+    (ctx.vertical === "trt" && TRT_OVERRIDE_SLUGS.has(slug)) ||
+    (ctx.vertical === "hair-loss" && HAIR_LOSS_OVERRIDE_SLUGS.has(slug))
       ? REVIEW_SEO_OVERRIDES[slug]
       : undefined;
   // Providers reviewed in more than one vertical (Ro, Maximus, PeterMD, Hims)
