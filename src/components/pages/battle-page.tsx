@@ -124,9 +124,9 @@ const BATTLE_COST_MATH: Record<
       ["6-month total", "$594", "$834 month to month (6 x $139); $614 on a 6-month agreement ($39 + 5 x $115)"],
       ["12-month total", "$1,188", "$1,668 month to month (12 x $139); $1,194 on a 12-month agreement ($39 + 11 x $105)"],
       ["Tirzepatide, monthly", "$166 (Medvi's site, read Nov 26, 2026)", "$244 month to month; $199 after a $39 first month on a 3-month agreement"],
-      ["The condition", "$99 offer ends Dec 1 per Medvi's site; \"Was $199\" is its own comparison", "$139 has no agreement; the $39 first month and the $125, $115 and $105 rates require a 3-, 6- or 12-month agreement (HealthRx's site, read Dec 6, 2026)"],
+      ["The condition", "Medvi's site said on Nov 26, 2026 that the $99 offer would end Dec 1; not re-read since; \"Was $199\" is its own comparison", "$139 has no agreement; the $39 first month and the $125, $115 and $105 rates require a 3-, 6- or 12-month agreement (HealthRx's site, read Dec 6, 2026)"],
     ],
-    note: "The structures differ: Medvi bills $99 monthly at an offer rate its site says ends December 1 (\"Was $199\" is Medvi's own comparison) with no prepay; HealthRx charges $139 month to month with no agreement, or $39 for the first month and then $125, $115 or $105 a month on a 3-, 6- or 12-month agreement (HealthRx's site, read Dec 6, 2026). The agreement totals are our arithmetic at the listed monthly rates, before the 5% HealthRx offers for paying upfront; check the terms at checkout.",
+    note: "The structures differ: Medvi bills $99 monthly, with no prepay, at an offer rate that its site said on Nov 26, 2026 would end December 1 (\"Was $199\" is Medvi's own comparison); we have not re-read Medvi's site since, so the Medvi column is as of Nov 26. HealthRx charges $139 month to month with no agreement, or $39 for the first month and then $125, $115 or $105 a month on a 3-, 6- or 12-month agreement (HealthRx's site, read Dec 6, 2026). The agreement totals are our arithmetic at the listed monthly rates, before the 5% HealthRx offers for paying upfront; check the terms at checkout.",
   },
   // provider1 = embody, provider2 = TrimRx
   "embody-vs-trimrx": {

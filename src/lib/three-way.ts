@@ -364,6 +364,7 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
   {
     slug: "medvi-vs-healthrx-vs-directmeds",
     providerIds: ["medvi", "healthrx", "directmeds"],
+    updatedAt: "2026-12-06",
     title: "Medvi vs HealthRx vs DirectMeds: Support, Speed, Simplicity",
     metaTitle: "Medvi vs HealthRx vs DirectMeds (2026): Compared Honestly",
     description:

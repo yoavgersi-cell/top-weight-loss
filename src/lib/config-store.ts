@@ -3661,12 +3661,12 @@ const healthrxMedviBattle: BattleData = {
   description:
     "HealthRx ($139/mo semaglutide month to month, or $125 after a $39 first month on a 3-month agreement) vs Medvi ($99/mo promo, all-inclusive). Real numbers.",
   intro:
-    "This is a genuinely close matchup, because the two providers price the same medication in opposite ways. HealthRx charges $139/month month to month with no agreement, or $39 for the first month and then $125/month on a 3-month agreement (6- and 12-month agreements are $115 and $105 a month; HealthRx's site, read Dec 6, 2026), and backs it with overnight cold-chain shipping and LegitScript certification. Medvi is $40 lower than HealthRx's month-to-month price at $99/month (Medvi's site, read Nov 26, 2026, says the offer ends December 1; \"Was $199\" is its own comparison) with no prepay at all, and bundles everything in. The right answer depends on how much the promotion, the first-month price and overnight delivery matter to you.",
+    "This is a genuinely close matchup, because the two providers price the same medication in opposite ways. HealthRx charges $139/month month to month with no agreement, or $39 for the first month and then $125/month on a 3-month agreement (6- and 12-month agreements are $115 and $105 a month; HealthRx's site, read Dec 6, 2026), and backs it with overnight cold-chain shipping and LegitScript certification. Medvi is $40 lower than HealthRx's month-to-month price at $99/month (Medvi's site said on Nov 26, 2026 that the offer would end December 1, and we have not re-read it since; \"Was $199\" is its own comparison) with no prepay at all, and bundles everything in. The right answer depends on how much the promotion, the first-month price and overnight delivery matter to you.",
   verdict:
-    "Medvi is our pick for most people: month-to-month flexibility and everything included - you're not committing a year to a newer brand. HealthRx makes sense if overnight shipping, its LegitScript pedigree or the $39 first month matters most to you: with Medvi's promo at $99/month and no commitment, HealthRx's $139 month to month, or $125 after month one on a 3-month agreement, is a harder sell - just remember Medvi's regular rate is $199 if the promo ends. Confirm current terms on both sites.",
+    "Medvi is our pick for most people: month-to-month flexibility and everything included - you're not signing an agreement with a newer brand. HealthRx makes sense if overnight shipping, its LegitScript pedigree or the $39 first month matters most to you: with Medvi's promo at $99/month and no commitment (as read Nov 26, 2026), HealthRx's $139 month to month, or $125 after month one on a 3-month agreement, is a harder sell - just remember Medvi's regular rate is $199 if the promo ends. Confirm current terms on both sites.",
   verdictWinnerPoints: [
     "Month-to-month - no prepay",
-    "All-inclusive $99/mo (offer ends Dec 1 per Medvi) with dietician & care coaching",
+    "All-inclusive $99/mo with dietician & care coaching (read Nov 26, 2026, when Medvi's site said the offer would end Dec 1; not re-read since)",
   ],
   verdictLoserPoints: [
     "$139/mo semaglutide month to month; $39 first month, then $125/mo, on a 3-month agreement",
@@ -3690,7 +3690,7 @@ const healthrxMedviBattle: BattleData = {
       name: "Price",
       winner: "provider1",
       explanation:
-        "On semaglutide Medvi is $40 a month lower than HealthRx's month-to-month price: $99/month via an offer Medvi says ends December 1 (read Nov 26, 2026) against HealthRx's $139/month (read Dec 6, 2026), or $26 lower than the $125/month HealthRx charges after a $39 first month on a 3-month agreement. On tirzepatide, Medvi's $166 (read Nov 26, 2026) undercuts HealthRx's $244 month to month and $199 on a 3-month agreement. HealthRx's edge is the $39 first month, which requires an agreement; Medvi's promo could end.",
+        "On semaglutide Medvi is $40 a month lower than HealthRx's month-to-month price: $99/month via an offer that Medvi's site said on Nov 26, 2026 would end December 1 (we have not re-read Medvi since) against HealthRx's $139/month (read Dec 6, 2026), or $26 lower than the $125/month HealthRx charges after a $39 first month on a 3-month agreement. On tirzepatide, Medvi's $166 (read Nov 26, 2026) undercuts HealthRx's $244 month to month and $199 on a 3-month agreement. HealthRx's edge is the $39 first month, which requires an agreement; Medvi's promo could end.",
       supportingPoints: [
         "$139 month to month, or $125 after a $39 first month on a 3-month agreement (HealthRx), vs $99 promo rate (Medvi)",
         "Tirzepatide: Medvi $166 promo vs $244 month to month or $199 on a 3-month agreement (HealthRx)",

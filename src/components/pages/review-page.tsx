@@ -200,8 +200,10 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
   },
   healthrx: {
     title: `HealthRx Reviews 2026: Is It Legit? ${indexPrice("healthrx", "semaglutide")}/mo GLP-1 Examined`,
+    // Hand-written, not {prices}: the token prints "from $139", and $139 is the month-to-month
+    // price, not the lowest (agreements run $125, $115 and $105). The figure still comes from the index.
     description:
-      "HealthRx reviews: {prices} month to month, $39 first month on a 3-month agreement, overnight shipping. Is it legit?",
+      `HealthRx reviews: ${indexPrice("healthrx", "semaglutide")}/mo semaglutide month to month, or $39 first month on a 3-month agreement; overnight shipping. Is it legit?`,
   },
 };
 

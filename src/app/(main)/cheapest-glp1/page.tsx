@@ -136,8 +136,8 @@ export default async function CheapestGlp1Page() {
           </h1>
           <p className="mt-3 max-w-[680px] text-[15.5px] leading-relaxed text-gray-500">
             Every price below is a provider&rsquo;s real published rate, with its honest condition -
-            promo pricing, prepaid plans, first-month rates - printed right under the number. Sorted
-            cheapest first.
+            promo pricing, prepaid plans, first-month rates - printed right under the number. The list is
+            not sorted strictly by price, so compare the figures.
           </p>
           <LastUpdated date={PRICE_INDEX_VERIFIED > CONTENT_LAST_UPDATED ? PRICE_INDEX_VERIFIED : CONTENT_LAST_UPDATED} className="mt-4" />
           <MedicalReviewBar path="/weight-loss/cheapest-glp1" className="mt-4 max-w-[760px]" />
