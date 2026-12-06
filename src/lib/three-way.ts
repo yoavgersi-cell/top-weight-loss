@@ -74,9 +74,9 @@ export const TRIO_FACTS: Record<string, TrioFacts> = {
   },
   healthrx: {
     id: "healthrx",
-    semaglutide: "$125/mo after a $39 first month (monthly plan)",
-    tirzepatide: "$199/mo after a $39 first month (monthly plan)",
-    billing: "Monthly until canceled; longer plans cost less per month, tiers not shown",
+    semaglutide: "$139/mo month to month; $39 first month, then $125/mo, on a 3-month agreement (read Dec 6, 2026)",
+    tirzepatide: "$244/mo month to month; $39 first month, then $199/mo, on a 3-month agreement (read Dec 6, 2026)",
+    billing: "Month to month with no agreement, or a 3-, 6- or 12-month agreement at a lower monthly rate",
     shipping: "Free overnight cold-chain, lot-tracked",
     support: "Care-team check-ins; clinician review on every request",
     guarantee: "Free assessment - no payment to start",
@@ -334,20 +334,20 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
   {
     slug: "healthrx-vs-embody-vs-wellmedr",
     providerIds: ["healthrx", "embody", "wellmedr"],
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-06",
     title: "HealthRx vs embody vs welludr: Three Ways to Pay for GLP-1",
     metaTitle: "HealthRx vs embody vs welludr (2026): Pricing Compared",
     description:
-      "Three ways to pay for the same GLP-1: HealthRx's $125 monthly plan after a $39 first month, embody's $49 flat, and welludr's $35 promotional price.",
+      "Three ways to pay for the same GLP-1: HealthRx's $139 month to month (or $39 first on a 3-month agreement), embody's $49 flat, and welludr's $35 promo price.",
     intro:
-      "Same compounded semaglutide, three opposite ways to buy it. HealthRx charges $39 for the first month, then $125/month until canceled (longer plans cost less per month, but its pages do not show the tiers), with overnight cold-chain shipping. embody bills $49 monthly with the right to stop anytime. welludr bills every four weeks on a plan its page now labels Monthly Plan, at a $35 promotional price (read Nov 26, 2026), though its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid. The right answer depends on what you want pinned down before you pay: the lowest monthly price, the fastest delivery, or terms with no prepaid plan in them.",
+      "Same compounded semaglutide, three opposite ways to buy it. HealthRx charges $139/month month to month, or $39 for the first month and then $125/month on a 3-month agreement (6- and 12-month agreements are $115 and $105 a month; HealthRx's site, read Dec 6, 2026), with overnight cold-chain shipping. embody bills $49 monthly with the right to stop anytime. welludr bills every four weeks on a plan its page now labels Monthly Plan, at a $35 promotional price (read Nov 26, 2026), though its refund policy (read Nov 22, 2026) still describes 12-month plans as prepaid. The right answer depends on what you want pinned down before you pay: the lowest monthly price, the fastest delivery, or terms with no prepaid plan in them.",
     verdict:
-      "Want premium delivery and a low first month: HealthRx's $125 monthly plan ($39 first month) buys the best logistics in our ranking (overnight, lot-tracked). Price comes first: welludr's $35 promotional price is the lowest per-month rate we track; confirm at checkout that you are on the monthly plan. Want the least to unpick: embody - $49 flat monthly rate, refund if not approved - and decide on anything longer once your first months settle the question.",
+      "Want premium delivery: HealthRx buys the best logistics in our ranking (overnight, lot-tracked) at $139 month to month, or $125 after a $39 first month if you take a 3-month agreement. Price comes first: welludr's $35 promotional price is the lowest per-month rate we track; confirm at checkout that you are on the monthly plan. Want the least to unpick: embody - $49 flat monthly rate, refund if not approved - and decide on anything longer once your first months settle the question.",
     faqs: [
       {
         question: "What does HealthRx cost per month?",
         answer:
-          "On its monthly plan HealthRx charges $39 for the first month, then $125/month for semaglutide or $199/month for tirzepatide, until canceled (read November 18, 2026). Its pages say longer plans have a lower monthly price but do not show the tiers. HealthRx is LegitScript-certified (cert. 50087439).",
+          "Month to month, with no agreement, HealthRx charges $139/month for semaglutide or $244/month for tirzepatide (read December 6, 2026). On a 3-month agreement the first month is $39, then $125 or $199 a month; 6-month agreements are $115 or $179 and 12-month agreements $105 or $159. HealthRx is LegitScript-certified (cert. 50087439).",
       },
       {
         question: "Which of the three is safest to try first?",
@@ -357,26 +357,27 @@ export const THREE_WAY_COMPARISONS: ThreeWayComparison[] = [
       {
         question: "What's the cheapest over a full year?",
         answer:
-          "At listed rates for semaglutide: welludr $420/year ($35 promotional price x 12, billed monthly; price read Nov 26, 2026), embody $588 ($49 flat). HealthRx's monthly plan is $39 for month one and $125 after, which comes to $1,414 for twelve months. HealthRx's premium over the other two buys overnight cold-chain delivery on every shipment.",
+          "At listed rates for semaglutide: welludr $420/year ($35 promotional price x 12, billed monthly; price read Nov 26, 2026), embody $588 ($49 flat). HealthRx is $1,668 month to month ($139 x 12), or $1,194 on a 12-month agreement ($39 for month one, then $105 x 11; read Dec 6, 2026). HealthRx's premium over the other two buys overnight cold-chain delivery on every shipment.",
       },
     ],
   },
   {
     slug: "medvi-vs-healthrx-vs-directmeds",
     providerIds: ["medvi", "healthrx", "directmeds"],
+    updatedAt: "2026-12-06",
     title: "Medvi vs HealthRx vs DirectMeds: Support, Speed, Simplicity",
     metaTitle: "Medvi vs HealthRx vs DirectMeds (2026): Compared Honestly",
     description:
-      "Medvi's high-touch care vs HealthRx's $125 monthly plan with overnight shipping vs DirectMeds' $249 sublingual semaglutide - one matrix, real GLP-1 prices.",
+      "Medvi's high-touch care vs HealthRx's $139 month-to-month price with overnight shipping vs DirectMeds' $249 sublingual semaglutide - one matrix, real prices.",
     intro:
-      "Three providers, three completely different bets. Medvi bets on people: video visits, dietician, coaching. HealthRx bets on logistics: $39 first month, then $125/month semaglutide, with overnight cold-chain delivery. DirectMeds bets on simplicity: $249/month for sublingual semaglutide or $297/month for injections, no subscriptions. The matrix below puts the three bets side by side.",
+      "Three providers, three completely different bets. Medvi bets on people: video visits, dietician, coaching. HealthRx bets on logistics: overnight cold-chain delivery, at $139/month semaglutide month to month or $39 for the first month and then $125/month on a 3-month agreement (read Dec 6, 2026). DirectMeds bets on simplicity: $249/month for sublingual semaglutide or $297/month for injections, no subscriptions. The matrix below puts the three bets side by side.",
     verdict:
-      "Choose the bet that matches your bottleneck. If support determines your success, Medvi. If you want premium delivery and a low first month, HealthRx. If you need the needle-free sublingual format and no subscription, DirectMeds. All three run licensed clinical review; none is a legitimacy risk.",
+      "Choose the bet that matches your bottleneck. If support determines your success, Medvi. If you want premium delivery, HealthRx. If you need the needle-free sublingual format and no subscription, DirectMeds. All three run licensed clinical review; none is a legitimacy risk.",
     faqs: [
       {
         question: "Which is cheapest: Medvi, HealthRx or DirectMeds?",
         answer:
-          "For semaglutide, Medvi is from $99/month with no prepay; HealthRx is $125/month after a $39 first month; DirectMeds lists $249/month for sublingual semaglutide. For tirzepatide, Medvi lists no tirzepatide price and HealthRx is $199; DirectMeds publishes no tirzepatide price.",
+          "For semaglutide, Medvi is from $99/month with no prepay; HealthRx is $139/month month to month, or $125/month after a $39 first month on a 3-month agreement (read Dec 6, 2026); DirectMeds lists $249/month for sublingual semaglutide. For tirzepatide, Medvi lists no tirzepatide price and HealthRx is $244 month to month or $199 on a 3-month agreement; DirectMeds publishes no tirzepatide price.",
       },
       {
         question: "Which one has a needle-free option?",

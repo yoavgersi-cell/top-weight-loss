@@ -120,13 +120,13 @@ const BATTLE_COST_MATH: Record<
   // provider1 = Medvi, provider2 = HealthRx
   "healthrx-vs-medvi": {
     rows: [
-      ["First payment (semaglutide)", "$99", "$99 first month on the monthly plan"],
-      ["6-month total", "$594", "$664 ($39 + 5 x $125)"],
-      ["12-month total", "$1,188", "$1,414 ($39 + 11 x $125)"],
-      ["Tirzepatide, monthly", "$166 (Medvi's site, read Nov 26, 2026)", "$199 after the $39 first month"],
-      ["The condition", "$99 offer ends Dec 1 per Medvi's site; \"Was $199\" is its own comparison", "$125/mo is the monthly plan; longer plans cost less per month (tiers not shown)"],
+      ["First payment (semaglutide)", "$99", "$139 month to month; $39 on a 3-, 6- or 12-month agreement"],
+      ["6-month total", "$594", "$834 month to month (6 x $139); $614 on a 6-month agreement ($39 + 5 x $115)"],
+      ["12-month total", "$1,188", "$1,668 month to month (12 x $139); $1,194 on a 12-month agreement ($39 + 11 x $105)"],
+      ["Tirzepatide, monthly", "$166 (Medvi's site, read Nov 26, 2026)", "$244 month to month; $199 after a $39 first month on a 3-month agreement"],
+      ["The condition", "Medvi's site said on Nov 26, 2026 that the $99 offer would end Dec 1; not re-read since; \"Was $199\" is its own comparison", "$139 has no agreement; the $39 first month and the $125, $115 and $105 rates require a 3-, 6- or 12-month agreement (HealthRx's site, read Dec 6, 2026)"],
     ],
-    note: "The structures differ: Medvi bills $99 monthly at an offer rate its site says ends December 1 (\"Was $199\" is Medvi's own comparison) with no prepay; HealthRx charges $39 for the first month, then $125/month until canceled, with longer plans at a lower monthly price that its pages do not show. Totals above assume the monthly plan; check the terms at checkout.",
+    note: "The structures differ: Medvi bills $99 monthly, with no prepay, at an offer rate that its site said on Nov 26, 2026 would end December 1 (\"Was $199\" is Medvi's own comparison); we have not re-read Medvi's site since, so the Medvi column is as of Nov 26. HealthRx charges $139 month to month with no agreement, or $39 for the first month and then $125, $115 or $105 a month on a 3-, 6- or 12-month agreement (HealthRx's site, read Dec 6, 2026). The agreement totals are our arithmetic at the listed monthly rates, before the 5% HealthRx offers for paying upfront; check the terms at checkout.",
   },
   // provider1 = embody, provider2 = TrimRx
   "embody-vs-trimrx": {
@@ -270,10 +270,11 @@ const BATTLE_SEO_OVERRIDES: Record<string, { title: string; description: string 
   },
   "healthrx-vs-medvi": {
     // Originally matched the stored (CMS) title byte-for-byte (desc-only pass,
-    // Aug 30); title updated Nov 18, 2026 when HealthRx's listing moved to its $125 monthly plan.
-    title: "HealthRx vs Medvi (2026): $125 vs $99 Semaglutide",
+    // Aug 30); title updated Nov 18, 2026 when HealthRx's listing moved to $125, and again Dec 6, 2026 when
+    // the listing moved to its month-to-month price ($139; $125 is the 3-month agreement rate).
+    title: "HealthRx vs Medvi (2026): $139 vs $99 Semaglutide",
     description:
-      "Two GLP-1 deals, opposite structures: HealthRx's $125/month plan (first month $39) vs Medvi's $99/month all-inclusive promo. The honest math.",
+      "HealthRx's $139 month to month (or $39 first month, then $125, on a 3-month agreement) vs Medvi's $99/month all-inclusive promo. The honest math.",
   },
   "ro-vs-wellmedr": {
     title: "ro vs welludr (formerly wellmedr): Big Brand or $35 GLP-1?",

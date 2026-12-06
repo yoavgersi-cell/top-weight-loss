@@ -51,6 +51,11 @@ export async function providerNames(): Promise<Map<string, string>> {
 export function changeHeadline(c: PriceChange, name: string): string {
   const moves = c.moves ?? [];
   if (moves.length === 0) return `${name}: ${CHANGE_KIND_LABEL.terms.toLowerCase()} (${longDate(c.date)})`;
+  // A relisted entry changed basis (plan type or what the page shows), so before and after are not like
+  // for like: an arrow between them would read as a price rise or cut. Say what the listing shows now.
+  if (moves.some((m) => m.relisted)) {
+    return `${name}: listing changed, now shows ${moves.map((m) => `${DRUG_LABEL[m.drug].toLowerCase()} ${usd(m.to)}/month`).join(" and ")} (not like for like with the earlier listing)`;
+  }
   return `${name}: ${moves.map(moveLabel).join("; ")}`;
 }
 

@@ -256,7 +256,7 @@ export default async function StatisticsPage() {
           <p className="mb-5 max-w-[680px] text-[15px] leading-[1.7] text-gray-600">
             Each row records the headline monthly price and the condition attached to it - a
             promotional rate, a plan length, a prepaid term. A price is never listed without its
-            condition. Sorted by semaglutide price, cheapest first.
+            condition. The rows are not sorted by price.
           </p>
           <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
             <table className="w-full min-w-[720px] text-left text-[13.5px]">

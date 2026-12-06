@@ -16,6 +16,7 @@ import {
   PRICE_CHANGELOG,
   PRICE_CHANGES_NEWEST,
   PRICE_DATA_UPDATED,
+  PRICE_INDEX,
   PRICE_INDEX_LATEST_READ,
   PRICE_INDEX_VERIFIED,
   priceReadOn,
@@ -145,30 +146,44 @@ export default async function PriceTrackerPage() {
   // provider's own Black Friday label. The sentence is dated at both ends (the
   // day the cut was logged, the newest read of that row) and gives the label to
   // the provider; it never says the sale is running today or that it ended.
+  // When the row records a newer banner (promoLabel), the sentence says when the
+  // Black Friday label was last seen and quotes the banner read on the newer date.
   const saleCut = entries.find((e) => /black friday/i.test(e.change) && e.moves?.some((m) => m.drug === "semaglutide" && m.from !== null && m.to < m.from && m.to === sema?.min));
   const saleRead = saleCut ? priceReadOn(saleCut.providerId) : undefined;
+  const saleLabel = saleCut ? PRICE_INDEX.find((r) => r.providerId === saleCut.providerId)?.promoLabel : undefined;
+  const saleRelabelled = saleLabel?.previous && !/black friday/i.test(saleLabel.label) ? saleLabel : undefined;
   const saleNote = saleCut
     ? `the lowest price moved to ${usd(sema!.min)} on ${longDate(saleCut.date)}, when ${name(saleCut.providerId)} labelled it a Black Friday sale${
-        saleRead && saleRead > saleCut.date ? `, and it was still shown under that label when we read ${name(saleCut.providerId)}'s site on ${longDate(saleRead)}, with no end date shown` : ", with no end date shown"
+        saleRelabelled
+          ? `; that label was last seen on ${longDate(saleRelabelled.previous!.lastSeen)}, and on ${longDate(saleRelabelled.readOn)} ${name(saleCut.providerId)}'s site showed the same price under a "${saleRelabelled.label}" banner, with no end date shown`
+          : saleRead && saleRead > saleCut.date ? `, and it was still shown under that label when we read ${name(saleCut.providerId)}'s site on ${longDate(saleRead)}, with no end date shown` : ", with no end date shown"
       }`
     : undefined;
 
+  // Dated wording (Dec 6, 2026): PRICE_DATA_UPDATED is the day the index last changed, not a day on which
+  // every provider was read. Prose says so, with how many providers were read on the newest read date;
+  // dateModified, the sitemap and the feed keep using PRICE_DATA_UPDATED.
+  const readOnLatest = rows.filter((r) => r.readOn === PRICE_INDEX_LATEST_READ).length;
+  const readScope = readOnLatest > 0
+    ? `${readOnLatest} of ${rows.length} providers were read ${PRICE_INDEX_LATEST_READ === PRICE_DATA_UPDATED ? "that day" : `on ${longDate(PRICE_INDEX_LATEST_READ)}`}, and each price carries its own read date`
+    : "each price carries its own read date";
+
   const shortAnswer =
     sema && tirz && cheapestSema && cheapestTirz
-      ? `As of ${longDate(PRICE_DATA_UPDATED)}, listed compounded semaglutide prices run from ${usd(sema.min)} to ${usd(sema.max)} a month across the ${semaCount} providers that publish one, and compounded tirzepatide from ${usd(tirz.min)} to ${usd(tirz.max)} a month across ${tirzCount}. The lowest semaglutide price is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month, and the lowest tirzepatide price is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month. ${planNote} Every price is read on the provider's own site, and the condition attached to it is shown next to it.`
+      ? `Our index was last changed on ${longDate(PRICE_DATA_UPDATED)}; ${readScope}. Listed compounded semaglutide prices run from ${usd(sema.min)} to ${usd(sema.max)} a month across the ${semaCount} providers that publish one, and compounded tirzepatide from ${usd(tirz.min)} to ${usd(tirz.max)} a month across ${tirzCount}. The lowest semaglutide price is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month, and the lowest tirzepatide price is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month. ${planNote} Every price is read on the provider's own site, and the condition attached to it is shown next to it.`
       : "";
 
   const faqs: { question: string; answer: string }[] = [
     ...(sema && cheapestSema
       ? [{
           question: "How much does compounded semaglutide cost online?",
-          answer: `Across the ${semaCount} US telehealth providers in our index that publish a semaglutide price, listed compounded semaglutide runs from ${usd(sema.min)} to ${usd(sema.max)} a month as of ${longDate(PRICE_DATA_UPDATED)}. The lowest listing is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month; its condition: ${cheapestSema.semaglutide!.note}. Low headline prices are often tied to a promotion or a plan length, so check the condition next to each price.`,
+          answer: `Across the ${semaCount} US telehealth providers in our index that publish a semaglutide price, listed compounded semaglutide runs from ${usd(sema.min)} to ${usd(sema.max)} a month. Our index was last changed on ${longDate(PRICE_DATA_UPDATED)}; ${readScope}. The lowest listing is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month; its condition: ${cheapestSema.semaglutide!.note}. Low headline prices are often tied to a promotion or a plan length, so check the condition next to each price.`,
         }]
       : []),
     ...(tirz && cheapestTirz
       ? [{
           question: "How much does compounded tirzepatide cost online?",
-          answer: `Listed compounded tirzepatide runs from ${usd(tirz.min)} to ${usd(tirz.max)} a month across the ${tirzCount} providers we track that publish a tirzepatide price, as of ${longDate(PRICE_DATA_UPDATED)}. The lowest listing is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month; its condition: ${cheapestTirz.tirzepatide!.note}.`,
+          answer: `Listed compounded tirzepatide runs from ${usd(tirz.min)} to ${usd(tirz.max)} a month across the ${tirzCount} providers we track that publish a tirzepatide price. Our index was last changed on ${longDate(PRICE_DATA_UPDATED)}; ${readScope}. The lowest listing is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month; its condition: ${cheapestTirz.tirzepatide!.note}.`,
         }]
       : []),
     {
@@ -297,7 +312,7 @@ export default async function PriceTrackerPage() {
             <h2 id="current-prices" className="text-[22px] font-bold text-[#191919]">Current GLP-1 prices by provider</h2>
           </div>
           <p className="mb-5 text-[14px] text-gray-500">
-            Listed monthly price for compounded medication, cheapest semaglutide first. Providers are not all read on the same day: the newest read of any provider was {longDate(PRICE_INDEX_LATEST_READ)}, each price&rsquo;s own read date is in the condition beside it, and a price with no later date there was last checked on or before {longDate(PRICE_INDEX_VERIFIED)}.
+            Listed monthly price for compounded medication. The rows are not sorted by price. Providers are not all read on the same day: the newest read of any provider was {longDate(PRICE_INDEX_LATEST_READ)}, each price&rsquo;s own read date is in the condition beside it, and a price with no later date there was last checked on or before {longDate(PRICE_INDEX_VERIFIED)}.
           </p>
           <div className="relative hidden overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm md:block">
             <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
@@ -490,7 +505,7 @@ export default async function PriceTrackerPage() {
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">RSS feed.</strong> Subscribe at <a href={FEED_PATH} className={`${ext} break-all`}>{HUB}{FEED_PATH}</a> to get each verified change as it is logged.</li>
             <li><strong className="text-[#191919]">CSV downloads.</strong> <a href={CURRENT_CSV_PATH} className={ext}>Current prices</a> (one row per provider) and the <a href={CHANGES_CSV_PATH} className={ext}>change log</a> (one row per price move, with previous price, new price and percent change).</li>
-            <li><strong className="text-[#191919]">Citing it.</strong> If you quote these figures, please link to this page and give the date, for example: &ldquo;Treatments Hub GLP-1 Price Tracker, prices as of {longDate(PRICE_DATA_UPDATED)}.&rdquo; Prices change, so the date matters.</li>
+            <li><strong className="text-[#191919]">Citing it.</strong> If you quote these figures, please link to this page and give the date, for example: &ldquo;Treatments Hub GLP-1 Price Tracker, index last changed {longDate(PRICE_DATA_UPDATED)}.&rdquo; Providers are not all read on the same day ({readScope}), so for one provider&rsquo;s price give the read date shown beside it.</li>
           </ul>
         </section>
 

@@ -197,15 +197,18 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // Nov 30, 2026 CTR pass (Bing: 3,122 impressions, 1.5% CTR): review-seeker
     // hook (prices, catches, verdict). "Legit or a Scam?" stays with
     // is-wellmedr-legit. Prices from the verified index (first read at $35/$65
-    // Nov 26, 2026; re-read Dec 4, 2026, still under welludr's own sale banner).
+    // Nov 26, 2026; re-read Dec 4, 2026, still under welludr's own Black Friday
+    // banner; re-read Dec 6, 2026, same prices under its "Holiday Savings" banner).
     title: "welludr (wellmedr) Reviews 2026: Prices, Catches & Verdict",
     description:
-      "welludr (formerly wellmedr): $35 semaglutide and $65 tirzepatide a month on its site (read Dec 4, 2026), plus the catches. Compounded, not FDA-approved.",
+      "welludr (formerly wellmedr): $35 semaglutide and $65 tirzepatide a month on its site (read Dec 6, 2026), plus the catches. Compounded, not FDA-approved.",
   },
   healthrx: {
     title: `HealthRx Reviews 2026: Is It Legit? ${indexPrice("healthrx", "semaglutide")}/mo GLP-1 Examined`,
+    // Hand-written, not {prices}: the token prints "from $139", and $139 is the month-to-month
+    // price, not the lowest (agreements run $125, $115 and $105). The figure still comes from the index.
     description:
-      "HealthRx reviews: {prices} (semaglutide monthly plan), overnight cold shipping, LegitScript-certified. Is it legit?",
+      `HealthRx reviews: ${indexPrice("healthrx", "semaglutide")}/mo semaglutide month to month, or $39 first month on a 3-month agreement; overnight shipping. Is it legit?`,
   },
 };
 
@@ -295,7 +298,7 @@ const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
       "Independent US-licensed clinician reviews every request; approval is never automatic",
       "Licensed 503A pharmacy fulfillment",
       "Overnight cold-chain shipping, lot-tracked through delivery",
-      `Transparent pricing - ${indexPrice("healthrx", "semaglutide")}/mo semaglutide on the monthly plan after a $39 first month, no hidden fees`,
+      `Published pricing - ${indexPrice("healthrx", "semaglutide")}/mo semaglutide month to month, or $39 for the first month and then $125/mo on a 3-month agreement (read Dec 6, 2026)`,
     ],
   },
 };
@@ -638,7 +641,7 @@ const REVIEW_EXTRA_FAQS: Record<string, { question: string; answer: string }[]> 
     {
       question: "Do I have to commit to a full year with HealthRx?",
       answer:
-        `No - the monthly plan is $39 for the first month, then ${indexPrice("healthrx", "semaglutide")}/month for compounded semaglutide or ${indexPrice("healthrx", "tirzepatide")}/month for tirzepatide, until canceled. Longer plans are offered at a lower monthly price, but the tiers are not shown on the pages we read November 18, 2026. Confirm how your plan is billed at checkout. The initial 60-second assessment is free with no payment to start, and approval is never automatic.`,
+        `No. Month to month is ${indexPrice("healthrx", "semaglutide")}/month for compounded semaglutide or ${indexPrice("healthrx", "tirzepatide")}/month for compounded tirzepatide, the same every month, with no agreement. The $39 first month is not available month to month: it comes with an agreement of 3 months (then $125 or $199 a month), 6 months ($115 or $179) or 12 months ($105 or $159), as shown on HealthRx's site on December 6, 2026. Confirm the agreement length and how it is billed at checkout. The initial 60-second assessment is free with no payment to start, and approval is never automatic.`,
     },
     {
       question: "How fast does HealthRx ship?",
@@ -664,7 +667,7 @@ const REVIEW_PROMOS: Record<string, { segments: { text: string; bold?: boolean }
       { text: "$35/mo", bold: true },
       { text: " semaglutide and " },
       { text: "$65/mo", bold: true },
-      { text: " tirzepatide, shown under welludr's \"Black Friday sale discount applied\" banner on Dec 4, 2026; no end date shown. Compounded, not FDA-approved." },
+      { text: " tirzepatide, shown under welludr's \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner on Dec 6, 2026 (on Dec 4, 2026 the same prices were under its \"Black Friday sale discount applied\" banner); no end date shown. Compounded, not FDA-approved." },
     ],
   },
 };

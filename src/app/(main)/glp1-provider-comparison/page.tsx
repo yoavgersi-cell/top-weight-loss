@@ -70,7 +70,7 @@ const ROWS: Row[] = [
     membership: "None",
     shipping: "3-5 business days",
     support: "Board-certified specialists plus a weight-care coach",
-    advantage: "Lowest price in our index (read Dec 4, 2026, under welludr's Black Friday sale banner); weight-loss warranty",
+    advantage: "Lowest price in our index (read Dec 6, 2026, under welludr's \"HOLIDAY SAVINGS\" banner; under its Black Friday sale banner on Dec 4, 2026); weight-loss warranty",
     limitation: "Lowest rate is a promotional price; slower shipping",
     cta: "Check welludr's current price",
   },
@@ -199,7 +199,7 @@ const SECTIONS: Section[] = [
     id: "wellmedr",
     overview: (
       <>
-        welludr sells compounded semaglutide and tirzepatide <strong className="text-[#191919]">at the lowest price in our index</strong> ($35 and $65 a month, read Dec 4, 2026 under welludr&rsquo;s &ldquo;Black Friday sale discount applied&rdquo; banner, no end date shown), with the same price at every dose, a coach included on every plan and a brand-name shelf for people who want Ozempic or Zepbound. It is the provider for readers who have decided to stay on treatment and want the cheapest sustainable rate.
+        welludr sells compounded semaglutide and tirzepatide <strong className="text-[#191919]">at the lowest price in our index</strong> ($35 and $65 a month, read Dec 6, 2026 under welludr&rsquo;s &ldquo;NEW YEAR. NEW YOU. HOLIDAY SAVINGS!&rdquo; banner, no end date shown; on Dec 4, 2026 the same prices were under its &ldquo;Black Friday sale discount applied&rdquo; banner), with the same price at every dose, a coach included on every plan and a brand-name shelf for people who want Ozempic or Zepbound. It is the provider for readers who have decided to stay on treatment and want the cheapest sustainable rate.
       </>
     ),
     pricing: (
@@ -216,7 +216,7 @@ const SECTIONS: Section[] = [
     ),
     cancellation:
       "Cancel before the next charge; refunds are provided for qualifying unfulfilled orders and objectively unearned services, the most refund-friendly wording among the eight.",
-    pros: ["Lowest price on this page (read Dec 4, 2026, under welludr's Black Friday sale banner), same at every dose", "Coach included", "Weight-loss warranty"],
+    pros: ["Lowest price on this page (read Dec 6, 2026, under welludr's \"HOLIDAY SAVINGS\" banner; under its Black Friday sale banner on Dec 4, 2026), same at every dose", "Coach included", "Weight-loss warranty"],
     cons: ["The headline rate is a promotional price", "Slower shipping than the one-to-two-day providers", "Pharmacy not stated on the site"],
     suits: "Readers who already know they will stay on treatment for a year, want the lowest total cost, and value a coach over next-day delivery.",
     assessment: (
