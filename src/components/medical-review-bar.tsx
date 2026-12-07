@@ -16,7 +16,19 @@ import { ReviewerBubble, type ReviewerBubbleData } from "@/components/reviewer-b
 // Oct 22, 2026: the name and portrait open an in-page bubble (see
 // reviewer-bubble.tsx) rather than navigating to the profile page, which was
 // taking readers away from the content. The policy link and LinkedIn mark
-// stay. Renders nothing if the page has no logged review.
+// stay.
+// Dec 7, 2026 (operator decision): an unlogged page shows one plain writer
+// credit where the bar would sit, "Written by Treatments Hub Research Team",
+// linked to the about page. It is an author credit, not a reviewer fallback:
+// no portrait, no reviewer name, no "medically reviewed", no date, and no
+// reviewedBy / lastReviewed in schema, so the Nov 30 rule above still holds.
+// A logged page is unchanged (its bar already carries the credit on desktop).
+// `writerCredit={false}` turns the line off where the template prints its own
+// byline (the two-way comparison, "By The ... Research Team").
+
+// Pages that print their own "Written by" line next to the bar, so the shared
+// credit would be a second one.
+const OWN_WRITER_CREDIT = new Set<string>(["/weight-loss/glp1-price-changes"]);
 
 // The bubble's narrative, per reviewer: written for a reader deciding whether
 // to trust the page, in plain words. Facts match the reviewer record and the
@@ -48,6 +60,7 @@ export function MedicalReviewBar({
   writer = "Treatments Hub Research Team",
   className = "",
   compact = false,
+  writerCredit = true,
 }: {
   /** Hub content path used for the review-log lookup, e.g. "/weight-loss/reviews/embody". */
   path: string;
@@ -56,6 +69,8 @@ export function MedicalReviewBar({
   className?: string;
   /** Single-line variant for index pages and the hub landing. */
   compact?: boolean;
+  /** Unlogged pages only: show the plain "Written by" line. Off where the template has its own byline. */
+  writerCredit?: boolean;
 }) {
   const pageReview = getPageReview(path);
   // A lead reviewer (flagged in EXTRA_PAGE_REVIEWERS) takes the main slot of
@@ -66,7 +81,14 @@ export function MedicalReviewBar({
     : pageReview;
   const secondary = leadExtra && pageReview ? pageReview.reviewerProfile : null;
   const reviewer: Reviewer | undefined = review?.reviewerProfile;
-  if (!reviewer) return null;
+  if (!reviewer) {
+    if (!writerCredit || OWN_WRITER_CREDIT.has(path)) return null;
+    return (
+      <p className={`text-[12.5px] leading-[1.45] text-gray-500 ${className}`} data-writer-credit>
+        Written by <Link href="/weight-loss/about" className="font-medium text-gray-600 hover:text-[#0C4B75] hover:underline">{writer}</Link>
+      </p>
+    );
+  }
 
   const profile = reviewerPath(reviewer);
   const size = compact ? 28 : 32;

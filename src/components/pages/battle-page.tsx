@@ -862,7 +862,9 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
               )}
               <LastUpdated date={battleUpdatedAt} />
             </div>
-            <MedicalReviewBar path={`/${ctx.vertical}/${slug}`} className="mt-3 max-w-[760px] sm:mt-4" />
+            {/* The byline above already credits the research team where a team
+                record exists; the unlogged-page writer credit shows only where it does not. */}
+            <MedicalReviewBar path={`/${ctx.vertical}/${slug}`} className="mt-3 max-w-[760px] sm:mt-4" writerCredit={!(config.experts && config.experts.length > 0)} />
             <TrustDisclosure disclaimerHref={"/weight-loss/disclaimer"} />
           </div>
         </section>
