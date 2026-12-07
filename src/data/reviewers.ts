@@ -283,7 +283,10 @@ export interface PageReview {
 // that carried the review bar on that date (operator-confirmed). Pages
 // created after this date are NOT covered; add them here when reviewed.
 const REVIEWED_2026_10_04: string[] = [
-  "/",
+  // Dec 6, 2026: operator confirmed the home page ("/") was not reviewed by the
+  // listed reviewer, so its entry is dropped: the home page shows no "Medically
+  // reviewed by" line and emits no reviewedBy / lastReviewed. Add it back only on
+  // a real, dated review.
   "/hair-loss",
   "/hair-loss/articles",
   "/hair-loss/articles/best-online-hair-loss-treatment",

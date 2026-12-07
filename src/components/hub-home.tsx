@@ -1,5 +1,5 @@
 import { AffiliateNote } from "@/components/affiliate-note";
-import { pageReviewSchema } from "@/data/reviewers";
+import { getPageReview, getReviewer, pageReviewSchema, reviewerDisplayName, reviewerPath } from "@/data/reviewers";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -331,6 +331,44 @@ function ProviderMiniCard({
   );
 }
 
+// ───── Home page reviewer line ─────
+// Dec 6, 2026 (operator decision, home page only): the home page has no logged
+// review, so it names the site's medical reviewer as staff and nothing more:
+// "Medical reviewer: <name, credentials> · How we review". No "Medically
+// reviewed by", no date, no reviewedBy / lastReviewed. Every other page keeps
+// the shared MedicalReviewBar rule (a bar only for a logged review). If a real,
+// dated review of "/" is ever logged, the shared bar takes this slot again.
+const HOME_REVIEWER_SLUG = "buddhini-dolapihilla";
+
+function HomeReviewerLine() {
+  if (getPageReview("/")) {
+    return (
+      <div className="mx-auto mt-6 max-w-[560px] text-left">
+        <MedicalReviewBar path="/" compact />
+      </div>
+    );
+  }
+  const reviewer = getReviewer(HOME_REVIEWER_SLUG);
+  if (!reviewer) return null;
+  return (
+    <p className="mx-auto mt-6 max-w-[560px] text-center text-[12.5px] leading-[1.4] text-gray-700" data-review-status="staff">
+      {"Medical reviewer: "}
+      <Link href={reviewerPath(reviewer)} className="font-medium text-[#0C4B75] hover:underline">
+        {reviewerDisplayName(reviewer)}
+      </Link>
+      {/* Narrow phones: the policy link takes its own line and the separator
+          is hidden, so the dot never dangles at the end of the first line. */}
+      <span className="text-gray-500 max-[419px]:mt-0.5 max-[419px]:block">
+        <span className="max-[419px]:hidden">{" · "}</span>
+        <Link href="/medical-review-policy" className="inline-flex items-center gap-1 font-normal text-[#0C4B75] hover:underline sm:font-medium">
+          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden />
+          How we review
+        </Link>
+      </span>
+    </p>
+  );
+}
+
 // Hub landing (treatmentshub.com). An editorial front door for the umbrella
 // brand, styled as a real comparison publisher: a clear hero, a category grid,
 // a shelf of trusted providers, top-rated picks and editorial guides. Every
@@ -409,9 +447,7 @@ export async function HubHome() {
             and ED - real published prices and verified customer reviews.
           </p>
           <AffiliateNote className="mx-auto mt-3 max-w-[640px] text-center" />
-          <div className="mx-auto mt-6 max-w-[560px] text-left">
-            <MedicalReviewBar path="/" compact />
-          </div>
+          <HomeReviewerLine />
 
           {/* Category cards - a balanced bento (desktop): `wide` verticals span
               two columns with up to two sub-links; the rest are compact,
