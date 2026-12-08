@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Windsor_ai__get_connectors",
+      "mcp__Windsor_ai__get_data",
+      "mcp__Windsor_ai__get_fields",
+      "mcp__Windsor_ai__get_options",
+      "mcp__Windsor_ai__get_custom_fields",
+      "mcp__Windsor_ai__get_current_user",
+      "mcp__Windsor_ai__show_connected_accounts",
+      "mcp__Windsor_ai__list_actions",
+      "mcp__Windsor_ai_for_Social_Media__get_connectors",
+      "mcp__Windsor_ai_for_Social_Media__get_data",
+      "mcp__Windsor_ai_for_Social_Media__get_fields",
+      "mcp__Windsor_ai_for_Social_Media__get_options",
+      "mcp__Windsor_ai_for_Social_Media__get_custom_fields",
+      "mcp__Windsor_ai_for_Social_Media__show_connected_accounts",
+      "mcp__Windsor_ai_for_Social_Media__list_actions",
+      "mcp__Keyword_Tool_Free_SEO_Keyword_Research__keywordtool-quota-guest",
+      "mcp__Keyword_Tool_Free_SEO_Keyword_Research__keywordtool-suggestions-guest",
+      "mcp__Ahrefs__doc",
+      "mcp__Ahrefs__subscription-info-limits-and-usage",
+      "mcp__Ahrefs__public-domain-rating-free"
+    ]
+  }
+}
