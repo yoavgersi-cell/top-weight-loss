@@ -1,0 +1,23 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 52636
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline
+content-security-policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self' blob: https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+content-type: text/html; charset=utf-8
+date: Tue, 08 Dec 2026 07:04:50 GMT
+etag: "1e7c9ec28700cf9d8bfe1e75f454e546"
+last-modified: Mon, 07 Dec 2026 16:27:34 GMT
+permissions-policy: geolocation=(), camera=(), microphone=()
+referrer-policy: no-referrer
+server: Vercel
+strict-transport-security: max-age=63072000
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-vercel-cache: HIT
+x-vercel-id: cle1::94tzq-1796713490814-cd6dd1830071
+content-length: 46386
+
