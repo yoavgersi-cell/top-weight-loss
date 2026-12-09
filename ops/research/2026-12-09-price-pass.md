@@ -160,3 +160,11 @@ Homepage headline: "Shop GLPs starting at $39." Both products show "$39 first mo
 
 ## Affiliate link note (HealthRx)
 Operator re-sent the HealthRx link: https://track.revoffers.com/aff_c?offer_id=1630&aff_id=12904 (no url_id). Current link on main: https://track.revoffers.com/aff_c?offer_id=1630&aff_id=12904&url_id=12442. Same offer_id/aff_id; ours additionally carries url_id=12442. AWAITING operator decision whether to drop url_id to match exactly or keep it. Do NOT change the affiliate link until the operator says which.
+
+## DirectMeds (directmeds.com) — CHANGED: now a $69/mo holiday promo; tirzepatide now offered
+Displayed Dec 9: **GLP-1 (Semaglutide) $69/mo** as a limited-time "lock in for life" holiday promo. Tirzepatide now offered (was "not offered" in our index). Previous row "from $249" is superseded by the displayed promo.
+- Exit popup: "HOLIDAY SALE! Congratulations! You just unlocked 77% OFF for life! $69/MO LIMITED-TIME ONLY. Same price, all doses." "*Offer eligibility and medication pricing vary. Prescription treatment requires an online consultation with a licensed provider."
+- Homepage: banner "HOLIDAY DEAL | UP TO 77% OFF LIMITED TIME"; "(4.8) Excellent! Over 375,000+ happy customers"; "Want to lose 40lbs? It's easy with Direct Meds!"; card "BEST DEAL EVER! Lock in $69/mo for life. GLP-1 for $69/mo. Same price at every dose. No price increases, ever.* Deal ends in: 01:13:04:16"; "Compound GLP-1 & GLP-1 + GIP".
+- "Medications In Stock Ready to Ship": Compounded GLP-1 Injections (Semaglutide) "In Stock · Up to $228 OFF"; Compounded GLP-1 + GIP (Tirzepatide) "In Stock · Up to $280 OFF". Trust: "US-Certified Pharmacy · Personalized Treatments · Trusted by 375k+ Americans · 1:1 Medical Support".
+- Operator check of directmeds.com, Dec 9, 2026.
+- Action: DirectMeds row -> "$69/mo (limited-time holiday promo, 'lock in for life', as displayed Dec 9, 2026)"; tirzepatide now offered (promo pricing, "up to $280 off"); set readOn 2026-12-09; do NOT assert the sale ended/continues; note regular price not clearly shown (prior "from $249" superseded by the displayed promo). Remove "Older read" marker.
