@@ -64,3 +64,10 @@ embody $49/$99 (banner now Winter Sale; homepage claim tamer) · Eden $99/$129 (
 - Wegovy (semaglutide): altRx $1,579/mo.
 - Ozempic (semaglutide): welludr $1,399/mo.
 (Do not repeat providers' efficacy claims as fact; label each as that provider's listed self-pay price, read Dec 9, 2026.)
+
+## Ro — SECONDARY SOURCE ONLY (Google AI Overview, NOT first-hand) — do NOT publish as a read
+Operator sent a Google AI Overview screenshot (labeled "Results for Israel"), not ro.co itself. Ro.co is blocked from our sandbox. Record as a LEAD to verify against a first-hand ro.co pricing-page screenshot before anything goes on the tracker.
+As summarized by Google AI Overview (unverified):
+- Ro Body Membership: first month $39 (refunded if not eligible for a GLP-1); ongoing $149/month; prepaid $99/mo (3-month), $89/mo (6-month), $74/mo (12-month). Includes provider consults/messaging, check-ins, coaching, dose adjustments, insurance concierge, lab coordination.
+- Medication cash-pay (self-pay), "matching manufacturer direct cash pricing": Wegovy pill (semaglutide) $149-$299/mo; Foundayo pill (orforglipron) $149-$299/mo; Wegovy pen (semaglutide injection) $199-$399/mo (cut off).
+NEEDED: first-hand screenshot of ro.co's own Weight Loss Program Pricing page (US) before this can become a tracker row. Until then Ro stays off the tracker or keeps its existing dated note.
