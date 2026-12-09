@@ -28,3 +28,11 @@ Primary display prices UNCHANGED from Dec 6: **Semaglutide $49/mo, Tirzepatide $
 ## Price-index actions queued (do after #724 merges; do NOT edit price-index.ts while #724 rebase is in flight)
 - embody: keep $49/$99; set readOn 2026-12-09; change promo label "Cyber Week" -> "WINTER SALE DISCOUNT APPLIED!"; add note that month-to-month is $99 and $49 is the 12-month/promo entry price.
 - Eden: keep $99/$129; set readOn 2026-12-09; confirm "flat, no promo".
+
+## Collective (joincollective.com) — CONFIRMED, unchanged
+**Semaglutide $59/mo, Tirzepatide $69/mo** — plus membership. Same as Dec 6.
+- "Get GLP-1s at $59/month" / "Always the Same Price, Any Dose" / "No Multi-Month Orders Required" / "Cancel Easily Anytime" / "Stop Overpaying".
+- Cards: "Compounded Semaglutide $59/mo." and "Compounded Tirzepatide $69/mo." — "Same price, any dose. Personalized to you. Cancel anytime." "Medical Grade".
+- Membership (VERBATIM): "Collective membership required. Includes a 21-day free trial; after that, membership is $199/year, billed annually—not monthly. Cancel anytime."
+- Operator check of joincollective.com, Dec 9, 2026.
+- Action: keep $59/$69 + $199/yr membership; set readOn 2026-12-09; ensure the membership fee is shown beside the monthly price (it is on our row).
