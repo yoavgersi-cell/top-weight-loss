@@ -36,3 +36,16 @@ Primary display prices UNCHANGED from Dec 6: **Semaglutide $49/mo, Tirzepatide $
 - Membership (VERBATIM): "Collective membership required. Includes a 21-day free trial; after that, membership is $199/year, billed annually—not monthly. Cancel anytime."
 - Operator check of joincollective.com, Dec 9, 2026.
 - Action: keep $59/$69 + $199/yr membership; set readOn 2026-12-09; ensure the membership fee is shown beside the monthly price (it is on our row).
+
+## altRx (altrx.com) — CONFIRMED compounded; also lists brand-name self-pay
+**Compounded Semaglutide $89/mo, Compounded Tirzepatide (GLP-1/GIP) $149/mo** — same as Dec 3/Dec 6.
+- Homepage: "Your health starts here." / "Lose weight on GLP-1s." / badge "WEIGHT LOSS · 400,000+ PATIENTS" / "From $89/mo" / "Same price at every dose · HSA/FSA eligible" / "Get started today".
+- Compounded GLP-1 (Semaglutide): "$89/mo", "(4.4) 234 verified review", "No Price Hike · Cancel anytime". Trust bar: "Personalized Care Plans · Licensed Clinician Support · Made in the USA · Simple, Transparent Pricing · Free Shipping".
+- Compounded GLP-1 / GIP (Tirzepatide): "$149/mo", "(4.4) 234 verified review", "No Price Hike · Cancel anytime".
+- BRAND-NAME (self-pay, new data points for the brand shelf): Zepbound(R) "$1249/mo" ("Rx only + Single-patient-use pen"; claims "FDA approved", "Clinical trials show up to 22.5% average body weight reduction", "Highest efficacy among all FDA approved weight loss medications"); Wegovy(R) "$1579/mo" (claims "Clinical trials showed average 15-17% body weight reduction").
+- Other verticals (for reference, not weight-loss index): ED "4-in-1 ED care · from $15/dose" (TORQ); hair "From $44/mo"; skin "From $130".
+- Operator check of altrx.com, Dec 9, 2026.
+- Action: keep altRx compounded $89/$149; set readOn 2026-12-09. Brand-name Zepbound $1,249 / Wegovy $1,579 (altRx) can seed the brand-name shelf WITH attribution and date; do NOT repeat altRx's efficacy/"highest efficacy" claims as fact.
+
+## Running tally (Dec 9)
+embody $49/$99 (banner now Winter Sale; homepage claim tamer) · Eden $99/$129 (flat, no promo) · Collective $59/$69 +$199/yr · altRx $89/$149 (+ brand Zepbound $1,249 / Wegovy $1,579). All CONFIRMED, no compounded-price changes. Still awaited: HealthRx, DirectMeds, TrimRx, Medvi, Sprout, SHED, bmiMD; big names LillyDirect/NovoCare/Hims/Ro.
