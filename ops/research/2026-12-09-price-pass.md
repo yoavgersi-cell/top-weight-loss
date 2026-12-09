@@ -139,3 +139,12 @@ Compounded, CONFIRMED/updated: embody $49/$99 (Winter Sale) · Eden $99/$129 · 
 NEW providers (operator decision to add): Luvo (sema $209 / tirz $249 /4wk inj; tablets $259; intro 50% off) · MEDGm (from $79/$119).
 No price shown: SHED (need pricing screen).
 Still awaited: HealthRx, DirectMeds, bmiMD.
+
+## Wellorithm — NEW PROVIDER (not in our index); premium end
+First-hand, Dec 9. Ongoing (from month 2); first month discounted $120.
+- Semaglutide Plan (GLP-1 Receptor Agonist): "$179 for your first month. Then $299 per calendar month until you cancel. Save $120 on your first month." "Clinician evaluation and shipping included. No dose-based surcharge within the advertised dose range." "16-week weight-loss refund warranty. Conditions apply."
+- Tirzepatide Plan (Dual GIP + GLP-1): "$279 for your first month. Then $399 per calendar month until you cancel. Save $120 on your first month." Same conditions.
+- Brand-name: "Ozempic(R) Zepbound(R) — Want a name brand? Retail Pricing — Start name brand" (no price shown in screenshot).
+- FDA notice (VERBATIM): "Compounded medications are not FDA-approved. The FDA does not review them for safety, effectiveness, or quality. Treatment requires an independent licensed clinician's evaluation and a valid prescription. Semaglutide comes with an additional thyroid tumor warning, including for medullary thyroid carcinoma (MTC). A lump or swelling in your neck, a change in your voice, or trouble swallowing? Let your clinician know."
+- Operator check, Dec 9, 2026.
+- OPERATOR DECISION NEEDED: add Wellorithm? partner or non-partner row? If added: Semaglutide $299/mo (first month $179), Tirzepatide $399/mo (first month $279); readOn Dec 9; headline the ongoing price, note first-month intro.
