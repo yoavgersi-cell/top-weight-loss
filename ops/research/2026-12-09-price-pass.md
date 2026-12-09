@@ -96,3 +96,12 @@ Screenshot shows the product section but no price. Cannot refresh the stale SHED
 - FDA notice (VERBATIM): "Compounded drug products are not approved or evaluated for safety, effectiveness, or quality by the FDA. Prescription required."
 - Operator check of medvi.com, Dec 9, 2026.
 - Action: Medvi row -> Semaglutide from $99, Tirzepatide from $166; set readOn 2026-12-09; replace the "offer ends December 1" note with "Up to $100 OFF; Medvi says the offer ends December 14, 2026" (dated/attributed; do not assert it ended/continues). Remove "Older read" marker.
+
+## Sprout (sprouthealth / joinsprout) — CONFIRMED + full tiers (refreshes the Nov 3 stale row)
+Lowest (12-month) **Semaglutide $99/mo, Tirzepatide $149/mo**; month-to-month Semaglutide $149, Tirzepatide $199. "from $99 / from $149" row is correct.
+- Header: "Every plan and price" / "The price is the same at any dose. Choose your plan at checkout. Plans renew until cancelled. Compounded semaglutide and compounded tirzepatide are not FDA-approved and are not the same as Wegovy, Ozempic, Zepbound or Mounjaro. They are not generic versions of any brand-name drug."
+- Compounded Semaglutide: 12 months $99/mo (billed $1,188/12mo); 6 months $110/4 wks (billed $660/26wk); 3 months $125/4 wks (billed $375/12wk); Monthly $149/4 wks (billed $149/4wk).
+- Compounded Tirzepatide: 12 months $149/mo (billed $1,788/12mo); 6 months $160/4 wks (billed $960/26wk); 3 months $180/4 wks (billed $540/12wk); Monthly $199/4 wks (billed $199/4wk).
+- Footer (VERBATIM): "Compounded medications are not FDA-approved. Rx required; not everyone qualifies. Availability and pricing vary by state."
+- Operator check, Dec 9, 2026.
+- Action: Sprout row -> "from $99 / from $149" (12-month); set readOn 2026-12-09; note month-to-month $149/$199. Remove "Older read" marker.
