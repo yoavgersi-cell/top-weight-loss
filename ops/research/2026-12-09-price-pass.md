@@ -116,3 +116,26 @@ First-hand, Dec 9. Ongoing prices (from 2nd delivery), 4-week cycles; "50% off y
 - "No commitment until clinician review · Cancel anytime". Promo seen: "Get 20% off your 12-week plan".
 - Operator check, Dec 9, 2026.
 - OPERATOR DECISION NEEDED: add Luvo to the tracker? and is Luvo an affiliate partner (affiliate link) or a non-partner row (no paid link)? If added, show ongoing $209 (sema inj) / $249 (tirz inj), with the intro 50%-off noted; tablets $259 as a separate line. Do NOT headline the intro price as the ongoing price.
+
+## Luvo — brand-name self-pay (adds to brand shelf)
+- Ozempic(R) Injection: "$1299" — "4 weeks of injections, delivered every 4 weeks." "No membership fees."
+- Zepbound(R) Injection: "$1399" — "4 weeks of injections, delivered every 4 weeks." "No membership fees."
+- Operator check, Dec 9, 2026.
+
+## MEDGm (medgm / MEDGm.) — NEW PROVIDER (not in our index)
+First-hand, Dec 9. **Semaglutide "STARTING AT $79"; Tirzepatide "STARTING AT $119".**
+- Banner: "WINTER PROMO! + Fast, Free Shipping. See if you qualify".
+- Cards: "PRESCRIPTION GLP MEDICATION SEMAGLUTIDE ... Compounded ... RX Only Dose Varies" — "STARTING AT $79 Semaglutide" / "One simple injection per week." Tirzepatide — "STARTING AT $119" / "One simple injection per week." "Receive your prescribed treatment delivered directly to your door through [a] monthly plan."
+- Operator check, Dec 9, 2026.
+- OPERATOR DECISION NEEDED: add MEDGm? partner (affiliate link) or non-partner row? If added: "from $79 / from $119", readOn Dec 9.
+
+## Brand-name shelf data points (Dec 9, attributed; do not repeat efficacy claims as fact)
+- Ozempic (semaglutide): welludr $1,399; Luvo $1,299.
+- Wegovy (semaglutide): altRx $1,579.
+- Zepbound (tirzepatide): altRx $1,249; welludr $1,599; Luvo $1,399.
+
+## Dec 9 provider tally
+Compounded, CONFIRMED/updated: embody $49/$99 (Winter Sale) · Eden $99/$129 · Collective $59/$69 +$199/yr · altRx $89/$149 · welludr $35/$65 · TrimRx from $149 · Medvi $99/$166 (offer ends Dec 14) · Sprout from $99/$149 (mo-to-mo $149/$199).
+NEW providers (operator decision to add): Luvo (sema $209 / tirz $249 /4wk inj; tablets $259; intro 50% off) · MEDGm (from $79/$119).
+No price shown: SHED (need pricing screen).
+Still awaited: HealthRx, DirectMeds, bmiMD.
