@@ -185,3 +185,6 @@ Lowest (12-mo) **Semaglutide $99/mo, Tirzepatide $139/mo**; month-to-month (1-mo
 - bmiMD: from $99 / $139 (12-mo); mo-to-mo $129/$179 — Dec 9.
 - HealthRx: $39 first month confirmed (homepage); ongoing $139/$244 still Dec 6 (need View plans).
 - SHED: still Nov 3 (no price shown yet).
+
+## Collection closed (operator: no more screenshots)
+Operator has no SHED pricing screen and nothing further. SHED row stays at its Nov 3, 2026 figures with the "Older read" marker (price not re-verified Dec 9; products confirmed only). Ro stays a secondary-source lead (no first-hand ro.co page). HealthRx ongoing stays Dec 6 (no View plans screen; homepage $39-first-month confirmed Dec 9).
