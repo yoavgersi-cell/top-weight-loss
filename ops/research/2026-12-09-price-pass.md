@@ -148,3 +148,15 @@ First-hand, Dec 9. Ongoing (from month 2); first month discounted $120.
 - FDA notice (VERBATIM): "Compounded medications are not FDA-approved. The FDA does not review them for safety, effectiveness, or quality. Treatment requires an independent licensed clinician's evaluation and a valid prescription. Semaglutide comes with an additional thyroid tumor warning, including for medullary thyroid carcinoma (MTC). A lump or swelling in your neck, a change in your voice, or trouble swallowing? Let your clinician know."
 - Operator check, Dec 9, 2026.
 - OPERATOR DECISION NEEDED: add Wellorithm? partner or non-partner row? If added: Semaglutide $299/mo (first month $179), Tirzepatide $399/mo (first month $279); readOn Dec 9; headline the ongoing price, note first-month intro.
+
+## HealthRx (healthrx.com) — homepage "$39 first month" confirmed; ongoing NOT shown here
+Homepage headline: "Shop GLPs starting at $39." Both products show "$39 first month" (intro), not the ongoing price.
+- Compounded Semaglutide ("Most affordable GLP-1"): "Once-weekly GLP-1, dosed by your clinician." "$39 first month". "View plans".
+- Compounded Tirzepatide ("Dual-incretin"): "Once-weekly dual-incretin, dosed by your clinician." "$39 first month". "View plans".
+- "Online provider review · Prescription care · Shipping included".
+- Footer (VERBATIM): "*Compounded medications are not FDA-approved. Prescribed only when clinically appropriate after a provider evaluation. Packaging and prescription labels vary by dispensing pharmacy."
+- Operator check of healthrx.com, Dec 9, 2026 (homepage).
+- IMPORTANT: this is the intro "$39 first month" headline only. The ongoing month-to-month price ($139 sema / $244 tirz per the Dec 6 read, with $39 first month on a 3-month agreement) is behind "View plans" and is NOT re-verified by this screenshot. Keep the tracker row at the ongoing $139/$244 (do not lead with $39 — that was the #720 correction); add a note "$39 first month (homepage, read Dec 9, 2026)". To refresh the ongoing price to Dec 9, need the healthrx.com "View plans" / plan-pricing screen.
+
+## Affiliate link note (HealthRx)
+Operator re-sent the HealthRx link: https://track.revoffers.com/aff_c?offer_id=1630&aff_id=12904 (no url_id). Current link on main: https://track.revoffers.com/aff_c?offer_id=1630&aff_id=12904&url_id=12442. Same offer_id/aff_id; ours additionally carries url_id=12442. AWAITING operator decision whether to drop url_id to match exactly or keep it. Do NOT change the affiliate link until the operator says which.
