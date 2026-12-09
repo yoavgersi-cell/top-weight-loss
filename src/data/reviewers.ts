@@ -597,7 +597,6 @@ const REVIEWED_2026_10_26: string[] = [
   "/weight-loss/embody-vs-altrx-vs-wellmedr",
   "/weight-loss/found-vs-embody",
   "/weight-loss/glp1-pills-vs-injections",
-  "/weight-loss/glp1-price-changes",
   "/weight-loss/glp1-weight-loss-statistics",
   "/weight-loss/medvi-vs-healthrx-vs-directmeds",
   "/weight-loss/medvi-vs-trimrx-vs-shed",
@@ -951,7 +950,6 @@ const REVIEWED_2026_10_30: string[] = [
   "/weight-loss/glp1-cost-calculator",
   "/weight-loss/glp1-dose-schedule",
   "/weight-loss/glp1-pills-vs-injections",
-  "/weight-loss/glp1-price-changes",
   "/weight-loss/glp1-provider-comparison",
   "/weight-loss/glp1-weight-loss-statistics",
   "/weight-loss/how-to-choose-a-glp1-provider",
@@ -1077,6 +1075,12 @@ const HRT_PORTED_2026_10_06 = [
 // offers (past-tense record, new "what we could not verify" section, countdown and offer CTAs
 // removed), so its Oct 30 entry is dropped. The reviewer has not seen the new text, so the page
 // shows no reviewer until she does. Add the page back when the review happens.
+// Dec 6, 2026: /weight-loss/glp1-price-changes was rebuilt on Nov 3, 2026 (#529, #530) from the
+// dated change log the reviewer saw into the GLP-1 price tracker (current-price table, price
+// history charts, CSV and RSS downloads, new FAQ and method text), after her Oct 26 and Oct 30
+// reviews, so both entries are dropped. The reviewer has not seen the tracker, so the page shows
+// no reviewer and emits no reviewedBy / lastReviewed until she does. Add the page back when the
+// review happens.
 export const REVIEW_LOG: Record<string, PageReview> = {
   ...Object.fromEntries(REVIEWED_2026_10_04.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-04" }])),
   ...Object.fromEntries(ED_REVIEWED_2026_10_14.map((p) => [p, { reviewer: "francheska-capistrano", reviewedAt: "2026-10-14" }])),

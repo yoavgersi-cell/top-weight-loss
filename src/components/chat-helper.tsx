@@ -158,6 +158,8 @@ export function ChatHelper({ matches, verifiedLabel }: { matches: Record<string,
   const { flow, isReview, prefix } = useFlowForPath();
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState(false);
+  // True while an element the page marked `data-chat-teaser-avoid` sits where the teaser bubble is drawn (phones).
+  const [teaserBlocked, setTeaserBlocked] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [stepId, setStepId] = useState<string | null>(null);
   const [ended, setEnded] = useState(false);
@@ -311,6 +313,31 @@ export function ChatHelper({ matches, verifiedLabel }: { matches: Record<string,
     return stop;
   }, [flow]);
 
+  // Phones: a page can mark text that must stay readable (the price tracker's commission disclosure) with
+  // `data-chat-teaser-avoid`. While such an element is in the strip at the bottom of the screen where the
+  // teaser bubble sits, the bubble is not drawn; it comes back once the reader scrolls the text away. The
+  // launcher button stays. Pages without the attribute are unaffected.
+  useEffect(() => {
+    if (!teaser) return;
+    const check = () => {
+      if (window.innerWidth >= 640) return setTeaserBlocked(false);
+      const zoneTop = window.innerHeight - 140; // bubble (up to four lines) plus its bottom offset
+      setTeaserBlocked(
+        [...document.querySelectorAll<HTMLElement>("[data-chat-teaser-avoid]")].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.height > 0 && r.bottom > zoneTop && r.top < window.innerHeight;
+        }),
+      );
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [teaser]);
+
   const dismissTeaser = () => {
     setTeaser(false);
     try {
@@ -351,7 +378,7 @@ export function ChatHelper({ matches, verifiedLabel }: { matches: Record<string,
     <>
       {/* Launcher + teaser */}
       <div className={`fixed right-4 z-[60] flex items-end gap-2 sm:right-6 ${bottom} ${open ? "max-sm:hidden" : ""}`}>
-        {teaser && !open && (
+        {teaser && !open && !teaserBlocked && (
           <div className="pip-pop relative mb-2 max-w-[230px] rounded-2xl rounded-br-md border border-gray-200 bg-white py-2.5 pl-3.5 pr-8 text-[13.5px] leading-snug text-[#191919] shadow-lg">
             <button type="button" onClick={openPanel} className="text-left">
               {flow.teaser}

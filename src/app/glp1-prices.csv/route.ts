@@ -4,6 +4,16 @@ import { CSV_HEADERS, HUB, csv, currentRows } from "@/lib/price-feed";
 // CSV of the current verified GLP-1 price index: one row per provider, the
 // headline monthly price per medication with its condition, plus the date of
 // the provider's latest logged change. Same records as the tracker page.
+//
+// Dates (Dec 6, 2026): `price_read_on` is the row's own date, the newest
+// first-hand read of that provider's listed price (PRICE_INDEX readOn); it is
+// empty when no dated read is on record, which means on or before
+// `index_verified_on`. `index_verified_on` is kept for existing users of the
+// file: it is one index-wide date repeated on every row (the last time the
+// index's verification stamp was moved) and never meant that the row was read
+// that day. `price_read_on` is appended as the last column so the position of
+// the existing columns does not change. The tracker's "Use this data" section
+// documents both.
 
 export const revalidate = 3600;
 
@@ -18,7 +28,7 @@ export async function GET() {
       "semaglutide_usd_per_month", "semaglutide_condition",
       "tirzepatide_usd_per_month", "tirzepatide_condition",
       "plans_from_usd_per_month", "plans_from_condition",
-      "commitment", "shipping", "index_verified_on", "last_logged_change", "review_url",
+      "commitment", "shipping", "index_verified_on", "last_logged_change", "review_url", "price_read_on",
     ],
   ];
   for (const r of await currentRows()) {
@@ -27,7 +37,7 @@ export async function GET() {
       r.semaValue, r.planValue !== null ? "see plans_from" : condition(r.semaglutide),
       r.tirzValue, r.planValue !== null ? "see plans_from" : condition(r.tirzepatide),
       r.planValue, r.planValue !== null ? r.plan!.note : "",
-      r.commitment, r.shipping, PRICE_INDEX_VERIFIED, r.lastChange, `${HUB}/weight-loss/reviews/${r.providerId}`,
+      r.commitment, r.shipping, PRICE_INDEX_VERIFIED, r.lastChange, `${HUB}/weight-loss/reviews/${r.providerId}`, r.readOn ?? "",
     ]);
   }
   return new Response(csv(rows), { headers: CSV_HEADERS("treatmentshub-glp1-prices.csv") });

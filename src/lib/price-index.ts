@@ -27,11 +27,17 @@ export type PriceIndexRow = {
   shipping: string;
   commitment: string;
   /**
-   * ISO date of the newest first-hand read of this row's listed prices, set
-   * only when that read is later than PRICE_INDEX_VERIFIED. The reader-facing
-   * date stays in each cell's note; this field only feeds
-   * PRICE_INDEX_LATEST_READ and the tracker's dated sentences. Never set it
-   * without a read on record (operator screenshot or our own capture).
+   * ISO date of the newest first-hand read of this row's listed prices. Since
+   * Dec 6, 2026 every row carries one, including rows last read before
+   * PRICE_INDEX_VERIFIED: the tracker prints it as the row's "Price read" date
+   * and /glp1-prices.csv as `price_read_on`, so an older read no longer looks
+   * like a fresh one. It also feeds PRICE_INDEX_LATEST_READ and the tracker's
+   * dated sentences. Never set it without a read on record (operator
+   * screenshot, our own capture, or the dated change-log entry that set the
+   * price); a row with no supportable date leaves it out and the tracker shows
+   * "on or before" PRICE_INDEX_VERIFIED instead. It dates the price, not every
+   * later look at the provider's site: shed's Nov 26 read showed an offer and
+   * no price, so shed's price keeps Nov 3.
    */
   readOn?: string;
   /**
@@ -77,6 +83,21 @@ export type PriceIndexRow = {
 // the headline is the month-to-month price, the plan the row was moved to on Nov 18 (operator instruction, Dec 6,
 // 2026). Wording note: the cost calculator treats a row as billed in 12-month blocks when a note or commitment
 // contains "12-month" or "12-mo", so the healthrx row writes its agreement lengths as "12 months".
+//
+// Per-row read dates for the five rows not read on Dec 6 (added Dec 6, 2026; no price changed). Each date is the
+// newest read of the listed price that the repo can show:
+//   sprout  2026-11-03  change-log entry "Sprout website, November 3, 2026" set from $99 / from $149; row unchanged
+//                       since #530; not readable Nov 20 (ops/research/2026-11-20-price-reverify.md) or Dec 6
+//                       (ops/research/2026-12-06-price-pass.md).
+//   bmimd   2026-11-03  change-log entry "bmiMD website, November 3, 2026" added the row at $149 / $159; unchanged
+//                       since #530; blocked Nov 20 and Dec 6 (same two files).
+//   shed    2026-11-03  operator check of each provider's site on Nov 3 (#530 listed from $199 / from $299 as
+//                       starting prices; no change-log entry because the figures did not move); the Nov 26 read
+//                       showed an offer and no price (change log), and the site was not readable Nov 20 or Dec 6.
+//   medvi   2026-11-26  operator screenshot, Nov 26, 2026 (plan note and change-log entry); blocked Dec 6.
+//   trimrx  2026-11-26  home page hero, operator screenshot, Nov 26, 2026 (plan note and change-log entry). The
+//                       home page could not be read Dec 6; /glp1 read "Starting at $179" on Nov 22 and Dec 6
+//                       (ops/research/2026-12-06-price-pass.md), which is with the operator and not applied here.
 export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "wellmedr",
@@ -140,6 +161,7 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     tirzepatide: { price: "from $149", note: "12-month plan, $1,788 billed upfront; monthly $199, no commitment" },
     shipping: "Prescription shipped within 2 days",
     commitment: "No membership fee; monthly option with no commitment; plans renew until cancelled",
+    readOn: "2026-11-03",
   },
   {
     providerId: "medvi",
@@ -149,6 +171,7 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     plan: { price: "from $99", note: "\"STARTING at GLP-1: $99 | GLP-1 + GIP: $166\" with \"Up to $100 OFF!\" (Medvi's site, operator screenshot, Nov 26, 2026; Medvi says the offer ends December 1); \"Was $199\" is Medvi's own comparison; prescription and telemed visits included, no insurance required, no hidden fees, free shipping; the $166 GLP-1 + GIP figure is kept here, not as a per-drug tirzepatide row" },
     shipping: "Free shipping",
     commitment: "None - no membership or hidden fees; HSA/FSA",
+    readOn: "2026-11-26",
   },
   {
     providerId: "directmeds",
@@ -167,6 +190,7 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     plan: { price: "from $149", note: "weight loss plans starting at $149 (TrimRx site, read Nov 26, 2026); no per-drug price and no promotion banner shown that day (Nov 22 read $179 with a \"$120 Off\" banner)" },
     shipping: "Free tracked delivery, often next-day",
     commitment: "Month to month - cancel before your next billing cycle",
+    readOn: "2026-11-26",
   },
   {
     providerId: "bmimd",
@@ -175,6 +199,7 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     tirzepatide: { price: "$159", note: "3-month plan ($477); limited-time price" },
     shipping: "Free shipping on subscription orders",
     commitment: "3-month plan shown; 12-, 6- and 1-month plans also offered",
+    readOn: "2026-11-03",
   },
   {
     providerId: "shed",
@@ -183,6 +208,7 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     tirzepatide: { price: "from $299", note: "starting price; SHED's site showed \"Get 30% off your first month's GLP-1 program\" on Nov 26, 2026 (no price shown that day; our price keeps its earlier read date)" },
     shipping: "Home delivery included",
     commitment: "None - HSA/FSA approved",
+    readOn: "2026-11-03",
   },
 ];
 
@@ -205,12 +231,13 @@ export const PRICE_INDEX: PriceIndexRow[] = [
 export const PRICE_INDEX_VERIFIED = "2026-11-18";
 
 // Newest first-hand read of any row's prices: the latest `readOn` above, never
-// earlier than PRICE_INDEX_VERIFIED. Derived, so it cannot be set by hand. It
+// earlier than PRICE_INDEX_VERIFIED (rows may carry an older `readOn`; the
+// maximum is what counts here). Derived, so it cannot be set by hand. It
 // says that at least one provider was read that day, not that all were; label
 // it "latest price read", never "prices verified".
 export const PRICE_INDEX_LATEST_READ: string = [PRICE_INDEX_VERIFIED, ...PRICE_INDEX.map((r) => r.readOn ?? "")].sort().at(-1)!;
 
-/** Newest first-hand read of one provider's listed prices, when it is later than the verification pass. */
+/** Newest first-hand read of one provider's listed prices, when one is on record (it can be older than the verification pass). */
 export const priceReadOn = (providerId: string): string | undefined => PRICE_INDEX.find((r) => r.providerId === providerId)?.readOn;
 
 // ───── Public change log ─────
