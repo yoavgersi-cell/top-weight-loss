@@ -71,3 +71,13 @@ As summarized by Google AI Overview (unverified):
 - Ro Body Membership: first month $39 (refunded if not eligible for a GLP-1); ongoing $149/month; prepaid $99/mo (3-month), $89/mo (6-month), $74/mo (12-month). Includes provider consults/messaging, check-ins, coaching, dose adjustments, insurance concierge, lab coordination.
 - Medication cash-pay (self-pay), "matching manufacturer direct cash pricing": Wegovy pill (semaglutide) $149-$299/mo; Foundayo pill (orforglipron) $149-$299/mo; Wegovy pen (semaglutide injection) $199-$399/mo (cut off).
 NEEDED: first-hand screenshot of ro.co's own Weight Loss Program Pricing page (US) before this can become a tracker row. Until then Ro stays off the tracker or keeps its existing dated note.
+
+## TrimRx (trimrx.com) — CONFIRMED homepage "from $149"; resolves the Dec 6 discrepancy
+**Weight Loss Plans Starting at $149** (homepage, Dec 9). Our index row (from $149, readOn Nov 26) is correct — refresh date to Dec 9.
+- Banner: "Start your online visit today! Save $140 + Free Shipping — Applied automatically at checkout."
+- "Ready for a weight loss plan built around you? Personalized care and GLP-1 medication, from home." / "Weight Loss Plans Starting at $149".
+- "100% online visit with a licensed provider. Injectable options if prescribed." / "Online provider visits included. No insurance required." / "Straightforward pricing with no surprise fees." / "Convenient at-home delivery." / "No Surprise Fees · Licensed Provider Review · Cancel Before Your Next Billing Cycle".
+- Vials: "GLP-1 + GIP Medication" / "GLP-1 Medication" "RX ONLY Dose Varies".
+- NOTE on the Dec 6 discrepancy: on Dec 6 the trimrx.com/glp1 page showed "Starting at $179"; the homepage today (Dec 9) shows "Starting at $149". Different pages/plans. Keep the row as "from $149 (homepage, read Dec 9, 2026)"; do not assert $179 as the current price (that page not re-read today).
+- Operator check of trimrx.com, Dec 9, 2026. Still a single "from" price (Plans) — like Medvi; no split sema/tirz shown on the homepage.
+- Action: TrimRx row -> "plans from $149"; set readOn 2026-12-09; the "Older read" amber marker can come off this row.
