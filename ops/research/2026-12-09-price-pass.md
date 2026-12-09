@@ -87,3 +87,12 @@ Screenshot shows the product section but no price. Cannot refresh the stale SHED
 - "Science-backed GLP-1 medications". Semaglutide: "Compounded Semaglutide" — "Lose up to 15% of body weight*", "Reduces appetite", "Slows digestion", "Increases fullness for longer". Tirzepatide: "Compounded Tirzepatide Liquid Drops" (sublingual/oral form) — "Lose up to 20% of body weight*", "Reduces appetite", "Slows digestion", "Regulates blood sugar levels", "GLP-1 and GIP dual action".
 - NEEDED: the pricing/plan screen behind "Find your plan" to set a Dec 9 price. Until then SHED row stays at its Nov 3 figures with the "Older read" marker.
 - Operator check of tryshed.com, Dec 9, 2026 (products only, no price shown).
+
+## Medvi (medvi.com / glp1.medvi.org weight-loss) — CHANGED/CLARIFIED; fixes the Dec-1 note
+**GLP-1 (Semaglutide) starting at $99 (was $199); GLP-1/GIP (Tirzepatide) starting at $166 (was $299).** Promo now "ends December 14th".
+- Banner: "SAVE BIG THIS FALL! Up to $100 OFF! STARTING at GLP-1: $99 | GLP-1 + GIP: $166 — OFFER ENDS DECEMBER 14TH".
+- Hero: "(4.8) Based on thousands of happy clients that have lost weight using MEDVi" / "Take control of your weight at our lowest price yet!" / "The proven way to lose 15% of your body weight fast!" / card "Was $199 Now starting at $99" + countdown "Price increases in 04 : 08 : 34 : 30" / "Compound GLP-1 & GLP-1 + GIP" / "100% online medical visit. Prescription & telemed visits included. No insurance required. No hidden fees. Free shipping."
+- "Medications Ready to Ship": GLP-1 "One simple injection per week" "In Stock · Starting at $199 $99" (Compounded Semaglutide); GLP-1/GIP "In Stock · Starting at $299 $166" (Compounded Tirzepatide).
+- FDA notice (VERBATIM): "Compounded drug products are not approved or evaluated for safety, effectiveness, or quality by the FDA. Prescription required."
+- Operator check of medvi.com, Dec 9, 2026.
+- Action: Medvi row -> Semaglutide from $99, Tirzepatide from $166; set readOn 2026-12-09; replace the "offer ends December 1" note with "Up to $100 OFF; Medvi says the offer ends December 14, 2026" (dated/attributed; do not assert it ended/continues). Remove "Older read" marker.
