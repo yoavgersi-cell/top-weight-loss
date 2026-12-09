@@ -168,3 +168,20 @@ Displayed Dec 9: **GLP-1 (Semaglutide) $69/mo** as a limited-time "lock in for l
 - "Medications In Stock Ready to Ship": Compounded GLP-1 Injections (Semaglutide) "In Stock · Up to $228 OFF"; Compounded GLP-1 + GIP (Tirzepatide) "In Stock · Up to $280 OFF". Trust: "US-Certified Pharmacy · Personalized Treatments · Trusted by 375k+ Americans · 1:1 Medical Support".
 - Operator check of directmeds.com, Dec 9, 2026.
 - Action: DirectMeds row -> "$69/mo (limited-time holiday promo, 'lock in for life', as displayed Dec 9, 2026)"; tirzepatide now offered (promo pricing, "up to $280 off"); set readOn 2026-12-09; do NOT assert the sale ended/continues; note regular price not clearly shown (prior "from $249" superseded by the displayed promo). Remove "Older read" marker.
+
+## bmiMD (bmimd.com) — full tier table (refreshes the Nov 3 stale row)
+Lowest (12-mo) **Semaglutide $99/mo, Tirzepatide $139/mo**; month-to-month (1-mo) Semaglutide $129, Tirzepatide $179.
+- Compounded GLP-1 (Semaglutide), "4.9 Avg. Rating, 1,200+ Reviews", "In stock", "As seen on Forbes HEALTH", "At-home injection · Same price at every dose · Provider Visit Included · Expedited Delivery": CHOOSE PLAN 12 mo (BEST DEAL) $99/month; 6 mo (POPULAR) $109/month; 3 mo (FLEXIBLE) $119/month; 1 mo $129/month. "SAVE $90 — $357 Every 3 months" (3-mo selected).
+- Compounded GLP-1/GIP (Tirzepatide), "Dual-Action": CHOOSE PLAN 12 mo (BEST DEAL) $139/month; 6 mo (POPULAR) $149/month; 3 mo (FLEXIBLE) $159/month; 1 mo $179/month. "SAVE $210 — $477 Every 3 months" (3-mo selected).
+- "No Membership · No Hidden [fees] · Cancel anytime · Free Shipping".
+- Operator check of bmimd.com, Dec 9, 2026.
+- Action: bmiMD row -> "from $99 / from $139" (12-month); set readOn 2026-12-09; note month-to-month $129/$179; drop the old "limited-time price" note and the "Older read" marker. (Prior index "$149/$159" superseded by the full table.)
+
+## Movers summary (Dec 9) — stale rows now all refreshed
+- TrimRx: from $149 (homepage) — Dec 9.
+- Medvi: sema from $99 / tirz from $166; "offer ends Dec 14" — Dec 9.
+- Sprout: from $99 / $149 (12-mo); mo-to-mo $149/$199 — Dec 9.
+- DirectMeds: $69/mo holiday promo (was from $249); tirz now offered — Dec 9.
+- bmiMD: from $99 / $139 (12-mo); mo-to-mo $129/$179 — Dec 9.
+- HealthRx: $39 first month confirmed (homepage); ongoing $139/$244 still Dec 6 (need View plans).
+- SHED: still Nov 3 (no price shown yet).
