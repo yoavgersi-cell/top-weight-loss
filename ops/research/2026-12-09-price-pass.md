@@ -105,3 +105,14 @@ Lowest (12-month) **Semaglutide $99/mo, Tirzepatide $149/mo**; month-to-month Se
 - Footer (VERBATIM): "Compounded medications are not FDA-approved. Rx required; not everyone qualifies. Availability and pricing vary by state."
 - Operator check, Dec 9, 2026.
 - Action: Sprout row -> "from $99 / from $149" (12-month); set readOn 2026-12-09; note month-to-month $149/$199. Remove "Older read" marker.
+
+## Luvo (luvo / joinluvo) — NEW PROVIDER (not in our index today)
+First-hand, Dec 9. Ongoing prices (from 2nd delivery), 4-week cycles; "50% off your first 4 weeks" intro; "No membership fees".
+- Weight-loss pricing card: "Weight Loss · GLP-1: semaglutide or tirzepatide · $209-$249 /4 weeks · Plans from 4 to 24 weeks - best value at 24 weeks" · "Compounded semaglutide or tirzepatide", "Brand-name Ozempic(R) or Zepbound(R) available", "Injection or tablet".
+- Semaglutide Injection: ongoing $209/4wk; intro $104.50 first 4 weeks ("$209 from your second delivery"). "Compounded semaglutide ... shipped if prescribed."
+- Tirzepatide Injection: ongoing $249/4wk; intro $124.50 first 4 weeks ("$249 from your second delivery"). "dual-pathway (GIP/GLP-1)".
+- Semaglutide Tablets (oral): ongoing $259/4wk; intro $129.50 first 4 weeks ("$259 from your second delivery").
+- Separate "longevity program": "Starting at 50% off your first 4 weeks $72.50 for your first 4 weeks, then $145 every 4 weeks" (not the weight-loss GLP-1 price; keep separate).
+- "No commitment until clinician review · Cancel anytime". Promo seen: "Get 20% off your 12-week plan".
+- Operator check, Dec 9, 2026.
+- OPERATOR DECISION NEEDED: add Luvo to the tracker? and is Luvo an affiliate partner (affiliate link) or a non-partner row (no paid link)? If added, show ongoing $209 (sema inj) / $249 (tirz inj), with the intro 50%-off noted; tablets $259 as a separate line. Do NOT headline the intro price as the ongoing price.
