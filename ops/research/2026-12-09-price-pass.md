@@ -49,3 +49,18 @@ Primary display prices UNCHANGED from Dec 6: **Semaglutide $49/mo, Tirzepatide $
 
 ## Running tally (Dec 9)
 embody $49/$99 (banner now Winter Sale; homepage claim tamer) · Eden $99/$129 (flat, no promo) · Collective $59/$69 +$199/yr · altRx $89/$149 (+ brand Zepbound $1,249 / Wegovy $1,579). All CONFIRMED, no compounded-price changes. Still awaited: HealthRx, DirectMeds, TrimRx, Medvi, Sprout, SHED, bmiMD; big names LillyDirect/NovoCare/Hims/Ro.
+
+## welludr (wellmedr.com) — CONFIRMED compounded; also lists brand-name; has a clean FDA safety notice
+**Compounded Semaglutide $35/mo, Tirzepatide $65/mo** — same as Dec 6.
+- Banner: "NEW YEAR. NEW YOU. HOLIDAY SAVINGS!" — "$35/mo Semaglutide | $65/mo Tirzepatide" — "Why wait until January? Get New Year ready today!"
+- "GLP-1 medications used by 100,000 patients across the U.S." / "TrustPilot Excellence Award" / "See if you qualify for GLP-1 weight-loss medication" / "Takes 3 minutes · No commitment · Clinician review required" / "Your Most Affordable Entry Into GLP-1 Treatment Starts Today" / "WEIGHT LOSS WARRANTY" badge / vial "Compounded GLP-1/GIP Contains Tirzepatide ... RX Only Injectable".
+- BRAND-NAME (month-to-month): "Ozempic Starting at $1,399" (CONTAINS SEMAGLUTIDE); "Zepbound starting at $1,599" (CONTAINS TIRZEPATIDE). Includes "Licensed provider review and ongoing medical oversight", "Medical Weight-Care Coach", "Tailored dosage adjustments".
+- Required Safety Notice (VERBATIM, useful to cite — welludr itself states the FDA point): "welludr. offers compounded GLP-1 medications exclusively from licensed U.S. pharmacies. Compounded medications are regulated by state Boards of Pharmacy, but are not evaluated by the FDA for safety or efficacy. GLP-1 medications may carry risks including thyroid C-cell tumors (including thyroid cancer) and medullary thyroid carcinoma (MTC). Seek immediate care for symptoms such as neck swelling, hoarseness, trouble swallowing, or shortness of breath."
+- Operator check of wellmedr.com, Dec 9, 2026.
+- Action: keep welludr $35/$65; set readOn 2026-12-09; promo label "NEW YEAR. NEW YOU. HOLIDAY SAVINGS!". Brand welludr Ozempic $1,399 / Zepbound $1,599 -> brand shelf with attribution+date.
+
+## Brand-name shelf data points gathered so far (Dec 9, attributed)
+- Zepbound (tirzepatide): altRx $1,249/mo; welludr $1,599/mo.
+- Wegovy (semaglutide): altRx $1,579/mo.
+- Ozempic (semaglutide): welludr $1,399/mo.
+(Do not repeat providers' efficacy claims as fact; label each as that provider's listed self-pay price, read Dec 9, 2026.)
