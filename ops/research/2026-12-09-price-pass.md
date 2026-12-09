@@ -81,3 +81,9 @@ NEEDED: first-hand screenshot of ro.co's own Weight Loss Program Pricing page (U
 - NOTE on the Dec 6 discrepancy: on Dec 6 the trimrx.com/glp1 page showed "Starting at $179"; the homepage today (Dec 9) shows "Starting at $149". Different pages/plans. Keep the row as "from $149 (homepage, read Dec 9, 2026)"; do not assert $179 as the current price (that page not re-read today).
 - Operator check of trimrx.com, Dec 9, 2026. Still a single "from" price (Plans) — like Medvi; no split sema/tirz shown on the homepage.
 - Action: TrimRx row -> "plans from $149"; set readOn 2026-12-09; the "Older read" amber marker can come off this row.
+
+## SHED (tryshed.com) — NO PRICE in the screenshot; products confirmed only
+Screenshot shows the product section but no price. Cannot refresh the stale SHED row (Nov 3, "from $199 / from $299") from this.
+- "Science-backed GLP-1 medications". Semaglutide: "Compounded Semaglutide" — "Lose up to 15% of body weight*", "Reduces appetite", "Slows digestion", "Increases fullness for longer". Tirzepatide: "Compounded Tirzepatide Liquid Drops" (sublingual/oral form) — "Lose up to 20% of body weight*", "Reduces appetite", "Slows digestion", "Regulates blood sugar levels", "GLP-1 and GIP dual action".
+- NEEDED: the pricing/plan screen behind "Find your plan" to set a Dec 9 price. Until then SHED row stays at its Nov 3 figures with the "Older read" marker.
+- Operator check of tryshed.com, Dec 9, 2026 (products only, no price shown).
