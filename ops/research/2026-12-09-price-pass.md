@@ -1,0 +1,30 @@
+# Price pass — Dec 9, 2026 (operator first-hand screenshots)
+
+Source: operator ran the real provider sites on 2026-12-09 and sent screenshots. Dashiell transcribed. Quotes are VERBATIM. Nothing here changes site files; this is evidence for the price-index update round (after PR #724 merges).
+
+## embody (joinem.co) — CONFIRMED, banner changed, new plan tiers
+Primary display prices UNCHANGED from Dec 6: **Semaglutide $49/mo, Tirzepatide $99/mo.**
+- Banner now: "WINTER SALE DISCOUNT APPLIED!" — "$49 Semaglutide / $99 Tirzepatide" — "Start now and enjoy a more confident body by the holidays!"  (Dec 6 was "CYBER WEEK SALE PROMO APPLIED" — promo label must be updated on our side.)
+- Treatment options: Semaglutide "Flat rate at $49/month" (strikethrough $299), badge "Most Popular". Tirzepatide "Flat rate at $99/month" (strikethrough $349), badge "Most Weight Loss Potential".
+- Product cards: "In Stock · Flat pricing at $49/month" / "In Stock · Flat pricing at $99/month". "No Hidden Fees · No Monthly Membership · Cancel Anytime".
+- Exit popup: "Congratulations You just unlocked $250 OFF" / "Get your GLP-1 for ONLY $49 $299. Sign up now and never pay a dollar more!" / "Your $250 bonus is reserved 02:55" (countdown) / "Claim My $250 Savings" / "Discount applied at checkout".
+- Homepage H1 now "Lose 1-2lbs per week!" + "The proven way to lose 15% of your body weight fast!" — NOTE: this is MORE CONSERVATIVE than the Dec 4 funnel claim "3.75 to 5 lbs per week". Good: the aggressive pace claim is gone from the homepage.
+- Countdown on homepage: "Price increases in 04 : 08 : 44 : 42".
+- Plan tiers (CHANGED from Dec 4's $79/$76/$73): Monthly $99/mo flat forever (strikethrough $299, "saving $200 every month", 4-week supply); 3-Month $89/mo flat forever ("Most Popular", saving $630/3mo, 12-week); 6-Month $79/mo flat forever (saving $1,320/6mo, 24-week); 12-Month $49/mo flat forever ("Most Savings", saving $3,000/yr, 48-week). All vs $299/mo. "ONE PRICE. FOREVER. NO SURPRISES OR CHANGES."
+  - INCONSISTENCY to note on our page: the "$49/mo" headline = the 12-month commitment price (or promo); true month-to-month "Monthly Plan" is $99/mo. We display $49 as embody's headline, but should note month-to-month is higher.
+- Trust: "(4.8) Excellent! Over 500,000+ happy customers"; "US-Certified Pharmacy"; "Trusted by 500k+ Americans"; Trustpilot "Excellent 4.8". "Compound GLP-1 & GLP-1 + GIP", "RX Only".
+- Operator check of embody.com, Dec 9, 2026.
+
+## Eden (tryeden.com) — CONFIRMED, unchanged, no promo
+**Semaglutide $99/mo, Tirzepatide $129/mo** — same as Dec 6 read; flat, no promo.
+- "GLP-1s, finally done right."
+- "Monthly pricing at every dose" — Semaglutide $99/mo, Tirzepatide $129/mo. "Start my free assessment" / "Takes 3 minutes · No insurance needed".
+- "The price you start with is the price you keep." / "No pricing gimmicks or surprises. Just one flat, all-inclusive monthly price at every dose." Table Month 1 / Month 2 / Month 3 / Every month: Semaglutide $99 flat across all; Tirzepatide $129 flat across all.
+- "Authentic Eden(TM) GLP-1 medication, made in the U.S. with strict quality oversight"; "Clinician-guided care, with 24/7 real human support"; "One clear, all-inclusive price, no annual or long term plans required".
+- "Trusted by 200,000+"; "Over 4,000 Trustpilot".
+- Operator check of tryeden.com, Dec 9, 2026.
+- CONTRAST (useful for honest page): Eden shows flat pricing and "no pricing gimmicks or surprises", with no countdown/strikethrough — the opposite of embody's urgency/countdown/strikethrough/$250-OFF popup.
+
+## Price-index actions queued (do after #724 merges; do NOT edit price-index.ts while #724 rebase is in flight)
+- embody: keep $49/$99; set readOn 2026-12-09; change promo label "Cyber Week" -> "WINTER SALE DISCOUNT APPLIED!"; add note that month-to-month is $99 and $49 is the 12-month/promo entry price.
+- Eden: keep $99/$129; set readOn 2026-12-09; confirm "flat, no promo".
