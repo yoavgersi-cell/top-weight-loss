@@ -335,7 +335,7 @@
       "Covered by major insurance plans"
     ],
     "specialOffer": null,
-    "affiliateUrl": "https://joinfound.com/",
+    "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1162&aff_id=12904",
     "ctaText": "View Plan",
     "description": ""
   },
@@ -375,7 +375,7 @@
       "No Commitment Until Approved"
     ],
     "specialOffer": null,
-    "affiliateUrl": "#",
+    "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1584&aff_id=12904",
     "ctaText": "View Plan",
     "description": ""
   },
@@ -415,7 +415,7 @@
       "Fast home delivery nationwide"
     ],
     "specialOffer": null,
-    "affiliateUrl": "https://skinnyrx.com/",
+    "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1464&aff_id=12904",
     "ctaText": "View Plan",
     "description": ""
   },
@@ -497,6 +497,66 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1332&aff_id=12904",
+    "ctaText": "View Plan",
+    "description": ""
+  },
+  {
+    "id": "arbor",
+    "rank": 27,
+    "name": "Arbor",
+    "slug": "arbor",
+    "tagline": "Compounded semaglutide from $89/month, tirzepatide from $119/month (not FDA-approved); same-day approval",
+    "logo": "/logos/arbor.webp",
+    "rating": 8.6,
+    "ratingLabel": "Great",
+    "reviewCount": 0,
+    "highlights": [
+      "Compounded GLP-1 from $89/mo, GLP-1 + GIP from $119/mo (not FDA-approved)",
+      "Same-day approval advertised",
+      "No insurance required; online visit and home delivery"
+    ],
+    "specialOffer": null,
+    "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1741&aff_id=12904",
+    "ctaText": "View Plan",
+    "description": ""
+  },
+  {
+    "id": "snag",
+    "rank": 28,
+    "name": "Snag",
+    "slug": "snag",
+    "tagline": "Winter Sale: compounded semaglutide $69/month, tirzepatide $119/month (not FDA-approved); in stock",
+    "logo": "/logos/snag.svg",
+    "rating": 8.3,
+    "ratingLabel": "Great",
+    "reviewCount": 0,
+    "highlights": [
+      "Winter Sale: compounded GLP-1 $69/mo, GLP-1 + GIP $119/mo (not FDA-approved)",
+      "Medications in stock, ready to ship",
+      "No insurance required; online visit and home delivery"
+    ],
+    "specialOffer": null,
+    "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1645&aff_id=12904",
+    "ctaText": "View Plan",
+    "description": ""
+  },
+  {
+    "id": "fridays",
+    "rank": 29,
+    "name": "Fridays",
+    "slug": "fridays",
+    "tagline": "Compounded semaglutide from $99/month, tirzepatide from $129/month (not FDA-approved); price locked with an annual plan",
+    "logo": "/logos/fridayslogo.webp",
+    "rating": 8.4,
+    "ratingLabel": "Great",
+    "reviewCount": 0,
+    "highlights": [
+      "Compounded GLP-1 from $99/mo, GLP-1 + GIP from $129/mo (not FDA-approved)",
+      "\"Forever pricing\" locked in with an annual plan",
+      "Unlimited provider visits; nutrition and coaching included"
+    ],
+    "specialOffer": null,
+    "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1284&aff_id=12904",
     "ctaText": "View Plan",
     "description": ""
   }

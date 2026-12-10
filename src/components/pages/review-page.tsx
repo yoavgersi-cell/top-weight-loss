@@ -743,7 +743,8 @@ export async function reviewMetadata(slug: string, ctx: SiteContext): Promise<Me
   // would otherwise emit identical <title>s on two URLs - a duplicate-title
   // signal. Their titles carry the vertical name to differentiate.
   // Oct 21, 2026: dudemeds (TRT + ED), shed and directmeds (weight-loss + ED) joined.
-  const SHARED_REVIEW_PROVIDER_IDS = ["ro", "maximus", "petermd", "hims", "dudemeds", "shed", "directmeds"];
+  // Dec 10, 2026: fridays (TRT + weight-loss) joined.
+  const SHARED_REVIEW_PROVIDER_IDS = ["ro", "maximus", "petermd", "hims", "dudemeds", "shed", "directmeds", "fridays"];
   // The ED vertical's full name ("Erectile Dysfunction (ED) Treatment") would
   // push every shared-provider title past 60 characters; the review titles
   // keep the short form and the pages carry the full term in the body.

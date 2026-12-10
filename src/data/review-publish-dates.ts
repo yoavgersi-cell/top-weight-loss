@@ -69,6 +69,9 @@ export const REVIEW_FIRST_PUBLISHED: Record<string, Record<string, string>> = {
     luvo: "2026-10-25", // b8d7bf3 Add Luvo and MEDGm as weight-loss providers
     medgm: "2026-10-25", // b8d7bf3 (same commit)
     collective: "2026-11-11", // 6b42e91 Weight loss: add Collective at #3
+    arbor: "2026-12-10", // Add Arbor as a weight-loss provider with review and price-index row
+    snag: "2026-12-10", // Add Snag as a weight-loss provider with review and price-index row
+    fridays: "2026-12-10", // Add Fridays as a weight-loss provider with review and price-index row
   },
   trt: {
     // 733c408 "Publish the TRT vertical" is the commit that made the vertical
