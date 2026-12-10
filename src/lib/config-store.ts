@@ -1669,6 +1669,105 @@ ${EDEN_SIGNUP_FIGURE_3}
     finalVerdict: "Bodybuilding Health offers a risk-free entry point to medical weight loss with its no-commitment-until-approved model. The ability to choose between GLP-1 and the more advanced GIP+GLP-1 treatments gives patients flexibility, and the current $100 discount makes it an attractive option for those ready to start. It's a good fit for people who want medical guidance and don't want to pay before knowing they qualify."
   },
   {
+    slug: "arbor",
+    updatedAt: "2026-12-10",
+    providerId: "arbor",
+    shortSummary: "Telehealth GLP-1 program with low starting prices - compounded semaglutide from $89/month and tirzepatide from $119/month (not FDA-approved) - and same-day approval.",
+    reviewIntro: "Arbor is a telehealth weight-loss program built around low entry prices and a fast start. Its compounded semaglutide begins at $89 a month and compounded tirzepatide at $119 a month, and the platform advertises same-day approval so eligible patients can move from sign-up to a prescription decision quickly. Compounded GLP-1 medications are not FDA-approved. Arbor suits people who want an affordable, no-friction way to begin treatment under clinician oversight.",
+    keyFeatures: [
+      "Compounded semaglutide from $89/mo, tirzepatide from $119/mo (not FDA-approved)",
+      "Same-day approval advertised",
+      "Online medical evaluation, no insurance required",
+      "Home delivery of medication"
+    ],
+    pricingSummary: "Arbor lists compounded semaglutide starting at $89/month and compounded tirzepatide starting at $119/month (prices read Dec 10, 2026). Compounded medications are not FDA-approved. Starting prices reflect Arbor's advertised entry rate; confirm your plan and any promotional terms at checkout.",
+    treatmentOptions: [
+      "Compounded semaglutide (GLP-1)",
+      "Compounded tirzepatide (GLP-1 + GIP)"
+    ],
+    pros: [
+      "Low advertised starting prices on both medications",
+      "Same-day approval for a fast start",
+      "No insurance required; online process with home delivery"
+    ],
+    cons: [
+      "Compounded medications are not FDA-approved",
+      "Less established brand in the telehealth weight-loss space",
+      "Limited public detail on long-term pricing and commitment terms"
+    ],
+    bestFor: [
+      "People who want a low-cost entry point to compounded GLP-1 treatment",
+      "Those who value a fast approval and simple online onboarding"
+    ],
+    finalVerdict: "Arbor pairs some of the lower advertised starting prices we track with same-day approval, making it a reasonable option for people who want to begin compounded GLP-1 treatment quickly and affordably. As with any compounded medication, remember these are not FDA-approved, and confirm your plan and any promotional terms before you commit."
+  },
+  {
+    slug: "snag",
+    updatedAt: "2026-12-10",
+    providerId: "snag",
+    shortSummary: "Telehealth GLP-1 provider running a Winter Sale - compounded semaglutide at $69/month and tirzepatide at $119/month (not FDA-approved), in stock and ready to ship.",
+    reviewIntro: "Snag is a telehealth weight-loss provider leaning on a promotional entry price: during its Winter Sale, compounded semaglutide is listed at $69 a month and compounded tirzepatide at $119 a month, with both medications shown as in stock and ready to ship. Compounded GLP-1 medications are not FDA-approved. Snag is a fit for price-sensitive patients who want to start quickly, though promotional pricing should always be confirmed at checkout.",
+    keyFeatures: [
+      "Winter Sale: compounded semaglutide $69/mo, tirzepatide $119/mo (not FDA-approved)",
+      "Medications listed as in stock, ready to ship",
+      "Online medical evaluation, no insurance required",
+      "Home delivery of medication"
+    ],
+    pricingSummary: "During its Winter Sale, Snag lists compounded semaglutide at $69/month and compounded tirzepatide at $119/month (prices read Dec 10, 2026), shown against struck-through $299 and $349 comparison prices that are Snag's own. Compounded medications are not FDA-approved. Promotional terms and whether the sale continues should be confirmed at checkout.",
+    treatmentOptions: [
+      "Compounded semaglutide (GLP-1)",
+      "Compounded tirzepatide (GLP-1 + GIP)"
+    ],
+    pros: [
+      "Low promotional monthly prices on both medications",
+      "Medications in stock and ready to ship",
+      "No insurance required; online process with home delivery"
+    ],
+    cons: [
+      "Compounded medications are not FDA-approved",
+      "Headline prices are promotional and may change after the sale",
+      "Less established brand with limited public detail on regular pricing"
+    ],
+    bestFor: [
+      "Price-sensitive patients looking for a low promotional entry point",
+      "Those who want in-stock medication shipped quickly"
+    ],
+    finalVerdict: "Snag's Winter Sale puts compounded semaglutide and tirzepatide among the lower monthly prices we track, with stock ready to ship for a fast start. The headline figures are promotional, so confirm the plan and ongoing price at checkout, and keep in mind that compounded GLP-1 medications are not FDA-approved."
+  },
+  {
+    slug: "fridays",
+    updatedAt: "2026-12-10",
+    providerId: "fridays",
+    shortSummary: "Telehealth GLP-1 program with a locked-in \"forever\" price on an annual plan - compounded semaglutide from $99/month and tirzepatide from $129/month (not FDA-approved) - with provider visits and coaching included.",
+    reviewIntro: "Fridays is a telehealth weight-loss program that leans on price certainty: its compounded semaglutide starts at $99 a month and compounded tirzepatide at $129 a month, with the lower rates tied to an annual plan and marketed as \"forever pricing\" that doesn't rise after the first month. Compounded GLP-1 medications are not FDA-approved. The membership bundles unlimited provider visits plus nutrition and coaching support, which suits people who want an all-in program at a predictable monthly cost.",
+    keyFeatures: [
+      "Compounded semaglutide from $99/mo, tirzepatide from $129/mo (not FDA-approved)",
+      "\"Forever pricing\" locked in with an annual plan",
+      "Unlimited provider visits",
+      "Nutrition and mental-health coaching, 1-on-1 dietitian support"
+    ],
+    pricingSummary: "Fridays lists compounded semaglutide starting at $99/month and compounded tirzepatide starting at $129/month (prices read Dec 10, 2026), against struck-through $229 and $299 annual-plan rates, with a promotional 75% discount applied via code. Compounded medications are not FDA-approved. The low rates are tied to an annual plan; confirm plan length, the code and ongoing price at checkout.",
+    treatmentOptions: [
+      "Compounded semaglutide (GLP-1 injection)",
+      "Compounded tirzepatide (GLP-1 + GIP injection)"
+    ],
+    pros: [
+      "Low starting prices locked in with an annual plan",
+      "Unlimited provider visits plus nutrition and coaching included",
+      "Predictable monthly cost with no first-month-only teaser"
+    ],
+    cons: [
+      "Compounded medications are not FDA-approved",
+      "The lowest prices require a longer annual commitment",
+      "Headline rates depend on a promo code that may change"
+    ],
+    bestFor: [
+      "People who want an all-in program with coaching at a predictable price",
+      "Those comfortable with an annual plan to lock in the lowest rate"
+    ],
+    finalVerdict: "Fridays pairs low compounded GLP-1 prices with an all-in membership - unlimited visits and coaching - for people who want predictability and are willing to commit to an annual plan to lock in the rate. As always with compounded medication, remember it is not FDA-approved, and check the plan length and promo terms before you sign up."
+  },
+  {
     slug: "livbody",
     updatedAt: "2026-09-02",
     providerId: "livbody",

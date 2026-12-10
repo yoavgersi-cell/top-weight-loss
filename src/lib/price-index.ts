@@ -113,6 +113,19 @@ export type PriceIndexRow = {
 //   trimrx  2026-11-26  home page hero, operator screenshot, Nov 26, 2026 (plan note and change-log entry). The
 //                       home page could not be read Dec 6; /glp1 read "Starting at $179" on Nov 22 and Dec 6
 //                       (ops/research/2026-12-06-price-pass.md), which is with the operator and not applied here.
+//
+// December 10, 2026: three providers added from operator first-hand screenshots (readOn 2026-12-10). arbor
+// (from $89 semaglutide / from $119 tirzepatide, "HAPPY HOLIDAYS FROM ARBOR" banner, same-day approval);
+// bodybuildinghealth (compounded tiers - semaglutide 1-mo $119 / 3-mo $99 / 6-mo $95 / 12-mo $90, tirzepatide
+// 1-mo $139 / 3-mo $110 / 6-mo $100 / 12-mo $95, headline is the 12-month tier); snag (Winter Sale promo $69
+// semaglutide / $119 tirzepatide, struck-through $299 / $349 are Snag's own comparisons); and skinnyrx (from $123
+// semaglutide / from $133 tirzepatide on both tablet and injection pages, "Happy Holidays! All Doses $123/mo
+// Forever" banner); and found (from $99 semaglutide / from $169 tirzepatide, medication included, each with an
+// insurance-billed or cash rate, "Same price at every dose"; efficacy claims on Found's page are not carried
+// here); and fridays (from $99 semaglutide / from $129 tirzepatide, "forever pricing" locked in with an annual
+// plan, 75%-off codes, struck-through $229 / $299 annual-plan rates; superiority and side-effect claims on the
+// page are not carried here). All six new rows are compounded, not FDA-approved. PRICE_INDEX_VERIFIED is not
+// moved (these are new single-row reads, not a full pass).
 export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "wellmedr",
@@ -142,6 +155,25 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     shipping: "Free shipping, about 4-5 business days (altRx site, read Dec 3, 2026)",
     commitment: "Cancel at least 72 hours before the next billing date; all payments final and non-refundable (altRx refund policy, updated Aug 25, 2026)",
     readOn: "2026-12-09",
+  },
+  {
+    providerId: "arbor",
+    edge: "Low starting prices with same-day approval",
+    semaglutide: { price: "from $89", note: "starting price (\"From $89/mo\" semaglutide, Arbor's GLP-1 program banner, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; Arbor's banner read \"HAPPY HOLIDAYS FROM ARBOR\" and the page says same-day approval; no fixed end date verified" },
+    tirzepatide: { price: "from $119", note: "starting price (\"From $119/mo\" tirzepatide, Arbor's GLP-1 program banner, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; shown under the same \"HAPPY HOLIDAYS FROM ARBOR\" banner with same-day approval; no fixed end date verified" },
+    shipping: "Ships after same-day approval (Arbor's site, read Dec 10, 2026)",
+    commitment: "None stated on the starting price (Arbor's site, read Dec 10, 2026)",
+    readOn: "2026-12-10",
+    promoLabel: { label: "HAPPY HOLIDAYS FROM ARBOR", readOn: "2026-12-10" },
+  },
+  {
+    providerId: "bodybuildinghealth",
+    edge: "Deepest multi-month discounts we track - the 12-month tiers are the lowest per-medication rates in the index",
+    semaglutide: { price: "from $90", note: "12-month plan $90/month; month-to-month (1-month) $119, 3-month $99, 6-month $95 per month (BodyBuilding Health's compounded semaglutide pricing tiers, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; the headline is the 12-month plan" },
+    tirzepatide: { price: "from $95", note: "12-month plan $95/month; month-to-month (1-month) $139, 3-month $110, 6-month $100 per month (BodyBuilding Health's compounded tirzepatide pricing tiers, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; the headline is the 12-month plan" },
+    shipping: "Shipped on the selected plan (BodyBuilding Health's site, read Dec 10, 2026)",
+    commitment: "1-, 3-, 6- and 12-month plans; the headline is the 12-month plan (BodyBuilding Health's site, read Dec 10, 2026)",
+    readOn: "2026-12-10",
   },
   {
     providerId: "healthrx",
@@ -198,6 +230,16 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     readOn: "2026-12-09",
   },
   {
+    providerId: "snag",
+    edge: "Winter-sale promo locks a low monthly rate on compounded sema and tirz in stock",
+    semaglutide: { price: "$69", note: "Winter Sale promo, \"Get your GLP-1 for ONLY $69\" against a struck-through $299 that is Snag's own comparison, not a regular price we verified (Snag's site, operator screenshot, read Dec 10, 2026); banner read \"Up to $230 off in the Winter Sale\" with a countdown but no fixed end date we verified; Snag's \"Sign up now and never pay a dollar more\" and \"In Stock\" wording; compounded, not FDA-approved; we do not assert the sale has ended or continues" },
+    tirzepatide: { price: "$119", note: "Winter Sale promo, compounded tirzepatide card read \"In Stock - $349 $119\", the $349 strike-through being Snag's own comparison, not a regular price we verified (Snag's site, operator screenshot, read Dec 10, 2026); shown under the same \"Up to $230 off in the Winter Sale\" banner and countdown with no fixed end date we verified; compounded, not FDA-approved" },
+    shipping: "In stock, ready to ship (Snag's site, read Dec 10, 2026)",
+    commitment: "Snag says \"never pay a dollar more\" on the sale rate (Snag's site, read Dec 10, 2026)",
+    readOn: "2026-12-10",
+    promoLabel: { label: "Up to $230 off in the Winter Sale", readOn: "2026-12-10" },
+  },
+  {
     providerId: "trimrx",
     edge: "Custom dosing with unlimited provider check-ins",
     semaglutide: null,
@@ -215,6 +257,36 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     shipping: "Free shipping on subscription orders",
     commitment: "No membership; 12-, 6-, 3- and 1-month plans, cancel anytime; the headline is the 12-month plan (bmiMD's site, read Dec 9, 2026)",
     readOn: "2026-12-09",
+  },
+  {
+    providerId: "fridays",
+    edge: "Low \"forever\" price locked in with an annual plan; visits and coaching included",
+    semaglutide: { price: "from $99", note: "\"Starting at $99/mo\" for compounded semaglutide (GLP-1 injection), against a struck-through \"$229/mo with an annual plan\", with \"SAVE 75% use code FOREVER12\" (Fridays' site, operator screenshot, read Dec 10, 2026); the offer page reads \"GLP-1 for as low as $99/month ... Not just your first month. Forever pricing\"; compounded, not FDA-approved; the lowest rate is tied to an annual plan - confirm plan length, code and ongoing price at checkout" },
+    tirzepatide: { price: "from $129", note: "\"Starting at $129/mo\" for compounded tirzepatide (GLP-1 / GIP injection), against a struck-through \"$299/mo with an annual plan\", with \"SAVE 75% use code FOREVER500\" (Fridays' site, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; the lowest rate is tied to an annual plan" },
+    shipping: "Delivered on the membership plan (Fridays' site, read Dec 10, 2026)",
+    commitment: "\"Forever pricing\" is locked in with an annual plan; membership includes unlimited provider visits and coaching (Fridays' site, read Dec 10, 2026)",
+    readOn: "2026-12-10",
+    promoLabel: { label: "GLP-1 as low as $99/month - Forever pricing", readOn: "2026-12-10" },
+  },
+  {
+    providerId: "found",
+    edge: "Membership price includes the medication; same price at every dose, with an insurance-billed or cash rate",
+    semaglutide: { price: "from $99", note: "\"From $99/mo, medication included\" for compounded semaglutide; Found's page reads \"$99 when your visits are billed to insurance, or $169 cash. Same price at every dose\" (Found's site, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; site banner \"Up to $100 off your membership plan\"" },
+    tirzepatide: { price: "from $169", note: "\"From $169/mo, medication included\" for compounded tirzepatide; Found's page reads \"$169 when your visits are billed to insurance, or $219 cash. Same price at every dose\" (Found's site, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved" },
+    shipping: "Medication included in the membership price (Found's site, read Dec 10, 2026)",
+    commitment: "Membership plan; same price at every dose (Found's site, read Dec 10, 2026)",
+    readOn: "2026-12-10",
+    promoLabel: { label: "Up to $100 off your membership plan", readOn: "2026-12-10" },
+  },
+  {
+    providerId: "skinnyrx",
+    edge: "One flat \"all doses\" rate locked for the life of the plan; compounded tablets or injection",
+    semaglutide: { price: "from $123", note: "\"From $123/mo\" for compounded semaglutide (both the tablet and injection product pages, SkinnyRx's site, operator screenshot, read Dec 10, 2026), with the site banner \"Happy Holidays! All Doses $123/mo Forever\"; compounded, not FDA-approved; promotional \"forever\" rate - confirm the plan and ongoing price at checkout" },
+    tirzepatide: { price: "from $133", note: "\"From $133/mo\" for compounded tirzepatide (both the tablet and injection product pages, SkinnyRx's site, operator screenshot, read Dec 10, 2026), shown under the same \"Happy Holidays! All Doses $123/mo Forever\" banner; compounded, not FDA-approved" },
+    shipping: "Free shipping on all orders (SkinnyRx's site, read Dec 10, 2026)",
+    commitment: "SkinnyRx says the \"all doses\" rate is locked for the life of the plan (its \"Forever\" wording, read Dec 10, 2026); FSA/HSA eligible",
+    readOn: "2026-12-10",
+    promoLabel: { label: "Happy Holidays! All Doses $123/mo Forever", readOn: "2026-12-10" },
   },
   {
     providerId: "shed",
