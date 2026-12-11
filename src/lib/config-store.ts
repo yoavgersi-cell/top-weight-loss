@@ -1972,12 +1972,12 @@ const embodywellmedrBattle: BattleData = {
     {
       name: "Medical Support",
       winner: "tie",
-      explanation: "Both bring real medical oversight. Embody connects you with state-licensed doctors, has its own medical director (a practicing physician) and a nursing team, and is LegitScript-certified with US-based 503A compounding pharmacies. welludr says board-certified specialists tailor your plan, with medications made in US state-licensed pharmacies following FDA compounding standards.",
+      explanation: "Both have real medical oversight; the practical question is how you reach a licensed clinician once treatment starts, for a side effect or a dose change. embody says it gives 24/7 access to a care team, has its own medical director (a practicing physician) and a nursing team, and is LegitScript-certified with US-based 503A pharmacies; users report reaching support by text and email, completing a monthly check-in in the portal, and requesting a provider appointment when they need a dose change. welludr says board-certified specialists tailor your plan and includes a Medical Weight-Care Coach with ongoing medical oversight and tailored dosage adjustments (welludr's site, read Dec 9, 2026); the exact channel a welludr patient uses to reach a licensed clinician about a side effect or a dose change is not clearly stated in what we could read, so treat that follow-up pathway as unverified. If timely clinician contact about side effects matters to you, confirm each provider's pathway before you pay.",
       supportingPoints: [
-        "Medical director, nursing team, LegitScript (Embody)",
-        "US-based 503A compounding pharmacies (Embody)",
-        "Board-certified specialists tailor your plan (welludr)",
-        "US state-licensed pharmacies (welludr)",
+        "embody: says 24/7 care-team access; monthly portal check-in and support by text/email (user reports)",
+        "embody: medical director, nursing team, LegitScript, US-based 503A pharmacies",
+        "welludr: board-certified specialists, Medical Weight-Care Coach, ongoing oversight (welludr's site, read Dec 9, 2026)",
+        "welludr: exact clinician-contact channel for side effects or dose changes not clearly stated (unverified)",
       ],
     },
     {
@@ -2008,7 +2008,7 @@ const embodywellmedrBattle: BattleData = {
     { feature: "12-month total", provider1Value: "$588 semaglutide · $1,188 tirzepatide", provider2Value: "$420 semaglutide · $780 tirzepatide", highlight: "provider2" },
     { feature: "Medical Visit", provider1Value: "100% online", provider2Value: "100% online", highlight: "both" },
     { feature: "Shipping", provider1Value: "Free expedited delivery; no timeline guaranteed", provider2Value: "Ships in 3-5 business days (read Nov 20, 2026)", highlight: "provider1" },
-    { feature: "Medications", provider1Value: "Compounded semaglutide & tirzepatide (not FDA-approved)", provider2Value: "Compounded GLP-1/GIP + semaglutide/NAD+/B12 microdose (not FDA-approved)", highlight: "both" },
+    { feature: "Medications", provider1Value: "Compounded semaglutide & tirzepatide injections (not FDA-approved)", provider2Value: "Compounded semaglutide & tirzepatide injections, plus branded Ozempic (from $1,399/mo) and Zepbound (from $1,599/mo) (welludr's site, read Dec 9, 2026); compounded products not FDA-approved", highlight: "both" },
     { feature: "Care Model", provider1Value: "Medical director, nursing team, LegitScript; says 24/7 care-team access", provider2Value: "Board-certified specialists", highlight: "both" },
     { feature: "Beyond Weight Loss", provider1Value: "GLP-1 weight loss focus", provider2Value: "TRT, NAD+, hair, sexual health", highlight: "provider2" },
   ],

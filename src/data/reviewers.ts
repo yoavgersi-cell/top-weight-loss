@@ -475,7 +475,7 @@ const REVIEWED_2026_10_04: string[] = [
   "/weight-loss/articles/weight-loss-medication-without-insurance",
   "/weight-loss/articles/weight-loss-plateau-what-to-do",
   "/weight-loss/articles/wellmedr-alternatives",
-  "/weight-loss/articles/wellmedr-cost",
+  // Dec 11, 2026: Dr. Dolapihilla reviewed this page and returned clinical corrections, applied; the prior unreviewed Francheska stamp removed.
   "/weight-loss/articles/what-to-eat-on-glp1-medication",
   "/weight-loss/articles/who-qualifies-for-glp1-weight-loss",
   "/weight-loss/articles/zepbound-vs-wegovy",
@@ -486,7 +486,7 @@ const REVIEWED_2026_10_04: string[] = [
   "/weight-loss/cheapest-weight-loss-medication",
   "/weight-loss/embody-vs-medvi",
   "/weight-loss/embody-vs-ro",
-  "/weight-loss/embody-vs-wellmedr",
+  // Dec 11, 2026: Dr. Dolapihilla reviewed this page and returned clinical corrections, applied; the prior unreviewed Francheska stamp removed.
   "/weight-loss/glp1-weight-loss-statistics",
   "/weight-loss/how-to-choose-a-glp1-provider",
   "/weight-loss/how-we-rank",
@@ -498,7 +498,7 @@ const REVIEWED_2026_10_04: string[] = [
   "/weight-loss/reviews",
   "/weight-loss/reviews/bmimd",
   "/weight-loss/reviews/directmeds",
-  "/weight-loss/reviews/embody",
+  // Dec 11, 2026: Dr. Dolapihilla reviewed this page and returned clinical corrections, applied; the prior unreviewed Francheska stamp removed.
   "/weight-loss/reviews/healthrx",
   "/weight-loss/reviews/medvi",
   "/weight-loss/reviews/noom",
@@ -927,7 +927,7 @@ const REVIEWED_2026_10_30: string[] = [
   "/weight-loss/articles/weight-loss-medication-without-insurance",
   "/weight-loss/articles/weight-loss-plateau-what-to-do",
   "/weight-loss/articles/wellmedr-alternatives",
-  "/weight-loss/articles/wellmedr-cost",
+  // Dec 11, 2026: Dr. Dolapihilla reviewed this page and returned clinical corrections, applied; the prior unreviewed Francheska stamp removed.
   "/weight-loss/articles/what-100-to-200-a-month-gets-you-glp1",
   "/weight-loss/articles/what-to-eat-on-glp1-medication",
   "/weight-loss/articles/who-qualifies-for-glp1-weight-loss",
@@ -944,7 +944,7 @@ const REVIEWED_2026_10_30: string[] = [
   "/weight-loss/embody-vs-altrx-vs-wellmedr",
   "/weight-loss/embody-vs-medvi",
   "/weight-loss/embody-vs-ro",
-  "/weight-loss/embody-vs-wellmedr",
+  // Dec 11, 2026: Dr. Dolapihilla reviewed this page and returned clinical corrections, applied; the prior unreviewed Francheska stamp removed.
   "/weight-loss/found-vs-embody",
   "/weight-loss/glp1-bmi-calculator",
   "/weight-loss/glp1-cost-calculator",
@@ -974,7 +974,7 @@ const REVIEWED_2026_10_30: string[] = [
   "/weight-loss/reviews/calibrate",
   "/weight-loss/reviews/directmeds",
   "/weight-loss/reviews/eden",
-  "/weight-loss/reviews/embody",
+  // Dec 11, 2026: Dr. Dolapihilla reviewed this page and returned clinical corrections, applied; the prior unreviewed Francheska stamp removed.
   "/weight-loss/reviews/found",
   "/weight-loss/reviews/healthrx",
   "/weight-loss/reviews/livbody",
@@ -1169,14 +1169,21 @@ export function reviewerPersonSchema(r: Reviewer) {
  */
 export function pageReviewSchema(path: string): Record<string, unknown> {
   const review = getPageReview(path);
-  if (!review) return {};
   // Each reviewer is emitted as the same full Person node the profile page
   // carries (same @id, plus alumniOf, hasCredential, knowsAbout, sameAs):
   // Google and Bing parse JSON-LD per page and do not fetch the profile, so a
   // thin node or a bare @id reference carried no credential signal.
   const extra = getExtraPageReviewers(path).filter((x) => x.reviewedAt);
-  const ordered = [...extra.filter((x) => x.lead), review.reviewerProfile, ...extra.filter((x) => !x.lead)];
-  const dates = [review.reviewedAt, ...extra.map((x) => x.reviewedAt as string)];
+  // A page is "reviewed" when it has a logged reviewer OR a lead extra reviewer
+  // with a date - the same rule the review bar uses (medical-review-bar.tsx).
+  // A dated lead extra alone (e.g. a doctor's review on a page whose earlier
+  // staff stamp was removed) still emits reviewedBy / lastReviewed; a page with
+  // neither emits nothing, never a fabricated review.
+  const leadExtra = extra.find((x) => x.lead);
+  if (!review && !leadExtra) return {};
+  const base = review ? [review.reviewerProfile] : [];
+  const ordered = [...extra.filter((x) => x.lead), ...base, ...extra.filter((x) => !x.lead)];
+  const dates = [...(review ? [review.reviewedAt] : []), ...extra.map((x) => x.reviewedAt as string)];
   return {
     reviewedBy: ordered.map((x) => reviewerPersonSchema(x)),
     // The most recent review on the page, whichever reviewer did it.
@@ -1204,6 +1211,18 @@ export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: s
   // systemic-vs-vaginal progestogen need; compounded-cream absorption caveat;
   // Divigel dry-before-covering), applied in the same change.
   "/hrt/articles/hrt-black-box-warning-removed": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-06", lead: true }],
+  // Dec 11, 2026: Dr. Dolapihilla reviewed these three pages and returned clinical
+  // corrections (no blanket drug recommendation; annual prepayment framed as a
+  // pricing option only, not clinical advice; sublingual-vs-injection efficacy
+  // caveat; B12 does not justify a lower tirzepatide dose; warm-delivery and
+  // multidose-vial handling; compounded-vs-branded product naming; follow-up-care
+  // pathway comparison), applied in the same change. The prior unreviewed
+  // Francheska stamps were removed from the Oct 4 and Oct 30 lists above, so each
+  // page now shows Dr. Dolapihilla as the lead medical reviewer and no Francheska
+  // medical-review claim. Logged as a real, dated review.
+  "/weight-loss/articles/wellmedr-cost": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-11", lead: true }],
+  "/weight-loss/reviews/embody": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-11", lead: true }],
+  "/weight-loss/embody-vs-wellmedr": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-11", lead: true }],
 };
 
 export function getExtraPageReviewers(path: string): (Reviewer & { reviewedAt?: string; lead?: boolean })[] {
