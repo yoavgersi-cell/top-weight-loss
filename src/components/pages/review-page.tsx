@@ -476,7 +476,12 @@ const REVIEW_EXTRA_FAQS: Record<string, { question: string; answer: string }[]> 
     {
       question: "How fast does embody ship?",
       answer:
-        "embody does not publish a delivery window. Its homepage says 'free expedited delivery' and 'fast, discreet shipping', and its Terms (last updated April 24, 2026) say embody 'does not guarantee delivery timelines' and is not responsible for delays caused by third-party pharmacies or carriers. Reviewers in the 96 reviews we store report 2 to 8 days. An order counts as complete when the pharmacy signs it out for shipping, not when it arrives (medical consent page, read November 16, 2026).",
+        "embody does not publish a delivery window. Its homepage says 'free expedited delivery' and 'fast, discreet shipping', and its Terms (last updated April 24, 2026) say embody 'does not guarantee delivery timelines' and is not responsible for delays caused by third-party pharmacies or carriers. Reviewers in the 96 reviews we store report 2 to 8 days. An order counts as complete when the pharmacy signs it out for shipping, not when it arrives (medical consent page, read November 16, 2026). These are refrigerated biologic injections: if a shipment arrives warm, or the ice packs have thawed and you cannot tell it was kept adequately refrigerated, do not use it - leave it unused and contact the dispensing pharmacy for guidance.",
+    },
+    {
+      question: "How should you store and use embody's compounded medication?",
+      answer:
+        "Keep the vial refrigerated as the pharmacy instructs, and check it before each dose. For a multidose vial, write the date of first use on the label and discard the vial 28 days after that date, even if medicine remains - compounded injectables carry a limited in-use window and should not be used past it. If a shipment arrives warm or inadequately refrigerated, do not inject it; set it aside and contact the dispensing pharmacy. And confirm every active ingredient in the vial with the pharmacist before your first dose, because compounded products can include additives. This is general information, not medical advice; follow your prescriber's and the pharmacy's instructions.",
     },
     {
       question: "Can you cancel embody anytime?",
@@ -1520,6 +1525,15 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
                         </div>
                       ))}
                     </div>
+                  )}
+
+                  {/* Medical reviewer's note beside a verbatim excerpt that
+                      carries an unsupported or safety-relevant claim - the quote
+                      is never altered. */}
+                  {t.clinicianNote && (
+                    <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] leading-relaxed text-amber-900">
+                      {t.clinicianNote}
+                    </p>
                   )}
                 </div>
               ))}

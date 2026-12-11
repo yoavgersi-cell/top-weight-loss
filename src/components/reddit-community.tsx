@@ -22,6 +22,10 @@ export type RedditThread = {
   replies?: RedditReply[];
   url?: string; // the thread's permalink, only when the operator supplied it
   topic?: string; // why the thread is on the page - derived from its content, e.g. "Fulfillment / pricing"
+  // A medical reviewer's note shown beside the excerpt. Used when a verbatim
+  // testimonial contains an unsupported or safety-relevant claim: the quote is
+  // never altered, the note sits beside it. Added only on a logged review.
+  clinicianNote?: string;
 };
 
 export const REDDIT_COMMUNITY_FEEDBACK: Record<
@@ -207,6 +211,8 @@ export const REDDIT_COMMUNITY_FEEDBACK: Record<
           "Embody is great if you don't need to actually talk to anyone. But if you are okay getting the default and starting from the beginning they are great. I used to get Sema from OrderlyMeds and after 1 year and stalling and feeling not so well I quit, then over 5 months I balooned up 20. So I found embody and their new low price for triz and was okay with starting at the 2.5 (or slightly lower because of the b12).",
           "The med check was quick and I was approved same day, got my vial in just one week. Now 3 weeks in they bumped my dose to 5 (or 4.2) and shipped it out already. When I do the check in they will decide if I stick with 5 or go to 7.5 following month. But yeah if I wanted to get 10 from the start that may not have been possible. Everything is on autopilot, that's how they keep costs low.",
         ],
+        clinicianNote:
+          "Clinician note (Dr. B. Dolapihilla, MBBS): FDA-approved tirzepatide dosing does not include a lower dose because a product adds vitamin B12. Your starting dose and any increases are a prescriber's decision, not something an added ingredient adjusts.",
       },
       {
         subreddit: "r/compoundedtirzepatide",
@@ -295,6 +301,8 @@ export const REDDIT_COMMUNITY_FEEDBACK: Record<
           "Order sat at the pharmacy for a couple of days - then, after a comment on embody's Facebook post: “they contacted me right away... rushed my order. I had it next day.”",
           "“They just billed for the 2nd month - the amount is correct.” Gripes: the pharmacy premixed an anti-nausea ingredient without asking, and the 50-unit doses were larger than expected.",
         ],
+        clinicianNote:
+          "Clinician note (Dr. B. Dolapihilla, MBBS): confirm every active ingredient in a compounded injection with the dispensing pharmacist before you inject it, especially if an ingredient such as an anti-nausea additive was included without your asking.",
       },
       {
         author: "Maybee77",
@@ -671,6 +679,12 @@ function ThreadCard({
           </div>
         )}
       </ExpandableText>
+
+      {thread.clinicianNote && (
+        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900">
+          {thread.clinicianNote}
+        </p>
+      )}
 
       {/* Footer - counts only when the screenshot captured them */}
       <div className="mt-auto flex items-center gap-4 pt-3 text-[12px] font-semibold text-gray-500">
