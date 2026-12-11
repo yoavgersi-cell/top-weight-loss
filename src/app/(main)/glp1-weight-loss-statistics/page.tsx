@@ -6,6 +6,7 @@ import Link from "next/link";
 import { GuideCluster } from "@/components/guide-cluster";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { TopThreePicks } from "@/components/top-providers-block";
+import { Glp1PriceCharts, type ProviderBar, type BrandBand } from "@/components/glp1-price-charts";
 import { getConfig } from "@/lib/config-store";
 import { PRICE_INDEX, BRAND_SHELF, PRICE_INDEX_VERIFIED, PRICE_CHANGELOG } from "@/lib/price-index";
 
@@ -15,9 +16,51 @@ const CANONICAL = "https://www.treatmentshub.com/weight-loss/glp1-weight-loss-st
 // The month in the title and hero follows the index's verification date, so
 // the page can never claim a month older than the data it shows.
 const MONTH_LABEL = new Date(PRICE_INDEX_VERIFIED).toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" });
+
+const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+// The compounded-price figures below are computed at render from our verified
+// GLP-1 price index (src/lib/price-index.ts) - every row is a provider-published
+// price we checked, never an estimate. Deriving them here keeps the headline
+// findings in lockstep with the underlying data instead of a hand-typed number
+// that could drift.
+const priceNum = (cell: { price: string } | null): number | null =>
+  cell ? Number((cell.price.match(/\d[\d,]*/)?.[0] ?? "").replace(/,/g, "")) || null : null;
+const isFrom = (cell: { price: string } | null): boolean => /from/i.test(cell?.price ?? "");
+const median = (xs: number[]): number => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+// Parse a brand-shelf "$1,149-$1,399/mo" string into its two endpoints.
+const brandRange = (price: string): [number, number] => {
+  const ns = (price.match(/\d[\d,]*/g) ?? []).map((n) => Number(n.replace(/,/g, "")));
+  return [ns[0] ?? 0, ns[1] ?? ns[0] ?? 0];
+};
+
+const semaPrices = PRICE_INDEX.map((r) => priceNum(r.semaglutide)).filter((n): n is number => n != null);
+const tirzPrices = PRICE_INDEX.map((r) => priceNum(r.tirzepatide)).filter((n): n is number => n != null);
+const PROVIDER_COUNT = PRICE_INDEX.length;
+const SEMA_N = semaPrices.length;
+const TIRZ_N = tirzPrices.length;
+const SEMA_MIN = Math.min(...semaPrices);
+const SEMA_MAX = Math.max(...semaPrices);
+const SEMA_MED = median(semaPrices);
+const TIRZ_MIN = Math.min(...tirzPrices);
+const TIRZ_MAX = Math.max(...tirzPrices);
+const TIRZ_MED = median(tirzPrices);
+const SEMA_SPREAD = (SEMA_MAX / SEMA_MIN).toFixed(1);
+const TIRZ_SPREAD = (TIRZ_MAX / TIRZ_MIN).toFixed(1);
+const BRAND_LOWS = BRAND_SHELF.map((b) => brandRange(b.price)[0]);
+const BRAND_HIGHS = BRAND_SHELF.map((b) => brandRange(b.price)[1]);
+const BRAND_MIN = Math.min(...BRAND_LOWS);
+const BRAND_MAX = Math.max(...BRAND_HIGHS);
+
 const TITLE = `GLP-1 Price Index & Weight Loss Statistics (${MONTH_LABEL})`;
 const DESCRIPTION =
-  "Verified prices from 9 US telehealth providers for compounded semaglutide and tirzepatide, with a public change log, next to STEP and SURMOUNT trial results.";
+  `Verified prices from ${PROVIDER_COUNT} US telehealth providers: compounded semaglutide ${usd(SEMA_MIN)}-${usd(SEMA_MAX)}, tirzepatide ${usd(TIRZ_MIN)}-${usd(TIRZ_MAX)}, with a public change log and STEP/SURMOUNT trial results.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,26 +74,6 @@ export const metadata: Metadata = {
     modifiedTime: PRICE_INDEX_VERIFIED,
   },
 };
-
-const longDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-
-// The compounded-price figures below are computed at render from our verified
-// GLP-1 price index (src/lib/price-index.ts) - every row is a provider-published
-// price we checked, never an estimate. Deriving them here keeps the headline
-// findings in lockstep with the underlying data instead of a hand-typed number
-// that could drift.
-const priceNum = (cell: { price: string } | null): number | null =>
-  cell ? Number((cell.price.match(/\d[\d,]*/)?.[0] ?? "").replace(/,/g, "")) || null : null;
-
-const semaPrices = PRICE_INDEX.map((r) => priceNum(r.semaglutide)).filter((n): n is number => n != null);
-const tirzPrices = PRICE_INDEX.map((r) => priceNum(r.tirzepatide)).filter((n): n is number => n != null);
-const PROVIDER_COUNT = PRICE_INDEX.length;
-const SEMA_MIN = Math.min(...semaPrices);
-const SEMA_MAX = Math.max(...semaPrices);
-const TIRZ_MIN = Math.min(...tirzPrices);
-const TIRZ_MAX = Math.max(...tirzPrices);
-const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 // Question-and-answer pairs for the FAQ schema. Every answer restates a figure
 // that is already on this page (trial averages from the cited papers, prices
@@ -96,6 +119,30 @@ const FAQS: { question: string; answer: string }[] = [
 export default async function StatisticsPage() {
   const config = await getConfig("weight-loss");
   const providerName = (id: string) => config.providers.find((p) => p.id === id)?.name ?? id;
+
+  // Chart data, derived from the same verified index the tables below use.
+  const chartRows: ProviderBar[] = PRICE_INDEX
+    .filter((r) => priceNum(r.semaglutide) != null)
+    .map((r) => ({
+      name: providerName(r.providerId),
+      s: priceNum(r.semaglutide)!,
+      sFrom: isFrom(r.semaglutide),
+      t: priceNum(r.tirzepatide),
+      tFrom: isFrom(r.tirzepatide),
+    }))
+    .sort((a, b) => a.s - b.s || (a.t ?? 0) - (b.t ?? 0));
+  const brandByDrug = (drug: string): [number, number] => {
+    const hit = BRAND_SHELF.find((b) => b.drug.toLowerCase() === drug.toLowerCase());
+    return hit ? brandRange(hit.price) : [BRAND_MIN, BRAND_MAX];
+  };
+  const chartStats = {
+    providerCount: PROVIDER_COUNT, semaN: SEMA_N, semaMin: SEMA_MIN, semaMax: SEMA_MAX, semaMed: SEMA_MED, semaSpread: SEMA_SPREAD,
+    tirzN: TIRZ_N, tirzMin: TIRZ_MIN, tirzMax: TIRZ_MAX, tirzMed: TIRZ_MED, tirzSpread: TIRZ_SPREAD, brandMin: BRAND_MIN, brandMax: BRAND_MAX,
+  };
+  const bands: BrandBand[] = [
+    { label: "Semaglutide", comp: [SEMA_MIN, SEMA_MAX], brand: brandByDrug("Wegovy"), brandName: "Wegovy", color: "#0C4B75" },
+    { label: "Tirzepatide", comp: [TIRZ_MIN, TIRZ_MAX], brand: brandByDrug("Zepbound"), brandName: "Zepbound", color: "#D8701C" },
+  ];
 
   // Dataset schema - this page is the citable record of the index, so it is
   // described as a dataset (with the verification date as dateModified) in
@@ -201,13 +248,22 @@ export default async function StatisticsPage() {
             What does compounded GLP-1 actually cost? A {PROVIDER_COUNT}-provider price survey
           </h2>
           <p className="mb-5 max-w-[680px] text-[15px] leading-[1.7] text-gray-600">
-            We track published prices across {PROVIDER_COUNT} US telehealth providers. As of{" "}
-            {MONTH_LABEL}, <strong className="text-[#191919]">compounded semaglutide ranged
-            from {usd(SEMA_MIN)} to {usd(SEMA_MAX)} per month</strong> and{" "}
-            <strong className="text-[#191919]">compounded tirzepatide from {usd(TIRZ_MIN)} to{" "}
-            {usd(TIRZ_MAX)} per month</strong> - a fraction of the brand-name list prices for
-            the same active ingredients, which run into four figures (below). Every figure is a
-            price the provider publishes, verified by our team - not an estimate.
+            We track published prices across {PROVIDER_COUNT} US telehealth providers. At the latest
+            verification, <strong className="text-[#191919]">compounded semaglutide ran from {usd(SEMA_MIN)} to{" "}
+            {usd(SEMA_MAX)} a month</strong> (median {usd(SEMA_MED)}) and{" "}
+            <strong className="text-[#191919]">compounded tirzepatide from {usd(TIRZ_MIN)} to {usd(TIRZ_MAX)}</strong>{" "}
+            (median {usd(TIRZ_MED)}) - a roughly {SEMA_SPREAD}&times; and {TIRZ_SPREAD}&times; gap between the
+            cheapest and dearest provider for the same medication, and a steep discount to brand-name list
+            prices that run into four figures. Every figure is a price the provider publishes, verified by
+            our team - not an estimate.
+          </p>
+
+          {/* Visual: provider price spread + compounded-vs-brand, derived from the same index */}
+          <Glp1PriceCharts rows={chartRows} stats={chartStats} bands={bands} />
+          <p className="mb-5 mt-2 text-[12px] text-gray-400">
+            Charts: Treatments Hub GLP-1 price index, {SEMA_N} providers publishing a per-medication price
+            (TrimRx lists a plan-level price only and sits outside the ranges). Compounded medications are not
+            FDA-approved. Figures dated as read; see the index and change log below.
           </p>
 
           {/* Brand vs compounded - verified list prices from the price index */}
