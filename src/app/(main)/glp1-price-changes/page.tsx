@@ -159,6 +159,25 @@ function FlagRow({ flagKey, state, note }: { flagKey: (typeof SCORECARD_CRITERIA
   );
 }
 
+// Keep the receipts without a wall of text in the cell. The price stays the
+// prominent element; the full dated provenance note sits behind a one-line
+// <details>, its text unchanged (quote-fidelity). Collapsed shows one clamped
+// line; expanded shows the complete note. Used in both the desktop table and
+// the mobile cards.
+function NoteDisclosure({ note, className }: { note: string; className?: string }) {
+  return (
+    <details className={`group/note mt-0.5 ${className ?? ""}`}>
+      <summary className="flex cursor-pointer list-none items-start gap-1 [&::-webkit-details-marker]:hidden">
+        <span className="line-clamp-1 flex-1 text-[12px] leading-snug text-gray-500 group-open/note:line-clamp-none">{note}</span>
+        <span className="mt-px shrink-0 whitespace-nowrap text-[10px] font-semibold text-[#0C4B75]">
+          <span className="group-open/note:hidden">more&nbsp;▾</span>
+          <span className="hidden group-open/note:inline">less&nbsp;▴</span>
+        </span>
+      </summary>
+    </details>
+  );
+}
+
 export default async function PriceTrackerPage() {
   const config = await getConfig("weight-loss");
   const byId = new Map(config.providers.map((p) => [p.id, p]));
@@ -547,7 +566,7 @@ export default async function PriceTrackerPage() {
                           <span className="text-[12px] font-semibold text-gray-500">Plans </span>
                           <span className="text-[18px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{r.plan!.price}</span>
                           <span className="ml-0.5 text-[12px] font-semibold text-gray-400">/mo</span>
-                          <p className="mt-0.5 max-w-[380px] text-[12px] leading-snug text-gray-500">{r.plan!.note}; no separate price per medication published</p>
+                          <NoteDisclosure note={`${r.plan!.note}; no separate price per medication published`} className="max-w-[420px]" />
                         </td>
                       ) : [r.semaglutide, r.tirzepatide].map((c, i) => (
                         <td key={i} className="px-4 py-4">
@@ -555,7 +574,7 @@ export default async function PriceTrackerPage() {
                             <>
                               <span className="text-[18px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{c.price}</span>
                               <span className="ml-0.5 text-[12px] font-semibold text-gray-400">/mo</span>
-                              <p className="mt-0.5 max-w-[190px] text-[12px] leading-snug text-gray-500">{c.note}</p>
+                              <NoteDisclosure note={c.note} className="max-w-[230px]" />
                             </>
                           ) : (
                             <span className="text-[13px] text-gray-400">Not offered</span>
@@ -617,7 +636,7 @@ export default async function PriceTrackerPage() {
                             <>
                               <span className="text-[18px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{c.price}</span>
                               <span className="ml-0.5 text-[12px] font-semibold text-gray-400">/mo</span>
-                              <p className="mt-0.5 text-[12px] leading-snug text-gray-500">{c.note}</p>
+                              <NoteDisclosure note={c.note} />
                             </>
                           ) : (
                             <span className="text-[13px] text-gray-400">Not offered</span>
