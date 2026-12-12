@@ -684,8 +684,59 @@ export const PRICE_DATA_UPDATED: string = [PRICE_INDEX_VERIFIED, PRICE_CHANGES_N
 
 // Brand-name list prices actually published on our providers' brand shelves -
 // used for the brand-vs-compounded math. Real figures only.
-export const BRAND_SHELF: { drug: string; ingredient: string; price: string; soldAt: string }[] = [
-  { drug: "Ozempic", ingredient: "Semaglutide", price: "$1,149-$1,399/mo", soldAt: "altRx $1,149 · welludr $1,399" },
-  { drug: "Zepbound", ingredient: "Tirzepatide", price: "$1,249-$1,599/mo", soldAt: "altRx $1,249 · welludr $1,599" },
-  { drug: "Wegovy", ingredient: "Semaglutide", price: "$1,579-$1,799/mo", soldAt: "altRx $1,579 · Sprout $1,799" },
+//
+// `price`/`soldAt` are the legacy range strings read by the statistics page,
+// the switch-from-ozempic page and the cost calculator - left unchanged here.
+// `figures` is the dated, attributed read set used by the price tracker's
+// brand-vs-compounded block (added Dec 12, 2026). Each figure is one provider's
+// own listed self-pay price with the date it was read, never a manufacturer
+// quote and never an efficacy claim. Two figures the Dec 9, 2026 pass did not
+// re-verify are deliberately NOT in `figures` so the tracker never shows an
+// unverified number as current: altRx Ozempic $1,149 (last read Dec 3, 2026,
+// not on altRx's Dec 9 brand shelf) and Sprout Wegovy $1,799 (no dated read on
+// record). They remain in the legacy `price`/`soldAt` strings for the other
+// pages' queued data round; the operator reconciles those separately.
+export type BrandFigure = { provider: string; price: number; readOn: string };
+export type BrandShelfRow = { drug: string; ingredient: string; price: string; soldAt: string; figures?: BrandFigure[] };
+export const BRAND_SHELF: BrandShelfRow[] = [
+  {
+    drug: "Ozempic",
+    ingredient: "Semaglutide",
+    price: "$1,149-$1,399/mo",
+    soldAt: "altRx $1,149 · welludr $1,399",
+    figures: [
+      { provider: "Luvo", price: 1299, readOn: "2026-12-09" },
+      { provider: "welludr", price: 1399, readOn: "2026-12-09" },
+    ],
+  },
+  {
+    drug: "Zepbound",
+    ingredient: "Tirzepatide",
+    price: "$1,249-$1,599/mo",
+    soldAt: "altRx $1,249 · welludr $1,599",
+    figures: [
+      { provider: "altRx", price: 1249, readOn: "2026-12-09" },
+      { provider: "Luvo", price: 1399, readOn: "2026-12-09" },
+      { provider: "welludr", price: 1599, readOn: "2026-12-09" },
+    ],
+  },
+  {
+    drug: "Wegovy",
+    ingredient: "Semaglutide",
+    price: "$1,579-$1,799/mo",
+    soldAt: "altRx $1,579 · Sprout $1,799",
+    figures: [
+      { provider: "altRx", price: 1579, readOn: "2026-12-09" },
+    ],
+  },
 ];
+
+// Manufacturer-direct self-pay (LillyDirect for Zepbound, NovoCare for
+// Wegovy/Ozempic): not yet verified first-hand. A visible placeholder so the
+// brand block is honest about the gap and auto-fills when the operator sends a
+// dated screenshot. No invented number, ever.
+export const MANUFACTURER_DIRECT = {
+  label: "Manufacturer direct (LillyDirect / NovoCare)",
+  pending: true as const,
+  note: "Pending — manufacturer-direct self-pay price not yet verified",
+};

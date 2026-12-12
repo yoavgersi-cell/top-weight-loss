@@ -41,6 +41,15 @@ export interface Provider {
   sidebarImage?: string;
   highlights: string[];
   affiliateUrl: string;
+  /**
+   * Explicit affiliate-partner flag, set once from an operator check of this
+   * provider's tracked affiliate link (not inferred at render time). `true`
+   * only when the provider has a real tracked affiliate link we earn from;
+   * `false`/absent means we have no affiliate relationship and earn nothing.
+   * The GLP-1 price tracker reads this field to show a "Partner" / "Not a
+   * partner" badge and to suppress every affiliate link on a non-partner row.
+   */
+  partner?: boolean;
   ctaText: string;
   excludedStates?: string[];
   trustpilotRating?: string;
