@@ -16,6 +16,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -36,6 +37,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1667&aff_id=12904",
+    "partner": true,
     "ctaText": "Get Started",
     "description": ""
   },
@@ -55,6 +57,7 @@
       "No annual or long-term plans required"
     ],
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1435&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": "",
     "specialOffer": null
@@ -76,6 +79,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -96,6 +100,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1662&aff_id=12904",
+    "partner": true,
     "ctaText": "Visit Site",
     "description": ""
   },
@@ -116,6 +121,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -136,6 +142,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -156,6 +163,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -176,6 +184,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1593&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -196,6 +205,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -216,6 +226,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -236,6 +247,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1286&aff_id=12904",
+    "partner": true,
     "ctaText": "Get Started",
     "description": ""
   },
@@ -256,6 +268,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1633&aff_id=12904",
+    "partner": true,
     "ctaText": "Get Started",
     "description": ""
   },
@@ -276,6 +289,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1656&aff_id=12904",
+    "partner": true,
     "ctaText": "Get Started",
     "description": ""
   },
@@ -296,6 +310,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1565&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -306,7 +321,7 @@
     "slug": "directmeds",
     "tagline": "Plans start at $249/month",
     "logo": "/logos/directmeds.svg",
-    "rating": 8.0,
+    "rating": 8,
     "ratingLabel": "Good",
     "reviewCount": 980,
     "highlights": [
@@ -316,6 +331,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1304&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -326,7 +342,7 @@
     "slug": "found",
     "tagline": "Up to $100 off your membership plan",
     "logo": "/logos/found.svg",
-    "rating": 8.0,
+    "rating": 8,
     "ratingLabel": "Good",
     "reviewCount": 3200,
     "highlights": [
@@ -336,6 +352,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1162&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -346,7 +363,7 @@
     "slug": "yucca",
     "tagline": "Weight loss plans from $146",
     "logo": "/logos/yucca.svg",
-    "rating": 8.0,
+    "rating": 8,
     "ratingLabel": "Good",
     "reviewCount": 1100,
     "highlights": [
@@ -356,6 +373,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://tryyucca.com/",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -366,7 +384,7 @@
     "slug": "bodybuildinghealth",
     "tagline": "$100 Off Limited-Time Offer",
     "logo": "/logos/bodybuildinghealth.svg",
-    "rating": 8.0,
+    "rating": 8,
     "ratingLabel": "Good",
     "reviewCount": 1200,
     "highlights": [
@@ -376,6 +394,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1584&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -386,7 +405,7 @@
     "slug": "livbody",
     "tagline": "Works With Your Biology",
     "logo": "/logos/livbody.svg",
-    "rating": 8.0,
+    "rating": 8,
     "ratingLabel": "Good",
     "reviewCount": 1500,
     "highlights": [
@@ -396,6 +415,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "#",
+    "partner": false,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -406,7 +426,7 @@
     "slug": "skinnyrx",
     "tagline": "Physician-Prescribed GLP-1 Weight Loss",
     "logo": "/logos/skinnyrx.svg",
-    "rating": 8.0,
+    "rating": 8,
     "ratingLabel": "Good",
     "reviewCount": 2100,
     "highlights": [
@@ -416,6 +436,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1464&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -436,6 +457,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1630&aff_id=12904&url_id=12442",
+    "partner": true,
     "ctaText": "Check Eligibility",
     "description": ""
   },
@@ -456,6 +478,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://www.joincalibrate.com/",
+    "partner": false,
     "ctaText": "Visit Site",
     "description": ""
   },
@@ -476,6 +499,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://www.weightwatchers.com/us/clinic",
+    "partner": false,
     "ctaText": "Visit Site",
     "description": ""
   },
@@ -497,6 +521,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1332&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -517,6 +542,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1741&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -537,6 +563,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1645&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   },
@@ -557,6 +584,7 @@
     ],
     "specialOffer": null,
     "affiliateUrl": "https://track.revoffers.com/aff_c?offer_id=1284&aff_id=12904",
+    "partner": true,
     "ctaText": "View Plan",
     "description": ""
   }

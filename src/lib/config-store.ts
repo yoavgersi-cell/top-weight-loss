@@ -4496,6 +4496,7 @@ function buildInitialConfig(): SiteConfig {
       smallLogo: `/logos/${p.id}-icon.svg`,
       highlights: p.highlights,
       affiliateUrl: p.affiliateUrl,
+      partner: p.partner,
       ctaText: p.ctaText,
       trustpilotRating: seedTrustpilot[p.id]?.rating,
       trustpilotReviewCount: seedTrustpilot[p.id]?.reviewCount,
@@ -5009,6 +5010,11 @@ export async function getConfig(vertical: string = DEFAULT_VERTICAL): Promise<Si
             if (p.affiliateUrl && p.affiliateUrl !== "#") return p.affiliateUrl;
             return codeUrl ?? p.affiliateUrl;
           })(),
+          // Affiliate-partner flag: always from CODE (products.json), the
+          // operator-verified record. A saved blob predates the field, so a
+          // plain `...p` would leave it undefined and a non-partner could lose
+          // its "Not a partner" badge; the seed is authoritative here.
+          partner: seedProviderById.get(p.id)?.partner ?? p.partner,
           // Rating/count: the seed is the operator-verified, dated record
           // (seedTrustpilot is re-verified from screenshots and every page's
           // prose quotes the same figures), so it wins whenever it has a

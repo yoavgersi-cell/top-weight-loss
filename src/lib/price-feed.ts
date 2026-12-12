@@ -27,6 +27,17 @@ export const DRUG_LABEL: Record<PriceMove["drug"], string> = {
   tirzepatide: "Tirzepatide",
 };
 
+// Versioned methodology for the GLP-1 price tracker (Part 4). One place so the
+// header line and the dateModified-style tokens can't drift from the body;
+// future revisions bump `lastRevised` and `nextReview` here. Dates are the
+// build/publish date of the flagship refresh.
+export const METHODOLOGY = {
+  version: "1",
+  published: "2026-12-12",
+  lastRevised: "2026-12-12",
+  nextReview: "2027-03-12",
+} as const;
+
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const longDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });

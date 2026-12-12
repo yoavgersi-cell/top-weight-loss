@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/og";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Download, History, LineChart, Rss, ShieldCheck, Table2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ClipboardList, Download, History, LineChart, Rss, Scale, ShieldCheck, Table2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LastUpdated } from "@/components/last-updated";
 import { GuideCluster } from "@/components/guide-cluster";
@@ -12,7 +12,9 @@ import { ProviderCta } from "@/components/provider-cta";
 import { getPageReview, pageReviewSchema } from "@/data/reviewers";
 import { getConfig } from "@/lib/config-store";
 import {
+  BRAND_SHELF,
   CHANGE_KIND_LABEL,
+  MANUFACTURER_DIRECT,
   PRICE_CHANGELOG,
   PRICE_CHANGES_NEWEST,
   PRICE_DATA_UPDATED,
@@ -31,6 +33,7 @@ import {
   DRUG_LABEL,
   FEED_PATH,
   HUB,
+  METHODOLOGY,
   TRACKER_PATH,
   TRACKER_URL,
   currentRows,
@@ -39,6 +42,14 @@ import {
   priceRange,
   usd,
 } from "@/lib/price-feed";
+import {
+  FLAG_GLYPH,
+  FLAG_LABEL,
+  SCORECARD_CRITERIA,
+  assessedCount,
+  scorecardFor,
+  type Flag,
+} from "@/lib/transparency-scorecard";
 
 export const revalidate = 60;
 
@@ -100,11 +111,75 @@ function MoveChip({ m }: { m: PriceMove }) {
   );
 }
 
+// Part 1: neutral affiliate-relationship badge, driven by the explicit
+// `partner` flag on the provider record (never inferred from the link here).
+function PartnerBadge({ partner }: { partner: boolean }) {
+  return partner ? (
+    <span
+      className="inline-flex w-fit items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-amber-700"
+      title="We may earn a commission if you sign up through our link. This does not affect ranking or the price you pay."
+      aria-label="We may earn a commission if you sign up through our link. This does not affect ranking or the price you pay."
+    >
+      Partner
+    </span>
+  ) : (
+    <span
+      className="inline-flex w-fit items-center rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-gray-600"
+      title="We have no affiliate relationship with this provider and earn nothing if you use it. Listed for completeness."
+      aria-label="We have no affiliate relationship with this provider and earn nothing if you use it. Listed for completeness."
+    >
+      Not a partner
+    </span>
+  );
+}
+
+// Neutral grayscale on purpose: these are facts, not a verdict. A filled dark
+// pill = practice present ("Yes"), a light pill = absent ("No"), muted = not yet
+// assessed. No red/green/amber, so the table never reads as good/bad - which
+// would also be inverted for criteria 7-8, where "Yes" is the reassuring answer.
+const FLAG_PILL: Record<Flag, string> = {
+  yes: "bg-slate-700 text-white",
+  no: "bg-slate-100 text-slate-600",
+  na: "bg-gray-50 text-gray-300",
+};
+
+// Part 3: one criterion flag as a neutral fact (never a verdict). A "yes"/"no"
+// carries its dated evidence note in the tooltip; "na" says it was not observed.
+function FlagRow({ flagKey, state, note }: { flagKey: (typeof SCORECARD_CRITERIA)[number]; state: Flag; note?: string }) {
+  return (
+    <div className="flex items-start justify-between gap-3 py-1.5">
+      <div className="min-w-0">
+        <span className="text-[13px] font-semibold text-[#191919]" title={flagKey.tip}>{flagKey.label}</span>
+        <span className="ml-1.5 text-[11px] font-medium text-gray-400">[{flagKey.obs === "H" ? "homepage" : "funnel"}]</span>
+        {note && <p className="mt-0.5 text-[12px] leading-snug text-gray-500">{note}</p>}
+        {!note && state === "na" && <p className="mt-0.5 text-[12px] leading-snug text-gray-400">Not yet assessed first-hand.</p>}
+      </div>
+      <span className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold ${FLAG_PILL[state]}`}>{FLAG_LABEL[state]}</span>
+    </div>
+  );
+}
+
 export default async function PriceTrackerPage() {
   const config = await getConfig("weight-loss");
   const byId = new Map(config.providers.map((p) => [p.id, p]));
   const name = (id: string) => byId.get(id)?.name ?? id;
   const rows = await currentRows();
+
+  // ── Part 1 invariant (build-time guard) ──
+  // A partner row MUST carry a real tracked affiliate link; a non-partner row
+  // emits no affiliate link at all (enforced structurally in the CTA cell
+  // below, which only renders a ProviderCta when isPartner is true). Treat any
+  // value other than `partner === true` as a non-partner, so a missing flag can
+  // never leak an affiliate link.
+  const isPartner = (id: string) => byId.get(id)?.partner === true;
+  for (const r of rows) {
+    const p = byId.get(r.providerId);
+    if (p && p.partner === true && (!p.affiliateUrl || p.affiliateUrl === "#")) {
+      throw new Error(`GLP-1 tracker: provider "${r.providerId}" is partner=true but has no tracked affiliate link (${p.affiliateUrl ?? "undefined"}).`);
+    }
+  }
+  const partnerCount = rows.filter((r) => isPartner(r.providerId)).length;
+  const nonPartnerCount = rows.length - partnerCount;
 
   // ── Derived summary figures (all from the index and the log) ──
   const sema = priceRange(rows.map((r) => r.semaValue));
@@ -198,6 +273,18 @@ export default async function PriceTrackerPage() {
   // a review is logged. With a logged review the bar's desktop credit is used and this one is phone-only.
   const hasLoggedReview = getPageReview(TRACKER_PATH) !== null;
 
+  // ── Part 2: brand-name self-pay vs compounded (derived, never hardcoded) ──
+  const brandFigures = BRAND_SHELF.flatMap((b) => b.figures ?? []);
+  const brandMin = brandFigures.length ? Math.min(...brandFigures.map((f) => f.price)) : null;
+  const brandMax = brandFigures.length ? Math.max(...brandFigures.map((f) => f.price)) : null;
+  // Cheapest compounded price in the live index, across either molecule.
+  const compLow = sema && tirz ? Math.min(sema.min, tirz.min) : null;
+  const multLow = brandMin !== null && compLow ? Math.round(brandMin / compLow) : null;
+  const multHigh = brandMax !== null && compLow ? Math.round(brandMax / compLow) : null;
+  // Per-molecule compounded range: semaglutide brands use the sema range; the
+  // tirzepatide brand uses the tirz range.
+  const compRangeFor = (ingredient: string) => (ingredient.toLowerCase().includes("tirzepatide") ? tirz : sema);
+
   const shortAnswer =
     sema && tirz && cheapestSema && cheapestTirz
       ? `Our index was last changed on ${longDate(PRICE_DATA_UPDATED)}; ${readScope}. Each row in the table shows the date its price was last read. Listed compounded semaglutide prices run from ${usd(sema.min)} to ${usd(sema.max)} a month across the ${semaCount} providers that publish one, and compounded tirzepatide from ${usd(tirz.min)} to ${usd(tirz.max)} a month across ${tirzCount}. The lowest semaglutide price is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month, and the lowest tirzepatide price is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month. ${planNote} Every price is read on the provider's own site, and the condition attached to it is shown next to it.`
@@ -254,6 +341,8 @@ export default async function PriceTrackerPage() {
       "Compounded tirzepatide listed monthly price (USD)",
       "Pricing condition (promotion, plan length, prepaid term)",
       "Price change date, previous price and new price",
+      "Provider affiliate-partner status",
+      "Observed checkout/funnel transparency practices",
     ],
     keywords: ["GLP-1 price tracker", "semaglutide price", "tirzepatide price", "compounded GLP-1 cost", "telehealth weight loss prices"],
     distribution: [
@@ -344,6 +433,74 @@ export default async function PriceTrackerPage() {
           </div>
         )}
 
+        {/* ── Part 2: Brand-name vs compounded ── */}
+        {brandMin !== null && brandMax !== null && compLow !== null && (
+          <section className="mb-12" aria-labelledby="brand-vs-compounded">
+            <div className="mb-2 flex items-center gap-2">
+              <Scale className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
+              <h2 id="brand-vs-compounded" className="text-[22px] font-bold text-[#191919]">Brand-name vs compounded</h2>
+            </div>
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+              <p className="text-[16px] leading-relaxed text-gray-700 sm:text-[15px]">
+                Brand-name self-pay runs <strong className="text-[#191919]">{usd(brandMin)}–{usd(brandMax)}/mo</strong> at the
+                telehealth providers we read, while the cheapest compounded option in our index is{" "}
+                <strong className="text-emerald-700">{usd(compLow)}/mo</strong> — roughly{" "}
+                <strong className="text-[#191919]">{multLow}× to {multHigh}× less</strong>.
+              </p>
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
+                  <caption className="sr-only">Brand-name self-pay list prices against the compounded range, by molecule</caption>
+                  <thead className="text-[11px] font-bold uppercase tracking-[0.07em] text-gray-400">
+                    <tr className="border-b border-gray-200">
+                      <th scope="col" className="py-2 pr-4">Brand (ingredient)</th>
+                      <th scope="col" className="py-2 pr-4">Brand self-pay, read on the date shown</th>
+                      <th scope="col" className="py-2">Compounded in our index</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {BRAND_SHELF.map((b) => {
+                      const figs = [...(b.figures ?? [])].sort((a, c) => a.price - c.price);
+                      const cr = compRangeFor(b.ingredient);
+                      return (
+                        <tr key={b.drug} className="border-b border-gray-100 align-top last:border-0">
+                          <td className="py-3 pr-4">
+                            <span className="font-bold text-[#191919]">{b.drug}</span>
+                            <span className="ml-1 text-[12.5px] text-gray-500">({b.ingredient})</span>
+                          </td>
+                          <td className="py-3 pr-4 text-[13px] leading-snug text-gray-600 [font-variant-numeric:tabular-nums]">
+                            {figs.length
+                              ? figs.map((f, i) => (
+                                  <span key={f.provider}>
+                                    {i > 0 && " – "}
+                                    <strong className="text-[#191919]">{usd(f.price)}</strong> ({f.provider}, read {longDate(f.readOn)})
+                                  </span>
+                                ))
+                              : "—"}
+                          </td>
+                          <td className="py-3 text-[13px] leading-snug text-emerald-700 [font-variant-numeric:tabular-nums]">
+                            {cr ? <>{usd(cr.min)}–{usd(cr.max)}/mo</> : "—"}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    <tr className="border-t border-gray-100 align-top">
+                      <td className="py-3 pr-4 font-bold text-[#191919]">{MANUFACTURER_DIRECT.label}</td>
+                      <td className="py-3 pr-4 text-[13px] italic leading-snug text-gray-400" colSpan={2}>{MANUFACTURER_DIRECT.note}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 text-[12.5px] leading-snug text-gray-500">
+                These are the self-pay list prices telehealth providers show for the brand products; they are each
+                provider&rsquo;s listed price, read on the date shown, not a manufacturer quote. Compounded medicines are not
+                FDA-approved. We do not repeat providers&rsquo; efficacy claims. The compounded figures are the live range from
+                the table below. Brand-name list prices are also shown on our{" "}
+                <Link href="/weight-loss/glp1-weight-loss-statistics" className={ext}>price index and statistics</Link> page.
+              </p>
+            </div>
+          </section>
+        )}
+
         {/* ── Current prices ── */}
         <section className="mb-12" aria-labelledby="current-prices">
           <div className="mb-2 flex items-center gap-2">
@@ -365,6 +522,7 @@ export default async function PriceTrackerPage() {
               <thead className="bg-gray-50/80 text-[11px] font-bold uppercase tracking-[0.07em] text-gray-400">
                 <tr>
                   <th scope="col" className="px-4 py-3">Provider</th>
+                  <th scope="col" className="px-4 py-3">Our relationship</th>
                   <th scope="col" className="px-4 py-3">Semaglutide</th>
                   <th scope="col" className="px-4 py-3">Tirzepatide</th>
                   <th scope="col" className="px-4 py-3">Commitment</th>
@@ -383,6 +541,7 @@ export default async function PriceTrackerPage() {
                         <Link href={`/weight-loss/reviews/${p.id}`} className="text-[15px] font-bold text-[#191919] hover:text-[#0C4B75]">{p.name}</Link>
                         <p className="mt-0.5 max-w-[220px] text-[12.5px] leading-snug text-gray-500">{r.edge}</p>
                       </th>
+                      <td className="px-4 py-4"><PartnerBadge partner={isPartner(r.providerId)} /></td>
                       {r.planValue !== null ? (
                         <td colSpan={2} className="px-4 py-4">
                           <span className="text-[12px] font-semibold text-gray-500">Plans </span>
@@ -416,9 +575,13 @@ export default async function PriceTrackerPage() {
                         {last ? <a href={`#${changeId(last)}`} className="hover:text-[#0C4B75] hover:underline">{shortDate(last.date)}</a> : <span className="text-gray-400">None logged</span>}
                       </td>
                       <td className="px-4 py-4">
-                        <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#0C4B75] hover:underline">
-                          Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                        </ProviderCta>
+                        {isPartner(r.providerId) ? (
+                          <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#0C4B75] hover:underline">
+                            Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                          </ProviderCta>
+                        ) : (
+                          <span className="whitespace-nowrap text-[13px] text-gray-400">No affiliate link</span>
+                        )}
                       </td>
                     </tr>
                   );
@@ -435,11 +598,16 @@ export default async function PriceTrackerPage() {
                 <li key={r.providerId} className="rounded-xl border border-gray-200 bg-white p-4">
                   <div className="flex items-baseline justify-between gap-3">
                     <Link href={`/weight-loss/reviews/${p.id}`} className="text-[16px] font-bold text-[#191919]">{p.name}</Link>
-                    <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#0C4B75]">
-                      Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                    </ProviderCta>
+                    {isPartner(r.providerId) ? (
+                      <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#0C4B75]">
+                        Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                      </ProviderCta>
+                    ) : (
+                      <span className="shrink-0 text-[13px] text-gray-400">No affiliate link</span>
+                    )}
                   </div>
-                  <p className="mt-0.5 text-[12.5px] leading-snug text-gray-500">{r.edge}</p>
+                  <div className="mt-1"><PartnerBadge partner={isPartner(r.providerId)} /></div>
+                  <p className="mt-1 text-[12.5px] leading-snug text-gray-500">{r.edge}</p>
                   <dl className="mt-3 grid grid-cols-2 gap-3">
                     {(r.planValue !== null ? ([["Plans", r.plan!]] as const) : ([["Semaglutide", r.semaglutide], ["Tirzepatide", r.tirzepatide]] as const)).map(([label, c]) => (
                       <div key={label}>
@@ -479,10 +647,106 @@ export default async function PriceTrackerPage() {
               );
             })}
           </ul>
+          <p className="mt-4 rounded-xl border border-gray-200 bg-gray-50/60 p-4 text-[13px] leading-relaxed text-gray-600">
+            <strong className="text-[#191919]">How providers are listed:</strong> we include US telehealth providers that
+            publish a compounded GLP-1 price we can read and date on their own site, partner or not. Rows marked
+            &ldquo;Partner&rdquo; may earn us a commission if you sign up through our link; rows marked &ldquo;Not a
+            partner&rdquo; earn us nothing. Neither affects a provider&rsquo;s place in this table or the price shown — the
+            prices are read from each provider&rsquo;s own site and ordered as the index records them. Of the {rows.length}{" "}
+            providers listed, {partnerCount} are partners and {nonPartnerCount} are not.
+          </p>
           <p className="mt-3 text-[13px] text-gray-500">
             Choosing on more than price? See the <Link href="/weight-loss/cheapest-glp1" className={ext}>cheapest GLP-1 comparison</Link> and the{" "}
             <Link href="/weight-loss/glp1-cost-calculator" className={ext}>GLP-1 cost calculator</Link>.
           </p>
+        </section>
+
+        {/* ── Part 3: Transparency scorecard ── */}
+        <section className="mb-12" aria-labelledby="transparency">
+          <div className="mb-2 flex items-center gap-2">
+            <ClipboardList className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
+            <h2 id="transparency" className="text-[22px] font-bold text-[#191919]">Transparency scorecard</h2>
+          </div>
+          <p className="mb-2 text-[14px] leading-relaxed text-gray-600">
+            These are observed business practices, not a quality or safety rating. Some are common and legitimate; we show
+            them so you can compare on the same terms. We flag a practice only where we have observed it first-hand (a dated
+            screenshot or our own capture); anything we have not walked through ourselves reads &ldquo;Not yet
+            assessed.&rdquo; The two funnel checks (pre-checked consent, auto-renew clarity) need a sign-up walk-through, so
+            they stay &ldquo;Not yet assessed&rdquo; for every provider except the ones whose funnel we have captured.
+          </p>
+          <ol className="mb-5 grid gap-x-6 gap-y-1 text-[12.5px] text-gray-500 sm:grid-cols-2">
+            {SCORECARD_CRITERIA.map((c, i) => (
+              <li key={c.key}><span className="font-semibold text-gray-700">{i + 1}.</span> {c.label} <span className="text-gray-400">[{c.obs === "H" ? "homepage" : "funnel"}]</span></li>
+            ))}
+          </ol>
+          {/* At a glance: the self-labelled, dated grid (providers × 8 practices). */}
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <table className="w-full min-w-[720px] border-collapse text-left text-[13px]">
+              <caption className="sr-only">Observed transparency practices by provider; Yes, No or not yet assessed (—)</caption>
+              <thead className="bg-gray-50/80 text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">
+                <tr>
+                  <th scope="col" className="px-4 py-3">Provider · last reviewed</th>
+                  {SCORECARD_CRITERIA.map((c, i) => (
+                    <th key={c.key} scope="col" className="px-2 py-3 text-center" title={`${c.label} — ${c.tip}`}>{i + 1}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => {
+                  const sc = scorecardFor(r.providerId);
+                  if (!sc) return null;
+                  const reviewed = sc.funnelReviewedOn
+                    ? `funnel ${shortDate(sc.funnelReviewedOn)}`
+                    : `homepage ${shortDate(sc.homepageReadOn)}`;
+                  return (
+                    <tr key={r.providerId} className="border-t border-gray-100">
+                      <th scope="row" className="px-4 py-3 font-normal">
+                        <Link href={`/weight-loss/reviews/${r.providerId}`} className="font-bold text-[#191919] hover:text-[#0C4B75]">{r.name}</Link>
+                        <span className="mt-0.5 block whitespace-nowrap text-[11px] text-gray-400">{reviewed}</span>
+                      </th>
+                      {SCORECARD_CRITERIA.map((c) => {
+                        const state = sc.criteria[c.key];
+                        const note = sc.evidence?.[c.key]?.note;
+                        return (
+                          <td key={c.key} className="px-2 py-3 text-center">
+                            <span className={`inline-block min-w-[2.2rem] rounded-full px-2 py-0.5 text-[11px] font-bold ${FLAG_PILL[state]}`} title={note ?? "Not yet assessed first-hand."}>{FLAG_GLYPH[state]}</span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-[12px] text-gray-400">Yes / No = observed first-hand on the date shown; — = not yet assessed first-hand. Business practices only, not a medical or efficacy judgement.</p>
+          {/* Per-provider detail: the flags with their dated evidence. */}
+          <div className="mt-5 space-y-2">
+            {rows.map((r) => {
+              const sc = scorecardFor(r.providerId);
+              if (!sc) return null;
+              const assessed = assessedCount(sc);
+              return (
+                <details key={r.providerId} className="group rounded-xl border border-gray-200 bg-white">
+                  <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-[14px] font-bold text-[#191919] [&::-webkit-details-marker]:hidden">
+                    <span>{r.name}</span>
+                    <span className="text-[12px] font-medium text-gray-500">{assessed} of {SCORECARD_CRITERIA.length} practices assessed · Transparency ▸</span>
+                  </summary>
+                  <div className="border-t border-gray-100 px-4 py-3">
+                    <p className="mb-2 text-[12px] text-gray-500">
+                      {sc.funnelReviewedOn ? <>Funnel last reviewed {longDate(sc.funnelReviewedOn)} · </> : null}
+                      Homepage last read {longDate(sc.homepageReadOn)}
+                    </p>
+                    <div className="divide-y divide-gray-100">
+                      {SCORECARD_CRITERIA.map((c) => (
+                        <FlagRow key={c.key} flagKey={c} state={sc.criteria[c.key]} note={sc.evidence?.[c.key]?.note} />
+                      ))}
+                    </div>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
         </section>
 
         {/* ── Price history ── */}
@@ -585,14 +849,20 @@ export default async function PriceTrackerPage() {
           </div>
         </section>
 
-        {/* ── Method ── */}
+        {/* ── Method (versioned) ── */}
         <section className="mb-12 rounded-2xl border border-gray-200 bg-white p-6" aria-labelledby="method">
-          <h2 id="method" className="mb-3 text-[20px] font-bold text-[#191919]">How this tracker works</h2>
+          <h2 id="method" className="mb-1 text-[20px] font-bold text-[#191919]">Methodology</h2>
+          <p className="mb-3 text-[12.5px] font-semibold text-gray-500">
+            Methodology v{METHODOLOGY.version} · published {longDate(METHODOLOGY.published)} · last revised {longDate(METHODOLOGY.lastRevised)} · next review {longDate(METHODOLOGY.nextReview)}
+          </p>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
-            <li><strong className="text-[#191919]">One entry per verified change.</strong> A change is logged only after we have read the new figure on the provider&rsquo;s own site or received it in the provider&rsquo;s pricing notice. The entry records what our listing said before and after; the index, every page built from it, the feed and the CSV files update in the same step.</li>
-            <li><strong className="text-[#191919]">What &ldquo;listed price&rdquo; means.</strong> The headline monthly rate for compounded medication with its condition: a 12-month plan, a promotion, a flat month-to-month figure. A promotion being extended is logged as a terms change even when the number does not move.</li>
-            <li><strong className="text-[#191919]">Compounded, not brand-name.</strong> The semaglutide and tirzepatide prices in the current-prices table are for compounded versions of those medicines, not the brand-name products, and compounded medicines are not FDA-approved.</li>
-            <li><strong className="text-[#191919]">What is not here.</strong> Prices we have not verified, rumours, and figures from other comparison sites. Brand-name list prices are on the <Link href="/weight-loss/glp1-weight-loss-statistics" className={ext}>GLP-1 price index and statistics</Link> page. If a price on a provider&rsquo;s site differs from ours, email{" "}<a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>{" "}and we will verify and log it.</li>
+            <li><strong className="text-[#191919]">What we track.</strong> {rows.length} US telehealth providers currently listed, each with the headline monthly rate for compounded medication and the condition attached to it (a 12-month plan, a promotion, a flat month-to-month figure).</li>
+            <li><strong className="text-[#191919]">What &ldquo;read&rdquo; means.</strong> Each price is read on the provider&rsquo;s own public page, or taken from a pricing notice the provider sent, and dated. A change is logged only after it is verified. Providers are not all read on the same day, and each price carries its own read date; a row marked &ldquo;older read&rdquo; was last read before the newest read on the page.</li>
+            <li><strong className="text-[#191919]">Read cadence.</strong> We re-read the index at least monthly, and sooner when we see a provider promotion. One entry is logged per verified change; the index, every page built from it, the feed and the CSV files update in the same step.</li>
+            <li><strong className="text-[#191919]">Partner disclosure.</strong> Every row shows whether the provider is a &ldquo;Partner&rdquo; (we may earn a commission if you sign up through our link) or &ldquo;Not a partner&rdquo; (we earn nothing). Partner status does not affect ranking or the price shown, and non-partner rows carry no affiliate link at all.</li>
+            <li><strong className="text-[#191919]">Transparency scorecard.</strong> We flag observed business practices only, score a provider only on what we have seen first-hand, and date each provider&rsquo;s last funnel review. These practices are facts, not a quality or safety rating.</li>
+            <li><strong className="text-[#191919]">Compounded, not brand-name.</strong> The semaglutide and tirzepatide prices in the current-prices table are for compounded versions of those medicines, not the brand-name products, and compounded medicines are not FDA-approved. Brand-name self-pay list prices are shown above and also on the <Link href="/weight-loss/glp1-weight-loss-statistics" className={ext}>GLP-1 price index and statistics</Link> page.</li>
+            <li><strong className="text-[#191919]">What is not here.</strong> Prices we have not verified, rumours, and figures from other comparison sites. If a price on a provider&rsquo;s site differs from ours, email{" "}<a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>{" "}and we will verify and log it.</li>
             <li><strong className="text-[#191919]">Not medical advice.</strong> Price is one factor. A licensed clinician decides whether a medication and dose are right for you.</li>
           </ul>
         </section>
