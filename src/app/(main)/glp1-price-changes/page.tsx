@@ -581,7 +581,7 @@ export default async function PriceTrackerPage() {
                           )}
                         </td>
                       ))}
-                      <td className="max-w-[180px] px-4 py-4 text-[13px] leading-snug text-gray-600">{r.commitment}</td>
+                      <td className="max-w-[200px] px-4 py-4"><NoteDisclosure note={r.commitment} /></td>
                       <td className="px-4 py-4 text-[13px] leading-snug text-gray-600">
                         {r.readOn ? (
                           <time dateTime={r.readOn} className={`whitespace-nowrap ${isOlderRead(r) ? "font-semibold text-amber-800" : ""}`}>{shortDate(r.readOn)}</time>
@@ -654,14 +654,12 @@ export default async function PriceTrackerPage() {
                     )}
                     {isOlderRead(r) && <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-snug text-gray-600">
-                    {r.commitment}
-                    {last && (
-                      <>
-                        {" · "}Last change <a href={`#${changeId(last)}`} className="font-semibold text-[#0C4B75]">{shortDate(last.date)}</a>
-                      </>
-                    )}
-                  </p>
+                  <NoteDisclosure note={r.commitment} className="border-t border-gray-100 pt-2" />
+                  {last && (
+                    <p className="mt-1 text-[12.5px] leading-snug text-gray-600">
+                      Last change <a href={`#${changeId(last)}`} className="font-semibold text-[#0C4B75]">{shortDate(last.date)}</a>
+                    </p>
+                  )}
                 </li>
               );
             })}
