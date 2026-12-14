@@ -1223,6 +1223,12 @@ export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: s
   "/weight-loss/articles/wellmedr-cost": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-11", lead: true }],
   "/weight-loss/reviews/embody": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-11", lead: true }],
   "/weight-loss/embody-vs-wellmedr": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-11", lead: true }],
+  // Dec 14, 2026: Dr. Dolapihilla reviewed the GLP-1 price tracker page and found it
+  // well structured, transparent and appropriately focused, with no significant direct
+  // efficacy or safety claims; no corrections required. Logged as a real, dated review.
+  // First logged review of the tracker since #724 removed the invalid Francheska stamp;
+  // the page had no reviewer until now, which was correct.
+  "/weight-loss/glp1-price-changes": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-14", lead: true }],
 };
 
 export function getExtraPageReviewers(path: string): (Reviewer & { reviewedAt?: string; lead?: boolean })[] {
