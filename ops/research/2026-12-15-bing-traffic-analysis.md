@@ -23,7 +23,7 @@ NOTE (house rule §4): raw exports kept in scratchpad, NOT committed and NOT pub
 - ro-cost — 733 impr, 1.09%, pos 5.8
 - ed/reviews/quad — 177 impr, 0 clicks
 - is-altrx-legit — 236 impr, 1.27%, pos 7.6
-Fix = title/meta rewrite (the lever that already lifted sitewide CTR). Pos 6-8 means page-one-adjacent; a better title converts impressions already being served.
+CORRECTION (Felix, 2026-12-15): these titles were ALREADY rewritten ~Dec 6 (#722 + Nov 27/Dec 6 CTR passes). The 28-day Bing window (Nov 17–Dec 15) mostly PREDATES those deploys, so these CTRs measure the PRIOR titles, not the live ones. The live metas are verdict/price-led, Trustpilot-clean (§4) and medical-clean (§2): reviews/embody = "embody GLP-1 Reviews 2026: $49/mo Price, Refund Rule, Reddit"; ro-cost meta = "ro Weight Loss Cost 2026: $39 Membership + Year-One Total"; reviews/altrx = FROZEN ("altRx Reviews & Complaints 2026…"). Do NOT re-touch — that would thrash operator-approved titles against stale data. Let the Dec 6 titles get 3–4 weeks of Bing data, then re-measure. The real title leaks were real, but already fixed. Note live meta lives in REVIEW_SEO_OVERRIDES (review-page.tsx) / ARTICLE_SEO_OVERRIDES (article-page.tsx), NOT config-store/brand-cluster-articles (those are H1/stored titles).
 
 ## AI CITATIONS (Bing Copilot) — a separate channel, big and disconnected from clicks
 Pages cited heavily in Bing AI answers but with almost no classic-search clicks:
@@ -40,7 +40,7 @@ Both are real search terms with traffic, and the market conflates them:
 → They are perceived as related/same brand by searchers. Our page is `wellmedr`; we already catch welludr spillover. Opportunity: a clarifying "welludr vs wellmedr — are they the same?" angle (we have `are-altrx-embody-welludr-same-company`) to own the confusion cluster, which converts (many 20-50% CTRs at pos 2-4).
 
 ## Takeaways / next
-1. Title/meta rewrites on reviews/embody, reviews/altrx, ro-cost, is-altrx-legit (pos 6-8, dead CTR) — fastest Bing win, monetized pages.
-2. Capture the welludr/"same company" cluster.
+1. ~~Title/meta rewrites~~ — ALREADY DONE Dec 6 (see correction above). The dead CTRs measure the old titles; do not re-touch. Re-measure after ~Dec 27 once the new titles have a clean Bing window. Google weak right now (operator, Dec 15) so Bing is the channel to watch.
+2. Capture the welludr/"same company" + comparison cluster (welludr vs collective/eden) — pilot page in progress (Sloane). This is the active lever for spreading exposure to Eden/Collective, which have ~0 branded demand of their own (see 2026-12-15 Eden/Collective signal check).
 3. Investigate why huge AI citations (foundayo-vs-wegovy-pill, best-tirzepatide-online, glp1-pills-vs-injections) don't convert — AEO (Cleo).
 4. STILL NEEDED: GSC export (Google = the big channel) and GA4 (both blocked in Windsor by the Free-plan account limit).
