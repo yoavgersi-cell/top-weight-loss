@@ -13,6 +13,7 @@ These rules override convenience. Every agent on this repository (Cleo, Atlas, S
 - Prices appear only from the verified index (`src/lib/price-index.ts`, `src/lib/ed-price-index.ts`) or from a provider page read and dated. Never from memory.
 - No invented social proof, no named customer testimonials, no "medically reviewed" bylines that were not logged.
 - If a figure cannot be verified, leave it out and say that it was left out.
+- **If a data source you need is blocked, say so first.** When a connector is paused/over-limit, an export is missing, or a tool is denied (e.g. Windsor over its Free-plan account limit so GSC/Bing/GA4 reads are paused), tell the operator up front — before reasoning from a proxy like the repo config. Never present analysis or conclusions built on a blocked source without flagging the gap at the top. Guessing from code dressed up as an answer wastes the operator's time.
 - Every new or refreshed page must clear the **original-value bar** in `article-writing` section 6 (unique body, a dated first-hand read, a first-hand limitation, a page-specific primary source, our own number, demand checked first). A thin, templated, me-too page is not shipped — strengthen it or skip it.
 
 ## 2. Medical wording
