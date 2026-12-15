@@ -12,6 +12,7 @@ import { glp1AndAlcoholArticle } from "./glp1-and-alcohol";
 import { compoundedUnitsToMgArticle } from "./compounded-semaglutide-units-to-mg";
 import { glp1WeightLossMedicationsGuideArticle } from "./glp1-weight-loss-medications-guide";
 import { embodyVsRoWeightLossArticle } from "./embody-vs-ro-weight-loss";
+import { welludrVsCollectiveArticle } from "./welludr-vs-collective";
 import { compoundedSemaglutideGoingAwayArticle } from "./compounded-semaglutide-going-away";
 import { howToCancelTelehealthGlp1SubscriptionArticle } from "./how-to-cancel-telehealth-glp1-subscription";
 import { isEdenLegitArticle } from "./is-eden-legit";
@@ -2822,6 +2823,7 @@ export const articles: Article[] = [
   compoundedUnitsToMgArticle,
   glp1WeightLossMedicationsGuideArticle,
   embodyVsRoWeightLossArticle,
+  welludrVsCollectiveArticle,
   compoundedSemaglutideGoingAwayArticle,
   howToCancelTelehealthGlp1SubscriptionArticle,
   isEdenLegitArticle,

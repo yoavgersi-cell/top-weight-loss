@@ -482,6 +482,10 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   // longer render between sections but above the article body - see
   // topPicksBlock below. The product carousel slot is unchanged.)
   const showTopProvidersCro = isWeightLoss && TOP_PROVIDERS_CRO_SLUGS.has(slug);
+  // welludr vs Collective cost comparison (Dec 15, 2026): both subject providers
+  // get their own ranked card + live CTA, in the page's own order (welludr =
+  // our wellmedr provider, then collective), instead of the generic top-2 block.
+  const isWelludrVsCollective = isWeightLoss && slug === "welludr-vs-collective";
 
   // The tirzepatide buyer guide is tuned as a topic page (Oct 2026 CRO pass):
   // the top-3 block shows only providers with a verified tirzepatide price and
@@ -585,7 +589,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   // ranking two other providers made no sense on a page about what one
   // provider costs.
   const showTopTwo =
-    isWeightLoss && !midTopThree && !showTopProvidersCro && !showPartnerCro && !/^is-.+-legit$/.test(slug) && !/-cost$/.test(slug);
+    isWeightLoss && !midTopThree && !showTopProvidersCro && !showPartnerCro && !isWelludrVsCollective && !/^is-.+-legit$/.test(slug) && !/-cost$/.test(slug);
 
   // Provider top-picks cards block, hoisted (operator request, Dec 4, 2026):
   // the ranked top-picks cards now render ONCE, directly under the opening
@@ -621,6 +625,17 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
       introMode="short"
       title="Paying cash? Our top 2 picks"
       subtitle="Two all-inclusive compounded semaglutide plans (compounded medication is not FDA-approved) at a fraction of Ro's cash price - the same cards, verified pricing and ratings as our full comparison."
+    />
+  ) : isWelludrVsCollective ? (
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={2}
+      providerIds={["wellmedr", "collective"]}
+      order="given"
+      introMode="short"
+      title="Compare welludr and Collective"
+      subtitle="The two providers on this page, with the same verified pricing, scores and live CTAs as our full comparison. Compounded medication is not FDA-approved."
     />
   ) : showTopTwo ? (
     <TopThreePicks config={config} linkPrefix={ctx.prefix} />
