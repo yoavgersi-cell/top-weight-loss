@@ -6,8 +6,6 @@ import {
   DEFAULT_VERTICAL,
   AFFILIATE_PROVIDER_IDS,
   isPublishedVertical,
-  NOINDEX_WL_REVIEW_SLUGS,
-  NOINDEX_ARTICLE_SLUGS,
   type SiteConfig,
 } from "@/lib/config";
 import { WEIGHT_LOSS_MIGRATED } from "@/lib/site-context";
@@ -30,7 +28,16 @@ import { servesBattle } from "@/lib/battle-slugs";
 // cluster (comparison, price index, cheapest, support, shipping, pills), and
 // the head-to-heads between partner providers. The About section links the
 // canonical /weight-loss/ URLs plus the medical review policy and reviewer.
-export const dynamic = "force-dynamic";
+//
+// Dec 16, 2026: served statically. Previously `force-dynamic` regenerated the
+// whole file on every request - and each build reads site config and the
+// sitemap from Vercel blob storage, so the route took ~2.3s and PageSpeed's
+// Agentic Browsing check timed out fetching it. It is now generated at build
+// time and revalidated daily (ISR), so the response is a cached static file
+// served in milliseconds. The content only changes when config does, and a
+// daily refresh is well inside the llmstxt.org freshness expectation.
+export const dynamic = "force-static";
+export const revalidate = 86400; // regenerate once a day
 
 const HUB = "https://www.treatmentshub.com";
 const NAME_BY_VERTICAL = new Map(VERTICALS.map((v) => [v.id, v.name] as const));
@@ -154,35 +161,15 @@ export async function GET() {
   }
   parts.push("");
 
-    // "## Optional" (llmstxt.org): the complete index of reviews and guides
-  // across every published vertical, so an engine that wants the whole
-  // catalogue has it without crawling the sitemap. Deduped by slug; noindex
-  // slugs are left out, matching the sitemap. Nov 13, 2026 audit.
-  parts.push("## Optional");
+  // The full catalogue of every review and guide (once a "## Optional"
+  // section here) is deliberately NOT inlined. The llmstxt.org spec wants a
+  // concise, curated index of the highest-value pages, not a dump of the
+  // whole site - that is what the sitemaps are for. Point engines that want
+  // the complete list at the sitemap index instead.
+  parts.push("## Full index");
   parts.push("");
-  for (const vertical of VERTICAL_IDS) {
-    if (!isPublishedVertical(vertical)) continue;
-    if (vertical === DEFAULT_VERTICAL && !WEIGHT_LOSS_MIGRATED) continue;
-    const config = await getConfig(vertical);
-    if ((config.providers ?? []).length === 0) continue;
-    const vName = NAME_BY_VERTICAL.get(vertical) ?? vertical;
-    const providerName = (id: string) => config.providers?.find((p) => p.id === id)?.name ?? id;
-    const seen = new Set<string>();
-    parts.push(`### All ${vName} reviews`);
-    for (const r of config.reviews ?? []) {
-      if (seen.has(`r:${r.slug}`) || (vertical === DEFAULT_VERTICAL && NOINDEX_WL_REVIEW_SLUGS.has(r.slug))) continue;
-      seen.add(`r:${r.slug}`);
-      parts.push(line(`${providerName(r.providerId)} review`, `/${vertical}/reviews/${r.slug}`));
-    }
-    parts.push("");
-    parts.push(`### All ${vName} guides`);
-    for (const a of config.articles ?? []) {
-      if (seen.has(`a:${a.slug}`) || NOINDEX_ARTICLE_SLUGS.includes(a.slug)) continue;
-      seen.add(`a:${a.slug}`);
-      parts.push(line(a.title, `/${vertical}/articles/${a.slug}`));
-    }
-    parts.push("");
-  }
+  parts.push(line("Sitemap index", "/sitemap.xml", "Every indexable page on the site, grouped by vertical, for crawlers that want the complete catalogue"));
+  parts.push("");
 
   // Every page link must be a URL the sitemap lists, which is exactly the set
   // that answers 200 (the sitemap already drops aliased, redirected and
