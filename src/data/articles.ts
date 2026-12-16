@@ -1257,13 +1257,13 @@ export const articles: Article[] = [
   },
   {
     slug: "best-glp1-for-weight-loss",
-    title: "Best GLP-1 Medication for Weight Loss in 2026",
+    title: "Best GLP-1 Medication for Weight Loss in 2027",
     description:
       "Comparing semaglutide, tirzepatide, and liraglutide for weight loss. Which GLP-1 medication works best? Clinical data, side effects, and cost compared.",
     category: "Science",
     readTime: "7 min read",
     publishedAt: "2026-07-20",
-    updatedAt: "2026-09-15",
+    updatedAt: "2026-12-16",
     heroColor: "#EEF4FB",
     author: "TopWeightLoss Team",
     keyTakeaways: [
@@ -1543,13 +1543,13 @@ export const articles: Article[] = [
   },
   {
     slug: "best-ozempic-alternatives",
-    title: "Best Ozempic Alternatives for Weight Loss in 2026",
+    title: "Best Ozempic Alternatives for Weight Loss in 2027",
     description:
       "Can't get Ozempic or looking for a cheaper option? Compare the best alternatives including compounded semaglutide, tirzepatide, and top telehealth providers.",
     category: "Advice",
     readTime: "8 min read",
     publishedAt: "2026-07-22",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-16",
     heroColor: "#EEF4FB",
     author: "TopWeightLoss Team",
     keyTakeaways: [
