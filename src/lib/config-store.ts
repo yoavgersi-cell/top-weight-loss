@@ -979,6 +979,10 @@ ${ALTRX_SIGNUP_FIGURE}
     slug: "collective",
     providerId: "collective",
     updatedAt: "2026-11-11",
+    videoId: "TYezAGYUHqI",
+    videoTitle: "Is Collective legit?",
+    videoDescription:
+      "A look at Collective's online GLP-1 service: compounded semaglutide and tirzepatide pricing, the same price at any dose, its $199 annual membership, and how its care model works.",
     // Every figure here was read from collective.org on November 11, 2026
     // (the $59 semaglutide price and the month-to-month terms were re-read on
     // November 26, 2026, unchanged; tirzepatide and the membership were not)
@@ -1939,6 +1943,10 @@ const embodyAltrxBattle: Omit<BattleData, "slug"> = {
 const embodywellmedrBattle: BattleData = {
   slug: "embody-vs-wellmedr",
   updatedAt: "2026-12-01",
+  videoId: "8Dd920JrFnQ",
+  videoTitle: "Embody vs Wellmedr",
+  videoDescription:
+    "A side-by-side look at embody and welludr (formerly wellmedr), two online compounded GLP-1 providers, on price, delivery and medical support.",
   provider1Id: "embody",
   provider2Id: "wellmedr",
   title: "Embody vs welludr: Which Weight Loss Provider Is Right for You in 2026?",

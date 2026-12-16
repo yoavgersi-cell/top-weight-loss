@@ -18,6 +18,7 @@ import { EditorialContent } from "@/components/editorial-content";
 import { LandingEditorial } from "@/components/landing-editorial";
 import { landingFocusFor } from "@/lib/landing-focus";
 import { FdaSafetyUpdate } from "@/components/fda-safety-update";
+import { YoutubeEmbed } from "@/components/youtube-embed";
 import { GuideCluster } from "@/components/guide-cluster";
 import { PopularGuides } from "@/components/popular-guides";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -906,6 +907,19 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
                 </p>
               </div>
             </div>
+          )}
+
+          {/* ───── OPERATOR CHANNEL VIDEO ─────
+              Lite/facade player + VideoObject JSON-LD, after the verdict and
+              above the comparison tables. Renders only when the battle sets a
+              videoId. */}
+          {battle.videoId && (
+            <YoutubeEmbed
+              videoId={battle.videoId}
+              title={battle.videoTitle ?? battle.title}
+              description={battle.videoDescription}
+              className="mb-8 max-w-[820px]"
+            />
           )}
 
           {/* ───── REDDIT COMMUNITY CAROUSEL (verified threads only) ───── */}

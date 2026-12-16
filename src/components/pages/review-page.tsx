@@ -42,6 +42,7 @@ import { notFound } from "next/navigation";
 import { REDDIT_COMMUNITY_FEEDBACK as REVIEW_COMMUNITY_FEEDBACK, RedditMark } from "@/components/reddit-community";
 import { FacebookCommunityBlock } from "@/components/facebook-community";
 import { YoutubeReviewSection } from "@/components/youtube-review";
+import { YoutubeEmbed } from "@/components/youtube-embed";
 import { ReadableProse, enhanceArticleHtml } from "@/components/prose";
 import { ProviderAudit } from "@/components/provider-audit";
 import { HowItWorksShowcase, HOW_IT_WORKS_SHOWCASE } from "@/components/how-it-works-showcase";
@@ -1149,6 +1150,20 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
         <div className="mb-8">
           <ReadableProse text={review.reviewIntro} paragraphClassName="text-[16px] leading-[1.8] text-gray-600" />
         </div>
+
+        {/* Operator's channel video for this provider: lite/facade player +
+            VideoObject JSON-LD, after the intro. Renders only when the review
+            sets a videoId (distinct from the independent-creator
+            YoutubeReviewSection lower on the page). */}
+        {review.videoId && (
+          <div className="mb-8">
+            <YoutubeEmbed
+              videoId={review.videoId}
+              title={review.videoTitle ?? `${provider.name} review`}
+              description={review.videoDescription}
+            />
+          </div>
+        )}
 
         {/* FDA NAION safety update (Nov 9, 2026), once, after the intro, on
             the three compounded GLP-1 reviews that convert most (operator

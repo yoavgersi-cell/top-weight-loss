@@ -38,6 +38,13 @@ export interface Article {
   // Optional 3-4 verified takeaway bullets rendered in a box above the body.
   keyTakeaways?: string[];
   sections: { heading: string; body: string }[];
+  // Optional YouTube embed: when set, the article renderer shows a lite/facade
+  // player after the opening section and emits VideoObject JSON-LD. videoTitle
+  // is the operator's own channel title; videoDescription is a short factual
+  // line derived from this page.
+  videoId?: string;
+  videoTitle?: string;
+  videoDescription?: string;
 }
 
 export const articles: Article[] = [
@@ -1745,6 +1752,10 @@ export const articles: Article[] = [
   },
   {
     slug: "is-embody-legit",
+    videoId: "hK_fL2gN7Mc",
+    videoTitle: "Is embody legit?",
+    videoDescription:
+      "The legitimacy checks we ran on embody: a licensed clinician reviews your intake, its site names state-licensed 503A compounding pharmacies, and pricing is published.",
     // Decoupled from the review's lane (Sep 2026): the title previously said
     // "An Honest Review" and led with cost, competing with /reviews/embody for
     // "embody review" queries - both pages then stalled deep for the "embody"
@@ -2027,6 +2038,10 @@ export const articles: Article[] = [
   },
   {
     slug: "is-wellmedr-legit",
+    videoId: "L0l6IRO_6R0",
+    videoTitle: "Is welludr legit?",
+    videoDescription:
+      "The legitimacy checks we ran on welludr (formerly wellmedr): a real prescription process, a named pharmacy, published GLP-1 prices, and written cancellation and refund terms.",
     title: "Is welludr (formerly wellmedr) Legit? Reviews, Prices (2026)",
     description:
       "Is welludr (formerly wellmedr) legit? The clinician, pharmacy and cancellation checks we ran, the real $35-$65 GLP-1 pricing, and our verdict.",
