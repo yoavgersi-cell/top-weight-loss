@@ -110,6 +110,13 @@ export interface ReviewData {
   pricingPlans?: ReviewPricingPlan[];
   howItWorks?: ReviewHowItWorksStep[];
   trustBadges?: string[];
+  // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
+  // after the review intro only when videoId is set. videoTitle is the
+  // operator's own channel title; videoDescription is a short, page-derived,
+  // factual line.
+  videoId?: string;
+  videoTitle?: string;
+  videoDescription?: string;
 }
 
 // Long-form editorial deep-dive on a review: hand-written HTML section bodies
@@ -221,6 +228,13 @@ export interface ArticleData {
   keyTakeaways?: string[];
   sections: ArticleSection[];
   sidebarId?: string;
+  // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
+  // after the opening section only when videoId is set. videoTitle is the
+  // operator's own channel title; videoDescription is a short, page-derived,
+  // factual line. No fabricated dates/durations/view counts.
+  videoId?: string;
+  videoTitle?: string;
+  videoDescription?: string;
 }
 
 export interface BattleCategory {
@@ -264,6 +278,13 @@ export interface BattleData {
   // Set only when the real creation date is known; older battles fall back
   // to the template's long-standing default.
   publishedAt?: string;
+  // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
+  // above the comparison table only when videoId is set. videoTitle is the
+  // operator's own channel title; videoDescription is a short, page-derived,
+  // factual line.
+  videoId?: string;
+  videoTitle?: string;
+  videoDescription?: string;
 }
 
 export interface SidebarBlock {

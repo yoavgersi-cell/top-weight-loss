@@ -32,6 +32,7 @@ import { GuideCluster, ED_GUIDES } from "@/components/guide-cluster";
 import { imgDims } from "@/lib/image-dims";
 import { ProviderGallery } from "@/components/provider-gallery";
 import { getGallery } from "@/data/provider-gallery";
+import { YoutubeEmbed } from "@/components/youtube-embed";
 
 // Funnel walkthrough carousels keyed by article slug: the ordered sign-up
 // screenshots render after the named section on one page only (no duplication
@@ -1019,6 +1020,17 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                 {/* "A peek at the provider's own site" right after the opening
                     "What is <brand>?" section, before the legitimacy analysis. */}
                 {legitData && legitProvider && i === 0 && <ProviderPeek data={legitData} provider={legitProvider} />}
+                {/* Operator's channel video for this page: lite/facade player +
+                    VideoObject JSON-LD, after the opening section. Renders only
+                    when the article sets a videoId. */}
+                {i === 0 && article.videoId && (
+                  <YoutubeEmbed
+                    videoId={article.videoId}
+                    title={article.videoTitle ?? article.title}
+                    description={article.videoDescription}
+                    className="my-8"
+                  />
+                )}
                 {i === 0 && legitCommunityBlocks}
                 {legitData && legitProvider && i === legitCaptureAfter && (
                   <PricingCapture data={legitData} provider={legitProvider} />
