@@ -14,16 +14,16 @@ import { getConfig } from "@/lib/config-store";
 export const revalidate = 60;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/ozempic-alternatives";
-const TITLE = "Ozempic, Wegovy & Mounjaro Alternatives (2026)";
+const TITLE = "Ozempic, Wegovy & Mounjaro Alternatives (2027)";
 const DESCRIPTION =
-  "The best Ozempic, Wegovy and Mounjaro alternatives in 2026 - the same active ingredients as compounded GLP-1 options from $35/month at licensed providers.";
+  "The best Ozempic, Wegovy and Mounjaro alternatives in 2027 - the same active ingredients as compounded GLP-1 options from $35/month at licensed providers.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL },
   openGraph: { images: [DEFAULT_OG_IMAGE],
-    title: "Ozempic, Wegovy & Mounjaro Alternatives That Actually Work (2026)",
+    title: "Ozempic, Wegovy & Mounjaro Alternatives That Actually Work (2027)",
     description:
       "The most effective alternatives to brand-name GLP-1s are often the same active ingredient - for a fraction of the price. Here's how it works.",
     url: CANONICAL,
