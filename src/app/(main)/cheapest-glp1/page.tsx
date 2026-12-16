@@ -161,7 +161,11 @@ export default async function CheapestGlp1Page() {
             lists <strong className="text-[#191919]">$49/$99</strong> (read Dec 4, 2026) and says you can pause or adjust at any time,{" "}
             with free expedited delivery (no timeline guaranteed). For needle-free sublingual semaglutide,{" "}
             <Link href="/weight-loss/reviews/directmeds" className="font-semibold text-[#0C4B75] hover:underline">DirectMeds</Link>{" "}
-            lists <strong className="text-[#191919]">$249/month</strong> (injections $297/month). Brand-name
+            lists <strong className="text-[#191919]">$249/month</strong> (injections $297/month). Other plans in the index below include{" "}
+            <Link href="/weight-loss/reviews/eden" className="font-semibold text-[#0C4B75] hover:underline">Eden</Link>,{" "}
+            <Link href="/weight-loss/reviews/collective" className="font-semibold text-[#0C4B75] hover:underline">Collective</Link> and{" "}
+            <Link href="/weight-loss/reviews/sprout" className="font-semibold text-[#0C4B75] hover:underline">Sprout</Link>, and the full nine-provider breakdown is in{" "}
+            <Link href="/weight-loss/articles/best-tirzepatide-online" className="font-semibold text-[#0C4B75] hover:underline">the cheapest tirzepatide online</Link>. Brand-name
             Ozempic and Zepbound list at $1,149-$1,599/month by comparison.
           </p>
           <p className="mt-3 text-[14px] leading-[1.8] text-gray-600">

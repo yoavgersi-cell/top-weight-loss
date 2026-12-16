@@ -83,6 +83,14 @@ export function articleSiblings(config: SiteConfig, ctx: SiteContext): SiblingLi
 // name. Nothing here states a fact, it only points.
 const SEE_ALSO: Record<string, SiblingLink[]> = {
   "weight-loss/reviews/medvi": [{ href: "/trt/reviews/medvi-quad", label: "Medvi quad review" }],
+  "weight-loss/reviews/wellmedr": [
+    { href: "/weight-loss/articles/best-tirzepatide-online", label: "Cheapest tirzepatide online: 9 verified prices" },
+    { href: "/weight-loss/cheapest-glp1", label: "Our GLP-1 price index" },
+  ],
+  "weight-loss/reviews/embody": [
+    { href: "/weight-loss/articles/best-tirzepatide-online", label: "Cheapest tirzepatide online" },
+    { href: "/weight-loss/glp1-provider-comparison", label: "Compare every GLP-1 provider" },
+  ],
   "trt/reviews/dudemeds": [{ href: "/trt/dudemeds-vs-brightmeds", label: "DudeMeds vs Brightmeds" }],
   "trt/reviews/petermd": [{ href: "/trt/fountain-trt-vs-petermd", label: "Fountain TRT vs PeterMD" }],
   "trt/hone-vs-fridays": [{ href: "/trt/fridays-vs-brightmeds", label: "Fridays vs Brightmeds" }],
