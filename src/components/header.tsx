@@ -42,10 +42,15 @@ export function Header() {
           <HubLogo vertical={vertical} />
         </Link>
 
-        {/* Desktop nav */}
+        {/* Desktop nav. py-1.5 gives each link a >=24px tall tap target
+            (14px/21px text alone was 21px, under the WCAG 2.5.8 / Lighthouse
+            touch-target minimum); gap-7 already clears the 24px horizontal
+            spacing. The logo governs the header row height, so the padding
+            does not change the header's height. -my-1.5 keeps vertical
+            centering exact. */}
         <nav className="hidden sm:flex items-center gap-7 text-[14px] font-medium text-[#191919]">
           {nav.map((item) => (
-            <Link key={item.label} href={item.href} className="hover:text-[#0C4B75] transition-colors">
+            <Link key={item.label} href={item.href} className="-my-1.5 py-1.5 hover:text-[#0C4B75] transition-colors">
               {item.label}
             </Link>
           ))}
