@@ -2,7 +2,7 @@ import { getPageReview, getReviewer, pageReviewSchema, reviewerDisplayName, revi
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { Fragment } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck, Stethoscope } from "lucide-react";
 import { VERTICALS, DEFAULT_VERTICAL, isPublishedVertical, isHiddenVertical, type Provider, type RankingPosition, type ReviewData } from "@/lib/config";
 import { getConfig } from "@/lib/config-store";
 import { ProviderCta } from "@/components/provider-cta";
@@ -394,30 +394,75 @@ const PRICES_VERIFIED_SHORT = new Date(PRICE_INDEX_VERIFIED).toLocaleDateString(
   timeZone: "UTC",
 });
 
-function HomeTrustRow() {
-  // short = phone label, full = desktop label. Both are honest: the short
-  // "Doctor-reviewed" is the same site-content signal as "Medically reviewed
-  // content", not a page-level review claim. Rendered as one rounded band with
-  // dot separators so it reads as a single horizontal strip, not stacked lines.
-  const items: { icon: typeof Check; short: string; full: string }[] = [
-    { icon: ShieldCheck, short: `Verified ${PRICES_VERIFIED_SHORT}`, full: `Prices verified ${PRICES_VERIFIED_MONTH}` },
-    { icon: Check, short: "Independent", full: "Independent editorial verdicts" },
-    { icon: Check, short: "Doctor-reviewed", full: "Medically reviewed content" },
-  ];
+// The three honest signals, shared by both trust-row variants. `caption` carries
+// the fuller honest meaning under each short label: the date is bound to
+// PRICE_INDEX_VERIFIED (month granularity), "Doctor-reviewed / content" is the
+// same site-content signal as "Medically reviewed content", never a page-level
+// review claim.
+const TRUST_SIGNALS: { icon: typeof Check; label: string; caption: string; captionFull?: string }[] = [
+  { icon: ShieldCheck, label: "Verified prices", caption: PRICES_VERIFIED_SHORT, captionFull: PRICES_VERIFIED_MONTH },
+  { icon: Check, label: "Independent", caption: "editorial verdicts" },
+  { icon: Stethoscope, label: "Doctor-reviewed", caption: "content" },
+];
+
+// Caption that can read short on phones and fuller on desktop (used for the
+// honest verified month: "Nov 2026" on phones, "November 2026" on desktop).
+function TrustCaption({ caption, captionFull }: { caption: string; captionFull?: string }) {
+  if (!captionFull) return <>{caption}</>;
   return (
-    <div className="mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-gray-200/70 bg-white/70 px-3.5 py-1.5 text-[12px] font-medium text-gray-600 shadow-[0_1px_2px_rgba(16,42,67,0.04)] sm:mt-6 sm:gap-x-4 sm:px-5 sm:py-2 sm:text-[13px]">
-      {items.map(({ icon: Icon, short, full }, i) => (
-        <Fragment key={full}>
-          {i > 0 && <span aria-hidden className="text-gray-300">&middot;</span>}
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <Icon className="h-3.5 w-3.5 shrink-0 text-emerald-600 sm:h-4 sm:w-4" strokeWidth={2.25} aria-hidden />
-            <span className="sm:hidden">{short}</span>
-            <span className="hidden sm:inline">{full}</span>
+    <>
+      <span className="sm:hidden">{caption}</span>
+      <span className="hidden sm:inline">{captionFull}</span>
+    </>
+  );
+}
+
+// Pick which treatment ships. "A" = three icon tiles with hairline rules,
+// "B" = inline strip with vertical dividers. The operator chooses; both are
+// screenshotted for review.
+const TRUST_VARIANT: "A" | "B" = "A";
+
+// Option A - three icon-over-label tiles, brand-accent icons, thin top/bottom
+// hairline rules and slim column dividers. No filled box; reads as a designed
+// stats row that's part of the hero.
+function HomeTrustRowA() {
+  return (
+    <div className="mx-auto mt-5 grid max-w-[360px] grid-cols-3 divide-x divide-gray-200 border-y border-gray-200 py-3 sm:mt-7 sm:max-w-[560px] sm:py-3.5">
+      {TRUST_SIGNALS.map(({ icon: Icon, label, caption, captionFull }) => (
+        <div key={label} className="flex flex-col items-center gap-1 px-1.5 text-center sm:px-3">
+          <Icon className="h-[18px] w-[18px] text-[#0C4B75] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden />
+          <span className="text-[11.5px] font-semibold leading-tight text-[#191919] sm:text-[13px]">{label}</span>
+          <span className="text-[10.5px] leading-tight text-gray-500 sm:text-[11.5px]">
+            <TrustCaption caption={caption} captionFull={captionFull} />
           </span>
-        </Fragment>
+        </div>
       ))}
     </div>
   );
+}
+
+// Option B - lightweight inline strip, icon+label inline, separated by thin
+// vertical divider rules. No filled box; reads like a premium stats bar.
+function HomeTrustRowB() {
+  return (
+    <div className="mx-auto mt-5 flex w-fit max-w-full items-center justify-center divide-x divide-gray-300/80 sm:mt-7">
+      {TRUST_SIGNALS.map(({ icon: Icon, label, caption, captionFull }) => (
+        <span key={label} className="inline-flex items-baseline gap-1.5 px-3 first:pl-0 last:pr-0 sm:px-4">
+          <Icon className="h-3.5 w-3.5 shrink-0 translate-y-[2px] text-[#0C4B75] sm:h-4 sm:w-4" strokeWidth={2} aria-hidden />
+          <span className="text-[12px] font-semibold text-[#191919] sm:text-[13.5px]">
+            {label}
+            <span className="ml-1 font-normal text-gray-500">
+              <TrustCaption caption={caption} captionFull={captionFull} />
+            </span>
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function HomeTrustRow() {
+  return TRUST_VARIANT === "A" ? <HomeTrustRowA /> : <HomeTrustRowB />;
 }
 
 // Hub landing (treatmentshub.com). An editorial front door for the umbrella
