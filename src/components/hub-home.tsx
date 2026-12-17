@@ -1,15 +1,15 @@
-import { AffiliateNote } from "@/components/affiliate-note";
 import { getPageReview, getReviewer, pageReviewSchema, reviewerDisplayName, reviewerPath } from "@/data/reviewers";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { Fragment } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck, Stethoscope } from "lucide-react";
 import { VERTICALS, DEFAULT_VERTICAL, isPublishedVertical, isHiddenVertical, type Provider, type RankingPosition, type ReviewData } from "@/lib/config";
 import { getConfig } from "@/lib/config-store";
 import { ProviderCta } from "@/components/provider-cta";
 import { LatestGuides, newestGuides } from "@/components/latest-guides";
-import { PRICE_DATA_UPDATED } from "@/lib/price-index";
+import { PRICE_DATA_UPDATED, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 import { ED_PRICE_DATA_UPDATED } from "@/lib/ed-price-index";
+import { ORG_SAME_AS } from "@/lib/social";
 import { imgDims } from "@/lib/image-dims";
 
 // ───── Category icons ─────
@@ -351,7 +351,7 @@ function HomeReviewerLine() {
   const reviewer = getReviewer(HOME_REVIEWER_SLUG);
   if (!reviewer) return null;
   return (
-    <p className="mx-auto mt-6 max-w-[560px] text-center text-[12.5px] leading-[1.4] text-gray-700" data-review-status="staff">
+    <p className="mx-auto mt-4 max-w-[560px] text-center text-[12.5px] leading-[1.4] text-gray-700 sm:mt-6" data-review-status="staff">
       {"Medical reviewer: "}
       <Link href={reviewerPath(reviewer)} className="font-medium text-[#0C4B75] hover:underline">
         {reviewerDisplayName(reviewer)}
@@ -366,6 +366,220 @@ function HomeReviewerLine() {
         </Link>
       </span>
     </p>
+  );
+}
+
+// ───── Above-the-fold trust row ─────
+// States the full wedge (verified + dated prices · independent verdicts ·
+// medically reviewed content) in the first screen, in the existing muted inline
+// style, reusing the lucide icons already imported. The verified date is
+// derived from PRICE_INDEX_VERIFIED (the date of the last full GLP-1 price
+// verification pass), never hardcoded, so the word "verified" can only say what
+// we actually verified across every row. We deliberately do NOT use
+// PRICE_DATA_UPDATED here: it tracks the newest single logged price change
+// (currently Dec 9), which is a dated read of one provider, not a full
+// re-verification - fronting it as "verified" would claim a fresher pass than
+// happened (house rules §1, and the note at price-index.ts:324-327). Phrased as
+// a last-verified claim at month granularity, not "today". "Medically reviewed
+// content" describes the site's reviewed pages as a whole; it is NOT a
+// page-level review claim for "/", which stays gated on a logged review.
+const PRICES_VERIFIED_MONTH = new Date(PRICE_INDEX_VERIFIED).toLocaleDateString("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const PRICES_VERIFIED_SHORT = new Date(PRICE_INDEX_VERIFIED).toLocaleDateString("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// The three honest signals, shared by both trust-row variants. `caption` carries
+// the fuller honest meaning under each short label: the date is bound to
+// PRICE_INDEX_VERIFIED (month granularity), "Doctor-reviewed / content" is the
+// same site-content signal as "Medically reviewed content", never a page-level
+// review claim.
+const TRUST_SIGNALS: { icon: typeof Check; label: string; caption: string; captionFull?: string }[] = [
+  { icon: ShieldCheck, label: "Verified prices", caption: PRICES_VERIFIED_SHORT, captionFull: PRICES_VERIFIED_MONTH },
+  { icon: Check, label: "Independent", caption: "editorial verdicts" },
+  { icon: Stethoscope, label: "Doctor-reviewed", caption: "content" },
+];
+
+// Caption that can read short on phones and fuller on desktop (used for the
+// honest verified month: "Nov 2026" on phones, "November 2026" on desktop).
+function TrustCaption({ caption, captionFull }: { caption: string; captionFull?: string }) {
+  if (!captionFull) return <>{caption}</>;
+  return (
+    <>
+      <span className="sm:hidden">{caption}</span>
+      <span className="hidden sm:inline">{captionFull}</span>
+    </>
+  );
+}
+
+// Pick which treatment ships. "A" = three icon tiles with hairline rules,
+// "B" = inline strip with vertical dividers. The operator chooses; both are
+// screenshotted for review.
+const TRUST_VARIANT: "A" | "B" = "A";
+
+// Option A - three icon-over-label tiles, brand-accent icons, thin top/bottom
+// hairline rules and slim column dividers. No filled box; reads as a designed
+// stats row that's part of the hero.
+function HomeTrustRowA() {
+  return (
+    <div className="mx-auto mt-5 grid max-w-[360px] grid-cols-3 divide-x divide-gray-200 border-y border-gray-200 py-3 sm:mt-7 sm:max-w-[560px] sm:py-3.5">
+      {TRUST_SIGNALS.map(({ icon: Icon, label, caption, captionFull }) => (
+        <div key={label} className="flex flex-col items-center gap-1 px-1.5 text-center sm:px-3">
+          <Icon className="h-[18px] w-[18px] text-[#0C4B75] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden />
+          <span className="text-[11.5px] font-semibold leading-tight text-[#191919] sm:text-[13px]">{label}</span>
+          <span className="text-[10.5px] leading-tight text-gray-500 sm:text-[11.5px]">
+            <TrustCaption caption={caption} captionFull={captionFull} />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Option B - lightweight inline strip, icon+label inline, separated by thin
+// vertical divider rules. No filled box; reads like a premium stats bar.
+function HomeTrustRowB() {
+  return (
+    <div className="mx-auto mt-5 flex w-fit max-w-full items-center justify-center divide-x divide-gray-300/80 sm:mt-7">
+      {TRUST_SIGNALS.map(({ icon: Icon, label, caption, captionFull }) => (
+        <span key={label} className="inline-flex items-baseline gap-1.5 px-3 first:pl-0 last:pr-0 sm:px-4">
+          <Icon className="h-3.5 w-3.5 shrink-0 translate-y-[2px] text-[#0C4B75] sm:h-4 sm:w-4" strokeWidth={2} aria-hidden />
+          <span className="text-[12px] font-semibold text-[#191919] sm:text-[13.5px]">
+            {label}
+            <span className="ml-1 font-normal text-gray-500">
+              <TrustCaption caption={caption} captionFull={captionFull} />
+            </span>
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function HomeTrustRow() {
+  return TRUST_VARIANT === "A" ? <HomeTrustRowA /> : <HomeTrustRowB />;
+}
+
+// ───── Homepage FAQ (AEO / FAQPage schema + visible trust reinforcement) ─────
+// Honest, site-level answers: how we rank, how prices are verified (tied to the
+// real PRICE_INDEX_VERIFIED month), how we make money, who reviews content (a
+// site-level credit, NOT a page-level "medically reviewed by" claim), what we
+// cover, and that nothing here is medical advice. `a` is the plain-text answer
+// that goes into FAQPage JSON-LD; `body` is an optional richer render with
+// internal links. No efficacy/safety claims, no Trustpilot, no invented numbers.
+const HUB_FAQS: { q: string; a: string; body?: React.ReactNode }[] = [
+  {
+    q: "How does Treatments Hub rank providers?",
+    a: "We score providers on what matters when you buy treatment online: published price, what is included, access to medical support, treatment options, cancellation terms and real customer experience. Rankings are editorial and independent, and a partnership never buys a higher placement. Our full method is published on our how-we-rank page.",
+    body: (
+      <>
+        We score providers on what matters when you buy treatment online: published price, what is
+        included, access to medical support, treatment options, cancellation terms and real
+        customer experience. Rankings are editorial and independent, and a partnership never buys a
+        higher placement. Our full method is published on{" "}
+        <Link href="/weight-loss/how-we-rank" className="font-medium text-[#0C4B75] hover:underline">
+          how we rank providers
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    q: "Are the prices on Treatments Hub verified?",
+    a: `Yes. Each price is read from the provider's own website and dated, not taken from memory or a third party. Our GLP-1 price index was last verified in ${PRICES_VERIFIED_MONTH}, and we log price changes as they happen. Where we cannot confirm a figure, we say so instead of estimating it.`,
+    body: (
+      <>
+        Yes. Each price is read from the provider&rsquo;s own website and dated, not taken from
+        memory or a third party. Our GLP-1 price index was last verified in {PRICES_VERIFIED_MONTH},
+        and we log{" "}
+        <Link href="/weight-loss/glp1-price-changes" className="font-medium text-[#0C4B75] hover:underline">
+          price changes
+        </Link>{" "}
+        as they happen. Where we cannot confirm a figure, we say so instead of estimating it.
+      </>
+    ),
+  },
+  {
+    q: "Does Treatments Hub earn money from these links?",
+    a: "We may earn a commission when you click or buy through some provider links, and that is how the site is funded. It never changes our scores, the prices we publish, or our editorial verdicts, and we do not sell placement in our rankings.",
+  },
+  {
+    q: "Who reviews the content on Treatments Hub?",
+    a: "Our content is written by the Treatments Hub Research Team, and our medical reviewer is Dr. B. Dolapihilla, MBBS. This is a site-level credit: a named clinician reviews our medical content as part of our editorial process. An individual page shows a dated \u201Cmedically reviewed\u201D note only where a review has actually been logged.",
+    body: (
+      <>
+        Our content is written by the Treatments Hub Research Team, and our medical reviewer is Dr.
+        B. Dolapihilla, MBBS. This is a site-level credit: a named clinician reviews our medical
+        content as part of our{" "}
+        <Link href="/medical-review-policy" className="font-medium text-[#0C4B75] hover:underline">
+          editorial process
+        </Link>
+        . An individual page shows a dated &ldquo;medically reviewed&rdquo; note only where a review
+        has actually been logged.
+      </>
+    ),
+  },
+  {
+    q: "Which treatment categories does Treatments Hub cover?",
+    a: "We cover weight loss and GLP-1 medication, hair loss, TRT, HRT, online therapy, and erectile dysfunction (ED). Each category has its own comparison hub, provider reviews and guides.",
+    body: (
+      <>
+        We cover{" "}
+        <Link href="/weight-loss" className="font-medium text-[#0C4B75] hover:underline">weight loss and GLP-1 medication</Link>,{" "}
+        <Link href="/hair-loss" className="font-medium text-[#0C4B75] hover:underline">hair loss</Link>,{" "}
+        <Link href="/trt" className="font-medium text-[#0C4B75] hover:underline">TRT</Link>,{" "}
+        <Link href="/hrt" className="font-medium text-[#0C4B75] hover:underline">HRT</Link>,{" "}
+        <Link href="/online-therapy" className="font-medium text-[#0C4B75] hover:underline">online therapy</Link>, and{" "}
+        <Link href="/ed" className="font-medium text-[#0C4B75] hover:underline">erectile dysfunction (ED)</Link>. Each
+        category has its own comparison hub, provider reviews and guides.
+      </>
+    ),
+  },
+  {
+    q: "Is the information on Treatments Hub medical advice?",
+    a: "No. Everything here is general information to help you compare providers, not medical advice. Treatments differ from person to person, and only a licensed clinician can tell you what is right for you. Talk to a qualified healthcare professional before starting, stopping or changing any treatment.",
+  },
+  {
+    q: "Are the providers listed on Treatments Hub legitimate?",
+    a: "We check each provider's licensing and pharmacy credentials where that information is available, and we publish dedicated \u201Cis it legit\u201D reviews for the brands people ask about most. Where something cannot be confirmed, we note the gap instead of filling it with a guess.",
+  },
+];
+
+const HUB_FAQ_SCHEMA = {
+  "@type": "FAQPage",
+  "@id": "https://www.treatmentshub.com/#faq",
+  mainEntity: HUB_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+function HomeFaq() {
+  return (
+    <section className="border-t border-gray-200 bg-white" aria-labelledby="hub-faq-heading">
+      <div className="mx-auto max-w-[820px] px-5 py-14 sm:px-8 sm:py-16">
+        <h2 id="hub-faq-heading" className="text-[26px] font-bold tracking-[-0.015em] text-[#191919] sm:text-[32px]">
+          Frequently asked questions
+        </h2>
+        <p className="mt-3 max-w-[640px] text-[15px] leading-relaxed text-gray-500">
+          How we rank, how we verify prices, how we make money and who reviews our content - answered plainly.
+        </p>
+        <div className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+          {HUB_FAQS.map((f) => (
+            <div key={f.q} className="py-5">
+              <h3 className="text-[16.5px] font-bold leading-snug text-[#191919] sm:text-[18px]">{f.q}</h3>
+              <p className="mt-2 text-[14.5px] leading-[1.75] text-gray-600 sm:text-[15px]">{f.body ?? f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -425,36 +639,81 @@ export async function HubHome() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "WebPage",
-            "@id": "https://www.treatmentshub.com/",
-            url: "https://www.treatmentshub.com/",
-            name: "Compare the Best Health & Wellness Services",
-            // Real freshness: the newest of the verified price indexes and
-            // the newest guide shown on this page (not a render timestamp).
-            dateModified: [PRICE_DATA_UPDATED, ED_PRICE_DATA_UPDATED, ...pinnedGuides.map((g) => g.article.updatedAt || g.article.publishedAt || "")].sort().at(-1),
-            ...pageReviewSchema("/"),
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": "https://www.treatmentshub.com/#webpage",
+                url: "https://www.treatmentshub.com/",
+                name: "Compare Online Treatment Providers on Verified Prices",
+                isPartOf: { "@id": "https://www.treatmentshub.com/#organization" },
+                // Real freshness: the newest of the verified price indexes and
+                // the newest guide shown on this page (not a render timestamp).
+                dateModified: [PRICE_DATA_UPDATED, ED_PRICE_DATA_UPDATED, ...pinnedGuides.map((g) => g.article.updatedAt || g.article.publishedAt || "")].sort().at(-1),
+                ...pageReviewSchema("/"),
+              },
+              // Brand entity for the apex, with knowsAbout across our six
+              // verticals. Same @id/identity as the sitewide Organization in
+              // the root layout (so engines treat it as one entity); sameAs is
+              // the operator-supplied real profile list only - never invented.
+              {
+                "@type": "Organization",
+                "@id": "https://www.treatmentshub.com/#organization",
+                name: "Treatments Hub",
+                url: "https://www.treatmentshub.com",
+                logo: "https://www.treatmentshub.com/treatmentshub.png",
+                description:
+                  "Independent comparisons of online treatment providers across weight loss, hair loss, TRT, HRT, online therapy and ED, with prices verified against each provider's own published rate.",
+                knowsAbout: [
+                  "Weight loss treatment",
+                  "Hair loss treatment",
+                  "Testosterone replacement therapy",
+                  "Hormone replacement therapy",
+                  "Online therapy",
+                  "Erectile dysfunction treatment",
+                ],
+                sameAs: ORG_SAME_AS,
+              },
+              // Homepage FAQ for AEO / rich results. Plain-text answers mirror
+              // the visible Q&A rendered by <HomeFaq /> below.
+              HUB_FAQ_SCHEMA,
+            ],
           }),
         }}
       />
       {/* ───── HERO ───── */}
       <section className="bg-gradient-to-b from-[#E8F3FB] via-[#F3F9FD] to-white">
-        <div className="mx-auto max-w-[1100px] px-5 pb-14 pt-14 text-center sm:px-8 sm:pb-20 sm:pt-20">
-          <h1 className="mx-auto max-w-[950px] text-[36px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#111] sm:text-[62px] sm:leading-[1.07]">
-            Compare the Best Health &amp; Wellness Services
+        <div className="mx-auto max-w-[1100px] px-5 pb-12 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-20">
+          <h1 className="mx-auto max-w-[950px] text-[28px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#111] sm:text-[62px] sm:leading-[1.07]">
+            Compare Online Treatment Providers on Verified Prices
           </h1>
-          <p className="mx-auto mt-5 max-w-[760px] text-[16px] leading-relaxed text-gray-700 sm:mt-6 sm:text-[19px]">
-            Independent rankings across weight loss, hair growth, TRT, HRT, online therapy
-            and ED - real published prices and verified customer reviews.
+          {/* One short value line on phones (the trust band carries the wedge,
+              the grid below names the verticals); full list on desktop. */}
+          <p className="mx-auto mt-3 max-w-[760px] text-[15px] leading-relaxed text-gray-700 sm:mt-6 sm:text-[19px]">
+            <span className="sm:hidden">
+              Independent rankings across six treatment categories.
+            </span>
+            <span className="hidden sm:inline">
+              Independent rankings across weight loss, hair growth, TRT, HRT, online therapy
+              and ED - with prices verified on each provider&rsquo;s own site and independent
+              editorial verdicts.
+            </span>
           </p>
-          <AffiliateNote className="mx-auto mt-3 max-w-[640px] text-center" />
+          <HomeTrustRow />
           <HomeReviewerLine />
+          {/* Tiny footnote cluster. The sitewide top bar carries the full
+              Advertising Disclosure popup, so the hero keeps just one light
+              honest line, tucked under the reviewer credit - not a second heavy
+              legal block above the fold. */}
+          <p className="mx-auto mt-1.5 max-w-[560px] text-center text-[11px] leading-snug text-gray-400">
+            We may earn a commission from some provider links, never for a better score or price.
+          </p>
 
           {/* Category cards - a balanced bento (desktop): `wide` verticals span
               two columns with up to two sub-links; the rest are compact,
               name-only tiles. Mobile stacks to a single column, tablet to 2-up,
               both as compact icon+name tiles (no sub-link clutter on small
               screens). */}
-          <div className="mx-auto mt-10 grid max-w-[1080px] grid-cols-2 gap-3 text-left sm:mt-12 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
+          <div className="mx-auto mt-8 grid max-w-[1080px] grid-cols-2 gap-3 text-left sm:mt-12 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
             {BENTO.filter((b) => isPublishedVertical(b.id) && !isHiddenVertical(b.id)).map((b) => {
               const v = VERTICALS.find((x) => x.id === b.id);
               if (!v) return null;
@@ -625,6 +884,9 @@ export async function HubHome() {
           </div>
         </div>
       </section>
+
+      {/* ───── FAQ ───── */}
+      <HomeFaq />
     </div>
   );
 }
