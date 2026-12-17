@@ -116,6 +116,9 @@ export function VerifiedPricesGlance({
         <Link href="/weight-loss/glp1-price-changes" className="inline-flex items-center gap-1 hover:underline">
           Full price tracker and change log <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
         </Link>
+        <Link href="/weight-loss/glp1-cost-calculator" className="inline-flex items-center gap-1 hover:underline">
+          Calculate your year-one cost <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+        </Link>
         <Link href="/weight-loss/cheapest-glp1" className="inline-flex items-center gap-1 hover:underline">
           Cheapest GLP-1 right now <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
         </Link>

@@ -213,6 +213,9 @@ export default async function CheapestGlp1Page() {
             Headline prices hide the arithmetic - first-month promos expire and prepaid plans front-load
             the cost. This is the real 12-month math per provider, promo conditions applied exactly as
             published, next to the cheapest brand-name year (Ozempic at altRx&rsquo;s $1,149/month = $13,788).
+            To run the same math on your own choice - medication, plan type and months - use the{" "}
+            <Link href="/weight-loss/glp1-cost-calculator" className="font-semibold text-[#0C4B75] hover:underline">GLP-1 cost calculator</Link>,
+            which returns a year-one total and names the cheapest verified provider.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
             <table className="w-full min-w-[640px] border-collapse text-left">

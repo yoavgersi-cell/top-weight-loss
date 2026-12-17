@@ -11,7 +11,7 @@ import { TrustDisclosure } from "@/components/medical-sources";
 import { CostCalculator, type CostRow } from "@/components/tools/cost-calculator";
 import { medicalWebPageFields } from "@/lib/medical-schema";
 import { getConfig } from "@/lib/config-store";
-import { BRAND_SHELF, PRICE_DATA_UPDATED, PRICE_INDEX, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
+import { BRAND_SHELF, PRICE_DATA_UPDATED, PRICE_INDEX, PRICE_INDEX_LATEST_READ, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 
 export const revalidate = 60;
 
@@ -33,7 +33,7 @@ const TITLE = "GLP-1 Cost Calculator: Semaglutide & Tirzepatide Over 1 to 24 Mon
 
 const longDate = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-const FAQS: { question: string; answer: string }[] = [
+const BASE_FAQS: { question: string; answer: string }[] = [
   {
     question: "Where do the prices in the calculator come from?",
     answer:
@@ -61,13 +61,15 @@ const FAQS: { question: string; answer: string }[] = [
   },
 ];
 
+const META_TITLE = "GLP-1 Cost Calculator 2026: Monthly & Year-One Price";
+
 export async function generateMetadata(): Promise<Metadata> {
-  const description = `Choose semaglutide or tirzepatide and 1 to 24 months to total every verified provider price in our index, with the regular price beside each promotion.`;
+  const description = `Pick semaglutide or tirzepatide, compounded or brand, and see the verified monthly cost, year-one total and cheapest provider, with every price dated.`;
   return {
-    title: "GLP-1 Cost Calculator: Semaglutide & Tirzepatide (2026)",
+    title: META_TITLE,
     description,
     alternates: { canonical: CANONICAL },
-    openGraph: { images: [DEFAULT_OG_IMAGE], title: `${TITLE} (2026)`, description, url: CANONICAL, type: "article" },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title: META_TITLE, description, url: CANONICAL, type: "article" },
   };
 }
 
@@ -78,6 +80,7 @@ export default async function CostCalculatorPage() {
   const rows: CostRow[] = PRICE_INDEX.map((r) => {
     const p = providerById.get(r.providerId);
     const reviewSlug = reviewSlugByProvider.get(r.providerId);
+    const partner = p?.partner === true;
     return {
       providerId: r.providerId,
       name: p?.name ?? r.providerId,
@@ -85,20 +88,78 @@ export default async function CostCalculatorPage() {
       semaglutide: r.semaglutide,
       tirzepatide: r.tirzepatide,
       commitment: r.commitment,
+      readOn: r.readOn,
+      partner,
+      // Pass the tracked link ONLY for a real partner; a non-partner carries none.
+      affiliateUrl: partner ? p?.affiliateUrl : undefined,
     };
   });
+
+  // Structural partner guard, same as the tracker (#731): a partner row MUST
+  // carry a real tracked affiliate link, or the build fails. A non-partner row
+  // never carries one (set above), so an affiliate link can never leak onto a
+  // row we have no relationship with.
+  for (const row of rows) {
+    if (row.partner && (!row.affiliateUrl || row.affiliateUrl === "#")) {
+      throw new Error(`GLP-1 cost calculator: provider "${row.providerId}" is partner=true but has no tracked affiliate link (${row.affiliateUrl ?? "undefined"}).`);
+    }
+  }
+
   const semaRows = PRICE_INDEX.filter((r) => r.semaglutide);
   const tirzRows = PRICE_INDEX.filter((r) => r.tirzepatide);
   const verified = longDate(PRICE_INDEX_VERIFIED);
+  const latestRead = longDate(PRICE_INDEX_LATEST_READ);
+
+  // ── Derived figures (plain arithmetic on the verified index; nothing new) ──
+  const num = (s: string) => parseFloat(s.replace(/[^\d.]/g, ""));
+  const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const nameOf = (id: string) => providerById.get(id)?.name ?? id;
+  const cheapestSema = semaRows[0];
+  const dearestSema = semaRows[semaRows.length - 1];
+  const cheapestTirz = [...tirzRows].sort((a, b) => num(a.tirzepatide!.price) - num(b.tirzepatide!.price))[0];
+  // Listed-rate gap over a year: plain arithmetic on the two index figures.
+  const yearGap = (num(dearestSema.semaglutide!.price) - num(cheapestSema.semaglutide!.price)) * 12;
+  // Cheapest verified brand cash figure per molecule, from BRAND_SHELF figures.
+  const brandMinFor = (molecule: string) => {
+    const figs = BRAND_SHELF.filter((b) => b.ingredient.toLowerCase().includes(molecule)).flatMap((b) => (b.figures ?? []).map((f) => ({ ...f, drug: b.drug })));
+    return figs.sort((a, b) => a.price - b.price)[0] ?? null;
+  };
+  const brandSema = brandMinFor("semaglutide");
+  const compSemaLow = num(cheapestSema.semaglutide!.price);
+  const semaBrandGapYear = brandSema ? (brandSema.price - compSemaLow) * 12 : null;
+
+  const FAQS: { question: string; answer: string }[] = [
+    {
+      question: "How much does compounded semaglutide cost per month?",
+      answer: `Across our verified index, compounded semaglutide runs from ${cheapestSema.semaglutide!.price}/month at ${nameOf(cheapestSema.providerId)} to ${dearestSema.semaglutide!.price}/month at ${nameOf(dearestSema.providerId)}. The cheapest verified price is ${nameOf(cheapestSema.providerId)} at ${cheapestSema.semaglutide!.price}/month (${cheapestSema.semaglutide!.note.toLowerCase()}). The calculator totals that over 12 months; prices verified ${verified}. Compounded medicines are not FDA-approved.`,
+    },
+    {
+      question: "How much does compounded tirzepatide cost per month?",
+      answer: `The cheapest verified compounded tirzepatide in our index is ${nameOf(cheapestTirz.providerId)} at ${cheapestTirz.tirzepatide!.price}/month (${cheapestTirz.tirzepatide!.note.toLowerCase()}). Set the calculator to tirzepatide to total that price over 1 to 24 months and to see every other provider's rate. Prices verified ${verified}. Compounded medicines are not FDA-approved.`,
+    },
+    {
+      question: "How much does semaglutide cost per month without insurance?",
+      answer: `The compounded prices in this calculator are cash prices that need no insurance: compounded semaglutide starts at ${cheapestSema.semaglutide!.price}/month at ${nameOf(cheapestSema.providerId)}. Brand-name semaglutide, paid in cash, is far higher${brandSema ? `, from ${usd(brandSema.price)}/month (${brandSema.drug} at ${brandSema.provider}, price read ${longDate(brandSema.readOn)})` : ""}. Insurance, manufacturer savings offers and Medicare change the brand figure; they do not apply to the compounded cash prices. Prices verified ${verified}.`,
+    },
+    {
+      question: "What is the price gap between brand-name and compounded GLP-1?",
+      answer: semaBrandGapYear != null && brandSema
+        ? `Taking semaglutide as the example: the cheapest compounded price in our index is ${cheapestSema.semaglutide!.price}/month (${nameOf(cheapestSema.providerId)}), while the cheapest verified brand cash price is ${usd(brandSema.price)}/month (${brandSema.drug} at ${brandSema.provider}, price read ${longDate(brandSema.readOn)}). Over a year that is a gap of about ${usd(semaBrandGapYear)}. The result card shows the exact gap for whichever medication and plan you pick. Compounded medicines are not FDA-approved, and insurance can change the brand figure.`
+        : `The result card shows the brand-vs-compounded gap in dollars for whichever medication and plan you pick, using the cheapest verified compounded price and the cheapest verified brand cash price in our index. Compounded medicines are not FDA-approved, and insurance can change the brand figure.`,
+    },
+    ...BASE_FAQS,
+  ];
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     image: ["https://www.treatmentshub.com/og-default.png"],
     headline: TITLE,
+    description:
+      "An answer-first GLP-1 cost calculator: pick semaglutide or tirzepatide, compounded or brand, and see the verified monthly cost, year-one total, cheapest verified provider and the brand-vs-compounded gap, every figure dated.",
     datePublished: PUBLISHED,
     dateModified: UPDATED,
-    author: { "@type": "Organization", name: "Treatments Hub Team", url: "https://www.treatmentshub.com" },
+    author: { "@type": "Organization", name: "Treatments Hub Research Team", url: "https://www.treatmentshub.com" },
     publisher: { "@type": "Organization", name: "Treatments Hub", url: "https://www.treatmentshub.com", logo: { "@type": "ImageObject", url: "https://www.treatmentshub.com/treatmentshub.png" } },
     mainEntityOfPage: medicalWebPageFields("weight-loss", CANONICAL, PATH),
   };
@@ -127,14 +188,6 @@ export default async function CostCalculatorPage() {
     mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
   };
   const ext = "font-semibold text-[#0C4B75] hover:underline";
-  const nameOf = (id: string) => providerById.get(id)?.name ?? id;
-  const num = (s: string) => parseFloat(s.replace(/[^\d.]/g, ""));
-  const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
-  const cheapestSema = semaRows[0];
-  const dearestSema = semaRows[semaRows.length - 1];
-  const cheapestTirz = [...tirzRows].sort((a, b) => num(a.tirzepatide!.price) - num(b.tirzepatide!.price))[0];
-  // Listed-rate gap over a year: plain arithmetic on the two index figures.
-  const yearGap = (num(dearestSema.semaglutide!.price) - num(cheapestSema.semaglutide!.price)) * 12;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -178,9 +231,9 @@ export default async function CostCalculatorPage() {
         <section className="mb-12" aria-labelledby="tool-heading">
           <div className="mb-3 flex items-center gap-2">
             <Calculator className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
-            <h2 id="tool-heading" className="text-[22px] font-bold text-[#191919]">Total cost by provider and months</h2>
+            <h2 id="tool-heading" className="text-[22px] font-bold text-[#191919]">Your year-one cost, then every provider totalled</h2>
           </div>
-          <CostCalculator rows={rows} brands={BRAND_SHELF} verifiedOn={verified} />
+          <CostCalculator rows={rows} brands={BRAND_SHELF} verifiedOn={verified} latestReadOn={latestRead} trackerHref="/weight-loss/glp1-price-changes" />
         </section>
 
         <section className="mb-12">

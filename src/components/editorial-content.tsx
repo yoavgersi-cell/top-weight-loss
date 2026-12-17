@@ -433,7 +433,15 @@ export function EditorialContent({ midSlot }: { midSlot?: React.ReactNode }) {
         consultations, medication, and home delivery. Learn more in our{" "}
         <Link href="/weight-loss/articles/weight-loss-medication-cost-guide" className="font-semibold text-[#0C4B75] hover:underline">
           complete cost guide
-        </Link>.
+        </Link>. To see what a given provider adds up to, the{" "}
+        <Link href="/weight-loss/glp1-cost-calculator" className="font-semibold text-[#0C4B75] hover:underline">
+          GLP-1 cost calculator
+        </Link>{" "}
+        returns your year-one total and the cheapest verified provider, and the{" "}
+        <Link href="/weight-loss/glp1-price-changes" className="font-semibold text-[#0C4B75] hover:underline">
+          price tracker
+        </Link>{" "}
+        logs every dated change.
       </p>
 
       <h3 className="mb-3 mt-6 text-[18px] font-bold text-[#191919]">

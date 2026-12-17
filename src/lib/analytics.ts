@@ -64,6 +64,7 @@ export type CtaPlacement =
   | "battle_verdict" // the verdict / winner box on an X-vs-Y page
   | "sticky_bar" // the fixed bottom bar on review and battle pages
   | "table" // a row or column of a price / comparison table
+  | "result_card" // the answer-first result card on an interactive tool (e.g. the GLP-1 cost calculator)
   | "inline" // a CTA inside article or guide body content
   | "sidebar" // sidebar provider list and featured-provider image
   | "carousel" // product carousel cards
@@ -80,6 +81,7 @@ export type CtaSourceFlow =
   | "battle_page"
   | "matching_flow"
   | "provider_comparison"
+  | "cost_calculator"
   | "chat_helper";
 
 /** The GA4 event to mark as a key event. snake_case; the Taboola pixel already uses the same name. */

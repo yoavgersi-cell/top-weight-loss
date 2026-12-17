@@ -673,8 +673,15 @@ export default async function PriceTrackerPage() {
             providers listed, {partnerCount} are partners and {nonPartnerCount} are not.
           </p>
           <p className="mt-3 text-[13px] text-gray-500">
-            Choosing on more than price? See the <Link href="/weight-loss/cheapest-glp1" className={ext}>cheapest GLP-1 comparison</Link> and the{" "}
-            <Link href="/weight-loss/glp1-cost-calculator" className={ext}>GLP-1 cost calculator</Link>.
+            Choosing on more than price? See the <Link href="/weight-loss/cheapest-glp1" className={ext}>cheapest GLP-1 comparison</Link>.
+          </p>
+          <p className="mt-3">
+            <Link
+              href="/weight-loss/glp1-cost-calculator"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0C4B75]/30 bg-[#EEF3F8] px-4 py-2 text-[14px] font-semibold text-[#0C4B75] hover:border-[#0C4B75]/60"
+            >
+              Total any of these prices over a year <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
+            </Link>
           </p>
         </section>
 
