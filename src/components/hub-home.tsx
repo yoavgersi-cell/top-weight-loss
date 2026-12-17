@@ -1,4 +1,3 @@
-import { AffiliateNote } from "@/components/affiliate-note";
 import { getPageReview, getReviewer, pageReviewSchema, reviewerDisplayName, reviewerPath } from "@/data/reviewers";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { Fragment } from "react";
@@ -352,7 +351,7 @@ function HomeReviewerLine() {
   const reviewer = getReviewer(HOME_REVIEWER_SLUG);
   if (!reviewer) return null;
   return (
-    <p className="mx-auto mt-6 max-w-[560px] text-center text-[12.5px] leading-[1.4] text-gray-700" data-review-status="staff">
+    <p className="mx-auto mt-4 max-w-[560px] text-center text-[12.5px] leading-[1.4] text-gray-700 sm:mt-6" data-review-status="staff">
       {"Medical reviewer: "}
       <Link href={reviewerPath(reviewer)} className="font-medium text-[#0C4B75] hover:underline">
         {reviewerDisplayName(reviewer)}
@@ -397,7 +396,7 @@ function HomeTrustRow() {
     { icon: Check, label: "Medically reviewed content" },
   ];
   return (
-    <ul className="mx-auto mt-5 flex max-w-[720px] flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-gray-600">
+    <ul className="mx-auto mt-4 flex max-w-[720px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12.5px] font-medium text-gray-600 sm:mt-5 sm:gap-y-2 sm:text-[13px]">
       {items.map(({ icon: Icon, label }) => (
         <li key={label} className="inline-flex items-center gap-1.5">
           <Icon className="h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2.25} aria-hidden />
@@ -504,17 +503,29 @@ export async function HubHome() {
       />
       {/* ───── HERO ───── */}
       <section className="bg-gradient-to-b from-[#E8F3FB] via-[#F3F9FD] to-white">
-        <div className="mx-auto max-w-[1100px] px-5 pb-14 pt-14 text-center sm:px-8 sm:pb-20 sm:pt-20">
-          <h1 className="mx-auto max-w-[950px] text-[36px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#111] sm:text-[62px] sm:leading-[1.07]">
+        <div className="mx-auto max-w-[1100px] px-5 pb-12 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-20">
+          <h1 className="mx-auto max-w-[950px] text-[28px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#111] sm:text-[62px] sm:leading-[1.07]">
             Compare Online Treatment Providers on Verified Prices
           </h1>
-          <p className="mx-auto mt-5 max-w-[760px] text-[16px] leading-relaxed text-gray-700 sm:mt-6 sm:text-[19px]">
-            Independent rankings across weight loss, hair growth, TRT, HRT, online therapy
-            and ED - with prices verified on each provider&rsquo;s own site and independent
-            editorial verdicts.
+          {/* Shorter on phones (the category grid right below names the
+              verticals), full list on desktop. Both state the same wedge. */}
+          <p className="mx-auto mt-4 max-w-[760px] text-[15px] leading-relaxed text-gray-700 sm:mt-6 sm:text-[19px]">
+            <span className="sm:hidden">
+              Prices verified on each provider&rsquo;s own site, plus independent editorial verdicts.
+            </span>
+            <span className="hidden sm:inline">
+              Independent rankings across weight loss, hair growth, TRT, HRT, online therapy
+              and ED - with prices verified on each provider&rsquo;s own site and independent
+              editorial verdicts.
+            </span>
           </p>
           <HomeTrustRow />
-          <AffiliateNote className="mx-auto mt-3 max-w-[640px] text-center" />
+          {/* The sitewide top bar carries the full Advertising Disclosure popup,
+              so the hero keeps just a single compact honest line - not a second
+              heavy legal block above the fold. */}
+          <p className="mx-auto mt-3 max-w-[640px] text-center text-[12px] leading-relaxed text-gray-500 sm:mt-3.5">
+            We may earn a commission from some provider links, never for a better score or price.
+          </p>
           <HomeReviewerLine />
 
           {/* Category cards - a balanced bento (desktop): `wide` verticals span
@@ -522,7 +533,7 @@ export async function HubHome() {
               name-only tiles. Mobile stacks to a single column, tablet to 2-up,
               both as compact icon+name tiles (no sub-link clutter on small
               screens). */}
-          <div className="mx-auto mt-10 grid max-w-[1080px] grid-cols-2 gap-3 text-left sm:mt-12 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
+          <div className="mx-auto mt-8 grid max-w-[1080px] grid-cols-2 gap-3 text-left sm:mt-12 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
             {BENTO.filter((b) => isPublishedVertical(b.id) && !isHiddenVertical(b.id)).map((b) => {
               const v = VERTICALS.find((x) => x.id === b.id);
               if (!v) return null;
