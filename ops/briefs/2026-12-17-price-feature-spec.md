@@ -1,4 +1,4 @@
-Date · Author: Cleo · Status: ready · Next: Sloane (page copy + wiring) then Felix (build/QA)
+Date · Author: Cleo · Status: in-review · Next: Felix (build/QA) · PR: https://github.com/yoavgersi-cell/top-weight-loss/pull/739 (Sloane, cost calculator v2, do not merge)
 Request: Spec the flagship "GLP-1 Cost Calculator" — the interactive tool version of the price tracker, built on the verified price index. Spec/brief only, no build.
 
 ---
