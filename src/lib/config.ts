@@ -450,6 +450,7 @@ export const AFFILIATE_PROVIDER_IDS = [
   "luvo",
   "medgm",
   // hair-loss
+  "oak",
   "maximus",
   "happyhead",
   // trt (maximus already listed above)
