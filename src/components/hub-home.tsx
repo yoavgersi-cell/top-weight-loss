@@ -8,8 +8,9 @@ import { VERTICALS, DEFAULT_VERTICAL, isPublishedVertical, isHiddenVertical, typ
 import { getConfig } from "@/lib/config-store";
 import { ProviderCta } from "@/components/provider-cta";
 import { LatestGuides, newestGuides } from "@/components/latest-guides";
-import { PRICE_DATA_UPDATED } from "@/lib/price-index";
+import { PRICE_DATA_UPDATED, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 import { ED_PRICE_DATA_UPDATED } from "@/lib/ed-price-index";
+import { ORG_SAME_AS } from "@/lib/social";
 import { imgDims } from "@/lib/image-dims";
 
 // ───── Category icons ─────
@@ -369,6 +370,44 @@ function HomeReviewerLine() {
   );
 }
 
+// ───── Above-the-fold trust row ─────
+// States the full wedge (verified + dated prices · independent verdicts ·
+// medically reviewed content) in the first screen, in the existing muted inline
+// style, reusing the lucide icons already imported. The verified date is
+// derived from PRICE_INDEX_VERIFIED (the date of the last full GLP-1 price
+// verification pass), never hardcoded, so the word "verified" can only say what
+// we actually verified across every row. We deliberately do NOT use
+// PRICE_DATA_UPDATED here: it tracks the newest single logged price change
+// (currently Dec 9), which is a dated read of one provider, not a full
+// re-verification - fronting it as "verified" would claim a fresher pass than
+// happened (house rules §1, and the note at price-index.ts:324-327). Phrased as
+// a last-verified claim at month granularity, not "today". "Medically reviewed
+// content" describes the site's reviewed pages as a whole; it is NOT a
+// page-level review claim for "/", which stays gated on a logged review.
+const PRICES_VERIFIED_MONTH = new Date(PRICE_INDEX_VERIFIED).toLocaleDateString("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function HomeTrustRow() {
+  const items: { icon: typeof Check; label: string }[] = [
+    { icon: ShieldCheck, label: `Prices verified ${PRICES_VERIFIED_MONTH}` },
+    { icon: Check, label: "Independent editorial verdicts" },
+    { icon: Check, label: "Medically reviewed content" },
+  ];
+  return (
+    <ul className="mx-auto mt-5 flex max-w-[720px] flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-gray-600">
+      {items.map(({ icon: Icon, label }) => (
+        <li key={label} className="inline-flex items-center gap-1.5">
+          <Icon className="h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2.25} aria-hidden />
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // Hub landing (treatmentshub.com). An editorial front door for the umbrella
 // brand, styled as a real comparison publisher: a clear hero, a category grid,
 // a shelf of trusted providers, top-rated picks and editorial guides. Every
@@ -425,14 +464,41 @@ export async function HubHome() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "WebPage",
-            "@id": "https://www.treatmentshub.com/",
-            url: "https://www.treatmentshub.com/",
-            name: "Compare the Best Health & Wellness Services",
-            // Real freshness: the newest of the verified price indexes and
-            // the newest guide shown on this page (not a render timestamp).
-            dateModified: [PRICE_DATA_UPDATED, ED_PRICE_DATA_UPDATED, ...pinnedGuides.map((g) => g.article.updatedAt || g.article.publishedAt || "")].sort().at(-1),
-            ...pageReviewSchema("/"),
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": "https://www.treatmentshub.com/#webpage",
+                url: "https://www.treatmentshub.com/",
+                name: "Compare Online Treatment Providers on Verified Prices",
+                isPartOf: { "@id": "https://www.treatmentshub.com/#organization" },
+                // Real freshness: the newest of the verified price indexes and
+                // the newest guide shown on this page (not a render timestamp).
+                dateModified: [PRICE_DATA_UPDATED, ED_PRICE_DATA_UPDATED, ...pinnedGuides.map((g) => g.article.updatedAt || g.article.publishedAt || "")].sort().at(-1),
+                ...pageReviewSchema("/"),
+              },
+              // Brand entity for the apex, with knowsAbout across our six
+              // verticals. Same @id/identity as the sitewide Organization in
+              // the root layout (so engines treat it as one entity); sameAs is
+              // the operator-supplied real profile list only - never invented.
+              {
+                "@type": "Organization",
+                "@id": "https://www.treatmentshub.com/#organization",
+                name: "Treatments Hub",
+                url: "https://www.treatmentshub.com",
+                logo: "https://www.treatmentshub.com/treatmentshub.png",
+                description:
+                  "Independent comparisons of online treatment providers across weight loss, hair loss, TRT, HRT, online therapy and ED, with prices verified against each provider's own published rate.",
+                knowsAbout: [
+                  "Weight loss treatment",
+                  "Hair loss treatment",
+                  "Testosterone replacement therapy",
+                  "Hormone replacement therapy",
+                  "Online therapy",
+                  "Erectile dysfunction treatment",
+                ],
+                sameAs: ORG_SAME_AS,
+              },
+            ],
           }),
         }}
       />
@@ -440,12 +506,14 @@ export async function HubHome() {
       <section className="bg-gradient-to-b from-[#E8F3FB] via-[#F3F9FD] to-white">
         <div className="mx-auto max-w-[1100px] px-5 pb-14 pt-14 text-center sm:px-8 sm:pb-20 sm:pt-20">
           <h1 className="mx-auto max-w-[950px] text-[36px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#111] sm:text-[62px] sm:leading-[1.07]">
-            Compare the Best Health &amp; Wellness Services
+            Compare Online Treatment Providers on Verified Prices
           </h1>
           <p className="mx-auto mt-5 max-w-[760px] text-[16px] leading-relaxed text-gray-700 sm:mt-6 sm:text-[19px]">
             Independent rankings across weight loss, hair growth, TRT, HRT, online therapy
-            and ED - real published prices and verified customer reviews.
+            and ED - with prices verified on each provider&rsquo;s own site and independent
+            editorial verdicts.
           </p>
+          <HomeTrustRow />
           <AffiliateNote className="mx-auto mt-3 max-w-[640px] text-center" />
           <HomeReviewerLine />
 
