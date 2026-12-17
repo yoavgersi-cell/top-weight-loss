@@ -96,7 +96,7 @@ const providers: Provider[] = [
     logo: "/logos/oak.webp",
     smallLogo: "/logos/oak.webp",
     highlights: [
-      "Oral minoxidil 2.5mg and oral finasteride from $56/mo; plans from $59/mo",
+      "Oral minoxidil 2.5mg and oral finasteride from $59/mo; plans from $59/mo",
       "Hair Solution Rx compounded spray (finasteride + minoxidil + tretinoin), plus options for women",
       "Free provider review and free shipping - only charged if a provider prescribes",
       "US-licensed providers and pharmacy; LegitScript certified",
@@ -252,24 +252,24 @@ const reviews: ReviewData[] = [
       "Oak (Oak Longevity Holdings) is a telehealth brand that treats hair loss for both men and women, built around a free online intake, a licensed-provider review and medication shipped free from a US pharmacy. Its hair-loss lineup spans oral minoxidil 2.5mg, oral finasteride, a compounded \"Hair Solution Rx\" topical spray (finasteride, minoxidil and tretinoin) for men, a women's oral compound, and minoxidil foam. The model is low-risk to start: the provider review and shipping are free, and you are only charged if a provider prescribes. This review covers what Oak offers, how it works, and the safety points to know.",
     keyFeatures: [
       "Hair-loss treatment for men and women",
-      "Oral minoxidil 2.5mg and oral finasteride from $56/mo; plans from $59/mo",
+      "Oral minoxidil 2.5mg and oral finasteride from $59/mo; plans from $59/mo",
       "Compounded Hair Solution Rx spray: finasteride + minoxidil + tretinoin",
       "Free provider review and free shipping; only charged if prescribed",
       "US-licensed providers and pharmacy; LegitScript certified",
     ],
     pricingSummary:
-      "Verified from Oak's own intake and checkout (oaklovesyou.com, read December 6, 2026): plans start at $59/month. Individual treatments are priced from $56/month for oral minoxidil 2.5mg or oral finasteride, from $86/month for the men's Hair Solution Rx topical spray (finasteride + minoxidil + tretinoin), and from $95/month for the women's oral compound. The provider review and shipping are free, a new-patient code (HAIRSAVE10) takes $10 off the first order, and you are only charged if a provider prescribes - the review is refunded if you are not approved. Confirm current pricing on Oak's site.",
+      "Verified from Oak's own site (oaklovesyou.com, read December 17, 2026): plans start at $59/month. Individual treatments are priced from $59/month for oral minoxidil 2.5mg or oral finasteride, from $89/month for the men's Hair Solution Rx topical spray (finasteride + minoxidil + tretinoin), and from $98/month for the women's oral compound. The provider review and shipping are free, and you are only charged if a provider prescribes - the review is refunded if you are not approved. Confirm current pricing on Oak's site.",
     treatmentOptions: [
-      "Oral minoxidil 2.5mg - from $56/mo",
-      "Oral finasteride - from $56/mo",
-      "Hair Solution Rx topical spray (finasteride + minoxidil + tretinoin, men) - from $86/mo",
-      "Women's oral compound - from $95/mo",
+      "Oral minoxidil 2.5mg - from $59/mo",
+      "Oral finasteride - from $59/mo",
+      "Hair Solution Rx topical spray (finasteride + minoxidil + tretinoin, men) - from $89/mo",
+      "Women's oral compound - from $98/mo",
       "Minoxidil foam (topical)",
     ],
     pros: [
       "Treats both men and women - fewer providers here do",
       "Free provider review and free shipping; only charged if a provider prescribes",
-      "Published prices, with oral treatments from $56/mo and plans from $59/mo",
+      "Published prices, with oral treatments and plans from $59/mo",
       "Oral and topical options, including a compounded multi-active spray",
       "US-licensed providers and pharmacy; LegitScript certified",
     ],
@@ -285,18 +285,18 @@ const reviews: ReviewData[] = [
       "Anyone who wants a compounded multi-active topical (finasteride + minoxidil + tretinoin)",
     ],
     finalVerdict:
-      "Oak is our top pick for 2026: it treats both men and women, its prices are published (plans from $59/mo, treatments from $56/mo), and the provider review and shipping are free, so you are only charged if a provider prescribes. The caveats are the usual ones for this category rather than anything specific to Oak: oral minoxidil is an off-label use for hair loss, and the Hair Solution Rx spray is a compounded combination that is not FDA-approved as a single product, so the licensed-provider review is doing real work. Confirm current pricing and eligibility on Oak's site.",
+      "Oak is our top pick for 2026: it treats both men and women, its prices are published (plans and oral treatments from $59/mo), and the provider review and shipping are free, so you are only charged if a provider prescribes. The caveats are the usual ones for this category rather than anything specific to Oak: oral minoxidil is an off-label use for hair loss, and the Hair Solution Rx spray is a compounded combination that is not FDA-approved as a single product, so the licensed-provider review is doing real work. Confirm current pricing and eligibility on Oak's site.",
     trustBadges: ["LegitScript certified", "Free provider review", "US-licensed pharmacy"],
     howItWorks: [
       { timing: "Step 1", title: "Free online intake", detail: "Answer a few questions about your hair and health - no charge to start." },
       { timing: "Step 2", title: "Licensed provider review", detail: "A provider licensed in your state reviews your request, usually within hours, and the review is refunded if you are not approved." },
       { timing: "Step 3", title: "Free, tracked delivery", detail: "If prescribed, your medication ships free from a US-licensed pharmacy, with a care team reachable by call, text or email." },
     ],
-    updatedAt: "2026-12-06",
+    updatedAt: "2026-12-17",
     sections: [
       {
         heading: "What Oak offers for hair loss",
-        body: `<p>Oak treats hair loss for <strong>both men and women</strong> and offers oral and topical routes:</p><ul><li><strong>Oral minoxidil 2.5mg</strong> - a low-dose daily tablet (from $56/mo).</li><li><strong>Oral finasteride</strong> - the DHT-blocking tablet for male-pattern hair loss (from $56/mo).</li><li><strong>Hair Solution Rx</strong> - a compounded topical spray combining <strong>finasteride, minoxidil and tretinoin</strong> in one bottle, marketed for men (from $86/mo). Tretinoin is added to help the skin absorb the minoxidil.</li><li><strong>A women's oral compound</strong> (from $95/mo) and <strong>minoxidil foam</strong>.</li></ul><p>Plans start at $59/month, the provider review and shipping are free, and you are only charged if a provider prescribes. Oak is part of a broader telehealth brand that also offers weight-loss and other treatments, but the above is its hair-loss range. For how these actives compare, see our guides to <a href="/hair-loss/articles/finasteride-vs-minoxidil">finasteride vs minoxidil</a> and <a href="/hair-loss/articles/oral-minoxidil-vs-topical-minoxidil">oral vs topical minoxidil</a>.</p>`,
+        body: `<p>Oak treats hair loss for <strong>both men and women</strong> and offers oral and topical routes:</p><ul><li><strong>Oral minoxidil 2.5mg</strong> - a low-dose daily tablet (from $59/mo).</li><li><strong>Oral finasteride</strong> - the DHT-blocking tablet for male-pattern hair loss (from $59/mo).</li><li><strong>Hair Solution Rx</strong> - a compounded topical spray combining <strong>finasteride, minoxidil and tretinoin</strong> in one bottle, marketed for men (from $89/mo). Tretinoin is added to help the skin absorb the minoxidil.</li><li><strong>A women's oral compound</strong> (from $98/mo) and <strong>minoxidil foam</strong>.</li></ul><p>Plans start at $59/month, the provider review and shipping are free, and you are only charged if a provider prescribes. Oak is part of a broader telehealth brand that also offers weight-loss and other treatments, but the above is its hair-loss range. For how these actives compare, see our guides to <a href="/hair-loss/articles/finasteride-vs-minoxidil">finasteride vs minoxidil</a> and <a href="/hair-loss/articles/oral-minoxidil-vs-topical-minoxidil">oral vs topical minoxidil</a>.</p>`,
       },
       {
         heading: "Is Oak's hair-loss treatment FDA-approved?",
@@ -1641,6 +1641,48 @@ const articles: ArticleData[] = [
   // ───── Brand-cluster articles (is-X-legit / X-cost / X-alternatives) ─────
   // Every price below is operator-verified (Aug 2026 screenshots). Review
   // pages auto-link these via the cluster-slug pattern.
+  {
+    slug: "is-oak-legit",
+    title: "Is Oak Legit for Hair Loss? An Honest Review (2026)",
+    description:
+      "Is Oak legit for hair loss? LegitScript certified, licensed US providers, a free review you pay for only if approved, and verified December 2026 prices.",
+    category: "Advice",
+    readTime: "6 min read",
+    publishedAt: "2026-12-17",
+    updatedAt: "2026-12-17",
+    heroColor: "#EEF4FB",
+    author: "Treatments Hub Staff",
+    sections: [
+      {
+        heading: "What is Oak hair loss treatment?",
+        body: `<div class="qa"><strong>The short answer</strong>Yes. Oak runs a legitimate telehealth flow: it displays LegitScript certification on its site, treatment is prescription-only behind a US-licensed provider who can decline, and medication ships from a licensed US pharmacy. The provider review is free and you are charged only if a doctor approves you - $0 if not. Verified plans start at $59/month (Oak's own site, read December 17, 2026).</div>Oak is a multi-category telehealth brand that treats hair loss for <strong>both men and women</strong>. Its hair-loss line covers oral minoxidil 2.5mg, oral finasteride, a compounded "Hair Solution Rx" spray combining finasteride, minoxidil and tretinoin, a women's oral compound, and minoxidil foam. You complete an online intake, a licensed provider reviews it, and approved medication ships to your door. For the full program, see our <a href="/hair-loss/reviews/oak">in-depth Oak review</a>.`,
+      },
+      {
+        heading: "Is Oak legit and safe?",
+        body: `By the signals that can be checked, yes. Oak displays <strong>LegitScript certification</strong> on its site - we saw the badge in three places (the hero, the checkout header and the footer) when we read it on December 17, 2026. Treatment is prescription-only: a provider "licensed in your state" reviews your intake and can decline it, and medication ships from a <strong>licensed US pharmacy</strong>. The review itself is free, and Oak states you are "only charged if a doctor approves" - "$0 if not approved". Contact details are published in plain sight (care@oaklovesyou.com and (435) 244-7757), alongside Terms, a Telehealth consent and a Privacy page - the governance documents a real telehealth service carries. Oak also advertises "4.8 stars" and "150,000+ patients"; those are Oak's own figures rather than an independent rating, so read them as marketing, not proof.`,
+      },
+      {
+        heading: "Is Oak's hair loss treatment FDA-approved?",
+        body: `<p>It depends on the product, which is the part worth understanding before you start.</p><ul><li><strong>Oral finasteride</strong> is <strong>FDA-approved</strong> for male pattern hair loss in men only, and it is contraindicated in pregnancy - women who are or may become pregnant must not take or even handle crushed or broken tablets, because it can harm a developing male fetus (Propecia label, revised 8/2022, read December 17, 2026; NDA 020788, first approved 1997).</li><li><strong>Topical minoxidil</strong> is <strong>FDA-approved</strong> over the counter to regrow scalp hair (DailyMed minoxidil 2% label, updated December 3, 2026, read December 17, 2026).</li><li><strong>Oral minoxidil 2.5mg</strong>, which Oak prescribes, is a blood-pressure tablet used <strong>off-label</strong> for hair loss. The approved oral product (Loniten, NDA 018154, approved 1979) is a hypertension drug with no hair-loss indication, and the brand is discontinued. The off-label use is common and provider-supervised, but it is not FDA-approved, and oral minoxidil can affect heart rate, blood pressure or fluid balance.</li><li>The <strong>Hair Solution Rx</strong> spray is a <strong>compounded</strong> mix of finasteride, minoxidil and tretinoin, and the women's oral compound is also compounded. Compounded formulas are <strong>not FDA-approved</strong> as finished combination products, which is exactly why the licensed-provider review matters.</li></ul><p>For how these actives differ, see <a href="/hair-loss/articles/finasteride-vs-minoxidil">finasteride vs minoxidil</a> and <a href="/hair-loss/articles/oral-minoxidil-vs-topical-minoxidil">oral vs topical minoxidil</a>.</p>`,
+      },
+      {
+        heading: "How much does Oak cost?",
+        body: `<p>Verified from Oak's own site (oaklovesyou.com), read December 17, 2026, with the lowest plan tier shown:</p><table><thead><tr><th>Treatment</th><th>Price (from)</th><th>FDA status</th></tr></thead><tbody><tr><td>Oral minoxidil 2.5mg</td><td><strong>$59/mo</strong></td><td>Off-label for hair loss</td></tr><tr><td>Oral finasteride</td><td><strong>$59/mo</strong></td><td>FDA-approved (men only)</td></tr><tr><td>Topical Hair Spray (Hair Solution Rx)</td><td><strong>$89/mo</strong></td><td>Compounded - not FDA-approved as a combination</td></tr><tr><td>Oral compound (women)</td><td><strong>$98/mo</strong></td><td>Compounded - not FDA-approved</td></tr></tbody></table><p>Plans start at $59/month, which works out to about <strong>$708 over a first year</strong> on the entry plan. The provider review and shipping are free, and you are charged only if a provider prescribes. The monthly prices sit above the cheapest single-generic routes elsewhere, so if the lowest sticker matters most, compare the single-active plans at <a href="/hair-loss/articles/is-maximus-legit">Maximus</a>. Confirm current pricing on Oak's site before you check out.</p>`,
+      },
+      {
+        heading: "What couldn't we verify about Oak?",
+        body: `Being specific about the gaps is part of an honest check. We read Oak's public pages, not its back office, so a few things stay unconfirmed. Oak names "a licensed US pharmacy" but does <strong>not publish the pharmacy's name or state license</strong>, so we cannot independently confirm which pharmacy dispenses. Its refund promise is clear in principle ("refunded if not approved"), but we did not see a stated refund window, cancellation terms or auto-renewal detail on the pages we read. We are also not quoting any third-party rating or complaint site here, by policy. None of these gaps points to a problem; they are simply things Oak does not put on its public pages, and they are worth asking its care team before you subscribe.`,
+      },
+      {
+        heading: "What are Oak's pros and cons?",
+        body: `<strong>Pros:</strong> it treats both men and women, which many hair clinics do not; the provider review and shipping are free, so there is no up-front cost if you are not approved; prices are published; and the legitimacy signals (LegitScript certification, licensed providers, a licensed US pharmacy, transparent contact details and published Terms) are all present. <strong>Cons:</strong> oral minoxidil is an off-label use, and the Hair Solution Rx spray and women's compound are compounded rather than FDA-approved combinations, so the medical review is doing real work; once past any intro rate the monthly prices sit above the cheapest single-generic options; and, like all hair-loss treatment, results take months and hold only while you keep using it. A temporary <a href="/hair-loss/articles/minoxidil-shedding-phase">shedding phase</a> is common when starting minoxidil.`,
+      },
+      {
+        heading: "The verdict: is Oak legit and worth it?",
+        body: `Oak is a legitimate telehealth provider: LegitScript certified, prescription-only behind a US-licensed provider who can decline, dispensing through a licensed US pharmacy, with a free review you pay for only if approved and real contact and consent pages behind it. It is a strong fit if you want one doctor-reviewed plan covering both oral and topical options, and it is one of the few that treats women as well as men. The caveats are the category's, not Oak's alone: oral minoxidil is off-label and the multi-active spray is compounded. If the lowest price per active matters more than breadth, compare <a href="/hair-loss/articles/is-happyhead-legit">Happy Head</a> and the rest of our <a href="/hair-loss">hair-loss ranking</a> first. General information, not medical advice - a licensed clinician decides what is appropriate for you.`,
+      },
+    ],
+  },
   {
     slug: "is-maximus-legit",
     title: "Is Maximus Legit? An Honest Maximus Hair Loss Review (2026)",
