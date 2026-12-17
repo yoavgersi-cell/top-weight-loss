@@ -67,7 +67,7 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
   oak: {
     title: "Oak Review 2026: Hair Loss for Men & Women, Cost & Verdict",
     description:
-      "Oak hair-loss reviews: oral minoxidil and finasteride from $56/mo, a compounded finasteride + minoxidil + tretinoin spray, free provider review. Men & women.",
+      "Oak hair-loss reviews: oral minoxidil and finasteride from $59/mo, a compounded finasteride + minoxidil + tretinoin spray, free provider review. Men & women.",
   },
   // Collective (weight loss), added Nov 11, 2026; figures from collective.org.
   collective: {
