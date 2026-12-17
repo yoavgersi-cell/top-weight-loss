@@ -465,6 +465,124 @@ function HomeTrustRow() {
   return TRUST_VARIANT === "A" ? <HomeTrustRowA /> : <HomeTrustRowB />;
 }
 
+// ───── Homepage FAQ (AEO / FAQPage schema + visible trust reinforcement) ─────
+// Honest, site-level answers: how we rank, how prices are verified (tied to the
+// real PRICE_INDEX_VERIFIED month), how we make money, who reviews content (a
+// site-level credit, NOT a page-level "medically reviewed by" claim), what we
+// cover, and that nothing here is medical advice. `a` is the plain-text answer
+// that goes into FAQPage JSON-LD; `body` is an optional richer render with
+// internal links. No efficacy/safety claims, no Trustpilot, no invented numbers.
+const HUB_FAQS: { q: string; a: string; body?: React.ReactNode }[] = [
+  {
+    q: "How does Treatments Hub rank providers?",
+    a: "We score providers on what matters when you buy treatment online: published price, what is included, access to medical support, treatment options, cancellation terms and real customer experience. Rankings are editorial and independent, and a partnership never buys a higher placement. Our full method is published on our how-we-rank page.",
+    body: (
+      <>
+        We score providers on what matters when you buy treatment online: published price, what is
+        included, access to medical support, treatment options, cancellation terms and real
+        customer experience. Rankings are editorial and independent, and a partnership never buys a
+        higher placement. Our full method is published on{" "}
+        <Link href="/weight-loss/how-we-rank" className="font-medium text-[#0C4B75] hover:underline">
+          how we rank providers
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    q: "Are the prices on Treatments Hub verified?",
+    a: `Yes. Each price is read from the provider's own website and dated, not taken from memory or a third party. Our GLP-1 price index was last verified in ${PRICES_VERIFIED_MONTH}, and we log price changes as they happen. Where we cannot confirm a figure, we say so instead of estimating it.`,
+    body: (
+      <>
+        Yes. Each price is read from the provider&rsquo;s own website and dated, not taken from
+        memory or a third party. Our GLP-1 price index was last verified in {PRICES_VERIFIED_MONTH},
+        and we log{" "}
+        <Link href="/weight-loss/glp1-price-changes" className="font-medium text-[#0C4B75] hover:underline">
+          price changes
+        </Link>{" "}
+        as they happen. Where we cannot confirm a figure, we say so instead of estimating it.
+      </>
+    ),
+  },
+  {
+    q: "Does Treatments Hub earn money from these links?",
+    a: "We may earn a commission when you click or buy through some provider links, and that is how the site is funded. It never changes our scores, the prices we publish, or our editorial verdicts, and we do not sell placement in our rankings.",
+  },
+  {
+    q: "Who reviews the content on Treatments Hub?",
+    a: "Our content is written by the Treatments Hub Research Team, and our medical reviewer is Dr. B. Dolapihilla, MBBS. This is a site-level credit: a named clinician reviews our medical content as part of our editorial process. An individual page shows a dated \u201Cmedically reviewed\u201D note only where a review has actually been logged.",
+    body: (
+      <>
+        Our content is written by the Treatments Hub Research Team, and our medical reviewer is Dr.
+        B. Dolapihilla, MBBS. This is a site-level credit: a named clinician reviews our medical
+        content as part of our{" "}
+        <Link href="/medical-review-policy" className="font-medium text-[#0C4B75] hover:underline">
+          editorial process
+        </Link>
+        . An individual page shows a dated &ldquo;medically reviewed&rdquo; note only where a review
+        has actually been logged.
+      </>
+    ),
+  },
+  {
+    q: "Which treatment categories does Treatments Hub cover?",
+    a: "We cover weight loss and GLP-1 medication, hair loss, TRT, HRT, online therapy, and erectile dysfunction (ED). Each category has its own comparison hub, provider reviews and guides.",
+    body: (
+      <>
+        We cover{" "}
+        <Link href="/weight-loss" className="font-medium text-[#0C4B75] hover:underline">weight loss and GLP-1 medication</Link>,{" "}
+        <Link href="/hair-loss" className="font-medium text-[#0C4B75] hover:underline">hair loss</Link>,{" "}
+        <Link href="/trt" className="font-medium text-[#0C4B75] hover:underline">TRT</Link>,{" "}
+        <Link href="/hrt" className="font-medium text-[#0C4B75] hover:underline">HRT</Link>,{" "}
+        <Link href="/online-therapy" className="font-medium text-[#0C4B75] hover:underline">online therapy</Link>, and{" "}
+        <Link href="/ed" className="font-medium text-[#0C4B75] hover:underline">erectile dysfunction (ED)</Link>. Each
+        category has its own comparison hub, provider reviews and guides.
+      </>
+    ),
+  },
+  {
+    q: "Is the information on Treatments Hub medical advice?",
+    a: "No. Everything here is general information to help you compare providers, not medical advice. Treatments differ from person to person, and only a licensed clinician can tell you what is right for you. Talk to a qualified healthcare professional before starting, stopping or changing any treatment.",
+  },
+  {
+    q: "Are the providers listed on Treatments Hub legitimate?",
+    a: "We check each provider's licensing and pharmacy credentials where that information is available, and we publish dedicated \u201Cis it legit\u201D reviews for the brands people ask about most. Where something cannot be confirmed, we note the gap instead of filling it with a guess.",
+  },
+];
+
+const HUB_FAQ_SCHEMA = {
+  "@type": "FAQPage",
+  "@id": "https://www.treatmentshub.com/#faq",
+  mainEntity: HUB_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+function HomeFaq() {
+  return (
+    <section className="border-t border-gray-200 bg-white" aria-labelledby="hub-faq-heading">
+      <div className="mx-auto max-w-[820px] px-5 py-14 sm:px-8 sm:py-16">
+        <h2 id="hub-faq-heading" className="text-[26px] font-bold tracking-[-0.015em] text-[#191919] sm:text-[32px]">
+          Frequently asked questions
+        </h2>
+        <p className="mt-3 max-w-[640px] text-[15px] leading-relaxed text-gray-500">
+          How we rank, how we verify prices, how we make money and who reviews our content - answered plainly.
+        </p>
+        <div className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+          {HUB_FAQS.map((f) => (
+            <div key={f.q} className="py-5">
+              <h3 className="text-[16.5px] font-bold leading-snug text-[#191919] sm:text-[18px]">{f.q}</h3>
+              <p className="mt-2 text-[14.5px] leading-[1.75] text-gray-600 sm:text-[15px]">{f.body ?? f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // Hub landing (treatmentshub.com). An editorial front door for the umbrella
 // brand, styled as a real comparison publisher: a clear hero, a category grid,
 // a shelf of trusted providers, top-rated picks and editorial guides. Every
@@ -555,6 +673,9 @@ export async function HubHome() {
                 ],
                 sameAs: ORG_SAME_AS,
               },
+              // Homepage FAQ for AEO / rich results. Plain-text answers mirror
+              // the visible Q&A rendered by <HomeFaq /> below.
+              HUB_FAQ_SCHEMA,
             ],
           }),
         }}
@@ -763,6 +884,9 @@ export async function HubHome() {
           </div>
         </div>
       </section>
+
+      {/* ───── FAQ ───── */}
+      <HomeFaq />
     </div>
   );
 }
