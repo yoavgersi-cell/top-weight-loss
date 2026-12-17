@@ -491,7 +491,7 @@ const HUB_FAQS: { q: string; a: string; body?: React.ReactNode }[] = [
   },
   {
     q: "Are the prices on Treatments Hub verified?",
-    a: `Yes. Each price is read from the provider's own website and dated, not taken from memory or a third party. Our GLP-1 price index was last verified in ${PRICES_VERIFIED_MONTH}, and we log price changes as they happen. Where we cannot confirm a figure, we say so instead of estimating it.`,
+    a: `Yes. Each price is read from the provider's own website and dated, not taken from memory or a third party. Our GLP-1 price index was last verified in ${PRICES_VERIFIED_MONTH}, and we log price changes as they happen, and our GLP-1 cost calculator totals any of those verified prices into a year-one cost. Where we cannot confirm a figure, we say so instead of estimating it.`,
     body: (
       <>
         Yes. Each price is read from the provider&rsquo;s own website and dated, not taken from
@@ -500,7 +500,11 @@ const HUB_FAQS: { q: string; a: string; body?: React.ReactNode }[] = [
         <Link href="/weight-loss/glp1-price-changes" className="font-medium text-[#0C4B75] hover:underline">
           price changes
         </Link>{" "}
-        as they happen. Where we cannot confirm a figure, we say so instead of estimating it.
+        as they happen, and our{" "}
+        <Link href="/weight-loss/glp1-cost-calculator" className="font-medium text-[#0C4B75] hover:underline">
+          GLP-1 cost calculator
+        </Link>{" "}
+        totals any of those verified prices into a year-one cost. Where we cannot confirm a figure, we say so instead of estimating it.
       </>
     ),
   },
