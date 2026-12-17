@@ -388,22 +388,35 @@ const PRICES_VERIFIED_MONTH = new Date(PRICE_INDEX_VERIFIED).toLocaleDateString(
   year: "numeric",
   timeZone: "UTC",
 });
+const PRICES_VERIFIED_SHORT = new Date(PRICE_INDEX_VERIFIED).toLocaleDateString("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 function HomeTrustRow() {
-  const items: { icon: typeof Check; label: string }[] = [
-    { icon: ShieldCheck, label: `Prices verified ${PRICES_VERIFIED_MONTH}` },
-    { icon: Check, label: "Independent editorial verdicts" },
-    { icon: Check, label: "Medically reviewed content" },
+  // short = phone label, full = desktop label. Both are honest: the short
+  // "Doctor-reviewed" is the same site-content signal as "Medically reviewed
+  // content", not a page-level review claim. Rendered as one rounded band with
+  // dot separators so it reads as a single horizontal strip, not stacked lines.
+  const items: { icon: typeof Check; short: string; full: string }[] = [
+    { icon: ShieldCheck, short: `Verified ${PRICES_VERIFIED_SHORT}`, full: `Prices verified ${PRICES_VERIFIED_MONTH}` },
+    { icon: Check, short: "Independent", full: "Independent editorial verdicts" },
+    { icon: Check, short: "Doctor-reviewed", full: "Medically reviewed content" },
   ];
   return (
-    <ul className="mx-auto mt-4 flex max-w-[720px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12.5px] font-medium text-gray-600 sm:mt-5 sm:gap-y-2 sm:text-[13px]">
-      {items.map(({ icon: Icon, label }) => (
-        <li key={label} className="inline-flex items-center gap-1.5">
-          <Icon className="h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2.25} aria-hidden />
-          {label}
-        </li>
+    <div className="mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-gray-200/70 bg-white/70 px-3.5 py-1.5 text-[12px] font-medium text-gray-600 shadow-[0_1px_2px_rgba(16,42,67,0.04)] sm:mt-6 sm:gap-x-4 sm:px-5 sm:py-2 sm:text-[13px]">
+      {items.map(({ icon: Icon, short, full }, i) => (
+        <Fragment key={full}>
+          {i > 0 && <span aria-hidden className="text-gray-300">&middot;</span>}
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <Icon className="h-3.5 w-3.5 shrink-0 text-emerald-600 sm:h-4 sm:w-4" strokeWidth={2.25} aria-hidden />
+            <span className="sm:hidden">{short}</span>
+            <span className="hidden sm:inline">{full}</span>
+          </span>
+        </Fragment>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -507,11 +520,11 @@ export async function HubHome() {
           <h1 className="mx-auto max-w-[950px] text-[28px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#111] sm:text-[62px] sm:leading-[1.07]">
             Compare Online Treatment Providers on Verified Prices
           </h1>
-          {/* Shorter on phones (the category grid right below names the
-              verticals), full list on desktop. Both state the same wedge. */}
-          <p className="mx-auto mt-4 max-w-[760px] text-[15px] leading-relaxed text-gray-700 sm:mt-6 sm:text-[19px]">
+          {/* One short value line on phones (the trust band carries the wedge,
+              the grid below names the verticals); full list on desktop. */}
+          <p className="mx-auto mt-3 max-w-[760px] text-[15px] leading-relaxed text-gray-700 sm:mt-6 sm:text-[19px]">
             <span className="sm:hidden">
-              Prices verified on each provider&rsquo;s own site, plus independent editorial verdicts.
+              Independent rankings across six treatment categories.
             </span>
             <span className="hidden sm:inline">
               Independent rankings across weight loss, hair growth, TRT, HRT, online therapy
@@ -520,13 +533,14 @@ export async function HubHome() {
             </span>
           </p>
           <HomeTrustRow />
-          {/* The sitewide top bar carries the full Advertising Disclosure popup,
-              so the hero keeps just a single compact honest line - not a second
-              heavy legal block above the fold. */}
-          <p className="mx-auto mt-3 max-w-[640px] text-center text-[12px] leading-relaxed text-gray-500 sm:mt-3.5">
+          <HomeReviewerLine />
+          {/* Tiny footnote cluster. The sitewide top bar carries the full
+              Advertising Disclosure popup, so the hero keeps just one light
+              honest line, tucked under the reviewer credit - not a second heavy
+              legal block above the fold. */}
+          <p className="mx-auto mt-1.5 max-w-[560px] text-center text-[11px] leading-snug text-gray-400">
             We may earn a commission from some provider links, never for a better score or price.
           </p>
-          <HomeReviewerLine />
 
           {/* Category cards - a balanced bento (desktop): `wide` verticals span
               two columns with up to two sub-links; the rest are compact,
