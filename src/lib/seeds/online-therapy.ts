@@ -789,6 +789,9 @@ const articles: ArticleData[] = [
   },
   {
     slug: "free-and-low-cost-therapy-options",
+    image: "/article-images/free-and-low-cost-therapy-options.webp",
+    imageAlt:
+      "Navy and pale-blue armchairs facing each other with a small coin emblem between them, affordable therapy access",
     title: "Free & Low-Cost Therapy: The Options That Exist (2026)",
     description:
       "Free therapy and cheap counseling that actually exist: 988, EAP sessions, NAMI groups, sliding-scale health centers, training clinics, and online options.",
@@ -885,6 +888,9 @@ const articles: ArticleData[] = [
   },
   {
     slug: "is-betterhelp-legit",
+    image: "/article-images/is-betterhelp-legit.webp",
+    imageAlt:
+      "Two overlapping speech-bubble shapes with an embossed check mark, vetting an online therapy service",
     title: "Is BetterHelp Legit in 2026? The Honest Answer",
     description:
       "BetterHelp is legitimate: licensed therapists, insurance now accepted with copays from about $23/session. The honest answer covers the FTC settlement too.",
@@ -967,6 +973,9 @@ const articles: ArticleData[] = [
   },
   {
     slug: "is-talkiatry-legit",
+    image: "/article-images/is-talkiatry-legit.webp",
+    imageAlt:
+      "A navy check mark on a soft tile above calm shapes and a head silhouette, vetting an online psychiatry service",
     title: "Is Talkiatry Legit? Doctors Praised, Billing Criticized",
     description:
       "Talkiatry is a real, insurance-billed psychiatry practice. Reddit praises its doctors and criticizes its billing. What the complaints mean for you.",

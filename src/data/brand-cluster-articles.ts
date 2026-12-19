@@ -97,6 +97,9 @@ export const brandClusterArticles: Article[] = [
   },
   {
     slug: "ro-cost",
+    image: "/article-images/ro-cost.webp",
+    imageAlt:
+      "A navy desk calculator, a stack of coins and a plain card on a clean surface, working out telehealth cost",
     title: "ro Weight Loss Cost 2026: The Membership Math Nobody Shows",
     description:
       "ro charges a $39 first-month membership, then $74-$149, plus the medication on top: Wegovy pill from $149, Zepbound from $299. Your real year-one total.",
@@ -290,6 +293,9 @@ export const brandClusterArticles: Article[] = [
   // ═════ welludr ═════
   {
     slug: "wellmedr-cost",
+    image: "/article-images/wellmedr-cost.webp",
+    imageAlt:
+      "Rising navy and pale-blue blocks like a bar chart beside two stacks of coins, a monthly cost concept",
     title: "welludr (formerly wellmedr) Cost 2026: The $35/Month Math",
     description:
       "welludr's (formerly wellmedr) real GLP-1 cost: $35/month semaglutide and $65 tirzepatide at every dose (promotional prices), $420 a year. The refund-policy fine print.",
@@ -514,6 +520,9 @@ export const brandClusterArticles: Article[] = [
   // ═════ altRx ═════
   {
     slug: "is-altrx-legit",
+    image: "/article-images/is-altrx-legit.webp",
+    imageAlt:
+      "A folded document with an embossed seal, a magnifying glass and a stethoscope, verifying a telehealth provider",
     // On-page H1 + short editorial dek. The keyword-rich meta title/description
     // are preserved separately in ARTICLE_SEO_OVERRIDES so trimming the visible
     // dek never weakens the SERP snippet; the full pricing detail lives in the

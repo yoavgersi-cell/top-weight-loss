@@ -50,7 +50,7 @@ const stickerNote =
 export const edenCostArticle: Article = {
   slug: "eden-cost",
   image: "/article-images/eden-cost.webp",
-  imageAlt: "Woman in her 50s at a sunlit kitchen counter with a blank notepad and a mug of tea, planning a monthly budget",
+  imageAlt: "Woman at a sunlit kitchen counter with a notepad and tea, planning a monthly GLP-1 budget for Eden",
   title: "Eden Cost 2026: $99 Semaglutide, $129 Tirzepatide",
   description:
     "Eden (TryEden) pricing: semaglutide $99/mo and tirzepatide $129/mo, the same at every dose (site, read Nov 27, 2026). What the Terms add.",

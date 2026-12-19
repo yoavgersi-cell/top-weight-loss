@@ -40,7 +40,7 @@ const S = {
 export const howToCancelTelehealthGlp1SubscriptionArticle: Article = {
   slug: "how-to-cancel-telehealth-glp1-subscription",
   image: "/article-images/how-to-cancel-telehealth-glp1-subscription.webp",
-  imageAlt: "Woman in her fifties on a sofa with a laptop on her knees and a phone in her hand, reviewing an account at home on a quiet morning",
+  imageAlt: "Woman on a sofa with a laptop and phone, canceling a telehealth GLP-1 subscription from her account",
   title: "How to Cancel a GLP-1 Telehealth Subscription: 8 Providers",
   description:
     "Cancel steps, charge cutoffs (72 hours down to 12) and refund rules from eight GLP-1 telehealth providers' own terms, current as of December 2026.",
