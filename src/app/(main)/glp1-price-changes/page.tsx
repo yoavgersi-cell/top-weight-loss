@@ -454,7 +454,7 @@ export default async function PriceTrackerPage() {
           {/* Contextual press-release line: this tracker's launch release was
               syndicated via GlobeNewswire. Honest "appeared on" wording, plain
               nofollow text links, no outlet logos, no schema. */}
-          <p className="mt-4 max-w-[760px] text-[12.5px] leading-relaxed text-gray-400">
+          <p className="mt-4 max-w-[760px] pr-16 sm:pr-0 text-[12.5px] leading-relaxed text-gray-400">
             This tracker was distributed via GlobeNewswire in December 2026 and appeared on the press-release feeds of{" "}
             {PRESS_PLACEMENTS.map((p, i) => (
               <span key={p.name}>
