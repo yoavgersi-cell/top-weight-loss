@@ -20,7 +20,17 @@ async function tickerItems(): Promise<TickerItem[]> {
     const i = order.indexOf(id);
     return i < 0 ? order.length : i;
   };
-  return PRICE_INDEX.filter((r) => byId.has(r.providerId))
+  // Only providers we have a real tracked affiliate link for appear in this
+  // strip: it renders directly under the "we may earn a commission" disclosure,
+  // so a non-partner (no real link, e.g. Pentides) is excluded rather than
+  // shown under that framing. It also keeps a price quoted on a non-monthly
+  // basis (Pentides' per-4-week figure) from being printed here with a bare
+  // "/mo", which would misstate it as a calendar-month price.
+  const hasAffiliateLink = (id: string) => {
+    const url = byId.get(id)?.affiliateUrl;
+    return !!url && url !== "#";
+  };
+  return PRICE_INDEX.filter((r) => byId.has(r.providerId) && hasAffiliateLink(r.providerId))
     .map((r, i) => ({ r, i }))
     .sort((a, b) => rank(a.r.providerId) - rank(b.r.providerId) || a.i - b.i)
     .map(({ r }) => {
