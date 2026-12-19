@@ -73,6 +73,20 @@ const earliest = PRICE_CHANGES_NEWEST[PRICE_CHANGES_NEWEST.length - 1]?.date ?? 
 const monthLabel = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
+// Press-release syndication placements for this tracker's launch release,
+// distributed via GlobeNewswire (Dec 2026) and carried on each outlet's
+// press-release feed. NOT editorial coverage, so the wording is "appeared on",
+// never "featured in" / "as seen in". Plain muted text links, no logos; links
+// are nofollow (not endorsements). URLs are operator-provided and live; do not
+// alter or add to this list. Same copy/pattern as the About page press card.
+const PRESS_PLACEMENTS = [
+  { name: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
+  { name: "AP News", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
+  { name: "FOX 8", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { name: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
+  { name: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+];
+
 const TITLE = "GLP-1 Price Tracker (2026): Semaglutide & Tirzepatide Prices";
 const DESCRIPTION =
   "Current compounded semaglutide and tirzepatide prices at US telehealth providers, verified on each provider's site, with a dated log of every change.";
@@ -437,6 +451,21 @@ export default async function PriceTrackerPage() {
           <div data-chat-teaser-avoid className="pr-16 sm:pr-0">
             <TrustDisclosure disclaimerHref="/weight-loss/disclaimer" />
           </div>
+          {/* Contextual press-release line: this tracker's launch release was
+              syndicated via GlobeNewswire. Honest "appeared on" wording, plain
+              nofollow text links, no outlet logos, no schema. */}
+          <p className="mt-4 max-w-[760px] pr-16 sm:pr-0 text-[12.5px] leading-relaxed text-gray-400">
+            This tracker was distributed via GlobeNewswire in December 2026 and appeared on the press-release feeds of{" "}
+            {PRESS_PLACEMENTS.map((p, i) => (
+              <span key={p.name}>
+                <a href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="text-gray-500 hover:underline">
+                  {p.name}
+                </a>
+                {i < PRESS_PLACEMENTS.length - 1 && <span aria-hidden className="text-gray-300">{" \u00B7 "}</span>}
+              </span>
+            ))}
+            . These are syndicated press-release placements, not editorial coverage or endorsements.
+          </p>
         </div>
       </div>
 

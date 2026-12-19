@@ -465,6 +465,43 @@ function HomeTrustRow() {
   return TRUST_VARIANT === "A" ? <HomeTrustRowA /> : <HomeTrustRowB />;
 }
 
+// ───── Press-release syndication line ─────
+// The GLP-1 Price Tracker release was distributed via GlobeNewswire (Dec 2026)
+// and carried on each outlet's press-release feed. These are NOT editorial
+// coverage, so the wording is "appeared on", never "featured in" / "as seen in".
+// Outlet names are plain muted text links - no logos/trademarks - and the links
+// are nofollow (not endorsements). URLs are operator-provided and live; do not
+// alter or add to this list. Kept understated so it reads as a quiet
+// credibility line, not a badge wall. Same copy/pattern as the About page card.
+const PRESS_PLACEMENTS = [
+  { name: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
+  { name: "AP News", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
+  { name: "FOX 8", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { name: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
+  { name: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+];
+
+function HomePressLine() {
+  return (
+    <p className="mx-auto mt-6 max-w-[640px] text-center text-[12px] leading-relaxed text-gray-400">
+      Our{" "}
+      <Link href="/weight-loss/glp1-price-changes" className="text-gray-500 hover:underline">
+        GLP-1 price tracker
+      </Link>{" "}
+      has appeared on{" "}
+      {PRESS_PLACEMENTS.map((p, i) => (
+        <Fragment key={p.name}>
+          <a href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="text-gray-500 hover:underline">
+            {p.name}
+          </a>
+          {i < PRESS_PLACEMENTS.length - 1 && <span aria-hidden className="text-gray-300">{" \u00B7 "}</span>}
+        </Fragment>
+      ))}
+      <span className="mt-1 block text-[11px] text-gray-400">via GlobeNewswire syndication, not editorial coverage</span>
+    </p>
+  );
+}
+
 // ───── Homepage FAQ (AEO / FAQPage schema + visible trust reinforcement) ─────
 // Honest, site-level answers: how we rank, how prices are verified (tied to the
 // real PRICE_INDEX_VERIFIED month), how we make money, who reviews content (a
@@ -567,7 +604,12 @@ const HUB_FAQ_SCHEMA = {
 function HomeFaq() {
   return (
     <section className="border-t border-gray-200 bg-white" aria-labelledby="hub-faq-heading">
-      <div className="mx-auto max-w-[820px] px-5 py-14 sm:px-8 sm:py-16">
+      {/* Shares the same max-w-[1100px] container and px-5/sm:px-8 padding as the
+          "How Treatments Hub compares providers" section above, so both sit on
+          one consistent left edge. Content is held to max-w-[820px] for readable
+          line length, without shifting the left margin. */}
+      <div className="mx-auto max-w-[1100px] px-5 py-14 sm:px-8 sm:py-16">
+        <div className="max-w-[820px]">
         <h2 id="hub-faq-heading" className="text-[26px] font-bold tracking-[-0.015em] text-[#191919] sm:text-[32px]">
           Frequently asked questions
         </h2>
@@ -581,6 +623,7 @@ function HomeFaq() {
               <p className="mt-2 text-[14.5px] leading-[1.75] text-gray-600 sm:text-[15px]">{f.body ?? f.a}</p>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>
@@ -817,6 +860,9 @@ export async function HubHome() {
                 ))}
               </div>
             </div>
+            {/* Quiet press-release credibility line, directly below the logo
+                strip. Understated muted text, honest "appeared on" wording. */}
+            <HomePressLine />
           </div>
         </section>
       )}
