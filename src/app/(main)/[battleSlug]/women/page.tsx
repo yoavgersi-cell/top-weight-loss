@@ -186,8 +186,12 @@ export default async function WomenHairLossPage({ params }: { params: Promise<{ 
     ...config,
     hero: {
       ...config.hero,
-      backgroundImageUrl: "/hero-hair-loss-women.webp",
-      imageAlt: "Woman with thick, healthy hair",
+      // Dec 19, 2026: hero image removed across the hair-loss vertical's
+      // landing pages at the operator's request; this women's landing keeps
+      // its own copy but drops the photo, matching /hair-loss. Empty URL makes
+      // the HeroSection render a clean full-width text hero.
+      backgroundImageUrl: "",
+      imageAlt: "",
       h1: "Best Hair Loss Treatments for Women in 2026",
       h2: "Compare the top women's hair loss treatments, side by side",
       description:

@@ -2689,10 +2689,12 @@ export function hairLossSeed(base: SiteConfig): SiteConfig {
     siteName: "treatmentshub.com",
     hero: {
       ...base.hero,
-      // Oct 22, 2026: the tophairloss.io hero cutout, so the ranking page and
-      // the article mastheads carry an image like the other verticals.
-      backgroundImageUrl: "/hero-hair-loss.webp",
-      imageAlt: "Man with thick, healthy hair",
+      // Dec 19, 2026: hero image removed from the hair-loss vertical at the
+      // operator's request. With no backgroundImageUrl the HeroSection and the
+      // article masthead both degrade to a clean full-width text hero (the
+      // image wrappers are gated on a truthy URL). Other verticals keep theirs.
+      backgroundImageUrl: "",
+      imageAlt: "",
       updatedLabel: RANKING_UPDATED_LABEL,
       h1: "Best Hair Loss Treatments & Providers of 2026",
       h2: "Compare the top hair-loss telehealth providers, side by side",
