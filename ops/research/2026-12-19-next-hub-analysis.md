@@ -7,7 +7,8 @@ Next: operator picks a hub; Cleo writes the launch brief; Atlas builds the first
 - **מקום שני: האב להזדקנות וטיפול בהורים ("senior care").** דמוגרפיה חזקה ממקור ראשוני (לפי מפקד האוכלוסין, ב‑2029 שיעור בני 65+ עובר את שיעור הילדים), כסף גדול (התראות רפואיות, מכשירי שמיעה שכבר יש לנו תוכן עליהם, דיור מוגן 165 אלף חיפושים "assisted living near me", טיפול ביתי של 170‑190 מיליארד דולר), אבל המתחרים כבדים (AARP 91, NCOA 86, Caring 82, A Place for Mom 78) ושני הוורטיקלים הרווחיים ביותר מוסדרים (Medicare Advantage תחת כללי CMS; סוכנויות הפניה לדיור מוגן תחת ביקורת סנאט).
 - **מקום שלישי: האב לשינה.** קוהרנטי מאוד (בדיקת דום נשימה → CPAP/Inspire/Zepbound → מזרן → tracker), אבל שוק סקירות המזרנים הוא הדוגמה הקלאסית לאתרי אפיליאציה שנרכשו על ידי ספקים (Sleep Foundation שייך ל‑Sleep Doctor שמוכר בדיקות ו‑CPAP; Sleepopolis/Mattress Nerd שייכים ל‑Pillar4), והעמלות המאומתות דלות.
 - **לא מומלץ כהאב:** חיות מחמד (שוק מצוין, ביטוח +19.4%, אבל Chewy/Rover/NerdWallet שולטים, העמלות לליד, ושני האתרים הקודמים שלך בתחום ב‑DR 0), בריאות נשים (העמלה המאומתת היחידה: Wisp 5$ למשתמש חדש; מתנגש עם HRT הקיים), עור ואסתטיקה (RealSelf ומגזיני יופי, ליד‑ג'ן מקומי), דנטלי (מתחרים חלשים יחסית, אבל אין לנו סוקרים דנטליים והעמלות קטנות).
-- **מה לא אומת:** שיעורי העמלה של Quest, Function, Oura, Whoop, Prenuvo, cpap.com (קיימות תוכניות, הסכום לא פורסם); גדלי שוק הם הערכות של חברות מחקר סותרות (מצוין בכל שורה); נפחי חיפוש הם מטמון של Keyword Tool. פירוט בסעיף 7.
+- **השיקול העסקי (סעיף 3b): מי משלם לי על משתמש שרוכש.** מיפיתי 30 תוכניות שותפים לפי סוג: תשלום קבוע למכירה (מה שאתה מחפש), תשלום לליד, או אחוזים. מאומת מדפי הרשתות והספקים: Superpower 100$ לכל חבר חדש; Medical Guardian 56$ למכירה ו‑Bay Alarm 52$ להזמנה עם cookie של 120 יום; Alert1 20% ממכירה; Saatva 320$ למכירת מזרן; Curology 24$; Nurx 6.40$‑60$ לפי מוצר; DentalPlans 24$; Everlywell 4$; LetsGetChecked 8%‑16%; Wisp 5$. במודל יחידה שקוף (הנחות מסומנות: 20% מהמבקרים לוחצים, 3% מהלוחצים קונים, הממוצע בבריאות לפי מקור משני), 1,000 מבקרים בדפי כסף שווים כ‑600$ עם Superpower, כ‑330$ עם התראה רפואית, כ‑144$ עם Curology, וכ‑24$ עם Everlywell. האב ה‑longevity מנצח גם כאן כי יש בו שילוב של בונוס קבוע גבוה על כרטיס נמוך (Superpower) עם כרטיסים גבוהים שעוד אין עליהם דיל ציבורי (Prenuvo 1,199$‑3,599$, Oura, קליניקות) ולכן יש מקום למשא ומתן ישיר.
+- **מה לא אומת:** שיעורי העמלה של Quest, Function, Oura, Whoop, Prenuvo, cpap.com, Hims (קיימות תוכניות, הסכום לא פורסם; הערכות משניות מסומנות); גדלי שוק הם הערכות של חברות מחקר סותרות (מצוין בכל שורה); נפחי חיפוש הם מטמון של Keyword Tool. פירוט בסעיף 7.
 
 ## 1. Question and scope
 Which multi-vertical hub should the operator open next? "Hub" means what treatmentshub is: one audience and one buying mode, five or more verticals that share providers, networks and reviewers, a price index per vertical, "is X legit" and "X vs Y" pages, and affiliate CTAs. Any vertical, US market. The operator's own traffic history is out of scope by instruction; this is a market read. Section 8 keeps one factual line on the earlier hub domains because it changes the risk read, not the ranking.
@@ -25,6 +26,71 @@ Seven candidate hubs were defined so that each has at least four monetizable ver
 | **H7 Dental** | implants; aligners; dental insurance and savings plans; online dentist; whitening; dental tourism | 4 | 3 | 3 | 3 | 3 | 4 | 2 | 0.60+0.45+0.75+0.45+0.45+0.40+0.10 = **3.20** |
 | **H6 Skin and aesthetics** | Rx skincare telehealth; medspa injectables; at-home devices; laser and hair removal; hair loss (exists) | 4 | 3 | 3 | 4 | 2 | 3 | 3 | 0.60+0.45+0.75+0.60+0.30+0.30+0.15 = **3.15** |
 | **H5 Women's health across life stages** | menopause (exists as HRT); fertility and egg freezing; contraception, UTI and STI telehealth; pelvic health; PCOS and weight | 4 | 4 | 2 | 4 | 2 | 3 | 3 | 0.60+0.60+0.50+0.60+0.30+0.30+0.15 = **3.05** |
+
+## 3b. Business layer: who pays per purchasing user, how much, and the unit economics
+
+### 3b.1 Deal map (what each partner pays a publisher; read 2026-12-19)
+Payout types: **CPA-sale** = fixed amount per user who buys (the operator's preferred deal); **CPL** = per lead or quote, before purchase; **Rev-share** = percentage of the order. "Network listing" = the program's public page on FlexOffers or Awin, which states the current payout; "vendor page" = the brand's own partner page; "directory" = third-party aggregator, secondary and often stale.
+
+| Hub | Partner | Payout | Type | Cookie | Where | Ticket (verbatim price) | Confidence |
+|---|---|---|---|---|---|---|---|
+| H1 | Superpower | "$100 per sale" / "Earn $100 for every new member you refer" | CPA-sale | not stated | vendor page (partners.dub.co/superpower) | "$179 $199" per year | verbatim |
+| H1 | Quest Health | "earning on each lab test sold", rate not published | CPA-sale (rate unknown) | n/a | vendor page, network Impact | tests sold individually | verbatim (rate missing) |
+| H1 | Everlywell | "$4 per online sale (excluding Everlywell 360 purchases)" | CPA-sale | 30-day | FlexOffers listing | kit prices not read | verbatim (listing) |
+| H1 | LetsGetChecked | "8%-16% of sales" | Rev-share | 30-day | FlexOffers listing | kit prices not read | verbatim (listing) |
+| H1 | Function Health | ambassador program, compensation disclosed, rate not published | unknown | n/a | vendor policy page | "$365 per year" | verbatim (rate missing) |
+| H1 | Prenuvo | consumer referral pays credits only ("$400 off" for the referred person); one network program listed, rate unknown | unknown | n/a | vendor page; affilitizer (directory) | "$1,199" to "$3,599 $4,499" | verbatim (prices); payout unverified |
+| H1 | Oura | publisher partnership program with application form; terms private; directory estimate "$50 flat fee per sale or 10%" | CPA-sale or rev-share (unverified) | n/a | organizations.ouraring.com (vendor, via search); uppromote (directory) | ring price not read | secondary |
+| H1 | Whoop | "$50 – $100 per new member" (directory) | CPA-sale (unverified) | n/a | uppromote (directory); whoop.com 403 | n/a | secondary |
+| H1 / H2 | Eight Sleep | referral "cannot be used by businesses for affiliate lead generation"; FlexOffers lists "$0.32 (1 to 2,999 conversions) and $0.36 (3,000+ conversions) on leads" | CPL (tiny) or bizdev deal | 14 and 90-day listed | vendor terms; FlexOffers listing | n/a | verbatim |
+| H1 | Dexcom Stelo, Abbott Lingo | retail affiliate, not found | unknown | n/a | n/a | "$89 to $99 per month" (secondary) | not found |
+| H1 | Fountain Life, Biograph, Human Longevity | no public program; lead-gen by negotiation | n/a | n/a | n/a | "$595" to "$25,000" (secondary) | not found |
+| H1 bridge | Hims & Hers | directories: "$15 – $40+ per new customer sale (varies by network)"; Hers on FlexOffers "$4 commission per online lead"; hims.com/affiliates 403 | CPA-sale and CPL (unverified) | 30-day (Hers) | directories; search snippet of FlexOffers | n/a | secondary |
+| H1 bridge | RevOffers telehealth offers (weight loss, TRT, ED) | already live on treatmentshub, 42 CTA links | CPA (terms in the operator's dashboard, not in repo) | n/a | `src/lib/seeds/*` | n/a | verbatim (existence) |
+| H3 | Medical Guardian | "The payout is $56 on sales." | CPA-sale | "120-day cookie duration" | FlexOffers listing | "Memberships from $39.95/month, plus a one-time device cost" | verbatim |
+| H3 | Bay Alarm Medical | "The payout is $52 per order." | CPA-sale | "120-day cookie" | FlexOffers listing | "$27.95/mo", "$34.95/mo", "$39.95/mo" | verbatim |
+| H3 | Alert1 | "base 20% commission rate from the initial sale, including any accessories purchased" | Rev-share | "90 Day Cookie Duration" | Awin merchant profile | n/a | verbatim |
+| H3 | Lexie Hearing | "up to 7.5%", 14-day cookie | Rev-share | 14-day | getlasso (directory) | n/a | secondary |
+| H3 | Jabra Enhance | no program page found | unknown | n/a | vendor site | "$1,195", "$1,695", "$1,995" | verbatim (prices) |
+| H3 | A Place for Mom, Caring.com | "paid by our senior living network communities when a family we refer chooses to move into a community"; fee "often equivalent to one month's rent" (secondary); both run partner portals | referral fee on move-in (not a standard CPA) | n/a | aplaceformom.com/about; caring.com partner portal | n/a | verbatim (model), secondary (fee) |
+| H3 | Home-care agencies, Medicare Advantage brokers | lead-gen; CMS CY2027 TPMO rules apply to any plan marketing | CPL (regulated) | n/a | cms.gov (rule), law-firm summaries | n/a | secondary |
+| H2 | Saatva | "The payout is $320 per sale." | CPA-sale | "30-day cookie duration" | FlexOffers listing | mattress prices not read | verbatim (listing) |
+| H2 | Purple | program listed on FlexOffers, payout line not captured | unknown | n/a | FlexOffers | n/a | not captured |
+| H2 | cpap.com | "competitive commissions", rate not published | Rev-share (unknown) | n/a | vendor page | n/a | verbatim (rate missing) |
+| H2 | Lofta, Sleep Doctor | no public affiliate program (Sleep Doctor runs a physician referral program) | n/a | n/a | vendor pages | "$189" test | verbatim (prices) |
+| H6 | Curology | "The payout is $24 per sale." | CPA-sale | "30-day cookie" | FlexOffers listing | "$24.95 * when you subscribe" | verbatim |
+| H6 | Nurx | "ranges from $6.40 – $60 depending on the item SKU" | CPA-sale by SKU | 30-day | FlexOffers listing | tretinoin "$30 / month x 3 months" | verbatim |
+| H6 | Musely | rate not published | unknown | 30-day | FlexOffers listing | "$50-100" per month | verbatim (rate missing) |
+| H5 | Wisp | "$5 Commission on New User purchases and $2 on Return Users" | CPA-sale | n/a | vendor page, network Impact | n/a | verbatim |
+| H7 | DentalPlans.com | "The payout is $24 (Dental Plan purchase)." | CPA-sale | 30-day (secondary) | FlexOffers listing | n/a | verbatim |
+| H4 | Fetch, Embrace, Pets Best | "$25 per lead" (Fetch), "$5" to "$36 per lead" (Embrace, conflicting), "$2.40 per lead" (Pets Best) | CPL | 30 to 90-day | directories; insurer pages 404/403 | n/a | secondary |
+| H4 | Chewy, Dutch, Trupanion | no program page found (Chewy 404, Trupanion 403) | unknown | n/a | n/a | Dutch "$12 / mo" | not found |
+
+Blocked for this map: info.insidetracker.com, marekhealth.com, purple.com (apex), www.mdhearingaid.com, www.alert-1.com (not allowed); whoop.com, hims.com/affiliates, trupanion.com, dentalplans.com returned 403; FlexOffers rate-limited (429) on the Hims and Hers pages after 40 fetches.
+
+### 3b.2 Unit economics per 1,000 visitors to money pages (scenario arithmetic, assumptions labelled)
+Assumptions (not measurements): 20% of money-page visitors click a partner CTA; 3% of those clicks become a purchase on the partner site. The 3% is the health-and-wellness affiliate average quoted by one benchmark source (secondary; the same sources give a 2% to 5% range and a health EPC of about $0.72). For CPL deals, 10% of clicks become a qualified lead (assumption). So per 1,000 visitors: 200 clicks, 6 sales, or 20 leads.
+
+| Deal | Payout | Sales or leads per 1,000 visitors | Revenue per 1,000 visitors | Implied EPC (payout × 3%) |
+|---|---|---|---|---|
+| Superpower (H1) | $100 per sale | 6 | 6 × $100 = **$600** | $3.00 |
+| Medical Guardian (H3) | $56 per sale | 6 | 6 × $56 = **$336** | $1.68 |
+| Bay Alarm Medical (H3) | $52 per order | 6 | 6 × $52 = **$312** | $1.56 |
+| Saatva (H2) | $320 per sale | 6 | 6 × $320 = **$1,920** (mattress conversion is seasonal and the SERP is the hardest in this file; treat as a ceiling, not a plan) | $9.60 |
+| Curology (H6) | $24 per sale | 6 | 6 × $24 = **$144** | $0.72 |
+| Nurx (H6) | $6.40 to $60 per sale | 6 | 6 × $6.40 = $38 to 6 × $60 = **$360** | $0.19 to $1.80 |
+| DentalPlans (H7) | $24 per plan | 6 | **$144** | $0.72 |
+| Everlywell (H1) | $4 per sale | 6 | **$24** | $0.12 |
+| Wisp (H5) | $5 per new user | 6 | **$30** | $0.15 |
+| Fetch pet insurance (H4) | $25 per lead (secondary) | 20 leads | 20 × $25 = **$500** | $2.50 per click-equivalent |
+| Health affiliate benchmark (secondary) | EPC about $0.72 | n/a | 200 clicks × $0.72 = **$144** | $0.72 |
+
+Reading the table: a hub needs at least one anchor deal that pays $50 or more per purchasing user on a ticket under $400 (fast decision, high payout ratio), plus high-ticket verticals where no public deal exists yet and a direct CPA can be negotiated. H1 has both: Superpower is the anchor ($100 on a $199 sale, a 50.3% payout ratio), and Prenuvo ($1,199 to $3,599), Oura, Function, Fountain Life and Biograph are high-ticket brands without a published publisher rate, which is where a hub with dated comparison data can ask for a fixed bounty. H3's anchors are verified and long-cookie (Medical Guardian $56 and Bay Alarm $52 at 120 days), with senior-living referral fees as the negotiated upside, but under scrutiny. H2's Saatva bounty is the largest single number in the file, and also the most contested SERP and the most vendor-owned review ecosystem.
+
+### 3b.3 What to ask partners for (negotiation targets)
+- Fixed CPA per purchasing user of at least $50 where the ticket is under $400 and at least 10% where the ticket is above $1,000; cookie of 90 days or longer for considered purchases (scans, medical alert, hearing aids).
+- Leverage: impact.com's own portfolio data says a telehealth subscription "where patient lifetime value exceeds $500 in year one" can afford a "$68 CPA"; its 2025 CPA range is "$13 to $68" and revenue-per-action "$41 to $183". Brands are cutting "Content & editorial partners" (0.85x ROAS on ~45% of spend), so the pitch is conversion data and dated price tables, not pageviews.
+- Routes: Dub partner page (Superpower, direct), Impact (Quest, Everlywell, Wisp, Oura by application), FlexOffers (Medical Guardian, Bay Alarm, Saatva, Curology, Nurx, DentalPlans, LetsGetChecked), Awin (Alert1), RevOffers (existing hormone and weight-loss offers), direct bizdev (Prenuvo, Eight Sleep, Fountain Life, Biograph, Oura).
 
 ## 4. H1 Longevity and preventive health hub (recommended)
 
@@ -96,7 +162,8 @@ Read: the strongest money and the strongest demographic tailwind of the seven, a
 Read: the most coherent problem-to-solution hub and the lowest regulatory risk, with a built-in independence story (every big reviewer is vendor-owned). But the only verified payouts are small or unpublished, mattress commissions are 2 to 15% of a falling-price product, and the category is the textbook case of affiliate sites being bought by the brands they review. Third.
 
 ## 7. Could not verify (left out, not estimated)
-- Rates: Quest Health (Impact), Function Health ambassador, Oura partnerships, Whoop, Prenuvo network listing, cpap.com, Lofta (no affiliate page), Chewy (no affiliate page found), Embrace, Lemonade, Pets Best, Fetch, DentalPlans.com (403), hear.com (404), Medical Guardian and Bay Alarm (no affiliate pages; Bay Alarm has "health-partnerships"), Fountain Life and Biograph.
+- Rates: Quest Health (Impact), Function Health ambassador, Oura partnerships, Whoop, Prenuvo network listing, Hims (403), cpap.com, Lofta (no affiliate page), Chewy (no affiliate page found), Embrace, Lemonade, Pets Best, Fetch, Trupanion (403), Purple (payout line not captured), Musely, hear.com (404), Jabra Enhance, Fountain Life and Biograph. Medical Guardian, Bay Alarm, Saatva, Curology, Nurx, Everlywell, LetsGetChecked and DentalPlans rates come from FlexOffers network listings, which state current payouts but can lag the advertiser's terms; confirm inside the network after approval.
+- Funnel rates in §3b.2 (20% click-through, 3% conversion, 10% lead rate) are assumptions, labelled as such; the only external anchor is a secondary health-affiliate benchmark (about 3% conversion, about $0.72 EPC).
 - Market sizes: every market-size figure above comes from competing research vendors with different scopes (home care $61B to $258B; HSAT $0.7B to $2.1B; medspa US $9B to $10B vs AmSpa "$17 billion" industry claim; longevity clinics $2.6B to $6B). None is primary; NAPHIA ($6.2B US pet premium, +19.4%) and Census are the exceptions.
 - Demand for head terms with no cache: at home blood test, full body mri, prenuvo, oura ring (only "oura ring black friday" 27,100), whoop vs oura, egg freezing, home care for elderly, invisalign cost, laser hair removal at home, pet medication, online dermatologist.
 - SilverAssist acquisition of Caring.com (CB Insights only, plus the partner-page redirect). Lofta's August 2026 ownership change (one review site). Hims Q3 investor page (403); specialty revenue split not disclosed.
@@ -121,4 +188,5 @@ Ahrefs DR on 2026-12-19: edtreatmenthub.com 0.0, toponlinetherapy.io 0.1, dogfoo
 1. Open **the longevity and preventive health hub** as the next domain, with the six verticals in §4.5 and treatmentshub's hormone verticals cross-linked rather than duplicated. It is the only candidate that is strong on every column: coherent buyer journey, verified bounties, vendor-owned incumbents, low regulatory load, and the same machine we already run.
 2. Keep **the senior care hub** as the alternative if the operator weighs payout size and demographics above winnability and compliance cost; the retired hearing-aids seed is a ready first vertical.
 3. Do not spend on sleep, pets, dental, aesthetics or women's health as standalone hubs; sleep and Rx skincare remain good treatmentshub verticals (one config entry each).
-4. Before the domain: read the Quest and Oura rates inside Impact and Oura's partner portal, and confirm Prenuvo's network program; if two of the three pay a fixed bounty or 8% or more, proceed.
+4. Before the domain: read the Quest and Oura rates inside Impact and Oura's partner portal, and confirm Prenuvo's network program; if two of the three pay a fixed bounty or 8% or more, proceed. Open with Superpower on Dub (verified $100 per sale) so the hub earns from the first indexed page.
+5. Business gate for any hub (from §3b): at least one verified CPA-sale anchor of $50 or more per purchasing user, plus two high-ticket brands without a published publisher rate to negotiate with. H1 meets it today (Superpower; Prenuvo, Oura, Function). H3 meets the anchor test (Medical Guardian $56, Bay Alarm $52) with regulated upside. H2 meets it on paper (Saatva $320) in the hardest SERP in this file.
