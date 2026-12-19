@@ -36,6 +36,7 @@ These rules override convenience. Every agent on this repository (Cleo, Atlas, S
 ## 5. Site conventions
 - Read `node_modules/next/dist/docs/` before touching Next.js APIs; this is a modified Next 16.
 - Article images: generated with `scripts/article-image.mjs`, varied scenes, AI-generated people of different body sizes, no before/after, no text, no logos; shown in the grid card and floated beside the first section, never in the masthead.
+- **Alt text — every image, no exceptions:** ship strong, honest, descriptive alt that names the page's topic/keyword naturally and says what the image actually shows — never a claim, no "image of" / "photo of" filler, ≤100 characters. Missing or generic alt is a QA blocker: it is the image's primary SEO, AEO and accessibility signal (what Google Images, screen readers and AI answers read), so it matters more than the picture itself.
 - Don't delete files; add alongside (WebP next to PNG, etc.).
 - No sitewide "last updated" floor; dates come from the record that changed.
 - No model identifiers in commits, PR bodies, code or content.
