@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Check,
   X,
+  Newspaper,
 } from "lucide-react";
 import { getConfig } from "@/lib/config-store";
 import { PRICE_INDEX, PRICE_INDEX_VERIFIED, PRICE_CHANGELOG } from "@/lib/price-index";
@@ -58,6 +59,20 @@ const CAPTURES = [
   { provider: "embody", image: "/verification/tirzepatide-embody.webp", width: 900, height: 368, shows: "$49/mo semaglutide and $99/mo tirzepatide, flat pricing" },
   { provider: "altRx", image: "/verification/tirzepatide-altrx.webp", width: 900, height: 638, shows: "tirzepatide from $149 and semaglutide from $89" },
   { provider: "welludr", image: "/verification/tirzepatide-wellmedr.webp", width: 900, height: 325, shows: "tirzepatide from $89 and semaglutide from $49 a month" },
+];
+
+// Press-release syndication placements for the GLP-1 Price Tracker release,
+// distributed via GlobeNewswire in December 2026. These are NOT editorial
+// coverage - the release was carried on each outlet's press-release feed, so
+// the wording below says "appeared on", never "featured in". Outlet names are
+// plain text links, no logos/trademarks; links are nofollow (not endorsements).
+// URLs are operator-provided and live; do not alter or add to this list.
+const PRESS_PLACEMENTS = [
+  { name: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
+  { name: "AP News", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
+  { name: "FOX 8", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { name: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
+  { name: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
 ];
 
 const VERTICAL_LINKS = [
@@ -465,6 +480,42 @@ export default async function AboutPage() {
               )}
             </div>
           ))}
+        </section>
+
+        {/* ───── In the press ───── */}
+        <section id="in-the-press" className="mb-14 rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
+          <div className="flex items-start gap-3">
+            <Newspaper className="mt-0.5 h-6 w-6 shrink-0 text-[#0C4B75]" strokeWidth={2} />
+            <div className="min-w-0">
+              <h2 className="text-[22px] font-bold leading-tight text-[#191919] sm:text-[24px]">In the press</h2>
+              <p className="mt-1.5 max-w-[680px] text-[16px] leading-relaxed sm:text-[14.5px] text-gray-600">
+                Our{" "}
+                <Link href="/weight-loss/glp1-price-changes" className="font-semibold text-[#0C4B75] hover:underline">
+                  GLP-1 Price Tracker
+                </Link>{" "}
+                was distributed via GlobeNewswire in December 2026 and appeared on the press-release feeds of:
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2 text-[15px]">
+                {PRESS_PLACEMENTS.map((p, i) => (
+                  <li key={p.name} className="inline-flex items-center">
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="nofollow noopener noreferrer"
+                      className="font-semibold text-[#0C4B75] hover:underline"
+                    >
+                      {p.name}
+                    </a>
+                    {i < PRESS_PLACEMENTS.length - 1 && <span aria-hidden className="ml-2 text-gray-300">·</span>}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 max-w-[680px] text-[12.5px] leading-relaxed text-gray-400">
+                These are syndicated press-release placements, not editorial coverage or endorsements. We link them for
+                transparency.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* ───── Follow ───── */}
