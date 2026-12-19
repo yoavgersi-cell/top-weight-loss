@@ -163,13 +163,18 @@ export async function ReviewsIndexView({ ctx }: { ctx: SiteContext }) {
               className="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="mb-4 flex h-[50px] w-[130px] items-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  {...imgDims(provider.logo)}
-                  src={provider.logo}
-                  alt={`${provider.name} logo`}
-                  className="max-h-full max-w-full object-contain"
-                />
+                {provider.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    {...imgDims(provider.logo)}
+                    src={provider.logo}
+                    alt={`${provider.name} logo`}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                ) : (
+                  // No logo file for this provider: a plain text wordmark, never an invented logo.
+                  <span className="text-lg font-bold text-[#191919]">{provider.name}</span>
+                )}
               </div>
 
               <h2 className="text-lg font-bold text-[#191919]">

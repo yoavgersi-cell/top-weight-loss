@@ -587,5 +587,24 @@
     "partner": true,
     "ctaText": "View Plan",
     "description": ""
+  },
+  {
+    "id": "pentides",
+    "rank": 30,
+    "name": "Pentides",
+    "slug": "pentides",
+    "tagline": "Compounded semaglutide from $199, tirzepatide from $279 per 4-week supply (not FDA-approved); no membership, no auto-renewal",
+    "logo": "",
+    "reviewCount": 0,
+    "highlights": [
+      "Compounded semaglutide from $199, tirzepatide from $279 per 4-week supply (not FDA-approved)",
+      "No membership and no auto-renewal; longer supplies are one-time purchases",
+      "Available in 40 U.S. jurisdictions"
+    ],
+    "specialOffer": null,
+    "affiliateUrl": "#",
+    "partner": false,
+    "ctaText": "View Plan",
+    "description": ""
   }
 ]

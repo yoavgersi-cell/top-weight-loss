@@ -833,6 +833,19 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
   const trustStrip = REVIEW_TRUST_STRIP[provider.id];
   const showcase = HOW_IT_WORKS_SHOWCASE[provider.id];
 
+  // Affiliate gate for every outbound CTA and the commission disclosure on this
+  // page. A sponsored CTA is rendered only when the provider has a real tracked
+  // affiliate link; a non-partner (no real link, e.g. Pentides) gets the same
+  // treatment as the GLP-1 tracker - a "Not a partner" / "No affiliate link"
+  // badge, no CTA and no "we may earn a commission" line.
+  //
+  // Keyed on the resolved affiliateUrl, not the `partner` flag: several real
+  // affiliate providers (embody, altRx, shed...) carry partner=false in the
+  // seed and get their tracked link from the CMS/blob at runtime (see
+  // config-store: code "#" yields to a real blob link, while `partner` always
+  // comes from the seed). Gating on partner===true would strip their live CTA.
+  const hasAffiliateLink = !!provider.affiliateUrl && provider.affiliateUrl !== "#";
+
   // Note: we intentionally do NOT emit an AggregateOffer/price in the schema.
   // A structured price can surface in the SERP rich result and goes stale the
   // moment a provider changes pricing, so on-page pricing tables stay the single
@@ -1014,8 +1027,13 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
           <div className="mt-2 flex flex-col gap-4 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
             <div className="flex items-center gap-3.5 sm:gap-5">
               <div className="flex h-[44px] w-[96px] shrink-0 items-center sm:h-[50px] sm:w-[130px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={provider.logo} alt={`${provider.name} logo`} width={130} height={50} className="max-h-full max-w-full object-contain object-left" />
+                {provider.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={provider.logo} alt={`${provider.name} logo`} width={130} height={50} className="max-h-full max-w-full object-contain object-left" />
+                ) : (
+                  // No logo file for this provider: a plain text wordmark, never an invented logo.
+                  <span className="text-[18px] font-bold leading-tight text-[#191919] sm:text-[20px]">{provider.name}</span>
+                )}
               </div>
               <div className="min-w-0">
                 <h1 className="text-[22px] font-bold text-[#191919] sm:text-[28px]">
@@ -1066,20 +1084,33 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
             <div className="sm:hidden">
               <MedicalReviewBar path={`/${ctx.vertical}/reviews/${slug}`} />
             </div>
-            <ProviderCta
-              href={provider.affiliateUrl}
-              providerName={provider.name}
-              providerSlug={provider.id}
-              pageType="review"
-              sourceFlow="provider_review"
-              placement="review_cta"
-              className="flex h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-6 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61] sm:shrink-0"
-            >
-              Visit {provider.name}
-              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-            </ProviderCta>
+            {hasAffiliateLink ? (
+              <ProviderCta
+                href={provider.affiliateUrl}
+                providerName={provider.name}
+                providerSlug={provider.id}
+                pageType="review"
+                sourceFlow="provider_review"
+                placement="review_cta"
+                className="flex h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-6 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61] sm:shrink-0"
+              >
+                Visit {provider.name}
+                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </ProviderCta>
+            ) : (
+              <div className="flex shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-5 py-2 text-center">
+                <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-gray-600">Not a partner</span>
+                <span className="text-[11px] font-medium text-gray-400">No affiliate link</span>
+              </div>
+            )}
           </div>
-          <TrustDisclosure disclaimerHref={"/weight-loss/disclaimer"} />
+          {hasAffiliateLink ? (
+            <TrustDisclosure disclaimerHref={"/weight-loss/disclaimer"} />
+          ) : (
+            <p className="mt-2.5 max-w-[720px] text-[11.5px] leading-[1.55] text-gray-400 sm:mt-3 sm:text-[12px]">
+              We have no affiliate relationship with {provider.name} and earn nothing if you use it. It is listed for completeness.
+            </p>
+          )}
         </div>
       </div>
 
@@ -1404,27 +1435,30 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
           </div>
         </div>
 
-        {/* Mid-page CTA */}
-        <div className="mb-6 rounded-xl border border-[#0C4B75]/10 bg-[#0C4B75]/[0.03] p-5 text-center sm:p-6">
-          <p className="mb-3 text-[16px] font-bold text-[#191919]">
-            Interested in {provider.name}?
-          </p>
-          <p className="mb-4 text-[13px] text-gray-500">
-            Visit their site to check eligibility and current pricing.
-          </p>
-          <ProviderCta
-            href={provider.affiliateUrl}
-            providerName={provider.name}
-            providerSlug={provider.id}
-            pageType="review"
-            sourceFlow="provider_review"
-            placement="review_cta"
-            className="inline-flex h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-8 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
-          >
-            Visit {provider.name}
-            <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-          </ProviderCta>
-        </div>
+        {/* Mid-page CTA - only for providers with a real affiliate link; a
+            non-partner shows no CTA at all. */}
+        {hasAffiliateLink && (
+          <div className="mb-6 rounded-xl border border-[#0C4B75]/10 bg-[#0C4B75]/[0.03] p-5 text-center sm:p-6">
+            <p className="mb-3 text-[16px] font-bold text-[#191919]">
+              Interested in {provider.name}?
+            </p>
+            <p className="mb-4 text-[13px] text-gray-500">
+              Visit their site to check eligibility and current pricing.
+            </p>
+            <ProviderCta
+              href={provider.affiliateUrl}
+              providerName={provider.name}
+              providerSlug={provider.id}
+              pageType="review"
+              sourceFlow="provider_review"
+              placement="review_cta"
+              className="inline-flex h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0C4B75] px-8 text-[14px] font-bold text-white transition-colors hover:bg-[#093d61]"
+            >
+              Visit {provider.name}
+              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+            </ProviderCta>
+          </div>
+        )}
 
         {/* Best For */}
         <Section title="Who It's Best For">
@@ -1578,18 +1612,20 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
           </div>
           <div className="p-6">
             <ReadableProse text={review.finalVerdict} paragraphClassName="text-[16px] leading-[1.75] sm:text-[15px] text-gray-600" />
-            <ProviderCta
-              href={provider.affiliateUrl}
-              providerName={provider.name}
-              providerSlug={provider.id}
-              pageType="review"
-              sourceFlow="provider_review"
-              placement="review_cta"
-              className="mt-5 flex h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#0C4B75] text-[15px] font-bold text-white transition-colors hover:bg-[#093d61] sm:w-auto sm:px-8"
-            >
-              Visit {provider.name}
-              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-            </ProviderCta>
+            {hasAffiliateLink && (
+              <ProviderCta
+                href={provider.affiliateUrl}
+                providerName={provider.name}
+                providerSlug={provider.id}
+                pageType="review"
+                sourceFlow="provider_review"
+                placement="review_cta"
+                className="mt-5 flex h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#0C4B75] text-[15px] font-bold text-white transition-colors hover:bg-[#093d61] sm:w-auto sm:px-8"
+              >
+                Visit {provider.name}
+                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </ProviderCta>
+            )}
           </div>
         </div>
 
@@ -1749,13 +1785,15 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
       {/* Mobile-only sticky logo + CTA bar (operator request, Nov 4, 2026):
           one quiet, dismissible bar. Promo pop-ups were removed site-wide
           Dec 3, 2026 (operator decision: no intrusive UX). */}
-      <ReviewStickyCta
-        providerId={provider.id}
-        name={provider.name}
-        logo={provider.logo}
-        href={provider.affiliateUrl}
-        position={rankIndex >= 0 ? rankIndex + 1 : undefined}
-      />
+      {hasAffiliateLink && (
+        <ReviewStickyCta
+          providerId={provider.id}
+          name={provider.name}
+          logo={provider.logo}
+          href={provider.affiliateUrl}
+          position={rankIndex >= 0 ? rankIndex + 1 : undefined}
+        />
+      )}
     </div>
   );
 }
