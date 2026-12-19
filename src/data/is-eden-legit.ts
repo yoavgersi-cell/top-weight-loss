@@ -35,7 +35,7 @@ const S = {
 export const isEdenLegitArticle: Article = {
   slug: "is-eden-legit",
   image: "/article-images/is-eden-legit.webp",
-  imageAlt: "Man in his 40s sitting on a park bench in late afternoon light, reading on his phone with a tote bag beside him",
+  imageAlt: "Man on a park bench reading on his phone, checking reviews to judge whether Eden telehealth is legit",
   title: "Is TryEden Legit or a Scam? Eden Pharmacy, Price, Refunds",
   description:
     "Is TryEden legit or a scam? We read Eden's Terms and pharmacy pages (Nov 24, 2026): the $99 price, who fills the Rx, how to cancel, refunds.",

@@ -1168,6 +1168,9 @@ export const articles: Article[] = [
   },
   {
     slug: "semaglutide-cost-per-month",
+    image: "/article-images/semaglutide-cost-per-month.webp",
+    imageAlt:
+      "Blank monthly calendar, three stacks of coins and an unbranded injection pen, the monthly cost of semaglutide",
     title: "How Much Does Semaglutide Cost Per Month in 2026?",
     description:
       "A full breakdown of semaglutide monthly costs - brand-name Ozempic/Wegovy vs compounded options, with and without insurance, and how to find the lowest price.",
@@ -1752,6 +1755,9 @@ export const articles: Article[] = [
   },
   {
     slug: "is-embody-legit",
+    image: "/article-images/is-embody-legit.webp",
+    imageAlt:
+      "A matte navy shield with an embossed check mark on a clean surface, a trust and safety check concept",
     videoId: "hK_fL2gN7Mc",
     videoTitle: "Is embody legit?",
     videoDescription:
@@ -1844,6 +1850,9 @@ export const articles: Article[] = [
   },
   {
     slug: "embody-cost",
+    image: "/article-images/embody-cost.webp",
+    imageAlt:
+      "A navy balance scale with coins on one tray beside a stethoscope, weighing the cost of a weight-loss program",
     title: "Embody Cost 2026: GLP-1 Plans From $49/Month, Explained",
     description:
       "Embody pricing explained - compounded semaglutide from $49/month and tirzepatide from $99/month, what's included, and how it compares to other GLP-1 providers.",
@@ -2038,6 +2047,9 @@ export const articles: Article[] = [
   },
   {
     slug: "is-wellmedr-legit",
+    image: "/article-images/is-wellmedr-legit.webp",
+    imageAlt:
+      "A magnifying glass beside an embossed check mark on a clean clinical desk, verifying a telehealth provider",
     videoId: "L0l6IRO_6R0",
     videoTitle: "Is welludr legit?",
     videoDescription:
@@ -2344,7 +2356,7 @@ export const articles: Article[] = [
   {
     slug: "glp1-true-cost-month-1-vs-year-one",
     image: "/article-images/glp1-true-cost-month-1-vs-year-one.webp",
-    imageAlt: "Couple at a kitchen table going over household plans on a laptop",
+    imageAlt: "Couple at a kitchen table with a laptop, budgeting the month-one versus year-one cost of GLP-1 treatment",
     title: "What Will I Really Pay for a GLP-1? Month 1 to Year One",
     description:
       "The real cost of online GLP-1 treatment at verified prices: month 1, what you keep paying at your dose, and what year one adds up to, provider by provider.",
@@ -2721,6 +2733,9 @@ export const articles: Article[] = [
   },
   {
     slug: "foundayo-vs-wegovy-pill",
+    image: "/article-images/foundayo-vs-wegovy-pill.webp",
+    imageAlt:
+      "Two plain white oral tablets on either side of a thin divider on a clinical surface, comparing two weight-loss pills",
     title: "Foundayo vs Wegovy Pill: Results, Price & the Catch (2026)",
     description:
       "The Wegovy pill has the larger published result (13.6% at 64 weeks, 25 mg, OASIS 4) than Foundayo (11.1% at 72 weeks, 17.2 mg): a 2.5-point difference in separate trials, not a head-to-head (labels read Dec 1, 2026).",

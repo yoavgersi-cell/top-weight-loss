@@ -72,7 +72,7 @@ const S = {
 export const OT_ONLINE_THERAPY_PSYCHIATRY_GUIDE: ArticleData = {
   slug: "online-therapy-psychiatry-guide",
   image: "/article-images/online-therapy-psychiatry-guide.webp",
-  imageAlt: "Man in a sunroom chair on a laptop video call with earbuds in",
+  imageAlt: "Man in a sunroom chair with earbuds on a laptop video call, an online therapy and psychiatry session",
   title: "Online Therapy & Psychiatry: The Complete 2026 Guide",
   description:
     "How online therapy and online psychiatry work in 2026: the evidence, formats, costs, insurance, free options and privacy, plus how the main platforms differ.",

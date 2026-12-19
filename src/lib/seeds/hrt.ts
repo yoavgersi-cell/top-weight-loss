@@ -1011,6 +1011,9 @@ const articles: ArticleData[] = [
   // established knowledge only; no invented figures; clinician-decides framing.
   {
     slug: "hrt-side-effects",
+    image: "/article-images/hrt-side-effects.webp",
+    imageAlt:
+      "An unbranded hormone patch and pale capsules on a calm surface, a hormone therapy side effects concept",
     title: "HRT Side Effects: Common, Manageable and Serious (2026)",
     description:
       "HRT side effects women actually report: which settle as the body adjusts, which a dose or delivery change fixes, and the warning signs to call about.",
@@ -1091,6 +1094,9 @@ const articles: ArticleData[] = [
   },
   {
     slug: "how-long-can-you-stay-on-hrt",
+    image: "/article-images/how-long-can-you-stay-on-hrt.webp",
+    imageAlt:
+      "A navy hourglass with running sand beside a blank calendar, how long you can stay on HRT",
     title: "How Long Can You Stay on HRT? The Honest Answer (2026)",
     description:
       "There is no universal expiry date on HRT. Why the 'shortest time possible' rule has softened, what drives the duration decision, and why it's a periodic review.",
