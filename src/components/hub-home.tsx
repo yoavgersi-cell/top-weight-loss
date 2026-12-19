@@ -2,6 +2,7 @@ import { getPageReview, getReviewer, pageReviewSchema, reviewerDisplayName, revi
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { Fragment } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck, Stethoscope } from "lucide-react";
 import { VERTICALS, DEFAULT_VERTICAL, isPublishedVertical, isHiddenVertical, type Provider, type RankingPosition, type ReviewData } from "@/lib/config";
 import { getConfig } from "@/lib/config-store";
@@ -465,40 +466,54 @@ function HomeTrustRow() {
   return TRUST_VARIANT === "A" ? <HomeTrustRowA /> : <HomeTrustRowB />;
 }
 
-// ───── Press-release syndication line ─────
+// ───── Press-release syndication bar ─────
 // The GLP-1 Price Tracker release was distributed via GlobeNewswire (Dec 2026)
 // and carried on each outlet's press-release feed. These are NOT editorial
-// coverage, so the wording is "appeared on", never "featured in" / "as seen in".
-// Outlet names are plain muted text links - no logos/trademarks - and the links
-// are nofollow (not endorsements). URLs are operator-provided and live; do not
-// alter or add to this list. Kept understated so it reads as a quiet
-// credibility line, not a badge wall. Same copy/pattern as the About page card.
+// coverage, so the eyebrow keeps "distributed via GlobeNewswire" and the verb
+// "appeared on" - never "featured in" / "as seen in". The full "not editorial
+// coverage" disclosure lives on the About card (left untouched). Logos are the
+// operator-approved monochrome wordmarks (uniform neutral gray, transparent,
+// de-iconed) rendered at a uniform display height, muted by default and lifting
+// to full opacity on hover. Links are nofollow and open in a new tab (not
+// endorsements). URLs are operator-provided and live; do not alter the list.
+// No awards/review/NewsArticle schema - this is a quiet credibility strip.
 const PRESS_PLACEMENTS = [
-  { name: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
-  { name: "AP News", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
-  { name: "FOX 8", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
-  { name: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
-  { name: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { src: "/press-logos/yahoo-finance.png", alt: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
+  { src: "/press-logos/ap-news.png", alt: "AP News (Associated Press)", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
+  { src: "/press-logos/fox.png", alt: "FOX", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { src: "/press-logos/business-insider.png", alt: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
+  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
 ];
 
 function HomePressLine() {
   return (
-    <p className="mx-auto mt-6 max-w-[640px] text-center text-[12px] leading-relaxed text-gray-400">
-      Our{" "}
-      <Link href="/weight-loss/glp1-price-changes" className="text-gray-500 hover:underline">
-        GLP-1 price tracker
-      </Link>{" "}
-      has appeared on{" "}
-      {PRESS_PLACEMENTS.map((p, i) => (
-        <Fragment key={p.name}>
-          <a href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="text-gray-500 hover:underline">
-            {p.name}
+    <div className="mx-auto mt-6 max-w-[760px] text-center">
+      <p className="text-[12px] leading-relaxed text-gray-400">
+        Our{" "}
+        <Link href="/weight-loss/glp1-price-changes" className="text-gray-500 hover:underline">
+          GLP-1 price tracker
+        </Link>
+        , distributed via GlobeNewswire, appeared on
+      </p>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
+        {PRESS_PLACEMENTS.map((p) => (
+          <a
+            key={p.src}
+            href={p.href}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            className="inline-flex items-center opacity-60 transition-opacity duration-200 hover:opacity-100"
+          >
+            <Image
+              src={p.src}
+              {...imgDims(p.src)}
+              alt={p.alt}
+              className="h-[28px] w-auto object-contain"
+            />
           </a>
-          {i < PRESS_PLACEMENTS.length - 1 && <span aria-hidden className="text-gray-300">{" \u00B7 "}</span>}
-        </Fragment>
-      ))}
-      <span className="mt-1 block text-[11px] text-gray-400">via GlobeNewswire syndication, not editorial coverage</span>
-    </p>
+        ))}
+      </div>
+    </div>
   );
 }
 
