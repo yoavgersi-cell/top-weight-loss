@@ -1772,6 +1772,40 @@ ${EDEN_SIGNUP_FIGURE_3}
     finalVerdict: "Fridays pairs low compounded GLP-1 prices with an all-in membership - unlimited visits and coaching - for people who want predictability and are willing to commit to an annual plan to lock in the rate. As always with compounded medication, remember it is not FDA-approved, and check the plan length and promo terms before you sign up."
   },
   {
+    slug: "pentides",
+    updatedAt: "2026-12-19",
+    providerId: "pentides",
+    shortSummary: "Telehealth provider with compounded GLP-1 injections priced per 4-week supply, not per calendar month - semaglutide from $199 and tirzepatide from $279 per 4 weeks (not FDA-approved) - with no membership and no auto-renewal.",
+    reviewIntro: "Pentides is a telehealth weight-loss provider that prices its compounded GLP-1 injections per 4-week supply rather than per calendar month. Compounded semaglutide starts at $199 per 4 weeks and compounded tirzepatide at $279 per 4 weeks, with microdose versions of each also listed ($229 and $259 per 4 weeks). Compounded GLP-1 medications are not FDA-approved. Pentides says there is no membership and no auto-renewal, that longer supply options are separate one-time purchases, and that if treatment is not approved or you cancel before approval the card authorization is released and nothing is charged. It lists availability in 40 U.S. jurisdictions, with James O. Hill II, DO, as Medical Director. We list Pentides as a tracked provider and have no affiliate relationship with it.",
+    keyFeatures: [
+      "Compounded semaglutide from $199 and tirzepatide from $279 per 4-week supply (not FDA-approved)",
+      "Microdose semaglutide from $229 and microdose tirzepatide from $259 per 4 weeks",
+      "No membership and no auto-renewal; longer supply options are separate one-time purchases",
+      "Available in 40 U.S. jurisdictions; Medical Director James O. Hill II, DO"
+    ],
+    pricingSummary: "Pentides prices per 4-week supply (28 days), not per calendar month: compounded semaglutide from $199 and compounded tirzepatide from $279 per 4 weeks, plus microdose semaglutide from $229 and microdose tirzepatide from $259 per 4 weeks (Pentides' site, operator-verified December 19, 2026). Compounded medications are not FDA-approved. There is no membership and no auto-renewal; longer supply options are separate one-time purchases. To cancel, email help@thepentides.com; if treatment is not approved or you cancel before approval, the card authorization is released and nothing is charged.",
+    treatmentOptions: [
+      "Compounded semaglutide injection (GLP-1)",
+      "Compounded tirzepatide injection (GLP-1 + GIP)",
+      "Microdose compounded semaglutide and tirzepatide injections"
+    ],
+    pros: [
+      "Clear \"no membership, no auto-renewal\" terms, with longer supplies sold as one-time purchases",
+      "Nothing is charged if treatment is not approved or you cancel before approval",
+      "Microdose options available alongside the standard doses"
+    ],
+    cons: [
+      "Compounded medications are not FDA-approved",
+      "Prices are quoted per 4-week supply, not per calendar month, so the effective monthly cost is a little higher",
+      "Available in 40 U.S. jurisdictions, not nationwide"
+    ],
+    bestFor: [
+      "People who want compounded GLP-1 treatment without a membership or auto-renewal",
+      "Patients who prefer the option of a microdose starting point"
+    ],
+    finalVerdict: "Pentides offers compounded semaglutide and tirzepatide, including microdose options, with straightforward terms: no membership, no auto-renewal, and no charge if treatment is not approved or you cancel before approval. Its prices are quoted per 4-week supply rather than per calendar month, so compare the effective monthly cost against providers that quote monthly, and remember that compounded GLP-1 medications are not FDA-approved. We list Pentides as a tracked provider and earn nothing if you use it."
+  },
+  {
     slug: "livbody",
     updatedAt: "2026-09-02",
     providerId: "livbody",

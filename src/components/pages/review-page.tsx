@@ -1014,8 +1014,13 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
           <div className="mt-2 flex flex-col gap-4 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
             <div className="flex items-center gap-3.5 sm:gap-5">
               <div className="flex h-[44px] w-[96px] shrink-0 items-center sm:h-[50px] sm:w-[130px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={provider.logo} alt={`${provider.name} logo`} width={130} height={50} className="max-h-full max-w-full object-contain object-left" />
+                {provider.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={provider.logo} alt={`${provider.name} logo`} width={130} height={50} className="max-h-full max-w-full object-contain object-left" />
+                ) : (
+                  // No logo file for this provider: a plain text wordmark, never an invented logo.
+                  <span className="text-[18px] font-bold leading-tight text-[#191919] sm:text-[20px]">{provider.name}</span>
+                )}
               </div>
               <div className="min-w-0">
                 <h1 className="text-[22px] font-bold text-[#191919] sm:text-[28px]">

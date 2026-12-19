@@ -297,6 +297,31 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     commitment: "None - HSA/FSA approved",
     readOn: "2026-11-03",
   },
+  // December 19, 2026: Pentides added as a plain tracked provider (non-partner, no affiliate link,
+  // no CTA), from the operator's first-hand check of Pentides' live site that day. Pentides' site is
+  // network-blocked in this environment, so this is the operator's dated verification (our price
+  // verifier), not a read by us. Pentides quotes prices "per 4 weeks" (28 days), which is NOT a
+  // calendar month; every page appends a "/mo" label to the figure, so each note states the per-4-week
+  // basis verbatim so the figure is never silently relabelled. All products are compounded and not
+  // FDA-approved. The two headline products are the primary index figures (semaglutide from $199,
+  // tirzepatide from $279); the two microdose options ($229 semaglutide, $259 tirzepatide, both per
+  // 4 weeks) are carried in the notes. Appended with no preferential placement. New single-row
+  // addition, so PRICE_INDEX_VERIFIED is not moved.
+  {
+    providerId: "pentides",
+    edge: "No membership and no auto-renewal; prices are quoted per 4-week supply, not per calendar month",
+    semaglutide: {
+      price: "from $199",
+      note: "Price is per 4-week supply (28 days), not per calendar month - the \"/mo\" label shown with it is the table's own (Pentides' own wording is \"per 4 weeks\"). Compounded semaglutide injection from $199 per 4 weeks; Pentides also lists a microdose semaglutide injection from $229 per 4 weeks. Compounded, not FDA-approved. No membership and no auto-renewal; longer supply options are separate one-time purchases, not auto-renewals; cancel by emailing help@thepentides.com, and if treatment is not approved or you cancel before approval the card authorization is released and nothing is charged. Available in 40 U.S. jurisdictions; Medical Director James O. Hill II, DO. Pentides' site, operator-verified December 19, 2026",
+    },
+    tirzepatide: {
+      price: "from $279",
+      note: "Price is per 4-week supply (28 days), not per calendar month - the \"/mo\" label shown with it is the table's own (Pentides' own wording is \"per 4 weeks\"). Compounded tirzepatide injection from $279 per 4 weeks; Pentides also lists a microdose tirzepatide injection from $259 per 4 weeks. Compounded, not FDA-approved. No membership and no auto-renewal; longer supply options are separate one-time purchases, not auto-renewals; cancel by emailing help@thepentides.com, and if treatment is not approved or you cancel before approval the card authorization is released and nothing is charged. Available in 40 U.S. jurisdictions; Medical Director James O. Hill II, DO. Pentides' site, operator-verified December 19, 2026",
+    },
+    shipping: "Shipping terms not in our verified data (Pentides' site, operator-verified December 19, 2026)",
+    commitment: "No membership and no auto-renewal; longer supply options are separate one-time purchases, not auto-renewals. Cancel by emailing help@thepentides.com; if treatment is not approved or you cancel before approval, the card authorization is released and nothing is charged (Pentides' site, operator-verified December 19, 2026)",
+    readOn: "2026-12-19",
+  },
 ];
 
 // Date of the last operator verification pass over the index above. Bump it

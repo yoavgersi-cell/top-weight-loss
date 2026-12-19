@@ -72,6 +72,7 @@ export const REVIEW_FIRST_PUBLISHED: Record<string, Record<string, string>> = {
     arbor: "2026-12-10", // Add Arbor as a weight-loss provider with review and price-index row
     snag: "2026-12-10", // Add Snag as a weight-loss provider with review and price-index row
     fridays: "2026-12-10", // Add Fridays as a weight-loss provider with review and price-index row
+    pentides: "2026-12-19", // Add Pentides as a non-partner tracked provider with review and price-index row
   },
   trt: {
     // 733c408 "Publish the TRT vertical" is the commit that made the vertical
