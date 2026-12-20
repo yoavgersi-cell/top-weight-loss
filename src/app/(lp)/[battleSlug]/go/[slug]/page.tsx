@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { getConfig } from "@/lib/config-store";
-import { DEFAULT_VERTICAL } from "@/lib/config";
+import { DEFAULT_VERTICAL, AFFILIATE_PROVIDER_IDS } from "@/lib/config";
 import { PRICE_INDEX, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 import { PRODUCT_CATALOG } from "@/lib/product-catalog";
 import { HubLogo } from "@/components/hub-logo";
@@ -105,6 +105,16 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
   const embody = providers.find((p) => p.id === "embody");
   const eden = providers.find((p) => p.id === "eden");
 
+  // The loading screen shows the real verified weight-loss partners we work
+  // with - every provider in this vertical's ranking that is an actual
+  // affiliate (AFFILIATE_PROVIDER_IDS) and has a logo asset. Nothing invented;
+  // name + logo only, in ranking order. The match logic (embody/Eden) is
+  // unchanged - these logos are presentation for the "comparing partners" beat.
+  const matchPartners = config.ranking.providerOrder
+    .map((id) => config.providers.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => !!p && AFFILIATE_PROVIDER_IDS.includes(p.id) && !!p.logo)
+    .map((p) => ({ name: p.name, logo: p.logo }));
+
   return (
     <div className="bg-white text-[#191919]">
       {/* Top bar: logo + the disclosure line the site carries everywhere */}
@@ -131,7 +141,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
         <p className="mt-3 text-[15px] leading-[1.5] text-gray-600 sm:text-[16px]">{page.sub}</p>
       </header>
 
-      <NativeFunnel providers={providers} verifiedOn={verifiedOn} />
+      <NativeFunnel providers={providers} verifiedOn={verifiedOn} partners={matchPartners} />
 
       {/* The two providers at a glance - verified records, nothing else */}
       <section className="mx-auto max-w-[640px] px-4 pt-10">
