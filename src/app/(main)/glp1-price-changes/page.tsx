@@ -65,11 +65,10 @@ export const revalidate = 60;
 // actually changed - this is a record, not a render timestamp or a prediction.
 //
 // The URL stays /glp1-price-changes (linked sitewide and in the sitemap since
-// Oct 2026); the page grew from the change log into the tracker on Nov 3, 2026.
-// Dec 6, 2026: that rebuild came after the reviewer's Oct 26 and Oct 30 reviews,
-// so the page is out of the review log (src/data/reviewers.ts) and shows no
-// medical-review stamp; MedicalReviewBar and pageReviewSchema stay wired and
-// render nothing until a review of the tracker is logged.
+// Oct 2026); the page grew from the change log into the tracker on Nov 3, 2026,
+// and was reframed as the monthly GLP-1 Price & Trust Index on Dec 21, 2026.
+// MedicalReviewBar and pageReviewSchema render from src/data/reviewers.ts; a
+// review of this page is logged (Dec 14, 2026), so the review stamp shows.
 
 const PUBLISHED = "2026-10-06";
 const earliest = PRICE_CHANGES_NEWEST[PRICE_CHANGES_NEWEST.length - 1]?.date ?? PRICE_INDEX_VERIFIED;
@@ -1007,7 +1006,7 @@ export default async function PriceTrackerPage() {
                 "is compounded at a certified U.S. pharmacy" and that compounded medications are not FDA-approved,
                 read Dec 6, 2026), and the "Plans" rows (Medvi, TrimRx) are starting prices the provider does not
                 tie to one medication. Reword this sentence before adding a brand-name row to PRICE_INDEX. */}
-            Listed monthly price for compounded medication. The semaglutide and tirzepatide prices in this table are for compounded versions of those medicines, and compounded medicines are not FDA-approved; a row that shows a single &ldquo;Plans&rdquo; price is a starting price the provider does not tie to one medication. This table follows the index order and lists every row in full; for a cost ranking with 3/6/12-month totals and the trust terms, see the ranked true-cost table near the top. Providers are not all read on the same day: each row shows the date its price was last read (&ldquo;Price read&rdquo;). The newest read is {longDate(PRICE_INDEX_LATEST_READ)}{oldestRead && oldestRead !== PRICE_INDEX_LATEST_READ ? <> and the oldest is {longDate(oldestRead)}</> : null}.{olderRows.length > 0 && <> A row marked &ldquo;older read&rdquo; was last read before {longDate(PRICE_INDEX_LATEST_READ)}, and its price may have changed since.</>}{undatedNote}
+            Listed monthly price for compounded medication. The semaglutide and tirzepatide prices in this table are for compounded versions of those medicines, and compounded medicines are not FDA-approved; a row that shows a single &ldquo;Plans&rdquo; price is a starting price the provider does not tie to one medication. This table follows the index order and lists every row in full; for a cost ranking with 3/6/12-month totals and the trust terms, see the ranked true-cost table near the top. Providers are not all read on the same day: each row shows the date its price was last read (&ldquo;Price read&rdquo;). The newest read is {longDate(PRICE_INDEX_LATEST_READ)}{oldestRead && oldestRead !== PRICE_INDEX_LATEST_READ ? <> and the oldest is {longDate(oldestRead)}</> : null}.{rows.some((r) => !verifiedThisEdition(r)) && <> A row marked &ldquo;older read&rdquo; was read before this edition ({longDate(EDITION_SINCE)}) and its price may have changed since.</>}{undatedNote}
           </p>
           <div className="relative hidden overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm md:block">
             <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
@@ -1058,11 +1057,11 @@ export default async function PriceTrackerPage() {
                       <td className="max-w-[200px] px-4 py-4"><NoteDisclosure note={r.commitment} /></td>
                       <td className="px-4 py-4 text-[13px] leading-snug text-gray-600">
                         {r.readOn ? (
-                          <time dateTime={r.readOn} className={`whitespace-nowrap ${isOlderRead(r) ? "font-semibold text-amber-800" : ""}`}>{shortDate(r.readOn)}</time>
+                          <time dateTime={r.readOn} className={`whitespace-nowrap ${!verifiedThisEdition(r) ? "font-semibold text-amber-800" : ""}`}>{shortDate(r.readOn)}</time>
                         ) : (
                           <span className="font-semibold text-amber-800">On or before {shortDate(PRICE_INDEX_VERIFIED)}</span>
                         )}
-                        {isOlderRead(r) && <span className="mt-1 block w-fit whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
+                        {!verifiedThisEdition(r) && <span className="mt-1 block w-fit whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
                       </td>
                       <td className="px-4 py-4 text-[13px] text-gray-600">
                         {last ? <a href={`#${changeId(last)}`} className="hover:text-[#0C4B75] hover:underline">{shortDate(last.date)}</a> : <span className="text-gray-400">None logged</span>}
@@ -1122,11 +1121,11 @@ export default async function PriceTrackerPage() {
                   <p className="mt-3 border-t border-gray-100 pt-2 text-[12.5px] leading-snug text-gray-600">
                     <span className="font-semibold text-gray-700">Price read</span>{" "}
                     {r.readOn ? (
-                      <time dateTime={r.readOn} className={isOlderRead(r) ? "font-semibold text-amber-800" : ""}>{shortDate(r.readOn)}</time>
+                      <time dateTime={r.readOn} className={!verifiedThisEdition(r) ? "font-semibold text-amber-800" : ""}>{shortDate(r.readOn)}</time>
                     ) : (
                       <span className="font-semibold text-amber-800">on or before {shortDate(PRICE_INDEX_VERIFIED)}</span>
                     )}
-                    {isOlderRead(r) && <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
+                    {!verifiedThisEdition(r) && <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
                   </p>
                   <NoteDisclosure note={r.commitment} className="border-t border-gray-100 pt-2" />
                   {last && (
@@ -1401,7 +1400,7 @@ export default async function PriceTrackerPage() {
           </p>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">What we track.</strong> {rows.length} US telehealth providers currently listed, each with the headline monthly rate for compounded medication and the condition attached to it (a 12-month plan, a promotion, a flat month-to-month figure).</li>
-            <li><strong className="text-[#191919]">What &ldquo;read&rdquo; means.</strong> Each price is read on the provider&rsquo;s own public page, or taken from a pricing notice the provider sent, and dated. A change is logged only after it is verified. Providers are not all read on the same day, and each price carries its own read date; a row marked &ldquo;older read&rdquo; was last read before the newest read on the page.</li>
+            <li><strong className="text-[#191919]">What &ldquo;read&rdquo; means.</strong> Each price is read on the provider&rsquo;s own public page, or taken from a pricing notice the provider sent, and dated. A change is logged only after it is verified. Providers are not all read on the same day, and each price carries its own read date; a row marked &ldquo;older read&rdquo; was read before this edition ({longDate(EDITION_SINCE)}) and is kept out of the median and the &ldquo;cheapest&rdquo; pick.</li>
             <li><strong className="text-[#191919]">Read cadence.</strong> We re-read the index at least monthly, and sooner when we see a provider promotion. One entry is logged per verified change; the index, every page built from it, the feed and the CSV files update in the same step.</li>
             <li><strong className="text-[#191919]">Partner disclosure.</strong> Every row shows whether the provider is a &ldquo;Partner&rdquo; (we may earn a commission if you sign up through our link) or &ldquo;Not a partner&rdquo; (we earn nothing). Partner status does not affect ranking or the price shown, and non-partner rows carry no affiliate link at all.</li>
             <li><strong className="text-[#191919]">Transparency scorecard.</strong> We flag observed business practices only, score a provider only on what we have seen first-hand, and date each provider&rsquo;s last funnel review. These practices are facts, not a quality or safety rating.</li>
