@@ -666,7 +666,7 @@ ${ALTRX_SIGNUP_FIGURE}
     slug: "wellmedr",
     providerId: "wellmedr",
     updatedAt: "2026-11-26",
-    shortSummary: "Telehealth GLP-1 weight-loss program (its site says 100,000 patients, read Nov 26, 2026) - compounded semaglutide from $35/mo and tirzepatide from $65/mo (promotional prices, read Nov 26, 2026), plus brand-name options - with board-certified specialists and a weight-loss warranty.",
+    shortSummary: "Telehealth GLP-1 weight-loss program (its site says 100,000 patients, read Nov 26, 2026) - compounded semaglutide from $35/mo and tirzepatide from $65/mo (promotional prices, read Nov 26, 2026), plus brand-name options - with board-certified specialists and a weight-loss warranty. FDA warning letter on record (Warning Letter 736523, Nov 24, 2026).",
     reviewIntro: "welludr is a telehealth weight-loss platform which says on its site that its GLP-1 medications have been used by 100,000 patients across the U.S. (read Nov 26, 2026). It offers compounded GLP-1 (semaglutide) from $35/month and compounded GLP-1/GIP (tirzepatide) from $65/month (promotional prices, read Nov 26, 2026) - both shipped every 4 weeks at the same price no matter your dose - plus brand-name Ozempic and Zepbound for anyone who wants them. Board-certified specialists tailor your plan, treatment is 100% online with no office visit, and a Medical Weight-Care Coach supports you the whole way. It's backed by a weight-loss warranty. The realistic caveat is pace: standard delivery runs 3-5 business days rather than the 1-2 days you get from DirectMeds.",
     keyFeatures: [
       "Compounded semaglutide from $35/mo, tirzepatide from $65/mo (promotional prices, read Nov 26, 2026)",
@@ -4219,7 +4219,13 @@ const BRAND_TEXT_FIXES: [RegExp, string][] = [
   [/\balt\s?rx\b/gi, "altRx"],
   [/\bShed\b/g, "SHED"],
   [/\bEmbody\b/g, "embody"],
-  [/\bwell\s?medr\b/gi, "welludr"],
+  // FDA / legal-entity carve-out (Dec 21, 2026): the rebrand normalises the
+  // lowercase wordmark "wellmedr" / "well medr" to "welludr", but the capitalised
+  // legal name "Wellmedr" (as the FDA warning letter and corporate filings write
+  // it) and the domain "wellmedr.com" must survive verbatim. Case-sensitive /g
+  // leaves capital "Wellmedr" intact; the lowercase wordmark is still handled by
+  // the all-lowercase skip below and by the rebrand pass in fixBrandText.
+  [/\bwell\s?medr\b(?!\.com\b)/g, "welludr"],
   [/\bSprout\s+Health\b/gi, "Sprout"],
   [/\bdirect\s?meds\b/gi, "DirectMeds"],
   [/\bskinny\s?rx\b/gi, "skinnyRx"],
@@ -4240,8 +4246,10 @@ function fixBrandText(s: string): string {
     // wellmedr -> welludr rebrand (Oct 19, 2026): prose only, same guards, so
     // CMS-saved text follows the new name while paths and slugs stay intact.
     // "(formerly wellmedr)" is the one place the old name must survive, so
-    // readers and searches that know it still recognise the page.
-    .replace(/(?<![/\w"'.-])(?<!formerly )wellmedr(?![\w"-]|'(?!s\b))/g, "welludr");
+    // readers and searches that know it still recognise the page. The domain
+    // "wellmedr.com" is preserved too (the `\.com` guard), since the live site
+    // and the FDA record both use it.
+    .replace(/(?<![/\w"'.-])(?<!formerly )wellmedr(?![\w"-]|\.com\b|'(?!s\b))/g, "welludr");
   // Skip all-lowercase single-token matches (likely slugs/URLs in HTML bodies)
   return BRAND_TEXT_FIXES.reduce(
     (acc, [re, to]) => acc.replace(re, (m) => (m === m.toLowerCase() && !/\s/.test(m) ? m : to)),

@@ -295,6 +295,7 @@ const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
       "Real medical intake reviewed before prescribing",
       "100% online - message your provider anytime",
       "Discreet, unbranded packaging",
+      "FDA warning letter to Wellmedr LLC, November 24, 2026 (Warning Letter 736523), over labeling and FDA-approval claims; FDA page checked Dec 21, 2026",
     ],
   },
   healthrx: {
