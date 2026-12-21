@@ -3,7 +3,7 @@ import { medicalWebPageFields } from "@/lib/medical-schema";
 import type { Metadata } from "next";
 import { getConfig } from "@/lib/config-store";
 import { verticalHomeModified } from "@/lib/sitemaps";
-import { CONTENT_LAST_UPDATED, DEFAULT_VERTICAL, VERTICALS, isVertical, isPublishedVertical } from "@/lib/config";
+import { CONTENT_LAST_UPDATED, DEFAULT_VERTICAL, VERTICALS, isVertical, isPublishedVertical, DEFAULT_ROBOTS } from "@/lib/config";
 import { ROOT_CONTEXT, hubContext, canonicalUrl, hubLink, WEIGHT_LOSS_MIGRATED } from "@/lib/site-context";
 import Link from "next/link";
 import { ComparisonLayout } from "@/components/comparison-layout";
@@ -71,7 +71,7 @@ export async function generateMetadata({
     return {
       title: { absolute: vConfig.hero.h1 },
       description: metaDescription,
-      robots: isPublishedVertical(battleSlug) ? undefined : { index: false, follow: false },
+      robots: isPublishedVertical(battleSlug) ? DEFAULT_ROBOTS : { index: false, follow: false },
       alternates: { canonical },
       openGraph: { title: vConfig.hero.h1, description: metaDescription, url: canonical, type: "website" },
     };
