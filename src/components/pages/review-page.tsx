@@ -1174,6 +1174,18 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
               pageType="review"
               pageUrl={canonicalUrl(ctx, `/reviews/${slug}`)}
             />
+            {/* Contextual link to the price index - these two high-traffic
+                reviews feed the tracker, which is otherwise under-linked. Shown
+                only where the provider is in the live GLP-1 index. */}
+            {ctx.vertical === "weight-loss" && (provider.id === "embody" || provider.id === "altrx") && (
+              <p className="mt-3 text-[14px] leading-relaxed text-gray-600">
+                See how {provider.name}&rsquo;s price compares with every provider we track, ranked by true monthly cost and
+                re-checked each month, in our{" "}
+                <Link href={hubLink(ctx, "/glp1-price-changes")} className="font-semibold text-[#0C4B75] hover:underline">
+                  GLP-1 Price &amp; Trust Index
+                </Link>.
+              </p>
+            )}
           </div>
         )}
 

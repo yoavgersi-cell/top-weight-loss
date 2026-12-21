@@ -1,5 +1,10 @@
-import { PRICE_INDEX_VERIFIED, type PriceCell } from "@/lib/price-index";
-import { CSV_HEADERS, HUB, csv, currentRows } from "@/lib/price-feed";
+import { PRICE_DATA_UPDATED, PRICE_INDEX_VERIFIED, type PriceCell } from "@/lib/price-index";
+import { CSV_HEADERS, HUB, TRACKER_PATH, csv, currentRows } from "@/lib/price-feed";
+
+// Citation baked into every row (first column) so the attribution and the
+// edition travel with the data wherever it is copied.
+const EDITION = new Date(PRICE_DATA_UPDATED).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const CITATION = `Treatments Hub GLP-1 Price & Trust Index, ${EDITION}; ${HUB}${TRACKER_PATH}`;
 
 // CSV of the current verified GLP-1 price index: one row per provider, the
 // headline monthly price per medication with its condition, plus the date of
@@ -24,7 +29,7 @@ const condition = (c: PriceCell) =>
 export async function GET() {
   const rows: (string | number | null)[][] = [
     [
-      "provider", "provider_id",
+      "source", "provider", "provider_id",
       "semaglutide_usd_per_month", "semaglutide_condition",
       "tirzepatide_usd_per_month", "tirzepatide_condition",
       "plans_from_usd_per_month", "plans_from_condition",
@@ -33,7 +38,7 @@ export async function GET() {
   ];
   for (const r of await currentRows()) {
     rows.push([
-      r.name, r.providerId,
+      CITATION, r.name, r.providerId,
       r.semaValue, r.planValue !== null ? "see plans_from" : condition(r.semaglutide),
       r.tirzValue, r.planValue !== null ? "see plans_from" : condition(r.tirzepatide),
       r.planValue, r.planValue !== null ? r.plan!.note : "",

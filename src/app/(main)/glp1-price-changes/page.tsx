@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/og";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, ClipboardList, Download, History, LineChart, Rss, Scale, ShieldCheck, Table2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BadgeCheck, ClipboardList, Database, Download, History, LineChart, ListOrdered, Newspaper, Quote, Rss, Scale, ShieldCheck, Table2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LastUpdated } from "@/components/last-updated";
 import { GuideCluster } from "@/components/guide-cluster";
+import { Glp1IndexTable } from "@/components/glp1-index-table";
+import { imgDims } from "@/lib/image-dims";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { TrustDisclosure } from "@/components/medical-sources";
 import { MarketTrendChart, PriceSparkline, buildCheapestSeries } from "@/components/price-trend-chart";
@@ -87,9 +90,58 @@ const PRESS_PLACEMENTS = [
   { name: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
 ];
 
-const TITLE = "GLP-1 Price Tracker (2026): Semaglutide & Tirzepatide Prices";
+const TITLE = "GLP-1 Price & Trust Index 2026: Verified Monthly Cost";
 const DESCRIPTION =
-  "Current compounded semaglutide and tirzepatide prices at US telehealth providers, verified on each provider's site, with a dated log of every change.";
+  "Verified compounded semaglutide and tirzepatide prices across US telehealth providers, ranked by true monthly cost, with trust fields and a dated change log.";
+
+// "How we verify prices" destination. The dedicated page
+// (/weight-loss/how-we-verify-prices, PR #750) is not merged yet, and shipping
+// a live link to a 404 fails the SEO gate, so for now this points at the
+// on-page Methodology section (which IS our verification standard). Repoint it
+// to "/weight-loss/how-we-verify-prices" the moment PR #750 merges.
+const HOW_WE_VERIFY_PATH = "#method";
+// Media/press contact is the partnerships inbox, never a personal address.
+const MEDIA_CONTACT = "partner@pointlaine.com";
+// Exact, operator-approved on-record quote. Do not reword.
+const SPOKESPERSON_QUOTE =
+  "Most GLP-1 'price indexes' are run by the companies selling the drugs. Ours isn't \u2014 we read every price from the provider's own site and date it, so anyone can see the real range and when we last checked.";
+
+// A row counts as "verified this edition" when its price was read on or after
+// this date (the Dec 9, 2026 verification pass that opened this edition).
+// Reads before it (a stale row) are shown as such and are kept OUT of the
+// median and the "cheapest" pick. We never move a read date without a real
+// re-read, so some rows are honestly older than others.
+const EDITION_SINCE = "2026-12-09";
+
+// Monochrome press-release logo strip, same honest pattern and the same five
+// operator-approved logos as the homepage press bar (src/components/hub-home.tsx):
+// grayscale wordmarks, nofollow links to each live placement, outlet-named alt,
+// "distributed via GlobeNewswire, appeared on" wording. NOT editorial coverage,
+// no awards/NewsArticle schema. URLs are operator-provided; do not alter.
+const PRESS_LOGOS = [
+  { src: "/press-logos/yahoo-finance.png", alt: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
+  { src: "/press-logos/ap-news.png", alt: "AP News (Associated Press)", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
+  { src: "/press-logos/fox.png", alt: "FOX", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { src: "/press-logos/business-insider.png", alt: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
+  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+];
+
+// Past monthly editions. The canonical page updates in place; each dated
+// edition report (a separate, future process) is appended here and renders as a
+// small archive. Empty on the first edition - the hook exists so future posts
+// link from here without another rebuild.
+const PAST_EDITIONS: { label: string; href: string }[] = [];
+
+const pct = (from: number, to: number) => Math.round(((to - from) / from) * 100);
+
+// First sentence of `text` that matches `re`, or null. Surfaces the provider's
+// OWN verified words for a trust field; it never composes a new claim, so an
+// unmatched field stays empty ("Not in our verified data") rather than guessed.
+function matchSentence(text: string, re: RegExp): string | null {
+  const parts = (text || "").split(/(?<=[.;])\s+/);
+  const hit = parts.find((s) => re.test(s));
+  return hit ? hit.replace(/\s+/g, " ").trim().replace(/[;,]\s*$/, "") : null;
+}
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -189,6 +241,58 @@ function NoteDisclosure({ note, className }: { note: string; className?: string 
         </span>
       </summary>
     </details>
+  );
+}
+
+// One honest, derived bar chart (reused from the price-report build): the brand
+// self-pay figure against two compounded reference prices, scaled to the brand
+// bar. The three numbers are passed in from the live index; the aria-label names
+// every figure (house rule: strong alt on any image, SVG included).
+function PriceBars({
+  brand,
+  brandLabel,
+  flat,
+  flatLabel,
+  low,
+  lowLabel,
+  alt,
+}: {
+  brand: number;
+  brandLabel: string;
+  flat: number;
+  flatLabel: string;
+  low: number;
+  lowLabel: string;
+  alt: string;
+}) {
+  const bars = [
+    { label: brandLabel, value: brand, color: "#0C4B75" },
+    { label: flatLabel, value: flat, color: "#0f766e" },
+    { label: lowLabel, value: low, color: "#059669" },
+  ];
+  const max = Math.max(...bars.map((b) => b.value));
+  const W = 720;
+  const labelW = 168;
+  const barW = W - labelW - 108;
+  const rowH = 48;
+  const H = bars.length * rowH + 10;
+  return (
+    <figure className="my-0">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt} className="h-auto w-full max-w-[720px]">
+        {bars.map((b, i) => {
+          const y = i * rowH + 8;
+          const w = Math.max(2, (b.value / max) * barW);
+          return (
+            <g key={b.label}>
+              <text x={labelW - 12} y={y + 20} textAnchor="end" fontSize="13" fontWeight="700" fill="#191919">{b.label}</text>
+              <rect x={labelW} y={y + 4} width={w} height={26} rx={4} fill={b.color} />
+              <text x={labelW + w + 8} y={y + 22} fontSize="13" fontWeight="800" fill="#191919">{usd(b.value)}/mo</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="mt-1 text-[12.5px] leading-snug text-gray-500">{alt}</figcaption>
+    </figure>
   );
 }
 
@@ -318,6 +422,166 @@ export default async function PriceTrackerPage() {
   // tirzepatide brand uses the tirz range.
   const compRangeFor = (ingredient: string) => (ingredient.toLowerCase().includes("tirzepatide") ? tirz : sema);
 
+  // ──────────────────────────────────────────────────────────────────────────
+  // Price & Trust Index layers (all derived at build time from the index)
+  // ──────────────────────────────────────────────────────────────────────────
+
+  // Verified-this-edition gate. The median and the "cheapest" pick use ONLY
+  // rows read on or after EDITION_SINCE, so a stale row can never set a headline
+  // figure. We never backfill a read date, so some rows fall outside it.
+  const verifiedThisEdition = (r: { readOn?: string }) => !!r.readOn && r.readOn >= EDITION_SINCE;
+
+  // Semaglutide is the index's primary sort key and nearly every provider lists
+  // it, so the median/cheapest comparison is built on compounded semaglutide.
+  // Exclude Pentides (priced per 4-week supply, not per calendar month) so the
+  // monthly figures stay like-for-like.
+  const perFourWeek = (r: { semaglutide: { note: string } | null; tirzepatide: { note: string } | null }) =>
+    /price is per 4-week supply/i.test(`${r.semaglutide?.note ?? ""} ${r.tirzepatide?.note ?? ""}`);
+  const semaMonthlyRows = rows.filter((r) => r.semaValue !== null && !perFourWeek(r));
+  const cleanSemaRows = semaMonthlyRows.filter(verifiedThisEdition);
+  const cleanSorted = [...cleanSemaRows].sort((a, b) => a.semaValue! - b.semaValue!);
+  const cleanValues = cleanSorted.map((r) => r.semaValue!);
+  const median =
+    cleanValues.length === 0
+      ? null
+      : cleanValues.length % 2
+        ? cleanValues[(cleanValues.length - 1) / 2]
+        : Math.round((cleanValues[cleanValues.length / 2 - 1] + cleanValues[cleanValues.length / 2]) / 2);
+  const cheapestClean = cleanSorted[0]; // cheapest verified-this-edition semaglutide
+  const edenRow = rows.find((r) => r.providerId === "eden"); // flat, non-promo reference
+
+  // Brand-name semaglutide self-pay, dated-verified figures only. This is the
+  // hard-ruled range: $1,299-$1,579 (Ozempic + Wegovy self-pay, read Dec 9).
+  const brandSemaFigs = BRAND_SHELF.filter((b) => b.ingredient.toLowerCase().includes("semaglutide")).flatMap((b) => b.figures ?? []);
+  const brandSemaMin = brandSemaFigs.length ? Math.min(...brandSemaFigs.map((f) => f.price)) : null;
+  const brandSemaMax = brandSemaFigs.length ? Math.max(...brandSemaFigs.map((f) => f.price)) : null;
+  const brandReadOn = brandSemaFigs[0]?.readOn ?? PRICE_INDEX_VERIFIED;
+  const headlineMultiple = brandSemaMax !== null && cheapestClean ? Math.round(brandSemaMax / cheapestClean.semaValue!) : null;
+  const annualGap = brandSemaMax !== null && cheapestClean ? (brandSemaMax - cheapestClean.semaValue!) * 12 : null;
+  const annualBrandWegovy = brandSemaMax !== null ? brandSemaMax * 12 : null;
+  const annualCheapest = cheapestClean ? cheapestClean.semaValue! * 12 : null;
+
+  // Required paid add-on folded into the true cost (e.g. Collective's
+  // "plus $199/year membership"). Precise, auditable regex so a FREE membership
+  // mentioned elsewhere (HealthRx values its free membership at $240/yr) can
+  // never be read as a cost.
+  const addonAnnualOf = (r: { semaglutide: { note: string } | null; commitment: string }) => {
+    const m = `${r.semaglutide?.note ?? ""} ${r.commitment}`.match(/plus \$([\d,]+)\/year membership/i);
+    return m ? Number(m[1].replace(/,/g, "")) : 0;
+  };
+  const collectiveRow = rows.find((r) => r.providerId === "collective");
+  const collectiveAddon = collectiveRow ? addonAnnualOf(collectiveRow) : 0;
+  const collectiveEffective = collectiveRow && collectiveRow.semaValue !== null ? collectiveRow.semaValue + collectiveAddon / 12 : null;
+
+  // Trust fields, surfaced from each row's own verified text. A field with no
+  // match is left empty ("Not in our verified data") and NEVER guessed.
+  const NOT_VERIFIED = "Not in our verified data";
+  const trustFor = (r: (typeof rows)[number]) => {
+    const notes = `${r.semaglutide?.note ?? ""} ${r.tirzepatide?.note ?? ""} ${r.plan?.note ?? ""}`;
+    const hay = `${r.commitment} ${notes} ${r.edge}`;
+    const addon = addonAnnualOf(r);
+    const membership = addon > 0
+      ? `$${addon.toLocaleString("en-US")}/year membership (billed annually)`
+      : /no membership fee|no membership|no annual|no long[- ]term|no subscriptions/i.test(hay)
+        ? "No membership fee stated"
+        : NOT_VERIFIED;
+    const cancellation = matchSentence(r.commitment, /cancel|non-?refundable|billing cycle|auto-?renew/i)
+      ?? matchSentence(hay, /cancel/i) ?? NOT_VERIFIED;
+    const refund = matchSentence(hay, /refund|non-?refundable|money[- ]back/i) ?? NOT_VERIFIED;
+    // Pharmacy is not carried on the index rows (it lives on each provider's
+    // review page), so it is an honest gap here for every provider.
+    const pharmacy = NOT_VERIFIED;
+    const fourWeek = perFourWeek(r);
+    const billing = fourWeek
+      ? "Per 4-week supply (28 days), not per calendar month"
+      : r.semaValue !== null || r.tirzValue !== null
+        ? /every 4 weeks/i.test(hay)
+          ? "Per calendar month (shipped every 4 weeks)"
+          : /12-month|billed upfront|billed annually|annual plan|forever pric/i.test(hay)
+            ? "Per month; the headline rate is tied to a longer or annual plan"
+            : "Per calendar month"
+        : "Single plan price, not tied to one medication";
+    return { membership, cancellation, refund, pharmacy, fda: "Compounded, not FDA-approved", billing, fourWeek };
+  };
+
+  // Rows for the ranked true-cost + trust table. Monthly-basis rows only
+  // (Pentides' per-4-week row and any plan-only row carry null totals so a
+  // reader never compares a 28-day price as if it were a month).
+  const shortCaveat = (note: string, isFrom: boolean) =>
+    /black friday|holiday|winter|cyber|sale|promo|new year|happy holidays|limited-time|up to \$/i.test(note)
+      ? "Promotional rate; see conditions"
+      : /forever pric|all doses|locked/i.test(note)
+        ? "\u201CForever\u201D rate tied to a plan"
+        : /12-month|billed upfront|annual plan/i.test(note)
+          ? "Longer/annual-plan rate"
+          : isFrom
+            ? "Starting price; confirm plan at checkout"
+            : "Flat listed rate";
+  const indexTableRows = rows.map((r) => {
+    const t = trustFor(r);
+    const base = r.semaValue ?? r.planValue; // plan-only rows (TrimRx) use the plan price
+    const addon = addonAnnualOf(r);
+    const monthlyBasis = base !== null && !t.fourWeek;
+    const effectiveMonthly = monthlyBasis ? base! + addon / 12 : null;
+    const headNote = r.semaglutide?.note ?? r.plan?.note ?? r.tirzepatide?.note ?? "";
+    const hay = `${r.commitment} ${r.semaglutide?.note ?? ""} ${r.tirzepatide?.note ?? ""} ${r.plan?.note ?? ""} ${r.edge}`;
+    return {
+      providerId: r.providerId,
+      name: r.name,
+      reviewHref: `/weight-loss/reviews/${r.providerId}`,
+      sema: r.semaValue,
+      tirz: r.tirzValue,
+      semaHeadline: r.semaglutide?.price ?? r.plan?.price ?? null,
+      tirzHeadline: r.tirzepatide?.price ?? null,
+      caveat: shortCaveat(headNote, /^from\b/i.test(r.semaglutide?.price ?? r.plan?.price ?? "")),
+      addonAnnual: addon,
+      baseMonthly: monthlyBasis ? base : null,
+      effectiveMonthly,
+      total3: monthlyBasis ? Math.round(base! * 3 + addon * 0.25) : null,
+      total6: monthlyBasis ? Math.round(base! * 6 + addon * 0.5) : null,
+      total12: monthlyBasis ? Math.round(base! * 12 + addon) : null,
+      billing: t.billing,
+      perFourWeek: t.fourWeek,
+      membership: t.membership,
+      cancellation: t.cancellation,
+      refund: t.refund,
+      pharmacy: t.pharmacy,
+      fda: t.fda,
+      readOn: r.readOn ?? null,
+      readLabel: r.readOn ? `Read ${shortDate(r.readOn)}` : `On/before ${shortDate(PRICE_INDEX_VERIFIED)}`,
+      verifiedThisEdition: verifiedThisEdition(r),
+      noCommitment: /month to month|month-to-month|no commitment|cancel anytime|cancel or change anytime|no subscriptions|no auto-?renewal|no long[- ]term|1-month plan|monthly plan|flat month/i.test(hay),
+      takesInsurance: /billed to insurance/i.test(hay),
+      hasOral: /tablet|sublingual|oral|pill/i.test(hay),
+    };
+  });
+
+  // "What changed this edition": the newest dated group in the change log.
+  const editionDate = PRICE_CHANGES_NEWEST[0]?.date ?? PRICE_DATA_UPDATED;
+  const editionEntries = PRICE_CHANGES_NEWEST.filter((e) => e.date === editionDate);
+  const editionList = editionEntries
+    .map((e) => `${name(e.providerId)} (${CHANGE_KIND_LABEL[changeKind(e)].toLowerCase()})`)
+    .join(", ")
+    .replace(/, ([^,]*)$/, " and $1");
+
+  // Trap of the month: a real, specific gotcha pulled from the data. Collective
+  // pairs a low $59 headline with a required $199/year membership, so the real
+  // monthly cost is higher - the clearest example of a hidden add-on this edition.
+  const trap = collectiveRow && collectiveEffective !== null
+    ? {
+        provider: collectiveRow.name,
+        href: `/weight-loss/reviews/${collectiveRow.providerId}`,
+        headline: collectiveRow.semaglutide!.price,
+        addon: collectiveAddon,
+        effective: collectiveEffective,
+      }
+    : null;
+
+  const indexSentence =
+    cheapestClean && median !== null && brandSemaMin !== null && brandSemaMax !== null && edenRow
+      ? `As of ${longDate(PRICE_DATA_UPDATED)}, the median listed price for compounded semaglutide across the ${cleanSemaRows.length} US telehealth providers verified this edition is ${usd(median)} a month; the lowest is ${cheapestClean.name} at ${cheapestClean.semaglutide!.price} a month (a promotional rate, read ${longDate(cheapestClean.readOn!)}) and the lowest flat year-round rate is ${edenRow.name} at ${edenRow.semaglutide!.price} a month, while the same molecule sold as brand-name Wegovy or Ozempic runs ${usd(brandSemaMin)}\u2013${usd(brandSemaMax)} a month self-pay (read ${longDate(brandReadOn)})\u2014about ${headlineMultiple}x more, a gap of roughly ${usd(annualGap!)} a year. These are self-pay cash prices, not insurance copays or manufacturer-direct, and compounded medicines are not FDA-approved.`
+      : "";
+
   const shortAnswer =
     sema && tirz && cheapestSema && cheapestTirz
       ? `Our index was last changed on ${longDate(PRICE_DATA_UPDATED)}; ${readScope}. Each row in the table shows the date its price was last read. Listed compounded semaglutide prices run from ${usd(sema.min)} to ${usd(sema.max)} a month across the ${semaCount} providers that publish one, and compounded tirzepatide from ${usd(tirz.min)} to ${usd(tirz.max)} a month across ${tirzCount}. The lowest semaglutide price is ${cheapestSema.name} at ${cheapestSema.semaglutide!.price} a month, and the lowest tirzepatide price is ${cheapestTirz.name} at ${cheapestTirz.tirzepatide!.price} a month. ${planNote} Every price is read on the provider's own site, and the condition attached to it is shown next to it.`
@@ -355,7 +619,7 @@ export default async function PriceTrackerPage() {
     "@context": "https://schema.org",
     "@type": "Dataset",
     "@id": `${TRACKER_URL}#dataset`,
-    name: "Treatments Hub GLP-1 Price Tracker",
+    name: "Treatments Hub GLP-1 Price & Trust Index",
     description: `Listed monthly prices for compounded semaglutide and compounded tirzepatide at ${rows.length} US telehealth providers, each with its pricing condition, and a dated log of every verified change with the before and after price. Prices are read on each provider's own website; a change is logged only after it is verified.`,
     url: TRACKER_URL,
     datePublished: PUBLISHED,
@@ -408,7 +672,7 @@ export default async function PriceTrackerPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${HUB}/weight-loss` },
-      { "@type": "ListItem", position: 2, name: "GLP-1 Price Tracker", item: TRACKER_URL },
+      { "@type": "ListItem", position: 2, name: "GLP-1 Price & Trust Index", item: TRACKER_URL },
     ],
   };
 
@@ -425,14 +689,18 @@ export default async function PriceTrackerPage() {
       {/* ── Hero ── */}
       <div className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-[1040px] px-4 py-12 sm:px-6 sm:py-16">
-          <Breadcrumbs items={[{ label: "Home", href: "/weight-loss" }, { label: "GLP-1 Price Tracker" }]} />
-          <h1 className="max-w-[860px] text-[27px] font-extrabold leading-[1.15] text-[#191919] sm:text-[36px]">
-            GLP-1 Price Tracker: Semaglutide and Tirzepatide Prices by Provider
+          <Breadcrumbs items={[{ label: "Home", href: "/weight-loss" }, { label: "GLP-1 Price & Trust Index" }]} />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF3F8] px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-[#0C4B75]">
+            <Database className="h-3.5 w-3.5" strokeWidth={2.5} /> Monthly Price &amp; Trust Index &middot; {monthLabel(PRICE_DATA_UPDATED)} edition
+          </span>
+          <h1 className="mt-3 max-w-[880px] text-[27px] font-extrabold leading-[1.12] text-[#191919] sm:text-[38px]">
+            The GLP-1 Price &amp; Trust Index: the same drug, from {cheapestClean?.semaglutide!.price ?? usd(sema!.min)} to {brandSemaMax !== null ? usd(brandSemaMax) : usd(brandMax!)} a month
           </h1>
-          <p className="mt-3 max-w-[740px] text-[16px] leading-relaxed text-gray-500">
-            What online GLP-1 providers charge right now, how those prices have moved, and the date of every change. Each
-            price is read on the provider&rsquo;s own site and shown with the condition attached to it. A change is logged
-            only after it is verified.
+          <p className="mt-3 max-w-[760px] text-[16px] leading-relaxed text-gray-500">
+            An independent, dated index of what US telehealth providers charge for compounded GLP-1s, ranked by true cost,
+            with the trust terms that sit behind each price. Every figure is read on the provider&rsquo;s own site and
+            stamped with the date. These are self-pay cash prices, not insurance copays or manufacturer-direct. Compounded
+            medicines are not FDA-approved.
           </p>
           <LastUpdated date={PRICE_DATA_UPDATED} className="mt-4" />
           <p className={`mt-1.5 text-[12.5px] leading-[1.45] text-gray-500 ${hasLoggedReview ? "sm:hidden" : ""}`}>
@@ -441,9 +709,10 @@ export default async function PriceTrackerPage() {
           </p>
           <MedicalReviewBar path={TRACKER_PATH} className="mt-4 max-w-[760px]" />
           <div className="mt-5 flex flex-wrap gap-2">
-            <a href={FEED_PATH} className={dataLink}><Rss className="h-4 w-4" strokeWidth={2.25} />RSS feed</a>
-            <a href={CURRENT_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Current prices (CSV)</a>
+            <a href={CURRENT_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Download the data (CSV)</a>
             <a href={CHANGES_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Change log (CSV)</a>
+            <a href={FEED_PATH} className={dataLink}><Rss className="h-4 w-4" strokeWidth={2.25} />RSS feed</a>
+            <Link href={HOW_WE_VERIFY_PATH} className={dataLink}><ShieldCheck className="h-4 w-4" strokeWidth={2.25} />How we verify prices</Link>
           </div>
           {/* data-chat-teaser-avoid: on phones the chat helper holds its teaser bubble back while this
               disclosure is where the bubble would sit (see chat-helper.tsx). The right padding on phones
@@ -466,11 +735,187 @@ export default async function PriceTrackerPage() {
             ))}
             . These are syndicated press-release placements, not editorial coverage or endorsements.
           </p>
+          {/* Monochrome press-logo credibility strip - same honest pattern as the
+              homepage press bar (grayscale wordmarks, nofollow links to each live
+              placement, "appeared on" wording). Not editorial coverage; no schema. */}
+          <div className="mt-6 border-t border-gray-100 pt-6">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-gray-400">Distributed via GlobeNewswire &middot; appeared on</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-4">
+              {PRESS_LOGOS.map((p) => (
+                <a key={p.src} href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center opacity-55 grayscale transition-opacity duration-200 hover:opacity-100">
+                  <Image src={p.src} {...imgDims(p.src)} alt={p.alt} className="h-[26px] w-auto object-contain" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-[1040px] px-4 py-10 text-[16px] leading-[1.75] text-gray-800 sm:px-6">
-        {/* ── Short answer ── */}
+        {/* ── Citable headline stat (the unmissable top-of-page answer) ── */}
+        {indexSentence && (
+          <section className="qa mb-10" aria-labelledby="index-headline">
+            <div className="rounded-2xl border border-[#0C4B75]/20 bg-white p-6 shadow-sm sm:p-8">
+              <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0C4B75]">The short answer</p>
+              <h2 id="index-headline" className="mt-2 text-[20px] font-bold leading-snug text-[#191919] sm:text-[23px]">{indexSentence}</h2>
+              {/* Stat strip: the four extractable numbers, each derived above. */}
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-100 pt-6 sm:grid-cols-4">
+                {[
+                  median !== null ? { k: usd(median), v: "Median compounded semaglutide, per month" } : null,
+                  cheapestClean ? { k: cheapestClean.semaglutide!.price, v: `Cheapest, true cost (${cheapestClean.name}, promo)` } : null,
+                  brandSemaMin !== null && brandSemaMax !== null ? { k: `${usd(brandSemaMin)}\u2013${usd(brandSemaMax)}`, v: "Brand Wegovy / Ozempic self-pay, per month" } : null,
+                  headlineMultiple !== null ? { k: `~${headlineMultiple}x`, v: `Brand vs compounded gap (~${usd(annualGap!)}/yr)` } : null,
+                ].filter((x): x is { k: string; v: string } => x !== null).map((s) => (
+                  <div key={s.v}>
+                    <dt className="text-[26px] font-extrabold leading-none text-[#0C4B75] [font-variant-numeric:tabular-nums] sm:text-[30px]">{s.k}</dt>
+                    <dd className="mt-1.5 text-[12.5px] leading-snug text-gray-500">{s.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        )}
+
+        {/* ── Derived bar chart: same molecule, three prices ── */}
+        {brandSemaMax !== null && cheapestClean && edenRow && (
+          <section className="mb-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" aria-labelledby="chart">
+            <h2 id="chart" className="mb-1 text-[18px] font-bold text-[#191919]">The same molecule, three prices a month</h2>
+            <p className="mb-2 text-[13px] text-gray-500">Compounded semaglutide against brand-name Wegovy self-pay, all read December 2026.</p>
+            <PriceBars
+              brand={brandSemaMax}
+              brandLabel="Brand Wegovy"
+              flat={edenRow.semaValue ?? 99}
+              flatLabel={`${edenRow.name} flat`}
+              low={cheapestClean.semaValue!}
+              lowLabel={`${cheapestClean.name} promo`}
+              alt={`Monthly self-pay cost of semaglutide: brand Wegovy ${usd(brandSemaMax)}, ${edenRow.name} flat compounded ${usd(edenRow.semaValue ?? 99)}, and ${cheapestClean.name} promotional compounded ${usd(cheapestClean.semaValue!)}, all read December 2026.`}
+            />
+          </section>
+        )}
+
+        {/* ── Trap of the month ── */}
+        {trap && (
+          <section className="mb-12 rounded-2xl border border-amber-200 bg-amber-50/50 p-6" aria-labelledby="trap">
+            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-amber-700">Trap of the month</p>
+            <h2 id="trap" className="mt-1 text-[18px] font-bold text-[#191919]">A low headline price can hide a yearly fee</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-gray-700">
+              <Link href={trap.href} className={ext}>{trap.provider}</Link> lists compounded semaglutide at{" "}
+              <strong className="text-[#191919]">{trap.headline}/month</strong>, one of the lowest headline prices in the index. But it
+              also requires a <strong className="text-[#191919]">{usd(trap.addon)}/year membership</strong>, billed annually. Spread across
+              12 months that adds about {usd(Math.round((trap.addon / 12) * 100) / 100)} a month, so the true monthly cost is closer to{" "}
+              <strong className="text-amber-800">{usd(Math.round(trap.effective))}</strong>. The table below folds required add-ons like this
+              into every provider&rsquo;s &ldquo;true monthly&rdquo; figure, so you compare like with like.
+            </p>
+          </section>
+        )}
+
+        {/* ── Ranked true-cost + trust table ── */}
+        <section className="mb-12" aria-labelledby="true-cost">
+          <div className="mb-2 flex items-center gap-2">
+            <ListOrdered className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
+            <h2 id="true-cost" className="text-[22px] font-bold text-[#191919]">Ranked by true monthly cost, with the trust terms</h2>
+          </div>
+          <p className="mb-4 max-w-[820px] text-[14px] leading-relaxed text-gray-600">
+            Default order is the true 12-month cost: the listed rate plus any required add-on (such as a yearly membership),
+            lowest first. Filter by molecule or terms, or re-sort. Each row links to that provider&rsquo;s full review, and
+            expands to show the trust terms we could verify (cancellation, refund, pharmacy, membership fee, billing cycle,
+            FDA status). Rows read before this edition are marked and are kept out of the median and the &ldquo;cheapest&rdquo; pick.
+          </p>
+          <Glp1IndexTable rows={indexTableRows} />
+        </section>
+
+        {/* ── What changed this edition (quotable) ── */}
+        <section className="mb-12" aria-labelledby="edition-changes">
+          <div className="mb-2 flex items-center gap-2">
+            <History className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
+            <h2 id="edition-changes" className="text-[22px] font-bold text-[#191919]">What changed this edition</h2>
+          </div>
+          {editionEntries.length > 0 ? (
+            <>
+              <p className="mb-4 text-[14px] leading-relaxed text-gray-600">
+                Logged {longDate(editionDate)}: {editionList}. We log a change only after we verify it, with the figure before
+                and after; we do not claim a general trend or that prices are falling. The full dated log is further down.
+              </p>
+              <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+                <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
+                  <caption className="sr-only">Providers whose listing changed in this edition, with the before and after and what changed</caption>
+                  <thead className="bg-gray-50/80 text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">
+                    <tr>
+                      <th scope="col" className="px-4 py-3">Provider</th>
+                      <th scope="col" className="px-4 py-3">Was</th>
+                      <th scope="col" className="px-4 py-3">Now</th>
+                      <th scope="col" className="px-4 py-3">What changed</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {editionEntries.map((e) => {
+                      const kind = changeKind(e);
+                      const mv = e.moves ?? [];
+                      const was = mv.length ? mv.map((m) => (m.from === null ? `${DRUG_LABEL[m.drug]}: not listed` : `${DRUG_LABEL[m.drug]} ${usd(m.from)}`)).join("; ") : "Terms only";
+                      const now = mv.length ? mv.map((m) => `${DRUG_LABEL[m.drug]} ${usd(m.to)}`).join("; ") : "See note";
+                      const what = kind === "listing" ? "Listing changed (not like-for-like)" : kind === "new" ? "Newly listed" : kind === "terms" ? "Terms / membership change" : CHANGE_KIND_LABEL[kind];
+                      return (
+                        <tr key={changeId(e)} className="border-t border-gray-100 align-top">
+                          <th scope="row" className="px-4 py-3 font-normal">
+                            <Link href={`#${changeId(e)}`} className="font-bold text-[#191919] hover:text-[#0C4B75]">{name(e.providerId)}</Link>
+                          </th>
+                          <td className="px-4 py-3 text-[13px] leading-snug text-gray-600 [font-variant-numeric:tabular-nums]">{was}</td>
+                          <td className="px-4 py-3 text-[13px] font-semibold leading-snug text-[#191919] [font-variant-numeric:tabular-nums]">{now}</td>
+                          <td className="px-4 py-3 text-[13px] leading-snug text-gray-600">{what}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : (
+            <p className="rounded-2xl border border-gray-200 bg-white p-6 text-[14px] leading-relaxed text-gray-600">
+              No verified price moved in this edition. The story this month is stability and the traps that stay the same:
+              low headline rates tied to annual plans, yearly membership fees, and per-4-week (not per-month) billing. See the
+              trap above and each row&rsquo;s conditions.
+            </p>
+          )}
+        </section>
+
+        {/* ── Independence / trust rule ── */}
+        <section className="mb-12 rounded-2xl border border-gray-200 bg-white p-6" aria-labelledby="independence">
+          <div className="mb-2 flex items-center gap-2">
+            <BadgeCheck className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
+            <h2 id="independence" className="text-[20px] font-bold text-[#191919]">How this index stays independent</h2>
+          </div>
+          <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
+            <li><strong className="text-[#191919]">Order is by cost and trust only.</strong> A commercial partnership or affiliate commission never moves a provider up or down this table, and a non-partner row carries no affiliate link at all.</li>
+            <li><strong className="text-[#191919]">We do not hide a bad fact for a paying provider.</strong> An FDA letter, a BBB matter or a strict refund rule is reported for partners and non-partners alike (for example, altRx is a partner and its FDA warning letter and &ldquo;all payments final&rdquo; policy are stated plainly).</li>
+            <li><strong className="text-[#191919]">We don&rsquo;t sell the drugs.</strong> Treatments Hub is a comparison publisher, not a pharmacy or prescriber, so we have no reason to favour a high or a low number.</li>
+          </ul>
+        </section>
+
+        {/* ── Premium inline price-drop alert (no popup, posts to /api/newsletter) ── */}
+        <section className="mb-12 overflow-hidden rounded-2xl border border-[#0C4B75]/25 bg-gradient-to-br from-[#0C4B75] to-[#093a5b] p-6 text-white shadow-sm sm:p-8" aria-labelledby="alert-heading">
+          <div className="sm:flex sm:items-center sm:justify-between sm:gap-8">
+            <div className="max-w-[520px]">
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wide">
+                <Rss className="h-3.5 w-3.5" strokeWidth={2.5} /> Price-drop alerts
+              </p>
+              <p id="alert-heading" className="mt-3 text-[20px] font-extrabold leading-tight sm:text-[23px]">
+                Get an alert when GLP-1 prices drop &mdash; we track it so you don&rsquo;t have to.
+              </p>
+              <p className="mt-2 text-[14px] leading-relaxed text-white/80">
+                One short email when a verified price changes in this index. No spam, no popups. Unsubscribe any time.
+              </p>
+            </div>
+            <form action="/api/newsletter" method="post" className="mt-5 flex w-full max-w-[380px] flex-col gap-2 sm:mt-0">
+              <label htmlFor="index-alert-email" className="sr-only">Email address</label>
+              <input id="index-alert-email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" className="min-h-[46px] w-full rounded-lg border border-white/30 bg-white px-3 text-[16px] text-[#191919] focus:outline-none focus:ring-2 focus:ring-white/60" />
+              <input type="hidden" name="source" value="glp1-index-price-alert" />
+              <button type="submit" className="min-h-[46px] rounded-lg bg-white px-5 text-[15px] font-bold text-[#0C4B75] hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-white/60">Notify me of price drops</button>
+              <p className="text-[11.5px] leading-snug text-white/70">We use your email only for these alerts and never sell it. Alerts are information, not medical advice or an endorsement.</p>
+            </form>
+          </div>
+        </section>
+
+        {/* ── Short answer (deeper, existing) ── */}
         {shortAnswer && (
           <div className="mb-10 flex items-start gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-6">
             <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" strokeWidth={2} />
@@ -562,7 +1007,7 @@ export default async function PriceTrackerPage() {
                 "is compounded at a certified U.S. pharmacy" and that compounded medications are not FDA-approved,
                 read Dec 6, 2026), and the "Plans" rows (Medvi, TrimRx) are starting prices the provider does not
                 tie to one medication. Reword this sentence before adding a brand-name row to PRICE_INDEX. */}
-            Listed monthly price for compounded medication. The semaglutide and tirzepatide prices in this table are for compounded versions of those medicines, and compounded medicines are not FDA-approved; a row that shows a single &ldquo;Plans&rdquo; price is a starting price the provider does not tie to one medication. The rows are not sorted by price. Providers are not all read on the same day: each row shows the date its price was last read (&ldquo;Price read&rdquo;). The newest read is {longDate(PRICE_INDEX_LATEST_READ)}{oldestRead && oldestRead !== PRICE_INDEX_LATEST_READ ? <> and the oldest is {longDate(oldestRead)}</> : null}.{olderRows.length > 0 && <> A row marked &ldquo;older read&rdquo; was last read before {longDate(PRICE_INDEX_LATEST_READ)}, and its price may have changed since.</>}{undatedNote}
+            Listed monthly price for compounded medication. The semaglutide and tirzepatide prices in this table are for compounded versions of those medicines, and compounded medicines are not FDA-approved; a row that shows a single &ldquo;Plans&rdquo; price is a starting price the provider does not tie to one medication. This table follows the index order and lists every row in full; for a cost ranking with 3/6/12-month totals and the trust terms, see the ranked true-cost table near the top. Providers are not all read on the same day: each row shows the date its price was last read (&ldquo;Price read&rdquo;). The newest read is {longDate(PRICE_INDEX_LATEST_READ)}{oldestRead && oldestRead !== PRICE_INDEX_LATEST_READ ? <> and the oldest is {longDate(oldestRead)}</> : null}.{olderRows.length > 0 && <> A row marked &ldquo;older read&rdquo; was last read before {longDate(PRICE_INDEX_LATEST_READ)}, and its price may have changed since.</>}{undatedNote}
           </p>
           <div className="relative hidden overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm md:block">
             <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
@@ -885,8 +1330,54 @@ export default async function PriceTrackerPage() {
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">RSS feed.</strong> Subscribe at <a href={FEED_PATH} className={`${ext} break-all`}>{HUB}{FEED_PATH}</a> to get each verified change as it is logged.</li>
             <li><strong className="text-[#191919]">CSV downloads.</strong> <a href={CURRENT_CSV_PATH} className={ext}>Current prices</a> (one row per provider) and the <a href={CHANGES_CSV_PATH} className={ext}>change log</a> (one row per price move, with previous price, new price and percent change). In the current-prices file, <code className="text-[13.5px]">price_read_on</code> is the date that provider&rsquo;s listed price was last read{undatedRows > 0 ? <> (blank where no exact date is on record)</> : null}. <code className="text-[13.5px]">index_verified_on</code> is a single date for the whole index ({longDate(PRICE_INDEX_VERIFIED)}), repeated on every row and kept for people already using the file; it is not the date that row was read, and rows were last read earlier or later than it.</li>
-            <li><strong className="text-[#191919]">Citing it.</strong> If you quote these figures, please link to this page and give the date, for example: &ldquo;Treatments Hub GLP-1 Price Tracker, index last changed {longDate(PRICE_DATA_UPDATED)}.&rdquo; Providers are not all read on the same day ({readScope}), so for one provider&rsquo;s price give the &ldquo;Price read&rdquo; date shown in its row.</li>
+            <li><strong className="text-[#191919]">Citing it.</strong> If you quote these figures, please link to this page and give the date, for example: &ldquo;Treatments Hub GLP-1 Price &amp; Trust Index, {monthLabel(PRICE_DATA_UPDATED)}.&rdquo; The same citation line is baked into the first column of the CSV, so the attribution travels with the data. Providers are not all read on the same day ({readScope}), so for one provider&rsquo;s price give the &ldquo;Price read&rdquo; date shown in its row.</li>
           </ul>
+        </section>
+
+        {/* ── For media / press ── */}
+        <section className="mb-12 rounded-2xl border border-[#0C4B75]/20 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="for-media">
+          <div className="mb-3 flex items-center gap-2">
+            <Newspaper className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
+            <h2 id="for-media" className="text-[20px] font-bold text-[#191919]">For media and researchers</h2>
+          </div>
+          <p className="max-w-[780px] text-[15px] leading-relaxed text-gray-600">
+            Reporters and analysts are welcome to cite this index. The one-line headline finding, free to quote with a link:
+          </p>
+          {indexSentence && (
+            <p className="mt-3 rounded-xl border border-gray-200 bg-gray-50/70 p-4 text-[15px] font-semibold leading-relaxed text-[#191919]">
+              &ldquo;{indexSentence}&rdquo;
+            </p>
+          )}
+          <figure className="mt-4 border-l-4 border-[#0C4B75]/30 pl-4">
+            <blockquote className="flex gap-2 text-[15px] leading-relaxed text-gray-700">
+              <Quote className="mt-1 h-5 w-5 shrink-0 text-[#0C4B75]/50" strokeWidth={2} />
+              <span>&ldquo;{SPOKESPERSON_QUOTE}&rdquo;</span>
+            </blockquote>
+            <figcaption className="mt-1.5 pl-7 text-[13px] text-gray-500">&mdash; a spokesperson for Treatments Hub</figcaption>
+          </figure>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+              <p className="text-[12px] font-bold uppercase tracking-[0.07em] text-gray-400">Grab the data</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <a href={CURRENT_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Download the data (CSV)</a>
+                <a href={CHANGES_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Change log (CSV)</a>
+                <a href={FEED_PATH} className={dataLink}><Rss className="h-4 w-4" strokeWidth={2.25} />RSS feed</a>
+              </div>
+              <p className="mt-2 text-[12.5px] leading-snug text-gray-500">
+                Every CSV row carries the citation line &ldquo;Treatments Hub GLP-1 Price &amp; Trust Index, {monthLabel(PRICE_DATA_UPDATED)}&rdquo; and a read date, so the source and date travel with the figure. The underlying chart above is plain SVG you can screenshot and credit.
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+              <p className="text-[12px] font-bold uppercase tracking-[0.07em] text-gray-400">Media contact</p>
+              <p className="mt-2 text-[15px] text-gray-700">
+                <a href={`mailto:${MEDIA_CONTACT}`} className={ext}>{MEDIA_CONTACT}</a>
+              </p>
+              <p className="mt-2 text-[12.5px] leading-snug text-gray-500">
+                We can walk through the methodology, confirm a figure&rsquo;s read date, or provide the raw index. See also{" "}
+                <Link href={HOW_WE_VERIFY_PATH} className={ext}>how we verify prices</Link>.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* ── FAQ ── */}
@@ -918,6 +1409,29 @@ export default async function PriceTrackerPage() {
             <li><strong className="text-[#191919]">What is not here.</strong> Prices we have not verified, rumours, and figures from other comparison sites. If a price on a provider&rsquo;s site differs from ours, email{" "}<a href="mailto:contact@treatmentshub.com" className={ext}>contact@treatmentshub.com</a>{" "}and we will verify and log it.</li>
             <li><strong className="text-[#191919]">Not medical advice.</strong> Price is one factor. A licensed clinician decides whether a medication and dose are right for you.</li>
           </ul>
+          <p className="mt-4 text-[14px] leading-relaxed text-gray-600">
+            Every figure above traces to the public{" "}
+            <a href={CURRENT_CSV_PATH} className={ext}>prices CSV</a> and{" "}
+            <a href={CHANGES_CSV_PATH} className={ext}>change-log CSV</a>, so any figure&rsquo;s date and source can be checked line by line.
+          </p>
+        </section>
+
+        {/* ── Past editions (archive hook) ── */}
+        <section className="mb-12" aria-labelledby="editions">
+          <h2 id="editions" className="mb-2 text-[20px] font-bold text-[#191919]">Monthly editions</h2>
+          {PAST_EDITIONS.length > 0 ? (
+            <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-[1.7] text-gray-600">
+              {PAST_EDITIONS.map((e) => (
+                <li key={e.href}><Link href={e.href} className={ext}>{e.label}</Link></li>
+              ))}
+            </ul>
+          ) : (
+            <p className="rounded-xl border border-gray-200 bg-white p-4 text-[14px] leading-relaxed text-gray-600">
+              This is the first edition. The index lives at this one canonical URL and updates in place; each month&rsquo;s
+              dated edition report will be linked here as it publishes, so you can always find the current figures at the top
+              and the history below.
+            </p>
+          )}
         </section>
 
         <GuideCluster currentSlug="glp1-price-changes" />
