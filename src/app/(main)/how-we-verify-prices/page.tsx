@@ -82,7 +82,11 @@ export default async function HowWeVerifyPricesPage() {
     description: DESCRIPTION,
     image: [DEFAULT_OG_IMAGE.url],
     datePublished: PUBLISHED,
-    dateModified: PRICE_INDEX_VERIFIED,
+    // Guard so dateModified is never earlier than datePublished (the page was
+    // published today, after the current index-wide verification date). Mirrors
+    // cheapest-glp1's guard. The visible "last verified" body text stays bound to
+    // PRICE_INDEX_VERIFIED; only this schema field is clamped.
+    dateModified: PRICE_INDEX_VERIFIED > PUBLISHED ? PRICE_INDEX_VERIFIED : PUBLISHED,
     author: { "@type": "Organization", name: "Treatments Hub Research Team", url: `${HUB}/weight-loss/about` },
     publisher: {
       "@type": "Organization",
