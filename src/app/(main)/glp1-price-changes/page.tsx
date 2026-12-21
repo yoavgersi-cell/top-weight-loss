@@ -475,6 +475,25 @@ export default async function PriceTrackerPage() {
   const collectiveAddon = collectiveRow ? addonAnnualOf(collectiveRow) : 0;
   const collectiveEffective = collectiveRow && collectiveRow.semaValue !== null ? collectiveRow.semaValue + collectiveAddon / 12 : null;
 
+  // Per-provider FDA warning-letter records (verified against the FDA's own
+  // pages, Dec 2026). The generic "Compounded, not FDA-approved" disclaimer
+  // still shows on every row; this adds the specific on-record letter in the
+  // trust expander for the two providers that have one, so both partners render
+  // identically. Keyed by providerId. Any provider not listed has no letter and
+  // shows only the generic line.
+  const FDA_RECORDS: Record<string, { letterNo: string; date: string; url: string }> = {
+    wellmedr: {
+      letterNo: "736523",
+      date: "Nov 24, 2026",
+      url: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/wellmedr-llc-dba-wellmedr-736523-11242026",
+    },
+    altrx: {
+      letterNo: "728236",
+      date: "Jun 8, 2026",
+      url: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/trinity-healthcare-supply-llc-dba-altrx-728236-06082026",
+    },
+  };
+
   // Trust fields, surfaced from each row's own verified text. A field with no
   // match is left empty ("Not in our verified data") and NEVER guessed.
   const NOT_VERIFIED = "Not in our verified data";
@@ -549,6 +568,7 @@ export default async function PriceTrackerPage() {
       refund: t.refund,
       pharmacy: t.pharmacy,
       fda: t.fda,
+      fdaRecord: FDA_RECORDS[r.providerId] ?? null,
       readOn: r.readOn ?? null,
       readLabel: r.readOn ? `Read ${shortDate(r.readOn)}` : `On/before ${shortDate(PRICE_INDEX_VERIFIED)}`,
       verifiedThisEdition: verifiedThisEdition(r),

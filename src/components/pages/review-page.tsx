@@ -1,7 +1,7 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/og";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, X, ArrowRight, ArrowUpRight, Shield, Star, ArrowBigUp, ArrowBigDown, MessageCircle, ShieldCheck, UserRound, Users, Stethoscope, type LucideIcon } from "lucide-react";
+import { Check, X, ArrowRight, ArrowUpRight, Shield, Star, ArrowBigUp, ArrowBigDown, MessageCircle, ShieldCheck, UserRound, Users, Stethoscope, AlertTriangle, type LucideIcon } from "lucide-react";
 import { getConfig } from "@/lib/config-store";
 import { latestUpdate, VERTICALS, NOINDEX_WL_REVIEW_SLUGS, NOINDEX_WL_BATTLE_SLUGS, DEFAULT_ROBOTS } from "@/lib/config";
 import { servesBattle } from "@/lib/battle-slugs";
@@ -223,7 +223,12 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
 // cluster inside the existing review page (no separate page → no cannibalization).
 // Only defined for providers where the legitimacy signals are genuinely verifiable;
 // each signal is grounded in that provider's real credentials/practices.
-const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
+// A legit signal is either a plain positive fact (green check) or a flagged
+// regulatory-warning fact (neutral caution marker). The flag lives on the data,
+// not on string-matching the copy, so adverse facts like an FDA warning letter
+// never render with the positive green check.
+type LegitSignal = string | { text: string; type: "warning" };
+const REVIEW_LEGIT: Record<string, { verdict: string; signals: LegitSignal[] }> = {
   // HRT vertical (ported from hrtwomen.com, Oct 22, 2026); facts as verified
   // in src/lib/seeds/hrt.ts.
   winona: {
@@ -260,7 +265,7 @@ const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
       "Four named 503A pharmacies: RedRock (UT), Health Warehouse (KY), Precision Medicine (NY), Triad Rx (AL)",
       "Available in all 50 states and DC (altRx terms, May 6, 2026)",
       "Prices published: $89/mo semaglutide, $149/mo tirzepatide; no insurance required",
-      "FDA warning letter to Trinity HealthCare Supply, LLC dba altRx, June 8, 2026, still posted Dec 3, 2026",
+      { text: "FDA warning letter to Trinity HealthCare Supply, LLC dba altRx, June 8, 2026, still posted Dec 3, 2026", type: "warning" },
       "Cancel 72 hours before billing; all payments final and non-refundable (refund policy, Aug 25, 2026)",
     ],
   },
@@ -295,7 +300,7 @@ const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
       "Real medical intake reviewed before prescribing",
       "100% online - message your provider anytime",
       "Discreet, unbranded packaging",
-      "FDA warning letter to Wellmedr LLC, November 24, 2026 (Warning Letter 736523), over labeling and FDA-approval claims; FDA page checked Dec 21, 2026",
+      { text: "FDA warning letter to Wellmedr LLC, November 24, 2026 (Warning Letter 736523), over labeling and FDA-approval claims; FDA page checked Dec 21, 2026", type: "warning" },
     ],
   },
   healthrx: {
@@ -317,7 +322,7 @@ const REVIEW_LEGIT: Record<string, { verdict: string; signals: string[] }> = {
 // TRT vertical (ported from toptrt.io, Oct 22, 2026). Kept in its own map and
 // read only on /trt: dudemeds is also reviewed on /ed, and a TRT verdict must
 // not surface there.
-const REVIEW_LEGIT_TRT: Record<string, { verdict: string; signals: string[] }> = {
+const REVIEW_LEGIT_TRT: Record<string, { verdict: string; signals: LegitSignal[] }> = {
   hone: {
     verdict:
       "Yes - Hone Health is a legitimate, established telehealth provider. It doesn't sell testosterone off a shelf: treatment starts with real lab testing to confirm low testosterone and a licensed clinician's review, then continues with ongoing monitoring. That testing-first, clinician-directed model is exactly what a responsible TRT service should look like.",
@@ -1237,12 +1242,19 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
                 {legit.verdict}
               </p>
               <ul className="grid gap-2.5 sm:grid-cols-2">
-                {legit.signals.map((signal) => (
-                  <li key={signal} className="flex items-start gap-2.5 text-[14px] text-gray-800">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" strokeWidth={2} />
-                    {signal}
-                  </li>
-                ))}
+                {legit.signals.map((s) => {
+                  const sig = typeof s === "string" ? { text: s, type: null } : s;
+                  return (
+                    <li key={sig.text} className="flex items-start gap-2.5 text-[14px] text-gray-800">
+                      {sig.type === "warning" ? (
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" strokeWidth={2} aria-label="Regulatory caution" />
+                      ) : (
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" strokeWidth={2} />
+                      )}
+                      {sig.text}
+                    </li>
+                  );
+                })}
               </ul>
               <p className="mt-4 text-[12px] leading-relaxed text-gray-400">
                 &ldquo;Legitimate&rdquo; here means a real, licensed telehealth operation - not a

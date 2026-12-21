@@ -218,7 +218,12 @@ export function PriceSparkline({
   const desc = `${title}: ${points.map((p) => `${money(p.price)}${p.date ? ` on ${fmtDayYear(ms(p.date))}` : " before"}`).join(", then ")}. Latest ${money(last.v)}.`;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-labelledby={`${id}-t ${id}-d`} className="block h-auto w-full max-w-[200px]">
-      <title id={`${id}-t`}>{title} price over time</title>
+      {/* Single string child only: React renders a <title> element from a lone
+          string, but silently drops multiple children (e.g. `{title} price over
+          time`) on the server while the browser fills them in, which hydrates as
+          a text mismatch (React #418) and forces the whole page to client-regen.
+          Keeping one interpolated string makes SSR === client. */}
+      <title id={`${id}-t`}>{`${title} price over time`}</title>
       <desc id={`${id}-d`}>{desc}</desc>
       <line x1={padL} x2={x(t1)} y1={h - 2} y2={h - 2} stroke={GRID} strokeWidth={1} />
       <path d={stepPath(pts, x, y, t1)} fill="none" stroke={NAVY} strokeWidth={2} strokeLinejoin="round" />
