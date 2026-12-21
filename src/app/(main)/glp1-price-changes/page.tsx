@@ -93,12 +93,11 @@ const TITLE = "GLP-1 Price & Trust Index 2026: Verified Monthly Cost";
 const DESCRIPTION =
   "Verified compounded semaglutide and tirzepatide prices across US telehealth providers, ranked by true monthly cost, with trust fields and a dated change log.";
 
-// "How we verify prices" destination. The dedicated page
-// (/weight-loss/how-we-verify-prices, PR #750) is not merged yet, and shipping
-// a live link to a 404 fails the SEO gate, so for now this points at the
-// on-page Methodology section (which IS our verification standard). Repoint it
-// to "/weight-loss/how-we-verify-prices" the moment PR #750 merges.
-const HOW_WE_VERIFY_PATH = "#method";
+// "How we verify prices" CTA destination. The dedicated page
+// (/weight-loss/how-we-verify-prices) shipped in PR #750, so these CTAs now
+// point at the live canonical URL. The on-page Methodology section (id="method")
+// stays for in-page references.
+const HOW_WE_VERIFY_PATH = "/weight-loss/how-we-verify-prices";
 // Media/press contact is the partnerships inbox, never a personal address.
 const MEDIA_CONTACT = "partner@pointlaine.com";
 // Exact, operator-approved on-record quote. Do not reword.
