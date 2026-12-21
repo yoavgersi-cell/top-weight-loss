@@ -116,12 +116,16 @@ const EDITION_SINCE = "2026-12-09";
 // grayscale wordmarks, nofollow links to each live placement, outlet-named alt,
 // "distributed via GlobeNewswire, appeared on" wording. NOT editorial coverage,
 // no awards/NewsArticle schema. URLs are operator-provided; do not alter.
-const PRESS_LOGOS = [
+// `h` is an optional per-logo height override (px). Benzinga's wordmark is
+// ~7x wide (849x120) vs the others (~3x), so at equal pixel-height it optically
+// dominated the strip; dropping its height balances the five logos without
+// distorting any aspect ratio. Mirrors the homepage press bar (hub-home.tsx).
+const PRESS_LOGOS: { src: string; alt: string; href: string; h?: number }[] = [
   { src: "/press-logos/yahoo-finance.png", alt: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
   { src: "/press-logos/ap-news.png", alt: "AP News (Associated Press)", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
   { src: "/press-logos/fox.png", alt: "FOX", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
   { src: "/press-logos/business-insider.png", alt: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
-  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers", h: 17 },
 ];
 
 // Past monthly editions. The canonical page updates in place; each dated
@@ -741,7 +745,7 @@ export default async function PriceTrackerPage() {
             <div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-4">
               {PRESS_LOGOS.map((p) => (
                 <a key={p.src} href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center opacity-55 grayscale transition-opacity duration-200 hover:opacity-100">
-                  <Image src={p.src} {...imgDims(p.src)} alt={p.alt} className="h-[26px] w-auto object-contain" />
+                  <Image src={p.src} {...imgDims(p.src)} alt={p.alt} className={`w-auto object-contain ${p.h ? "" : "h-[26px]"}`} style={p.h ? { height: `${p.h}px` } : undefined} />
                 </a>
               ))}
             </div>

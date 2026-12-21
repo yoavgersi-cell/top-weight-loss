@@ -477,12 +477,18 @@ function HomeTrustRow() {
 // to full opacity on hover. Links are nofollow and open in a new tab (not
 // endorsements). URLs are operator-provided and live; do not alter the list.
 // No awards/review/NewsArticle schema - this is a quiet credibility strip.
-const PRESS_PLACEMENTS = [
+// Each logo is 120px tall intrinsically, rendered at a fixed height with
+// `w-auto object-contain`. Benzinga's wordmark is ~7x wide (849x120) vs the
+// others (~3x), so at equal pixel-height it optically dominated the row. `h`
+// is an optional per-logo height override (in px) that drops an over-wide
+// wordmark so all five read at roughly equal optical weight. Aspect ratio is
+// never distorted - only the height is tuned.
+const PRESS_PLACEMENTS: { src: string; alt: string; href: string; h?: number }[] = [
   { src: "/press-logos/yahoo-finance.png", alt: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
   { src: "/press-logos/ap-news.png", alt: "AP News (Associated Press)", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
   { src: "/press-logos/fox.png", alt: "FOX", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
   { src: "/press-logos/business-insider.png", alt: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
-  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers", h: 18 },
 ];
 
 function HomePressLine() {
@@ -508,7 +514,8 @@ function HomePressLine() {
               src={p.src}
               {...imgDims(p.src)}
               alt={p.alt}
-              className="h-[28px] w-auto object-contain"
+              className={`w-auto object-contain ${p.h ? "" : "h-[28px]"}`}
+              style={p.h ? { height: `${p.h}px` } : undefined}
             />
           </a>
         ))}
