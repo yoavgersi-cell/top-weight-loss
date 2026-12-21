@@ -69,6 +69,9 @@ const WL_STATIC_PATHS: { path: string; priority: number; changeFrequency: "weekl
   // verified price change re-submits it through IndexNow the same day.
   { path: "/glp1-price-changes", priority: 0.8, changeFrequency: "weekly", lastModified: PRICE_DATA_UPDATED },
   { path: "/glp1-provider-comparison", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-10-17" },
+  // The price-verification methodology page's lastmod is the index-wide
+  // verification date it binds and shows ("Prices last verified across every row").
+  { path: "/how-we-verify-prices", priority: 0.6, changeFrequency: "monthly", lastModified: PRICE_INDEX_VERIFIED },
   { path: "/weight-loss-pills", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-11-26" },
   { path: "/glp1-pills-vs-injections", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-10-22" },
   { path: "/retatrutide-weight-loss", priority: 0.8, changeFrequency: "weekly" },

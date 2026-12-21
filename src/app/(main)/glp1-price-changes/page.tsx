@@ -908,6 +908,10 @@ export default async function PriceTrackerPage() {
           <p className="mb-3 text-[12.5px] font-semibold text-gray-500">
             Methodology v{METHODOLOGY.version} · published {longDate(METHODOLOGY.published)} · last revised {longDate(METHODOLOGY.lastRevised)} · next review {longDate(METHODOLOGY.nextReview)}
           </p>
+          <p className="mb-3 text-[14px] leading-relaxed text-gray-600">
+            The full version, including why we verify independently and how a provider can submit pricing, is on{" "}
+            <Link href="/weight-loss/how-we-verify-prices" className={ext}>how we verify prices</Link>.
+          </p>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">What we track.</strong> {rows.length} US telehealth providers currently listed, each with the headline monthly rate for compounded medication and the condition attached to it (a 12-month plan, a promotion, a flat month-to-month figure).</li>
             <li><strong className="text-[#191919]">What &ldquo;read&rdquo; means.</strong> Each price is read on the provider&rsquo;s own public page, or taken from a pricing notice the provider sent, and dated. A change is logged only after it is verified. Providers are not all read on the same day, and each price carries its own read date; a row marked &ldquo;older read&rdquo; was last read before the newest read on the page.</li>

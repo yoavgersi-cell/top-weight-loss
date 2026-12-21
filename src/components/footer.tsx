@@ -35,6 +35,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Cheapest GLP-1", href: "/weight-loss/cheapest-glp1" },
       { label: "GLP-1 Providers Compared", href: "/weight-loss/glp1-provider-comparison" },
       { label: "GLP-1 Price Tracker", href: "/weight-loss/glp1-price-changes" },
+      { label: "How We Verify Prices", href: "/weight-loss/how-we-verify-prices" },
       { label: "GLP-1 Price Feed (RSS)", href: "/glp1-price-changes.xml" },
       // The three ranking landing pages were in the sitemap with zero
       // internal links (orphans in the Sept 2026 audit) - surfaced here so
