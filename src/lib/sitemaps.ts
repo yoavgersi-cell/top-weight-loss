@@ -68,6 +68,7 @@ const WL_STATIC_PATHS: { path: string; priority: number; changeFrequency: "weekl
   // The price tracker's lastmod is the date its data last changed, so a
   // verified price change re-submits it through IndexNow the same day.
   { path: "/glp1-price-changes", priority: 0.8, changeFrequency: "weekly", lastModified: PRICE_DATA_UPDATED },
+  { path: "/glp1-price-report", priority: 0.8, changeFrequency: "weekly", lastModified: PRICE_DATA_UPDATED },
   { path: "/glp1-provider-comparison", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-10-17" },
   { path: "/weight-loss-pills", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-11-26" },
   { path: "/glp1-pills-vs-injections", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-10-22" },
