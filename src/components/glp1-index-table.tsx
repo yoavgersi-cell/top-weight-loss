@@ -39,6 +39,9 @@ export type IndexRow = {
   refund: string;
   pharmacy: string;
   fda: string;
+  /** Verified FDA warning-letter record, shown in addition to the generic `fda`
+   *  disclaimer. null for providers with no letter on record. */
+  fdaRecord: { letterNo: string; date: string; url: string } | null;
   readOn: string | null;
   readLabel: string;
   verifiedThisEdition: boolean;
@@ -54,6 +57,26 @@ const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 function money(n: number | null) {
   return n === null ? "—" : usd(n);
+}
+
+// FDA status for the trust expander. Every row shows the generic
+// "Compounded, not FDA-approved" disclaimer; rows with a verified warning
+// letter on record also show the specific letter and a link to the FDA source.
+// Rendered identically in the desktop and mobile expanders so both providers
+// with a letter match in structure.
+function FdaStatus({ r }: { r: IndexRow }) {
+  return (
+    <div>
+      <dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">FDA status</dt>
+      <dd className="mt-0.5 text-[13px] leading-snug text-gray-700">{r.fda}</dd>
+      {r.fdaRecord && (
+        <dd className="mt-1 text-[13px] leading-snug text-gray-700">
+          FDA record: Warning Letter {r.fdaRecord.letterNo} ({r.fdaRecord.date}) &mdash; labeling and FDA-approval claims for compounded semaglutide/tirzepatide.{" "}
+          <a href={r.fdaRecord.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0C4B75] hover:underline">Source: FDA</a>.
+        </dd>
+      )}
+    </div>
+  );
 }
 
 export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
@@ -189,13 +212,13 @@ export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
                           ["Cancellation", r.cancellation],
                           ["Refund policy", r.refund],
                           ["Pharmacy", r.pharmacy],
-                          ["FDA status", r.fda],
                         ] as const).map(([label, val]) => (
                           <div key={label}>
                             <dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">{label}</dt>
                             <dd className={`mt-0.5 text-[13px] leading-snug ${/not in our verified data/i.test(val) ? "italic text-gray-400" : "text-gray-700"}`}>{val}</dd>
                           </div>
                         ))}
+                        <FdaStatus r={r} />
                       </dl>
                       <p className="mt-3 text-[13px]">
                         <Link href={r.reviewHref} className="inline-flex items-center gap-1 font-semibold text-[#0C4B75] hover:underline">
@@ -243,13 +266,13 @@ export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
                   ["Cancellation", r.cancellation],
                   ["Refund policy", r.refund],
                   ["Pharmacy", r.pharmacy],
-                  ["FDA status", r.fda],
                 ] as const).map(([label, val]) => (
                   <div key={label}>
                     <dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">{label}</dt>
                     <dd className={`text-[13px] leading-snug ${/not in our verified data/i.test(val) ? "italic text-gray-400" : "text-gray-700"}`}>{val}</dd>
                   </div>
                 ))}
+                <FdaStatus r={r} />
               </dl>
               <p className="mt-2 text-[13px]">
                 <Link href={r.reviewHref} className="inline-flex items-center gap-1 font-semibold text-[#0C4B75] hover:underline">
