@@ -28,6 +28,7 @@ const SHARED_ONE_OFF_PAGES = new Set([
   "switch-from-ozempic",
   "how-to-choose-a-glp1-provider",
   "glp1-price-changes",
+  "how-we-verify-prices",
   "glp1-provider-comparison",
   "glp1-bmi-calculator",
   "glp1-cost-calculator",
