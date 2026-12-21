@@ -437,11 +437,11 @@ export function EditorialContent({ midSlot }: { midSlot?: React.ReactNode }) {
         <Link href="/weight-loss/glp1-cost-calculator" className="font-semibold text-[#0C4B75] hover:underline">
           GLP-1 cost calculator
         </Link>{" "}
-        returns your year-one total and the cheapest verified provider, and the{" "}
+        returns your year-one total and the cheapest verified provider, and our{" "}
         <Link href="/weight-loss/glp1-price-changes" className="font-semibold text-[#0C4B75] hover:underline">
-          price tracker
+          GLP-1 Price &amp; Trust Index
         </Link>{" "}
-        logs every dated change.
+        ranks providers by true monthly cost and logs every dated change.
       </p>
 
       <h3 className="mb-3 mt-6 text-[18px] font-bold text-[#191919]">

@@ -1,5 +1,10 @@
-import { PRICE_INDEX_VERIFIED, type PriceCell } from "@/lib/price-index";
-import { CSV_HEADERS, HUB, csv, currentRows } from "@/lib/price-feed";
+import { PRICE_DATA_UPDATED, PRICE_INDEX_VERIFIED, type PriceCell } from "@/lib/price-index";
+import { CSV_HEADERS, HUB, TRACKER_PATH, csv, currentRows } from "@/lib/price-feed";
+
+// Citation baked into every row (first column) so the attribution and the
+// edition travel with the data wherever it is copied.
+const EDITION = new Date(PRICE_DATA_UPDATED).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const CITATION = `Treatments Hub GLP-1 Price & Trust Index, ${EDITION}; ${HUB}${TRACKER_PATH}`;
 
 // CSV of the current verified GLP-1 price index: one row per provider, the
 // headline monthly price per medication with its condition, plus the date of
@@ -21,10 +26,18 @@ export const revalidate = 3600;
 const condition = (c: PriceCell) =>
   !c ? "not offered" : `${/^from\b/i.test(c.price) && !/starting/i.test(c.note) ? "starting price; " : ""}${c.note}`;
 
+// A row priced per 4-week supply (28 days), not per calendar month, must not
+// put its figure in a per_month column where a numeric-only pull mis-reads it.
+// `price_basis` names the basis, and for a per-4-week row the per_month numeric
+// cells are left blank (the figure stays in the condition text, which states
+// the per-4-week basis). This matches how the page keeps such a row out of the
+// monthly median.
+const isPerFourWeek = (c: PriceCell) => !!c && /price is per 4-week supply/i.test(c.note);
+
 export async function GET() {
   const rows: (string | number | null)[][] = [
     [
-      "provider", "provider_id",
+      "source", "provider", "provider_id", "price_basis",
       "semaglutide_usd_per_month", "semaglutide_condition",
       "tirzepatide_usd_per_month", "tirzepatide_condition",
       "plans_from_usd_per_month", "plans_from_condition",
@@ -32,10 +45,11 @@ export async function GET() {
     ],
   ];
   for (const r of await currentRows()) {
+    const fourWeek = isPerFourWeek(r.semaglutide) || isPerFourWeek(r.tirzepatide);
     rows.push([
-      r.name, r.providerId,
-      r.semaValue, r.planValue !== null ? "see plans_from" : condition(r.semaglutide),
-      r.tirzValue, r.planValue !== null ? "see plans_from" : condition(r.tirzepatide),
+      CITATION, r.name, r.providerId, fourWeek ? "per_4_week_supply" : "per_calendar_month",
+      fourWeek ? null : r.semaValue, r.planValue !== null ? "see plans_from" : condition(r.semaglutide),
+      fourWeek ? null : r.tirzValue, r.planValue !== null ? "see plans_from" : condition(r.tirzepatide),
       r.planValue, r.planValue !== null ? r.plan!.note : "",
       r.commitment, r.shipping, PRICE_INDEX_VERIFIED, r.lastChange, `${HUB}/weight-loss/reviews/${r.providerId}`, r.readOn ?? "",
     ]);
