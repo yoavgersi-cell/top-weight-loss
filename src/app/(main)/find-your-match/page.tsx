@@ -107,7 +107,7 @@ function providerFit(winner: MatchId, name: string): string {
     return `${name} has the lowest verified price of the three - compounded semaglutide from $35 a month and tirzepatide from $65 a month, the same at every dose (promotional prices read on its site, Nov 26, 2026)`;
   }
   if (winner === "eden") {
-    return `${name} offers clinician-guided care with 24/7 real human support and a free assessment that takes about three minutes, at one flat price of $99 a month for semaglutide and $129 for tirzepatide, the same at every dose (read on Eden's site, Nov 26, 2026)`;
+    return `${name} says it offers clinician-guided care with 24/7 real human support and a free assessment that takes about three minutes, at one flat price of $99 a month for semaglutide and $129 for tirzepatide, the same at every dose (read on Eden's site, Nov 26, 2026)`;
   }
   return `${name} offers a flat monthly rate with free expedited delivery and licensed doctors, and refunds the unused portion if a clinician does not approve you (refund policy, Aug 25, 2026)`;
 }
