@@ -563,6 +563,19 @@ export default async function PriceTrackerPage() {
     // Dash short-term totals when the headline is an annual/promo rate that the
     // note says costs more month-to-month (see annualLockedAboveMonthly above).
     const shortTermTotals = monthlyBasis && !annualLockedAboveMonthly(headNote, base);
+    // Tirzepatide-molecule variant of the same true-cost math, so selecting the
+    // Tirzepatide filter drives the price shown, the 3/6/12-month totals, the
+    // true monthly and the default sort from the row's TIRZEPATIDE fields - not
+    // semaglutide (which the base above uses). Built only from r.tirzValue and
+    // the tirzepatide note; a row with no tirzepatide price carries null tirz
+    // totals and drops out of the tirzepatide ranking (the table filters
+    // r.tirz === null out when Tirzepatide is selected). The membership add-on
+    // is a row-level fee (e.g. Collective's $199/year), so it folds into both
+    // molecules' true cost. No invented price: tirzBase is the verified figure.
+    const tirzBase = r.tirzValue;
+    const tirzMonthlyBasis = tirzBase !== null && !t.fourWeek;
+    const tirzNote = r.tirzepatide?.note ?? "";
+    const tirzShortTerm = tirzMonthlyBasis && !annualLockedAboveMonthly(tirzNote, tirzBase);
     const hay = `${r.commitment} ${r.semaglutide?.note ?? ""} ${r.tirzepatide?.note ?? ""} ${r.plan?.note ?? ""} ${r.edge}`;
     return {
       providerId: r.providerId,
@@ -573,12 +586,17 @@ export default async function PriceTrackerPage() {
       semaHeadline: r.semaglutide?.price ?? r.plan?.price ?? null,
       tirzHeadline: r.tirzepatide?.price ?? null,
       caveat: shortCaveat(headNote, /^from\b/i.test(r.semaglutide?.price ?? r.plan?.price ?? "")),
+      tirzCaveat: shortCaveat(tirzNote, /^from\b/i.test(r.tirzepatide?.price ?? "")),
       addonAnnual: addon,
       baseMonthly: monthlyBasis ? base : null,
       effectiveMonthly,
       total3: shortTermTotals ? Math.round(base! * 3 + addon * 0.25) : null,
       total6: shortTermTotals ? Math.round(base! * 6 + addon * 0.5) : null,
       total12: monthlyBasis ? Math.round(base! * 12 + addon) : null,
+      tirzEffectiveMonthly: tirzMonthlyBasis ? tirzBase! + addon / 12 : null,
+      tirzTotal3: tirzShortTerm ? Math.round(tirzBase! * 3 + addon * 0.25) : null,
+      tirzTotal6: tirzShortTerm ? Math.round(tirzBase! * 6 + addon * 0.5) : null,
+      tirzTotal12: tirzMonthlyBasis ? Math.round(tirzBase! * 12 + addon) : null,
       billing: t.billing,
       perFourWeek: t.fourWeek,
       membership: t.membership,
