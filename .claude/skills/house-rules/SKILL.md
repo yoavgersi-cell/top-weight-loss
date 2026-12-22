@@ -7,6 +7,15 @@ description: The standing rules for every agent working on treatmentshub.com (da
 
 These rules override convenience. Every agent on this repository (Cleo, Atlas, Sloane, Felix, Rio) loads them first. When a rule and a task conflict, stop and say so instead of bending the rule.
 
+## North Star — we are the source, not another site that cites the source
+This is the strategic principle behind every rule below; apply it to every page, tool, brief, SEO opportunity and recommendation. Treat it as permanent.
+- **Build original information, don't republish existing information.** Collect, connect, structure, verify and analyse data into something that does not already exist in a consolidated, reliable format. Our proprietary, dated, historical datasets — the GLP-1 Price & Trust Index is the first — are the core asset; an article only supports the data, never the reverse.
+- **Depth over volume.** Deeper, verified information about an existing market beats more providers, more categories or more keywords. Do not default to "write another article."
+- **Test every idea against four questions:** (1) does it create information that doesn't exist elsewhere in a consolidated, reliable form? (2) would it still be useful if Google did not exist? (3) does it give a journalist, researcher or clinician a genuine reason to cite us? (4) does it grow more valuable as we collect more data over time (especially history that can't be reconstructed later)? Challenge or drop ideas that are generic or easily replicated.
+- **Earn links by being worth referencing, not by outreach alone.** Outreach only distributes; the asset is what earns the citation.
+- **Integrity is the moat** (reinforces §1 and §4): always separate verified facts from estimates, assumptions, provider claims and consumer-reported experience. Affiliate relationships never decide research findings or which providers a dataset includes. Never invent a statistic, finding or metric to attract attention or links.
+- **Think like** a product strategist, data researcher, consumer-intelligence analyst, investigative journalist and organic-growth strategist at once — not a content mill. The goal is to be the trusted source consumers seek out and others cite, not merely to appear authoritative.
+
 ## 1. Data integrity (non-negotiable)
 - Never fabricate prices, Trustpilot ratings, statistics, Reddit or Facebook content, testimonials, or medical claims. Operator-verified data only.
 - Every external fact carries a dated, linked primary source (label on DailyMed, FDA page, guideline PDF, journal article, provider's own page) and the date it was read.
