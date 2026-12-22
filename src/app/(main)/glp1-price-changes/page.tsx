@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LastUpdated } from "@/components/last-updated";
 import { GuideCluster } from "@/components/guide-cluster";
 import { Glp1IndexTable } from "@/components/glp1-index-table";
+import { Glp1IndexNav } from "@/components/glp1-index-nav";
 import { imgDims } from "@/lib/image-dims";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { TrustDisclosure } from "@/components/medical-sources";
@@ -179,28 +180,6 @@ function MoveChip({ m }: { m: PriceMove }) {
   );
 }
 
-// Part 1: neutral affiliate-relationship badge, driven by the explicit
-// `partner` flag on the provider record (never inferred from the link here).
-function PartnerBadge({ partner }: { partner: boolean }) {
-  return partner ? (
-    <span
-      className="inline-flex w-fit items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-amber-700"
-      title="We may earn a commission if you sign up through our link. This does not affect ranking or the price you pay."
-      aria-label="We may earn a commission if you sign up through our link. This does not affect ranking or the price you pay."
-    >
-      Partner
-    </span>
-  ) : (
-    <span
-      className="inline-flex w-fit items-center rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-gray-600"
-      title="We have no affiliate relationship with this provider and earn nothing if you use it. Listed for completeness."
-      aria-label="We have no affiliate relationship with this provider and earn nothing if you use it. Listed for completeness."
-    >
-      Not a partner
-    </span>
-  );
-}
-
 // Neutral grayscale on purpose: these are facts, not a verdict. A filled dark
 // pill = practice present ("Yes"), a light pill = absent ("No"), muted = not yet
 // assessed. No red/green/amber, so the table never reads as good/bad - which
@@ -208,7 +187,10 @@ function PartnerBadge({ partner }: { partner: boolean }) {
 const FLAG_PILL: Record<Flag, string> = {
   yes: "bg-slate-700 text-white",
   no: "bg-slate-100 text-slate-600",
-  na: "bg-gray-50 text-gray-300",
+  // "Not yet assessed" reads as a clearly empty, dashed outline so it can never
+  // be mistaken for a faint "No". Still neutral (no red/green): these are facts,
+  // not a verdict, and "Yes" is the reassuring answer for criteria 7-8.
+  na: "border border-dashed border-gray-300 bg-white text-gray-400",
 };
 
 // Part 3: one criterion flag as a neutral fact (never a verdict). A "yes"/"no"
@@ -224,25 +206,6 @@ function FlagRow({ flagKey, state, note }: { flagKey: (typeof SCORECARD_CRITERIA
       </div>
       <span className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold ${FLAG_PILL[state]}`}>{FLAG_LABEL[state]}</span>
     </div>
-  );
-}
-
-// Keep the receipts without a wall of text in the cell. The price stays the
-// prominent element; the full dated provenance note sits behind a one-line
-// <details>, its text unchanged (quote-fidelity). Collapsed shows one clamped
-// line; expanded shows the complete note. Used in both the desktop table and
-// the mobile cards.
-function NoteDisclosure({ note, className }: { note: string; className?: string }) {
-  return (
-    <details className={`group/note mt-0.5 ${className ?? ""}`}>
-      <summary className="flex cursor-pointer list-none items-start gap-1 [&::-webkit-details-marker]:hidden">
-        <span className="line-clamp-1 flex-1 text-[12px] leading-snug text-gray-500 group-open/note:line-clamp-none">{note}</span>
-        <span className="mt-px shrink-0 whitespace-nowrap text-[10px] font-semibold text-[#0C4B75]">
-          <span className="group-open/note:hidden">more&nbsp;▾</span>
-          <span className="hidden group-open/note:inline">less&nbsp;▴</span>
-        </span>
-      </summary>
-    </details>
   );
 }
 
@@ -577,10 +540,16 @@ export default async function PriceTrackerPage() {
     const tirzNote = r.tirzepatide?.note ?? "";
     const tirzShortTerm = tirzMonthlyBasis && !annualLockedAboveMonthly(tirzNote, tirzBase);
     const hay = `${r.commitment} ${r.semaglutide?.note ?? ""} ${r.tirzepatide?.note ?? ""} ${r.plan?.note ?? ""} ${r.edge}`;
+    const lastChange = entries.find((e) => e.providerId === r.providerId);
     return {
       providerId: r.providerId,
       name: r.name,
       reviewHref: `/weight-loss/reviews/${r.providerId}`,
+      partner: isPartner(r.providerId),
+      affiliateUrl: isPartner(r.providerId) ? (byId.get(r.providerId)?.affiliateUrl ?? null) : null,
+      edge: r.edge,
+      lastChangeLabel: lastChange ? shortDate(lastChange.date) : null,
+      lastChangeAnchor: lastChange ? changeId(lastChange) : null,
       sema: r.semaValue,
       tirz: r.tirzValue,
       semaHeadline: r.semaglutide?.price ?? r.plan?.price ?? null,
@@ -745,6 +714,9 @@ export default async function PriceTrackerPage() {
   const ext = "font-semibold text-[#0C4B75] hover:underline";
   const dataLink =
     "inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[13px] font-semibold text-[#0C4B75] hover:border-[#0C4B75]/40 hover:bg-[#EEF3F8]";
+  // Hero quick-action chips, tuned for the dark hero background.
+  const heroAction =
+    "inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/20";
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -752,75 +724,102 @@ export default async function PriceTrackerPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      {/* ── Hero ── */}
-      <div className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-[1040px] px-4 py-12 sm:px-6 sm:py-16">
-          <Breadcrumbs items={[{ label: "Home", href: "/weight-loss" }, { label: "GLP-1 Price & Trust Index" }]} />
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF3F8] px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-[#0C4B75]">
-            <Database className="h-3.5 w-3.5" strokeWidth={2.5} /> Monthly Price &amp; Trust Index &middot; {monthLabel(PRICE_DATA_UPDATED)} edition
+      {/* ── Compact, data-first hero ──
+          H1 is the permanent product name only ("GLP-1 Price & Trust Index").
+          The edition finding ($X compounded to $Y) lives in a separate finding
+          line and in the stat strip, never baked into the title. */}
+      <header className="border-b border-gray-200 bg-gradient-to-b from-[#0C1F33] to-[#0C4B75] text-white">
+        <div className="mx-auto max-w-[1040px] px-4 py-8 sm:px-6 sm:py-10">
+          <Breadcrumbs items={[{ label: "Home", href: "/weight-loss" }, { label: "GLP-1 Price & Trust Index" }]} theme="dark" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-[#CFE2F5]">
+            <Database className="h-3.5 w-3.5" strokeWidth={2.5} /> Monthly dataset &middot; {monthLabel(PRICE_DATA_UPDATED)} edition
           </span>
-          <h1 className="mt-3 max-w-[880px] text-[27px] font-extrabold leading-[1.12] text-[#191919] sm:text-[38px]">
-            The GLP-1 Price &amp; Trust Index: from {cheapestClean?.semaglutide!.price ?? usd(sema!.min)} compounded to {brandSemaMax !== null ? usd(brandSemaMax) : usd(brandMax!)} a month for brand-name
+          <h1 className="mt-3 text-[30px] font-extrabold leading-[1.05] text-white sm:text-[44px]">
+            GLP-1 Price &amp; Trust Index
           </h1>
-          <p className="mt-3 max-w-[760px] text-[16px] leading-relaxed text-gray-500">
-            An independent, dated index of what US telehealth providers charge for compounded GLP-1s, ranked by true cost,
-            with the trust terms that sit behind each price. Every figure is read on the provider&rsquo;s own site and
-            stamped with the date. These are self-pay cash prices, not insurance copays or manufacturer-direct. Compounded
-            medicines are not FDA-approved.
+          {/* The edition finding, bound to the same derived variables - a finding
+              line, not the title. */}
+          <p className="mt-2 max-w-[760px] text-[16px] font-semibold leading-snug text-[#CFE2F5] sm:text-[18px]">
+            This edition: from {cheapestClean?.semaglutide!.price ?? usd(sema!.min)} a month compounded to {usd(brandSemaMax ?? brandMax!)} a month for brand-name.
           </p>
-          <LastUpdated date={PRICE_DATA_UPDATED} className="mt-4" />
-          <p className={`mt-1.5 text-[12.5px] leading-[1.45] text-gray-500 ${hasLoggedReview ? "sm:hidden" : ""}`}>
-            Written by{" "}
-            <Link href="/weight-loss/about" className="font-medium text-gray-600 hover:text-[#0C4B75] hover:underline">Treatments Hub Research Team</Link>
+          <p className="mt-3 max-w-[720px] text-[14px] leading-relaxed text-white/70">
+            An independent, dated record of what US telehealth providers charge for compounded GLP-1s, ranked by true cost,
+            with the trust terms behind each price. Every figure is read on the provider&rsquo;s own site and stamped with the date.
           </p>
-          <MedicalReviewBar path={TRACKER_PATH} className="mt-4 max-w-[760px]" />
-          <div className="mt-5 flex flex-wrap gap-2">
-            <a href={CURRENT_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Download the data (CSV)</a>
-            <a href={CHANGES_CSV_PATH} className={dataLink}><Download className="h-4 w-4" strokeWidth={2.25} />Change log (CSV)</a>
-            <a href={FEED_PATH} className={dataLink}><Rss className="h-4 w-4" strokeWidth={2.25} />RSS feed</a>
-            <Link href={HOW_WE_VERIFY_PATH} className={dataLink}><ShieldCheck className="h-4 w-4" strokeWidth={2.25} />How we verify prices</Link>
-          </div>
-          {/* data-chat-teaser-avoid: on phones the chat helper holds its teaser bubble back while this
-              disclosure is where the bubble would sit (see chat-helper.tsx). The right padding on phones
-              keeps the text out of the column the round chat launcher floats in, at any scroll position. */}
-          <div data-chat-teaser-avoid className="pr-16 sm:pr-0">
-            <TrustDisclosure disclaimerHref="/weight-loss/disclaimer" />
-          </div>
-          {/* Contextual press-release line: this tracker's launch release was
-              syndicated via GlobeNewswire. Honest "appeared on" wording, plain
-              nofollow text links, no outlet logos, no schema. */}
-          <p className="mt-4 max-w-[760px] pr-16 sm:pr-0 text-[12.5px] leading-relaxed text-gray-400">
-            This tracker was distributed via GlobeNewswire in December 2026 and appeared on the press-release feeds of{" "}
-            {PRESS_PLACEMENTS.map((p, i) => (
-              <span key={p.name}>
-                <a href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="text-gray-500 hover:underline">
-                  {p.name}
-                </a>
-                {i < PRESS_PLACEMENTS.length - 1 && <span aria-hidden className="text-gray-300">{" \u00B7 "}</span>}
-              </span>
+
+          {/* What the index tracks, at a glance - the facts a journalist needs first. */}
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4">
+            {[
+              { k: `${rows.length}`, v: "US telehealth providers tracked" },
+              median !== null ? { k: usd(median), v: `Median compounded semaglutide / mo (${cleanSemaRows.length} verified this edition)` } : null,
+              brandSemaMin !== null && brandSemaMax !== null ? { k: `${usd(brandSemaMin)}\u2013${usd(brandSemaMax)}`, v: "Brand Wegovy / Ozempic self-pay / mo" } : null,
+              { k: longDate(PRICE_INDEX_LATEST_READ), v: "Latest verified read" },
+            ].filter((x): x is { k: string; v: string } => x !== null).map((s) => (
+              <div key={s.v}>
+                <dt className="text-[22px] font-extrabold leading-none text-white [font-variant-numeric:tabular-nums] sm:text-[26px]">{s.k}</dt>
+                <dd className="mt-1.5 text-[12px] leading-snug text-white/65">{s.v}</dd>
+              </div>
             ))}
-            . These are syndicated press-release placements, not editorial coverage or endorsements.
-          </p>
-          {/* Monochrome press-logo credibility strip - same honest pattern as the
-              homepage press bar (grayscale wordmarks, nofollow links to each live
-              placement, "appeared on" wording). Not editorial coverage; no schema. */}
-          <div className="mt-6 border-t border-gray-100 pt-6">
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-gray-400">Distributed via GlobeNewswire &middot; appeared on</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-4">
-              {PRESS_LOGOS.map((p) => (
-                <a key={p.src} href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center opacity-55 grayscale transition-opacity duration-200 hover:opacity-100">
-                  <Image src={p.src} {...imgDims(p.src)} alt={p.alt} className={`w-auto object-contain ${p.h ? "" : "h-[26px]"}`} style={p.h ? { height: `${p.h}px` } : undefined} />
-                </a>
-              ))}
-            </div>
+          </dl>
+
+          {/* Quick actions: jump into the data or download it. */}
+          <div className="mt-6 flex flex-wrap gap-2">
+            <a href="#compare" className={heroAction}><Table2 className="h-4 w-4" strokeWidth={2.25} />Compare prices</a>
+            <a href="#price-history" className={heroAction}><LineChart className="h-4 w-4" strokeWidth={2.25} />Price history</a>
+            <a href="#method" className={heroAction}><ClipboardList className="h-4 w-4" strokeWidth={2.25} />Methodology</a>
+            <a href={CURRENT_CSV_PATH} className={heroAction}><Download className="h-4 w-4" strokeWidth={2.25} />Download CSV</a>
+            <Link href={HOW_WE_VERIFY_PATH} className={heroAction}><ShieldCheck className="h-4 w-4" strokeWidth={2.25} />How we verify</Link>
           </div>
+
+          {/* One compact credit line: publication date, author and medical review. */}
+          <div className="mt-6 flex flex-col gap-2 border-t border-white/15 pt-4 text-[12.5px] text-white/70">
+            <LastUpdated date={PRICE_DATA_UPDATED} className="!text-white/80" />
+            <p>
+              By{" "}
+              <Link href="/weight-loss/about" className="font-semibold text-white hover:underline">Treatments Hub Research Team</Link>
+              {hasLoggedReview && (
+                <>
+                  {" "}&middot; medically reviewed &middot;{" "}
+                  <Link href={HOW_WE_VERIFY_PATH} className="font-semibold text-white hover:underline">how we verify prices</Link>
+                </>
+              )}
+            </p>
+          </div>
+
+          <p className="mt-4 text-[12px] leading-relaxed text-white/70">
+            Self-pay cash prices, not insurance copays or manufacturer-direct. Compounded medicines are not FDA-approved.
+          </p>
+        </div>
+      </header>
+
+      {/* ── Sticky section nav ── */}
+      <Glp1IndexNav
+        items={[
+          { id: "overview", label: "Overview" },
+          { id: "compare", label: "Compare Prices" },
+          { id: "transparency", label: "Provider Transparency" },
+          { id: "price-history", label: "Price History" },
+          { id: "change-log", label: "Change Log" },
+          { id: "method", label: "Methodology" },
+          { id: "for-media", label: "Media & Data" },
+        ]}
+      />
+
+      {/* Full medical-review byline (schema + reviewer facts) and the affiliate
+          disclosure, kept below the nav on a light background so the "how we stay
+          objective" link reads clearly. data-chat-teaser-avoid keeps the phone
+          chat teaser clear of this disclosure (see chat-helper.tsx). */}
+      <div className="mx-auto max-w-[1040px] px-4 pt-6 sm:px-6">
+        <MedicalReviewBar path={TRACKER_PATH} className="max-w-[760px]" />
+        <div data-chat-teaser-avoid className="pr-16 sm:pr-0">
+          <TrustDisclosure disclaimerHref="/weight-loss/disclaimer" />
         </div>
       </div>
 
       <div className="mx-auto max-w-[1040px] px-4 py-10 text-[16px] leading-[1.75] text-gray-800 sm:px-6">
         {/* ── Citable headline stat (the unmissable top-of-page answer) ── */}
         {indexSentence && (
-          <section className="qa mb-10" aria-labelledby="index-headline">
+          <section id="overview" className="qa mb-10 scroll-mt-20" aria-labelledby="index-headline">
             <div className="rounded-2xl border border-[#0C4B75]/20 bg-white p-6 shadow-sm sm:p-8">
               <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0C4B75]">The short answer</p>
               {/* Concise headline line (not the whole quotable sentence; that lives
@@ -908,17 +907,24 @@ export default async function PriceTrackerPage() {
           </section>
         )}
 
-        {/* ── Ranked true-cost + trust table ── */}
-        <section className="mb-12" aria-labelledby="true-cost">
+        {/* ── Compare Prices: the one consolidated comparison ──
+            Merges the former ranked true-cost table and the "current prices by
+            provider" table into one experience. #true-cost and #current-prices
+            are kept as aliases so inbound deep links still resolve. */}
+        <section id="compare" className="mb-12 scroll-mt-20" aria-labelledby="true-cost">
+          <span id="current-prices" aria-hidden className="relative -top-20 block" />
           <div className="mb-2 flex items-center gap-2">
             <ListOrdered className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
-            <h2 id="true-cost" className="text-[22px] font-bold text-[#191919]">Ranked by true monthly cost, with the trust terms</h2>
+            <h2 id="true-cost" className="text-[22px] font-bold text-[#191919]">Compare prices, ranked by true monthly cost</h2>
           </div>
           <p className="mb-4 max-w-[820px] text-[14px] leading-relaxed text-gray-600">
-            Default order is the true 12-month cost: the listed rate plus any required add-on (such as a yearly membership),
-            lowest first. Filter by molecule or terms, or re-sort. Each row links to that provider&rsquo;s full review, and
-            expands to show the trust terms we could verify (cancellation, refund, pharmacy, membership fee, billing cycle,
-            FDA status). Rows read before this edition are marked and are kept out of the median and the &ldquo;cheapest&rdquo; pick.
+            One ranked table for every provider we track. Default order is the true 12-month cost: the listed rate plus any
+            required add-on (such as a yearly membership), lowest first. Filter by molecule or re-sort. Each row shows the
+            applicable price with its condition, the true monthly cost, billing basis and the date the price was last read;
+            open a row for both molecules&rsquo; prices, the trust terms we verified (cancellation, refund, pharmacy, membership
+            fee, billing cycle, FDA status), the last logged change and the link to the evidence. Rows read before this edition
+            are marked and kept out of the median and the &ldquo;cheapest&rdquo; pick. Compounded medicines are not FDA-approved;
+            a row whose price is a single &ldquo;Plans&rdquo; figure is a starting price the provider does not tie to one medication.
           </p>
           {/* Reconciles the sitewide FTC banner ("may affect the order and placement of
               listings") with this Index's rule. The banner covers the site's editorially
@@ -926,9 +932,16 @@ export default async function PriceTrackerPage() {
           <p className="mb-4 rounded-xl border border-[#0C4B75]/20 bg-[#EEF3F8] px-4 py-3 text-[13.5px] leading-relaxed text-gray-700">
             <strong className="text-[#191919]">A note on the disclosure above.</strong> The sitewide notice covers our
             editorially ordered listings. This Index is ordered strictly by verified true cost, and a provider&rsquo;s partner
-            status or commission never changes that order.
+            status or commission never changes that order. Of the {rows.length} providers listed, {partnerCount}{" "}
+            {partnerCount === 1 ? "is a partner" : "are partners"}{" "}(marked &ldquo;Partner,&rdquo; we may earn a commission if you
+            sign up through our link) and {nonPartnerCount} {nonPartnerCount === 1 ? "is not" : "are not"}{" "}(we earn nothing);
+            non-partner rows carry no affiliate link at all.
           </p>
           <Glp1IndexTable rows={indexTableRows} />
+          <p className="mt-4 text-[13px] text-gray-500">
+            Choosing on more than price? See the <Link href="/weight-loss/cheapest-glp1" className={ext}>cheapest GLP-1 comparison</Link>,
+            or <Link href="/weight-loss/glp1-cost-calculator" className={ext}>total any of these prices over a year</Link>.
+          </p>
         </section>
 
         {/* ── What changed this edition (quotable) ── */}
@@ -998,26 +1011,27 @@ export default async function PriceTrackerPage() {
           </ul>
         </section>
 
-        {/* ── Premium inline price-drop alert (no popup, posts to /api/newsletter) ── */}
-        <section className="mb-12 overflow-hidden rounded-2xl border border-[#0C4B75]/25 bg-gradient-to-br from-[#0C4B75] to-[#093a5b] p-6 text-white shadow-sm sm:p-8" aria-labelledby="alert-heading">
+        {/* ── Inline price-drop alert (no popup, posts to /api/newsletter) ──
+            Integrated as a calm icy-blue card, not an aggressive takeover. */}
+        <section className="mb-12 overflow-hidden rounded-2xl border border-[#0C4B75]/20 bg-[#EEF3F8] p-6 sm:p-8" aria-labelledby="alert-heading">
           <div className="sm:flex sm:items-center sm:justify-between sm:gap-8">
             <div className="max-w-[520px]">
-              <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wide">
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0C4B75]">
                 <Rss className="h-3.5 w-3.5" strokeWidth={2.5} /> Price-drop alerts
               </p>
-              <p id="alert-heading" className="mt-3 text-[20px] font-extrabold leading-tight sm:text-[23px]">
-                Get an alert when GLP-1 prices drop &mdash; we track it so you don&rsquo;t have to.
+              <p id="alert-heading" className="mt-3 text-[19px] font-extrabold leading-tight text-[#191919] sm:text-[22px]">
+                Get an alert when a verified GLP-1 price drops.
               </p>
-              <p className="mt-2 text-[14px] leading-relaxed text-white/80">
+              <p className="mt-2 text-[14px] leading-relaxed text-gray-600">
                 One short email when a verified price changes in this index. No spam, no popups. Unsubscribe any time.
               </p>
             </div>
             <form action="/api/newsletter" method="post" className="mt-5 flex w-full max-w-[380px] flex-col gap-2 sm:mt-0">
               <label htmlFor="index-alert-email" className="sr-only">Email address</label>
-              <input id="index-alert-email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" className="min-h-[46px] w-full rounded-lg border border-white/30 bg-white px-3 text-[16px] text-[#191919] focus:outline-none focus:ring-2 focus:ring-white/60" />
+              <input id="index-alert-email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" className="min-h-[46px] w-full rounded-lg border border-gray-300 bg-white px-3 text-[16px] text-[#191919] focus:outline-none focus:ring-2 focus:ring-[#0C4B75]/40" />
               <input type="hidden" name="source" value="glp1-index-price-alert" />
-              <button type="submit" className="min-h-[46px] rounded-lg bg-white px-5 text-[15px] font-bold text-[#0C4B75] hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-white/60">Notify me of price drops</button>
-              <p className="text-[11.5px] leading-snug text-white/70">We use your email only for these alerts and never sell it. Alerts are information, not medical advice or an endorsement.</p>
+              <button type="submit" className="min-h-[46px] rounded-lg bg-[#0C4B75] px-5 text-[15px] font-bold text-white hover:bg-[#093d61] focus:outline-none focus:ring-2 focus:ring-[#0C4B75]/40">Notify me of price drops</button>
+              <p className="text-[11.5px] leading-snug text-gray-500">We use your email only for these alerts and never sell it. Alerts are information, not medical advice or an endorsement.</p>
             </form>
           </div>
         </section>
@@ -1108,176 +1122,12 @@ export default async function PriceTrackerPage() {
           </section>
         )}
 
-        {/* ── Current prices ── */}
-        <section className="mb-12" aria-labelledby="current-prices">
-          <div className="mb-2 flex items-center gap-2">
-            <Table2 className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
-            <h2 id="current-prices" className="text-[22px] font-bold text-[#191919]">Current GLP-1 prices by provider</h2>
-          </div>
-          <p className="mb-5 text-[14px] text-gray-500">
-            {/* Compounded statement (Dec 6, 2026). True of every row today: no row lists a brand-name product
-                (brand list prices live on the statistics page), every per-medication price is a compounded
-                product (DirectMeds' sublingual semaglutide included: its weight-loss page says the prescription
-                "is compounded at a certified U.S. pharmacy" and that compounded medications are not FDA-approved,
-                read Dec 6, 2026), and the "Plans" rows (Medvi, TrimRx) are starting prices the provider does not
-                tie to one medication. Reword this sentence before adding a brand-name row to PRICE_INDEX. */}
-            Listed monthly price for compounded medication. The semaglutide and tirzepatide prices in this table are for compounded versions of those medicines, and compounded medicines are not FDA-approved; a row that shows a single &ldquo;Plans&rdquo; price is a starting price the provider does not tie to one medication. This table follows the index order and lists every row in full; for a cost ranking with 3/6/12-month totals and the trust terms, see the ranked true-cost table near the top. Providers are not all read on the same day: each row shows the date its price was last read (&ldquo;Price read&rdquo;). The newest read is {longDate(PRICE_INDEX_LATEST_READ)}{oldestRead && oldestRead !== PRICE_INDEX_LATEST_READ ? <> and the oldest is {longDate(oldestRead)}</> : null}.{rows.some((r) => !verifiedThisEdition(r)) && <> A row marked &ldquo;older read&rdquo; was read before this edition ({longDate(EDITION_SINCE)}) and its price may have changed since.</>}{undatedNote}
-          </p>
-          <div className="relative hidden overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm md:block">
-            <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
-              <caption className="sr-only">Current compounded semaglutide and tirzepatide prices by provider</caption>
-              <thead className="bg-gray-50/80 text-[11px] font-bold uppercase tracking-[0.07em] text-gray-400">
-                <tr>
-                  <th scope="col" className="px-4 py-3">Provider</th>
-                  <th scope="col" className="px-4 py-3">Our relationship</th>
-                  <th scope="col" className="px-4 py-3">Semaglutide</th>
-                  <th scope="col" className="px-4 py-3">Tirzepatide</th>
-                  <th scope="col" className="px-4 py-3">Commitment</th>
-                  <th scope="col" className="whitespace-nowrap px-4 py-3">Price read</th>
-                  <th scope="col" className="px-4 py-3">Last change</th>
-                  <th scope="col" className="px-4 py-3"><span className="sr-only">Link</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => {
-                  const p = byId.get(r.providerId)!;
-                  const last = entries.find((e) => e.providerId === r.providerId);
-                  return (
-                    <tr key={r.providerId} className="border-t border-gray-100 align-top">
-                      <th scope="row" className="px-4 py-4 font-normal">
-                        <Link href={`/weight-loss/reviews/${p.id}`} className="text-[15px] font-bold text-[#191919] hover:text-[#0C4B75]">{p.name}</Link>
-                        <p className="mt-0.5 max-w-[220px] text-[12.5px] leading-snug text-gray-500">{r.edge}</p>
-                      </th>
-                      <td className="px-4 py-4"><PartnerBadge partner={isPartner(r.providerId)} /></td>
-                      {r.planValue !== null ? (
-                        <td colSpan={2} className="px-4 py-4">
-                          <span className="text-[12px] font-semibold text-gray-500">Plans </span>
-                          <span className="text-[18px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{r.plan!.price}</span>
-                          <span className="ml-0.5 text-[12px] font-semibold text-gray-400">/mo</span>
-                          <NoteDisclosure note={`${r.plan!.note}; no separate price per medication published`} className="max-w-[420px]" />
-                        </td>
-                      ) : [r.semaglutide, r.tirzepatide].map((c, i) => (
-                        <td key={i} className="px-4 py-4">
-                          {c ? (
-                            <>
-                              <span className="text-[18px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{c.price}</span>
-                              <span className="ml-0.5 text-[12px] font-semibold text-gray-400">/mo</span>
-                              <NoteDisclosure note={c.note} className="max-w-[230px]" />
-                            </>
-                          ) : (
-                            <span className="text-[13px] text-gray-400">Not offered</span>
-                          )}
-                        </td>
-                      ))}
-                      <td className="max-w-[200px] px-4 py-4"><NoteDisclosure note={r.commitment} /></td>
-                      <td className="px-4 py-4 text-[13px] leading-snug text-gray-600">
-                        {r.readOn ? (
-                          <time dateTime={r.readOn} className={`whitespace-nowrap ${!verifiedThisEdition(r) ? "font-semibold text-amber-800" : ""}`}>{shortDate(r.readOn)}</time>
-                        ) : (
-                          <span className="font-semibold text-amber-800">On or before {shortDate(PRICE_INDEX_VERIFIED)}</span>
-                        )}
-                        {!verifiedThisEdition(r) && <span className="mt-1 block w-fit whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
-                      </td>
-                      <td className="px-4 py-4 text-[13px] text-gray-600">
-                        {last ? <a href={`#${changeId(last)}`} className="hover:text-[#0C4B75] hover:underline">{shortDate(last.date)}</a> : <span className="text-gray-400">None logged</span>}
-                      </td>
-                      <td className="px-4 py-4">
-                        {isPartner(r.providerId) ? (
-                          <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#0C4B75] hover:underline">
-                            Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                          </ProviderCta>
-                        ) : (
-                          <span className="whitespace-nowrap text-[13px] text-gray-400">No affiliate link</span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          {/* Mobile: one self-labelled card per provider */}
-          <ul className="space-y-3 md:hidden">
-            {rows.map((r) => {
-              const p = byId.get(r.providerId)!;
-              const last = entries.find((e) => e.providerId === r.providerId);
-              return (
-                <li key={r.providerId} className="rounded-xl border border-gray-200 bg-white p-4">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <Link href={`/weight-loss/reviews/${p.id}`} className="text-[16px] font-bold text-[#191919]">{p.name}</Link>
-                    {isPartner(r.providerId) ? (
-                      <ProviderCta href={p.affiliateUrl} providerName={p.name} providerSlug={p.id} pageType="listing" sourceFlow="main_comparison" placement="table" className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#0C4B75]">
-                        Check price <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                      </ProviderCta>
-                    ) : (
-                      <span className="shrink-0 text-[13px] text-gray-400">No affiliate link</span>
-                    )}
-                  </div>
-                  <div className="mt-1"><PartnerBadge partner={isPartner(r.providerId)} /></div>
-                  <p className="mt-1 text-[12.5px] leading-snug text-gray-500">{r.edge}</p>
-                  <dl className="mt-3 grid grid-cols-2 gap-3">
-                    {(r.planValue !== null ? ([["Plans", r.plan!]] as const) : ([["Semaglutide", r.semaglutide], ["Tirzepatide", r.tirzepatide]] as const)).map(([label, c]) => (
-                      <div key={label}>
-                        <dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">{label}</dt>
-                        <dd>
-                          {c ? (
-                            <>
-                              <span className="text-[18px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{c.price}</span>
-                              <span className="ml-0.5 text-[12px] font-semibold text-gray-400">/mo</span>
-                              <NoteDisclosure note={c.note} />
-                            </>
-                          ) : (
-                            <span className="text-[13px] text-gray-400">Not offered</span>
-                          )}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-3 border-t border-gray-100 pt-2 text-[12.5px] leading-snug text-gray-600">
-                    <span className="font-semibold text-gray-700">Price read</span>{" "}
-                    {r.readOn ? (
-                      <time dateTime={r.readOn} className={!verifiedThisEdition(r) ? "font-semibold text-amber-800" : ""}>{shortDate(r.readOn)}</time>
-                    ) : (
-                      <span className="font-semibold text-amber-800">on or before {shortDate(PRICE_INDEX_VERIFIED)}</span>
-                    )}
-                    {!verifiedThisEdition(r) && <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">Older read</span>}
-                  </p>
-                  <NoteDisclosure note={r.commitment} className="border-t border-gray-100 pt-2" />
-                  {last && (
-                    <p className="mt-1 text-[12.5px] leading-snug text-gray-600">
-                      Last change <a href={`#${changeId(last)}`} className="font-semibold text-[#0C4B75]">{shortDate(last.date)}</a>
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-4 rounded-xl border border-gray-200 bg-gray-50/60 p-4 text-[13px] leading-relaxed text-gray-600">
-            <strong className="text-[#191919]">How providers are listed:</strong> we include US telehealth providers that
-            publish a compounded GLP-1 price we can read and date on their own site, partner or not. Rows marked
-            &ldquo;Partner&rdquo; may earn us a commission if you sign up through our link; rows marked &ldquo;Not a
-            partner&rdquo; earn us nothing. Neither affects a provider&rsquo;s place in this table or the price shown — the
-            prices are read from each provider&rsquo;s own site and ordered as the index records them. Of the {rows.length}{" "}
-            providers listed, {partnerCount} are partners and {nonPartnerCount} are not.
-          </p>
-          <p className="mt-3 text-[13px] text-gray-500">
-            Choosing on more than price? See the <Link href="/weight-loss/cheapest-glp1" className={ext}>cheapest GLP-1 comparison</Link>.
-          </p>
-          <p className="mt-3">
-            <Link
-              href="/weight-loss/glp1-cost-calculator"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0C4B75]/30 bg-[#EEF3F8] px-4 py-2 text-[14px] font-semibold text-[#0C4B75] hover:border-[#0C4B75]/60"
-            >
-              Total any of these prices over a year <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
-            </Link>
-          </p>
-        </section>
 
         {/* ── Part 3: Transparency scorecard ── */}
         <section className="mb-12" aria-labelledby="transparency">
           <div className="mb-2 flex items-center gap-2">
             <ClipboardList className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
-            <h2 id="transparency" className="text-[22px] font-bold text-[#191919]">Transparency scorecard</h2>
+            <h2 id="transparency" className="scroll-mt-20 text-[22px] font-bold text-[#191919]">Transparency scorecard</h2>
           </div>
           <p className="mb-2 text-[14px] leading-relaxed text-gray-600">
             These are observed business practices, not a quality or safety rating. Some are common and legitimate; we show
@@ -1371,7 +1221,7 @@ export default async function PriceTrackerPage() {
           <section className="mb-12" aria-labelledby="price-history">
             <div className="mb-2 flex items-center gap-2">
               <LineChart className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
-              <h2 id="price-history" className="text-[22px] font-bold text-[#191919]">Price history by provider</h2>
+              <h2 id="price-history" className="scroll-mt-20 text-[22px] font-bold text-[#191919]">Price history by provider</h2>
             </div>
             <p className="mb-5 text-[14px] text-gray-500">Each listed monthly price we have recorded, oldest to newest, for providers whose price has moved since {monthLabel(earliest)}.</p>
             {trend && <MarketTrendChart series={trend} providerCountNow={semaNow.size} saleNote={saleNote} />}
@@ -1412,7 +1262,7 @@ export default async function PriceTrackerPage() {
         <section className="mb-12" aria-labelledby="change-log">
           <div className="mb-5 flex items-center gap-2">
             <History className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
-            <h2 id="change-log" className="text-[22px] font-bold text-[#191919]">Every logged change, newest first</h2>
+            <h2 id="change-log" className="scroll-mt-20 text-[22px] font-bold text-[#191919]">Every logged change, newest first</h2>
           </div>
           <ol className="relative space-y-4 border-l-2 border-gray-200 pl-6">
             {entries.map((e) => {
@@ -1454,10 +1304,10 @@ export default async function PriceTrackerPage() {
         </section>
 
         {/* ── For media / press ── */}
-        <section className="mb-12 rounded-2xl border border-[#0C4B75]/20 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="for-media">
+        <section className="mb-12 scroll-mt-20 rounded-2xl border border-[#0C4B75]/20 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="for-media">
           <div className="mb-3 flex items-center gap-2">
             <Newspaper className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
-            <h2 id="for-media" className="text-[20px] font-bold text-[#191919]">For media and researchers</h2>
+            <h2 id="for-media" className="scroll-mt-20 text-[20px] font-bold text-[#191919]">For media and researchers</h2>
           </div>
           <p className="max-w-[780px] text-[15px] leading-relaxed text-gray-600">
             Reporters and analysts are welcome to cite this index. The one-line headline finding, free to quote with a link:
@@ -1497,11 +1347,36 @@ export default async function PriceTrackerPage() {
               </p>
             </div>
           </div>
+
+          {/* Press-release placements - a compact secondary note, honest "appeared
+              on" / "syndication, not editorial coverage" wording, plain nofollow
+              links and grayscale wordmarks. Not editorial coverage; no schema. */}
+          <div className="mt-6 border-t border-gray-100 pt-5">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-gray-400">Distributed via GlobeNewswire &middot; appeared on</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-7 gap-y-4">
+              {PRESS_LOGOS.map((p) => (
+                <a key={p.src} href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center opacity-55 grayscale transition-opacity duration-200 hover:opacity-100">
+                  <Image src={p.src} {...imgDims(p.src)} alt={p.alt} className={`w-auto object-contain ${p.h ? "" : "h-[22px]"}`} style={p.h ? { height: `${p.h}px` } : undefined} />
+                </a>
+              ))}
+            </div>
+            <p className="mt-3 max-w-[780px] text-[12px] leading-relaxed text-gray-400">
+              This index&rsquo;s launch release was distributed via GlobeNewswire in December 2026 and appeared on the
+              press-release feeds of{" "}
+              {PRESS_PLACEMENTS.map((p, i) => (
+                <span key={p.name}>
+                  <a href={p.href} target="_blank" rel="nofollow noopener noreferrer" className="text-gray-500 hover:underline">{p.name}</a>
+                  {i < PRESS_PLACEMENTS.length - 1 && <span aria-hidden className="text-gray-300">{" \u00B7 "}</span>}
+                </span>
+              ))}
+              . These are syndicated press-release placements, not editorial coverage or endorsements.
+            </p>
+          </div>
         </section>
 
         {/* ── FAQ ── */}
         <section className="mb-12" aria-labelledby="faq">
-          <h2 id="faq" className="mb-4 text-[22px] font-bold text-[#191919]">Frequently asked questions</h2>
+          <h2 id="faq" className="scroll-mt-20 mb-4 text-[22px] font-bold text-[#191919]">Frequently asked questions</h2>
           <div className="space-y-3">
             {faqs.map((f) => (
               <div key={f.question} className="rounded-xl border border-gray-200 bg-white p-5">
@@ -1514,7 +1389,7 @@ export default async function PriceTrackerPage() {
 
         {/* ── Method (versioned) ── */}
         <section className="mb-12 rounded-2xl border border-gray-200 bg-white p-6" aria-labelledby="method">
-          <h2 id="method" className="mb-1 text-[20px] font-bold text-[#191919]">Methodology</h2>
+          <h2 id="method" className="scroll-mt-20 mb-1 text-[20px] font-bold text-[#191919]">Methodology</h2>
           <p className="mb-3 text-[12.5px] font-semibold text-gray-500">
             Methodology v{METHODOLOGY.version} · published {longDate(METHODOLOGY.published)} · last revised {longDate(METHODOLOGY.lastRevised)} · next review {longDate(METHODOLOGY.nextReview)}
           </p>
