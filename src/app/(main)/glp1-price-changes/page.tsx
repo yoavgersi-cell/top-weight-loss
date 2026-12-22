@@ -478,9 +478,10 @@ export default async function PriceTrackerPage() {
   // Per-provider FDA warning-letter records (verified against the FDA's own
   // pages, Dec 2026). The generic "Compounded, not FDA-approved" disclaimer
   // still shows on every row; this adds the specific on-record letter in the
-  // trust expander for the two providers that have one, so both partners render
-  // identically. Keyed by providerId. Any provider not listed has no letter and
-  // shows only the generic line.
+  // trust expander for the two providers that have one (welludr is a partner,
+  // altRx is not), so both render identically regardless of partner status.
+  // Keyed by providerId. Any provider not listed has no letter and shows only
+  // the generic line.
   const FDA_RECORDS: Record<string, { letterNo: string; date: string; url: string }> = {
     wellmedr: {
       letterNo: "736523",
@@ -538,6 +539,20 @@ export default async function PriceTrackerPage() {
           : isFrom
             ? "Starting price; confirm plan at checkout"
             : "Flat listed rate";
+  // A headline rate tied to a 12-month/annual or promo plan where the SAME note
+  // states a higher month-to-month price (e.g. embody $49 vs $99, Sprout, bmiMD,
+  // BodyBuilding Health). Multiplying that low annual rate across a 3- or 6-month
+  // term would invent a total the buyer could not actually get at that length, so
+  // those cells are dashed ("—") and only the 12-month total is kept. Keyed off
+  // the data itself: the note explicitly quotes a "month-to-month" price above the
+  // headline. Rows whose headline IS the true month-to-month rate (welludr,
+  // DirectMeds, Eden, Collective, HealthRx, etc.) carry no such higher figure and
+  // keep their 3/6-month totals.
+  const annualLockedAboveMonthly = (note: string, base: number | null): boolean => {
+    if (base === null) return false;
+    const m = note.match(/month-to-month[^$]*\$([\d,]+)/i);
+    return m ? Number(m[1].replace(/,/g, "")) > base : false;
+  };
   const indexTableRows = rows.map((r) => {
     const t = trustFor(r);
     const base = r.semaValue ?? r.planValue; // plan-only rows (TrimRx) use the plan price
@@ -545,6 +560,9 @@ export default async function PriceTrackerPage() {
     const monthlyBasis = base !== null && !t.fourWeek;
     const effectiveMonthly = monthlyBasis ? base! + addon / 12 : null;
     const headNote = r.semaglutide?.note ?? r.plan?.note ?? r.tirzepatide?.note ?? "";
+    // Dash short-term totals when the headline is an annual/promo rate that the
+    // note says costs more month-to-month (see annualLockedAboveMonthly above).
+    const shortTermTotals = monthlyBasis && !annualLockedAboveMonthly(headNote, base);
     const hay = `${r.commitment} ${r.semaglutide?.note ?? ""} ${r.tirzepatide?.note ?? ""} ${r.plan?.note ?? ""} ${r.edge}`;
     return {
       providerId: r.providerId,
@@ -558,8 +576,8 @@ export default async function PriceTrackerPage() {
       addonAnnual: addon,
       baseMonthly: monthlyBasis ? base : null,
       effectiveMonthly,
-      total3: monthlyBasis ? Math.round(base! * 3 + addon * 0.25) : null,
-      total6: monthlyBasis ? Math.round(base! * 6 + addon * 0.5) : null,
+      total3: shortTermTotals ? Math.round(base! * 3 + addon * 0.25) : null,
+      total6: shortTermTotals ? Math.round(base! * 6 + addon * 0.5) : null,
       total12: monthlyBasis ? Math.round(base! * 12 + addon) : null,
       billing: t.billing,
       perFourWeek: t.fourWeek,
@@ -577,6 +595,14 @@ export default async function PriceTrackerPage() {
       hasOral: /tablet|sublingual|oral|pill/i.test(hay),
     };
   });
+
+  // Scorecard coverage roll-up (stated in words so the count can't be misread).
+  // Every index provider is now listed in the scorecard; some have no practice
+  // assessed first-hand yet (Pentides, the Dec-10 additions, SHED) and read
+  // "Not yet assessed" across the row.
+  const scorecardRows = rows.filter((r) => scorecardFor(r.providerId));
+  const scorecardAssessedCount = scorecardRows.filter((r) => assessedCount(scorecardFor(r.providerId)!) > 0).length;
+  const scorecardUnassessedCount = scorecardRows.length - scorecardAssessedCount;
 
   // "What changed this edition": the newest dated group in the change log.
   const editionDate = PRICE_CHANGES_NEWEST[0]?.date ?? PRICE_DATA_UPDATED;
@@ -716,7 +742,7 @@ export default async function PriceTrackerPage() {
             <Database className="h-3.5 w-3.5" strokeWidth={2.5} /> Monthly Price &amp; Trust Index &middot; {monthLabel(PRICE_DATA_UPDATED)} edition
           </span>
           <h1 className="mt-3 max-w-[880px] text-[27px] font-extrabold leading-[1.12] text-[#191919] sm:text-[38px]">
-            The GLP-1 Price &amp; Trust Index: the same drug, from {cheapestClean?.semaglutide!.price ?? usd(sema!.min)} to {brandSemaMax !== null ? usd(brandSemaMax) : usd(brandMax!)} a month
+            The GLP-1 Price &amp; Trust Index: from {cheapestClean?.semaglutide!.price ?? usd(sema!.min)} compounded to {brandSemaMax !== null ? usd(brandSemaMax) : usd(brandMax!)} a month for brand-name
           </h1>
           <p className="mt-3 max-w-[760px] text-[16px] leading-relaxed text-gray-500">
             An independent, dated index of what US telehealth providers charge for compounded GLP-1s, ranked by true cost,
@@ -782,7 +808,7 @@ export default async function PriceTrackerPage() {
               {/* Concise headline line (not the whole quotable sentence; that lives
                   in the For-media block). Built from the same min/max variables. */}
               <h2 id="index-headline" className="mt-2 text-[17px] font-bold leading-snug text-[#191919] sm:text-[18px]">
-                The same drug, from {cheapestClean.semaglutide!.price} to {usd(brandSemaMax!)} a month
+                From {cheapestClean.semaglutide!.price} compounded to {usd(brandSemaMax!)} a month for brand-name
               </h2>
               {/* Three scannable bullets, each bound to the derived variables. */}
               <ul className="mt-4 space-y-2 text-[14px] leading-relaxed text-gray-500">
@@ -876,6 +902,14 @@ export default async function PriceTrackerPage() {
             expands to show the trust terms we could verify (cancellation, refund, pharmacy, membership fee, billing cycle,
             FDA status). Rows read before this edition are marked and are kept out of the median and the &ldquo;cheapest&rdquo; pick.
           </p>
+          {/* Reconciles the sitewide FTC banner ("may affect the order and placement of
+              listings") with this Index's rule. The banner covers the site's editorially
+              ordered listings; this table is ordered by verified true cost only. */}
+          <p className="mb-4 rounded-xl border border-[#0C4B75]/20 bg-[#EEF3F8] px-4 py-3 text-[13.5px] leading-relaxed text-gray-700">
+            <strong className="text-[#191919]">A note on the disclosure above.</strong> The sitewide notice covers our
+            editorially ordered listings. This Index is ordered strictly by verified true cost, and a provider&rsquo;s partner
+            status or commission never changes that order.
+          </p>
           <Glp1IndexTable rows={indexTableRows} />
         </section>
 
@@ -941,7 +975,7 @@ export default async function PriceTrackerPage() {
           </div>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">Order is by cost and trust only.</strong> A commercial partnership or affiliate commission never moves a provider up or down this table, and a non-partner row carries no affiliate link at all.</li>
-            <li><strong className="text-[#191919]">We do not hide a bad fact for a paying provider.</strong> An FDA letter, a BBB matter or a strict refund rule is reported for partners and non-partners alike (for example, altRx is a partner and its FDA warning letter and &ldquo;all payments final&rdquo; policy are stated plainly).</li>
+            <li><strong className="text-[#191919]">We do not hide a bad fact for a paying provider.</strong> An FDA letter, a BBB matter or a strict refund rule is reported for partners and non-partners alike (for example, altRx is <strong className="text-[#191919]">not</strong> a partner of ours, yet we state its FDA warning letter and &ldquo;all payments final&rdquo; policy plainly).</li>
             <li><strong className="text-[#191919]">We don&rsquo;t sell the drugs.</strong> Treatments Hub is a comparison publisher, not a pharmacy or prescriber, so we have no reason to favour a high or a low number.</li>
           </ul>
         </section>
@@ -994,6 +1028,13 @@ export default async function PriceTrackerPage() {
                 telehealth providers we read, while the cheapest compounded option in our index is{" "}
                 <strong className="text-emerald-700">{usd(compLow)}/mo</strong> — roughly{" "}
                 <strong className="text-[#191919]">{multLow}× to {multHigh}× less</strong>.
+              </p>
+              {/* The hero range ({usd(brandSemaMin)}–{usd(brandSemaMax)}) is semaglutide brands only;
+                  this one spans every brand GLP-1 we read, so the two are not a contradiction. */}
+              <p className="mt-2 text-[13px] leading-relaxed text-gray-500">
+                This {usd(brandMin)}–{usd(brandMax)} range spans all brand-name GLP-1s we read, including tirzepatide
+                (Zepbound), so it is wider than the {usd(brandSemaMin!)}–{usd(brandSemaMax!)} semaglutide-only range (Wegovy
+                and Ozempic) shown at the top of the page.
               </p>
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
@@ -1227,6 +1268,11 @@ export default async function PriceTrackerPage() {
             assessed.&rdquo; The two funnel checks (pre-checked consent, auto-renew clarity) need a sign-up walk-through, so
             they stay &ldquo;Not yet assessed&rdquo; for every provider except the ones whose funnel we have captured.
           </p>
+          <p className="mb-2 text-[14px] leading-relaxed text-gray-600">
+            The scorecard lists all {rows.length} providers in the index. Of these, {scorecardAssessedCount} have at least one
+            practice assessed first-hand; the remaining {scorecardUnassessedCount}, including Pentides, are not yet assessed and
+            read &ldquo;Not yet assessed&rdquo; across the row.
+          </p>
           <ol className="mb-5 grid gap-x-6 gap-y-1 text-[12.5px] text-gray-500 sm:grid-cols-2">
             {SCORECARD_CRITERIA.map((c, i) => (
               <li key={c.key}><span className="font-semibold text-gray-700">{i + 1}.</span> {c.label} <span className="text-gray-400">[{c.obs === "H" ? "homepage" : "funnel"}]</span></li>
@@ -1384,7 +1430,7 @@ export default async function PriceTrackerPage() {
           <h2 id="use-data" className="mb-3 text-[20px] font-bold text-[#191919]">Use this data</h2>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-gray-600">
             <li><strong className="text-[#191919]">RSS feed.</strong> Subscribe at <a href={FEED_PATH} className={`${ext} break-all`}>{HUB}{FEED_PATH}</a> to get each verified change as it is logged.</li>
-            <li><strong className="text-[#191919]">CSV downloads.</strong> <a href={CURRENT_CSV_PATH} className={ext}>Current prices</a> (one row per provider) and the <a href={CHANGES_CSV_PATH} className={ext}>change log</a> (one row per price move, with previous price, new price and percent change). In the current-prices file, <code className="text-[13.5px]">price_read_on</code> is the date that provider&rsquo;s listed price was last read{undatedRows > 0 ? <> (blank where no exact date is on record)</> : null}. <code className="text-[13.5px]">index_verified_on</code> is a single date for the whole index ({longDate(PRICE_INDEX_VERIFIED)}), repeated on every row and kept for people already using the file; it is not the date that row was read, and rows were last read earlier or later than it.</li>
+            <li><strong className="text-[#191919]">CSV downloads.</strong> <a href={CURRENT_CSV_PATH} className={ext}>Current prices</a> (one row per provider) and the <a href={CHANGES_CSV_PATH} className={ext}>change log</a> (one row per price move, with previous price, new price and percent change). In the current-prices file, <code className="text-[13.5px]">price_read_on</code> is the date that provider&rsquo;s listed price was last read{undatedRows > 0 ? <> (blank where no exact date is on record)</> : null}. <code className="text-[13.5px]">index_verified_on</code> is a single date for the whole index ({longDate(PRICE_INDEX_VERIFIED)}), repeated on every row and kept for people already using the file; it is not the date that row was read, and rows were last read earlier or later than it. <code className="text-[13.5px]">partner_status</code> is &ldquo;partner&rdquo; or &ldquo;not a partner,&rdquo; the same affiliate-relationship flag shown in the table; it never affects a row&rsquo;s price or rank.</li>
             <li><strong className="text-[#191919]">Citing it.</strong> If you quote these figures, please link to this page and give the date, for example: &ldquo;Treatments Hub GLP-1 Price &amp; Trust Index, {monthLabel(PRICE_DATA_UPDATED)}.&rdquo; The same citation line is baked into the first column of the CSV, so the attribution travels with the data. Providers are not all read on the same day ({readScope}), so for one provider&rsquo;s price give the &ldquo;Price read&rdquo; date shown in its row.</li>
           </ul>
         </section>

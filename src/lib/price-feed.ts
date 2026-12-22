@@ -79,11 +79,17 @@ export function lastChangeByProvider(): Map<string, string> {
 
 /** Current index rows whose provider is live in the weight-loss config. */
 export async function currentRows() {
-  const names = await providerNames();
+  const config = await getConfig("weight-loss");
+  const names = new Map(config.providers.map((p) => [p.id, p.name] as const));
+  // Partner status from the same config the Index table reads (products.json via
+  // the config store); anything other than partner === true counts as not a
+  // partner, matching the page's isPartner guard.
+  const partners = new Map(config.providers.map((p) => [p.id, p.partner === true] as const));
   const last = lastChangeByProvider();
   return PRICE_INDEX.filter((r) => names.has(r.providerId)).map((r) => ({
     ...r,
     name: names.get(r.providerId)!,
+    partner: partners.get(r.providerId) === true,
     semaValue: priceValue(r.semaglutide),
     tirzValue: priceValue(r.tirzepatide),
     /** Single "plans from" price when no per-medication price is published. */
