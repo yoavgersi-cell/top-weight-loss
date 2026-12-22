@@ -89,7 +89,14 @@ function FdaStatus({ r }: { r: IndexRow }) {
 
 export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
   const [molecule, setMolecule] = useState<Molecule>("all");
-  const [noCommit, setNoCommit] = useState(false);
+  // "No commitment" filter is DISABLED until the Phase-1 `headlineNoCommitment`
+  // data field exists. The control is removed from the UI below (see the filter
+  // row) so it cannot return misleading results: today `noCommitment` is a regex
+  // over free-text commitment/notes, which flags rows whose HEADLINE price is in
+  // fact annual/12-month-locked (embody, Sprout, Bodybuilding Health, bmiMD).
+  // The filter code path is left intact but unreachable (`noCommit` has no setter
+  // and stays false), so Phase 1 can re-enable it by keying off the real field.
+  const [noCommit] = useState(false);
   const [insurance, setInsurance] = useState(false);
   const [sort, setSort] = useState<SortKey>("total12");
   const [open, setOpen] = useState<string | null>(null);
@@ -154,9 +161,10 @@ export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setNoCommit((v) => !v)} className={pill(noCommit)}>
-            {noCommit && <Check className="mr-1 inline h-3.5 w-3.5" strokeWidth={3} />}No commitment
-          </button>
+          {/* "No commitment" pill intentionally removed (stopgap): it keyed off a
+              regex over free-text terms and surfaced commitment-locked headline
+              rows, so better no filter than a wrong one. Restore this control once
+              the Phase-1 `headlineNoCommitment` field drives `noCommitment`. */}
           <button type="button" onClick={() => setInsurance((v) => !v)} className={pill(insurance)}>
             {insurance && <Check className="mr-1 inline h-3.5 w-3.5" strokeWidth={3} />}Takes insurance
           </button>
