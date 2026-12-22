@@ -19,6 +19,11 @@ const CITATION = `Treatments Hub GLP-1 Price & Trust Index, ${EDITION}; ${HUB}${
 // that day. `price_read_on` is appended as the last column so the position of
 // the existing columns does not change. The tracker's "Use this data" section
 // documents both.
+//
+// Dec 22, 2026: `partner_status` appended as the final column ("partner" / "not a
+// partner"), read from the same config source the Index table uses, so the
+// download carries the "Provider affiliate-partner status" the Dataset schema
+// declares. Appended last so existing column positions are unchanged.
 
 export const revalidate = 3600;
 
@@ -41,7 +46,7 @@ export async function GET() {
       "semaglutide_usd_per_month", "semaglutide_condition",
       "tirzepatide_usd_per_month", "tirzepatide_condition",
       "plans_from_usd_per_month", "plans_from_condition",
-      "commitment", "shipping", "index_verified_on", "last_logged_change", "review_url", "price_read_on",
+      "commitment", "shipping", "index_verified_on", "last_logged_change", "review_url", "price_read_on", "partner_status",
     ],
   ];
   for (const r of await currentRows()) {
@@ -52,6 +57,7 @@ export async function GET() {
       fourWeek ? null : r.tirzValue, r.planValue !== null ? "see plans_from" : condition(r.tirzepatide),
       r.planValue, r.planValue !== null ? r.plan!.note : "",
       r.commitment, r.shipping, PRICE_INDEX_VERIFIED, r.lastChange, `${HUB}/weight-loss/reviews/${r.providerId}`, r.readOn ?? "",
+      r.partner ? "partner" : "not a partner",
     ]);
   }
   return new Response(csv(rows), { headers: CSV_HEADERS("treatmentshub-glp1-prices.csv") });

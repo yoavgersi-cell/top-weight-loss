@@ -256,6 +256,13 @@ export const SCORECARD: ScorecardRow[] = [
   { providerId: "fridays", homepageReadOn: "2026-12-10", criteria: { ...na8 } },
   { providerId: "found", homepageReadOn: "2026-12-10", criteria: { ...na8 } },
   { providerId: "skinnyrx", homepageReadOn: "2026-12-10", criteria: { ...na8 } },
+  // Dec 19, 2026: Pentides is tracked in the price index (operator-verified
+  // price read) but its public pages and sign-up funnel have NOT been walked
+  // first-hand (its site is network-blocked in this environment), so every
+  // criterion is "Not yet assessed" until a dated homepage/funnel capture
+  // exists. Listed here so the scorecard covers all index providers rather than
+  // silently omitting one; no assessment value is invented.
+  { providerId: "pentides", homepageReadOn: "2026-12-19", criteria: { ...na8 } },
 ];
 
 /**
