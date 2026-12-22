@@ -779,7 +779,36 @@ export default async function PriceTrackerPage() {
           <section className="qa mb-10" aria-labelledby="index-headline">
             <div className="rounded-2xl border border-[#0C4B75]/20 bg-white p-6 shadow-sm sm:p-8">
               <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0C4B75]">The short answer</p>
-              <h2 id="index-headline" className="mt-2 text-[20px] font-bold leading-snug text-[#191919] sm:text-[23px]">{indexSentence}</h2>
+              {/* Concise headline line (not the whole quotable sentence; that lives
+                  in the For-media block). Built from the same min/max variables. */}
+              <h2 id="index-headline" className="mt-2 text-[17px] font-bold leading-snug text-[#191919] sm:text-[18px]">
+                The same drug, from {cheapestClean.semaglutide!.price} to {usd(brandSemaMax!)} a month
+              </h2>
+              {/* Three scannable bullets, each bound to the derived variables. */}
+              <ul className="mt-4 space-y-2 text-[14px] leading-relaxed text-gray-500">
+                <li className="flex gap-2">
+                  <span aria-hidden className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-[#0C4B75]/50" />
+                  <span>
+                    Median compounded semaglutide <strong className="text-[#0C4B75]">{usd(median!)}/mo</strong> &mdash;{" "}
+                    {cleanSemaRows.length} providers verified this edition ({longDate(PRICE_DATA_UPDATED)})
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <span aria-hidden className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-[#0C4B75]/50" />
+                  <span>
+                    Cheapest <strong className="text-[#0C4B75]">{cheapestClean.name} {cheapestClean.semaglutide!.price}/mo</strong>{" "}
+                    (promo, read {longDate(cheapestClean.readOn!)}) &middot; lowest flat year-round{" "}
+                    <strong className="text-[#0C4B75]">{edenRow!.name} {edenRow!.semaglutide!.price}/mo</strong>
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <span aria-hidden className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-[#0C4B75]/50" />
+                  <span>
+                    Brand Wegovy/Ozempic self-pay <strong className="text-[#0C4B75]">{usd(brandSemaMin!)}&ndash;{usd(brandSemaMax!)}/mo</strong>{" "}
+                    &mdash; ~{headlineMultiple}&times; more (~{usd(annualGap!)}/yr)
+                  </span>
+                </li>
+              </ul>
               {/* Stat strip: the four extractable numbers, each derived above. */}
               <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-100 pt-6 sm:grid-cols-4">
                 {[
@@ -794,6 +823,10 @@ export default async function PriceTrackerPage() {
                   </div>
                 ))}
               </dl>
+              {/* Disclaimer moved to a small footnote (was folded into the hero sentence). */}
+              <p className="mt-4 text-[12px] leading-relaxed text-gray-400">
+                Self-pay cash prices, not insurance copays or manufacturer-direct. Compounded medicines are not FDA-approved.
+              </p>
             </div>
           </section>
         )}
