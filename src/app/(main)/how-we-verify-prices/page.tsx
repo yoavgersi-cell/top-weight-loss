@@ -118,12 +118,12 @@ export default async function HowWeVerifyPricesPage() {
 
       {/* ── Hero ── */}
       <div className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-[1040px] px-4 py-12 sm:px-6 sm:py-16">
           <Breadcrumbs items={[{ label: "Home", href: "/weight-loss" }, { label: "How We Verify GLP-1 Prices" }]} />
-          <h1 className="max-w-[720px] text-[27px] font-extrabold leading-[1.15] text-[#191919] sm:text-[34px]">
+          <h1 className="max-w-[880px] text-[27px] font-extrabold leading-[1.15] text-[#191919] sm:text-[34px]">
             How we verify GLP-1 prices
           </h1>
-          <p className="mt-3 max-w-[680px] text-[16px] leading-relaxed text-gray-500">
+          <p className="mt-3 max-w-[760px] text-[16px] leading-relaxed text-gray-500">
             The method behind our <Link href={TRACKER_PATH} className={ext}>GLP-1 price tracker</Link>. We track {providerCount}&nbsp;US
             telehealth providers and growing, read every price on the provider&rsquo;s own site, and date each one. We are
             not a seller, so a listing never changes a price or a ranking.
@@ -135,9 +135,9 @@ export default async function HowWeVerifyPricesPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[820px] px-4 py-10 text-[16px] leading-[1.75] text-gray-700 sm:px-6">
+      <div className="mx-auto max-w-[1040px] px-4 py-10 text-[16px] leading-[1.75] text-gray-700 sm:px-6">
         {/* ── Short answer ── */}
-        <div className="qa mb-10 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="qa mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <strong className="mb-2 block text-[18px] text-[#191919]">The short answer</strong>
           <p>
             Every price in our index is read first-hand on the provider&rsquo;s own website and dated, one read date per
@@ -148,7 +148,7 @@ export default async function HowWeVerifyPricesPage() {
         </div>
 
         {/* ── First-hand and dated ── */}
-        <section className="mb-10" aria-labelledby="first-hand">
+        <section className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="first-hand">
           <div className="mb-3 flex items-center gap-2">
             <FileSearch className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
             <h2 id="first-hand" className="text-[22px] font-bold text-[#191919]">Every price is read first-hand and dated</h2>
@@ -174,7 +174,7 @@ export default async function HowWeVerifyPricesPage() {
         </section>
 
         {/* ── Re-verification cadence ── */}
-        <section className="mb-10" aria-labelledby="cadence">
+        <section className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="cadence">
           <div className="mb-3 flex items-center gap-2">
             <CheckCircle2 className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
             <h2 id="cadence" className="text-[22px] font-bold text-[#191919]">How often do you re-verify?</h2>
@@ -189,7 +189,7 @@ export default async function HowWeVerifyPricesPage() {
         </section>
 
         {/* ── Independence (the moat) ── */}
-        <section className="mb-10" aria-labelledby="independence">
+        <section className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="independence">
           <div className="mb-3 flex items-center gap-2">
             <ShieldCheck className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
             <h2 id="independence" className="text-[22px] font-bold text-[#191919]">We are independent, not a seller</h2>
@@ -211,7 +211,7 @@ export default async function HowWeVerifyPricesPage() {
         </section>
 
         {/* ── Auditable ── */}
-        <section className="mb-10" aria-labelledby="auditable">
+        <section className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="auditable">
           <div className="mb-3 flex items-center gap-2">
             <Database className="h-6 w-6 text-[#0C4B75]" strokeWidth={2} />
             <h2 id="auditable" className="text-[22px] font-bold text-[#191919]">The data is auditable</h2>
@@ -242,7 +242,7 @@ export default async function HowWeVerifyPricesPage() {
         </section>
 
         {/* ── What we do not claim ── */}
-        <section className="mb-10" aria-labelledby="not-claim">
+        <section className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="not-claim">
           <h2 id="not-claim" className="mb-3 text-[22px] font-bold text-[#191919]">What this page does not claim</h2>
           <ul className="list-disc space-y-1.5 pl-6 text-gray-600">
             <li>
@@ -267,7 +267,7 @@ export default async function HowWeVerifyPricesPage() {
         </section>
 
         {/* ── Provider submission intake ── */}
-        <section className="mb-10" aria-labelledby="submit">
+        <section className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="submit">
           <h2 id="submit" className="mb-3 text-[22px] font-bold text-[#191919]">Providers: submit your pricing</h2>
           <p className="mb-4 text-gray-600">
             We are expanding coverage. If you run a US telehealth GLP-1 service and want to be considered for the tracker,
@@ -281,9 +281,9 @@ export default async function HowWeVerifyPricesPage() {
         {/* ── FAQ ── */}
         <section className="mb-4" aria-labelledby="faq">
           <h2 id="faq" className="mb-4 text-[22px] font-bold text-[#191919]">Frequently asked questions</h2>
-          <div className="space-y-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {faqs.map((f) => (
-              <div key={f.question} className="rounded-xl border border-gray-200 bg-white p-5">
+              <div key={f.question} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <h3 className="text-[16px] font-bold text-[#191919]">{f.question}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-gray-600 [overflow-wrap:anywhere]">{f.answer}</p>
               </div>
