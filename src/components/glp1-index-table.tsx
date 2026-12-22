@@ -24,7 +24,10 @@ export type IndexRow = {
   tirz: number | null;
   semaHeadline: string | null;
   tirzHeadline: string | null;
+  /** Condition shown under the semaglutide (default) headline price. */
   caveat: string;
+  /** Condition shown under the tirzepatide headline price (used when the Tirzepatide molecule is selected). */
+  tirzCaveat: string;
   addonAnnual: number;
   /** Base monthly figure used for the totals (semaglutide, or the plan price). null = no monthly basis. */
   baseMonthly: number | null;
@@ -32,6 +35,11 @@ export type IndexRow = {
   total3: number | null;
   total6: number | null;
   total12: number | null;
+  /** Tirzepatide-molecule true-cost totals, mirroring the semaglutide ones. null = no monthly basis / no tirzepatide price. */
+  tirzEffectiveMonthly: number | null;
+  tirzTotal3: number | null;
+  tirzTotal6: number | null;
+  tirzTotal12: number | null;
   billing: string;
   perFourWeek: boolean;
   membership: string;
@@ -81,12 +89,32 @@ function FdaStatus({ r }: { r: IndexRow }) {
 
 export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
   const [molecule, setMolecule] = useState<Molecule>("all");
-  const [noCommit, setNoCommit] = useState(false);
+  // "No commitment" filter is DISABLED until the Phase-1 `headlineNoCommitment`
+  // data field exists. The control is removed from the UI below (see the filter
+  // row) so it cannot return misleading results: today `noCommitment` is a regex
+  // over free-text commitment/notes, which flags rows whose HEADLINE price is in
+  // fact annual/12-month-locked (embody, Sprout, Bodybuilding Health, bmiMD).
+  // The filter code path is left intact but unreachable (`noCommit` has no setter
+  // and stays false), so Phase 1 can re-enable it by keying off the real field.
+  const [noCommit] = useState(false);
   const [insurance, setInsurance] = useState(false);
   const [sort, setSort] = useState<SortKey>("total12");
   const [open, setOpen] = useState<string | null>(null);
 
+  // When the Tirzepatide molecule is selected, the whole ranked table reads from
+  // each row's TIRZEPATIDE fields - the price shown, the true-cost totals, the
+  // condition and the sort - instead of semaglutide. Every other view (All,
+  // Semaglutide, Oral) keeps the semaglutide/plan basis it had before.
+  const isTirz = molecule === "tirz";
+  const dHeadline = (r: IndexRow) => (isTirz ? r.tirzHeadline ?? "—" : r.semaHeadline ?? r.tirzHeadline ?? "—");
+  const dCaveat = (r: IndexRow) => (isTirz ? r.tirzCaveat : r.caveat);
+  const dEffective = (r: IndexRow) => (isTirz ? r.tirzEffectiveMonthly : r.effectiveMonthly);
+  const dTotal3 = (r: IndexRow) => (isTirz ? r.tirzTotal3 : r.total3);
+  const dTotal6 = (r: IndexRow) => (isTirz ? r.tirzTotal6 : r.total6);
+  const dTotal12 = (r: IndexRow) => (isTirz ? r.tirzTotal12 : r.total12);
+
   const view = useMemo(() => {
+    const tirzView = molecule === "tirz";
     let out = rows.filter((r) => {
       if (molecule === "sema" && r.sema === null) return false;
       if (molecule === "tirz" && r.tirz === null) return false;
@@ -95,8 +123,15 @@ export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
       if (insurance && !r.takesInsurance) return false;
       return true;
     });
+    // Sort by the selected molecule's figures, so the default ascending 12-month
+    // order (and the True-monthly / Headline sorts) rank tirzepatide by its own
+    // price, not semaglutide's.
     const key = (r: IndexRow) =>
-      sort === "total12" ? r.total12 : sort === "effective" ? r.effectiveMonthly : r.sema;
+      sort === "total12"
+        ? tirzView ? r.tirzTotal12 : r.total12
+        : sort === "effective"
+          ? tirzView ? r.tirzEffectiveMonthly : r.effectiveMonthly
+          : tirzView ? r.tirz : r.sema;
     out = [...out].sort((a, b) => {
       const av = key(a);
       const bv = key(b);
@@ -126,9 +161,10 @@ export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setNoCommit((v) => !v)} className={pill(noCommit)}>
-            {noCommit && <Check className="mr-1 inline h-3.5 w-3.5" strokeWidth={3} />}No commitment
-          </button>
+          {/* "No commitment" pill intentionally removed (stopgap): it keyed off a
+              regex over free-text terms and surfaced commitment-locked headline
+              rows, so better no filter than a wrong one. Restore this control once
+              the Phase-1 `headlineNoCommitment` field drives `noCommitment`. */}
           <button type="button" onClick={() => setInsurance((v) => !v)} className={pill(insurance)}>
             {insurance && <Check className="mr-1 inline h-3.5 w-3.5" strokeWidth={3} />}Takes insurance
           </button>
@@ -179,16 +215,16 @@ export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
                     <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-wide text-[#0C4B75]">{r.fda}</span>
                   </td>
                   <td className="px-4 py-4 [font-variant-numeric:tabular-nums]">
-                    <span className="text-[16px] font-extrabold text-[#191919]">{r.semaHeadline ?? r.tirzHeadline ?? "—"}</span>
-                    <span className="mt-0.5 block max-w-[150px] text-[12px] leading-snug text-gray-500">{r.caveat}</span>
+                    <span className="text-[16px] font-extrabold text-[#191919]">{dHeadline(r)}</span>
+                    <span className="mt-0.5 block max-w-[150px] text-[12px] leading-snug text-gray-500">{dCaveat(r)}</span>
                   </td>
                   <td className="px-4 py-4 [font-variant-numeric:tabular-nums]">
-                    <span className="font-bold text-emerald-700">{money(r.effectiveMonthly)}</span>
+                    <span className="font-bold text-emerald-700">{money(dEffective(r))}</span>
                     {r.addonAnnual > 0 && <span className="mt-0.5 block text-[11px] text-gray-500">incl. {usd(r.addonAnnual)}/yr fee</span>}
                   </td>
-                  <td className="px-4 py-4 text-gray-700 [font-variant-numeric:tabular-nums]">{money(r.total3)}</td>
-                  <td className="px-4 py-4 text-gray-700 [font-variant-numeric:tabular-nums]">{money(r.total6)}</td>
-                  <td className="px-4 py-4 font-bold text-[#191919] [font-variant-numeric:tabular-nums]">{money(r.total12)}</td>
+                  <td className="px-4 py-4 text-gray-700 [font-variant-numeric:tabular-nums]">{money(dTotal3(r))}</td>
+                  <td className="px-4 py-4 text-gray-700 [font-variant-numeric:tabular-nums]">{money(dTotal6(r))}</td>
+                  <td className="px-4 py-4 font-bold text-[#191919] [font-variant-numeric:tabular-nums]">{money(dTotal12(r))}</td>
                   <td className="px-4 py-4 text-[12.5px] leading-snug text-gray-600">{r.billing}</td>
                   <td className="px-4 py-4 text-[12.5px] leading-snug">
                     <span className="whitespace-nowrap text-gray-600">{r.readLabel}</span>
@@ -242,17 +278,17 @@ export function Glp1IndexTable({ rows }: { rows: IndexRow[] }) {
               <Link href={r.reviewHref} className="text-[16px] font-bold text-[#191919]">
                 <span className="mr-1 text-gray-400">{i + 1}.</span>{r.name}
               </Link>
-              <span className="shrink-0 text-[16px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{r.semaHeadline ?? r.tirzHeadline ?? "—"}</span>
+              <span className="shrink-0 text-[16px] font-extrabold text-[#191919] [font-variant-numeric:tabular-nums]">{dHeadline(r)}</span>
             </div>
-            <p className="mt-0.5 text-[12px] leading-snug text-gray-500">{r.caveat}</p>
+            <p className="mt-0.5 text-[12px] leading-snug text-gray-500">{dCaveat(r)}</p>
             <span className={`mt-2 inline-block w-fit rounded px-1.5 py-0.5 text-[10.5px] font-bold ${r.verifiedThisEdition ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
               {r.verifiedThisEdition ? "Verified this edition" : "Older read"} · {r.readLabel}
             </span>
             <dl className="mt-3 grid grid-cols-2 gap-3 border-t border-gray-100 pt-3 [font-variant-numeric:tabular-nums]">
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">True monthly</dt><dd className="font-bold text-emerald-700">{money(r.effectiveMonthly)}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">12-mo total</dt><dd className="font-bold text-[#191919]">{money(r.total12)}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">3-mo</dt><dd className="text-gray-700">{money(r.total3)}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">6-mo</dt><dd className="text-gray-700">{money(r.total6)}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">True monthly</dt><dd className="font-bold text-emerald-700">{money(dEffective(r))}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">12-mo total</dt><dd className="font-bold text-[#191919]">{money(dTotal12(r))}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">3-mo</dt><dd className="text-gray-700">{money(dTotal3(r))}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-[0.06em] text-gray-400">6-mo</dt><dd className="text-gray-700">{money(dTotal6(r))}</dd></div>
             </dl>
             <p className="mt-2 text-[12px] text-gray-500">{r.billing}{r.addonAnnual > 0 ? ` · incl. ${usd(r.addonAnnual)}/yr fee` : ""}</p>
             <details className="group mt-2 border-t border-gray-100 pt-2">
