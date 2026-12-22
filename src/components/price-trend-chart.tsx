@@ -70,27 +70,6 @@ function stepPath(pts: TrendPoint[], x: (t: number) => number, y: (v: number) =>
   return d + `H${x(endT).toFixed(1)}`;
 }
 
-/** Monotone cubic (Fritsch-Carlson) path through the points: never overshoots a real value. */
-function smoothPath(pts: { x: number; y: number }[]) {
-  const n = pts.length;
-  const dx: number[] = [], sl: number[] = [];
-  for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1].x - pts[i].x); sl.push((pts[i + 1].y - pts[i].y) / dx[i]); }
-  const m: number[] = [sl[0] ?? 0];
-  for (let i = 1; i < n - 1; i++) m.push(sl[i - 1] * sl[i] <= 0 ? 0 : (sl[i - 1] + sl[i]) / 2);
-  m.push(sl[n - 2] ?? 0);
-  for (let i = 0; i < n - 1; i++) {
-    if (sl[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
-    const a = m[i] / sl[i], b = m[i + 1] / sl[i], h = Math.hypot(a, b);
-    if (h > 3) { m[i] = (3 * a * sl[i]) / h; m[i + 1] = (3 * b * sl[i]) / h; }
-  }
-  let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
-  for (let i = 0; i < n - 1; i++) {
-    const k = dx[i] / 3;
-    d += `C${(pts[i].x + k).toFixed(1)},${(pts[i].y + m[i] * k).toFixed(1)} ${(pts[i + 1].x - k).toFixed(1)},${(pts[i + 1].y - m[i + 1] * k).toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`;
-  }
-  return d;
-}
-
 function TrendSvg({
   series, w, h, font, className, id,
 }: {
@@ -125,9 +104,11 @@ function TrendSvg({
   xTicks.push({ t: series.endT, anchor: "end" });
   const last = points[points.length - 1];
   const first = points[0];
-  const sp = points.map((p) => ({ x: x(p.t), y: y(p.v) }));
-  sp.push({ x: x(endT), y: y(last.v) });
-  const curve = smoothPath(sp);
+  // Step line (not a smoothed curve): a listed price holds until the next
+  // logged change, so the line must stay flat between readings and drop/rise
+  // only on the day a change was logged. A smooth curve would imply gradual,
+  // continuous price movement that the data does not record.
+  const curve = stepPath(points, x, y, endT);
   const label = `Lowest listed monthly compounded semaglutide price, ${fmtDayYear(series.firstChange)} to ${fmtDayYear(series.endT)}: ${money(first.v)} before the first logged change, ${money(last.v)} now.`;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-labelledby={`${id}-t ${id}-d`} className={className} style={{ fontFamily: "inherit" }}>
