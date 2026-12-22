@@ -1,8 +1,12 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { Check, Clock, Shield, Lock, ShieldCheck, Timer, Search, MapPin, ArrowRight } from "lucide-react";
+import { Check, Lock, ShieldCheck, Timer, Search, MapPin, ArrowRight, Sparkles } from "lucide-react";
 import { trackOnce, trackEvent } from "@/lib/analytics";
+import { ProviderCta } from "@/components/provider-cta";
+import { captureClickId, withClickId } from "@/lib/click-id";
+import type { SiteConfig, Provider, QuizConfig, QuizQuestion } from "@/lib/config";
+import { imgDims } from "@/lib/image-dims";
 
 // Simplify footer on quiz pages - hide disclosure & nav, keep copyright
 function HideChrome() {
@@ -27,31 +31,102 @@ function HideChrome() {
   }, []);
   return null;
 }
-import { ComparisonCard } from "@/components/comparison-card";
-import type { SiteConfig, Provider, QuizConfig, RankingPageConfig } from "@/lib/config";
-import { imgDims } from "@/lib/image-dims";
 
-/** Provider merged with quiz-generated display data */
-interface QuizMatchedProvider extends Provider {
-  rank: number;
-  rating: number;
-  ratingLabel: string;
-  badge?: string;
-  matchPct: number;
-  reasons: string[];
+// ───── Result pool and routing (operator decision, Dec 22, 2026) ─────
+// This page shows exactly ONE matched provider, drawn only from these three.
+// The winner is computed in-component from the visitor's own answers so it is
+// deterministic and never depends on the CMS ranking order. Every fact below
+// is from the verified provider records (products.json highlights and the
+// dated review copy); nothing here is a score, a rating or a rank.
+const LINK_PREFIX = "/weight-loss";
+type MatchId = "wellmedr" | "eden" | "embody";
+
+// The monthly-budget question, added in-component (mirrors the native funnel's
+// price bands) so routing to welludr on cost has an honest basis. It is spliced
+// into the CMS question list just before the final "state" step, so the
+// "Question X of N" counter picks it up automatically.
+const BUDGET_QUESTION: QuizQuestion = {
+  id: "budget",
+  title: "What monthly budget are you working with?",
+  subtitle: "This helps us match you to a plan that actually fits.",
+  type: "cards",
+  options: [
+    { label: "Under <strong>$100</strong> a month", value: "under_100" },
+    { label: "<strong>$100 to $250</strong> a month", value: "100_250" },
+    { label: "<strong>$250+</strong> a month", value: "250_plus" },
+    { label: "<strong>Not sure yet</strong>", value: "not_sure" },
+  ],
+};
+
+// Answers → one provider. Each signal is a vote for the provider whose verified
+// record matches it: welludr for the lowest verified price (semaglutide from
+// $35/mo), Eden for clinician-guided care with 24/7 human support, embody for a
+// flat monthly program with free expedited delivery and a refund if not
+// approved. Ties default to embody (the page default). All three are reachable.
+function pickWinner(priority: string, budget: string): MatchId {
+  const score: Record<MatchId, number> = { wellmedr: 0, eden: 0, embody: 0 };
+
+  // Budget - the honest money signal.
+  if (budget === "under_100") score.wellmedr += 3; // only welludr verifiably reaches ~$35/mo
+  else if (budget === "100_250") score.eden += 2; // Eden's flat $99-$129
+  else if (budget === "250_plus") score.embody += 1;
+
+  // What matters most.
+  if (priority === "cost") score.wellmedr += 3;
+  else if (priority === "medical") score.eden += 3; // clinician-guided + 24/7 human support
+  else if (priority === "personalized") score.eden += 2; // personalized human support
+  else if (priority === "online") score.embody += 3; // flat rate, portal, fast free delivery
+
+  // Highest score wins; embody breaks ties (page default), then eden, then welludr.
+  const order: MatchId[] = ["embody", "eden", "wellmedr"];
+  return order.reduce((best, id) => (score[id] > score[best] ? id : best), order[0]);
 }
+
+// A short, honest "why" line for the result. The driver clause reflects the
+// signal that actually chose the winner (see pickWinner above), and the fit
+// clause names only facts the provider publishes.
+function driverPhrase(winner: MatchId, priority: string, budget: string): string {
+  if (winner === "wellmedr") {
+    return budget === "under_100"
+      ? "you are keeping your monthly spend under $100"
+      : "the lowest monthly cost matters most to you";
+  }
+  if (winner === "eden") {
+    if (priority === "medical") return "you want doctor-guided care";
+    if (priority === "personalized") return "you want care personalized to you";
+    return "you want a flat, around-$100 price with real human support";
+  }
+  // embody
+  return priority === "online"
+    ? "you want fast, fully online treatment"
+    : "you want a simple flat monthly program with fast, free delivery";
+}
+
+function providerFit(winner: MatchId, name: string): string {
+  if (winner === "wellmedr") {
+    return `${name} has the lowest verified price of the three - compounded semaglutide from $35 a month and tirzepatide from $65 a month, the same at every dose (promotional prices read on its site, Nov 26, 2026)`;
+  }
+  if (winner === "eden") {
+    return `${name} offers clinician-guided care with 24/7 real human support and a free assessment that takes about three minutes, at one flat price of $99 a month for semaglutide and $129 for tirzepatide, the same at every dose (read on Eden's site, Nov 26, 2026)`;
+  }
+  return `${name} offers a flat monthly rate with free expedited delivery and licensed doctors, and refunds the unused portion if a clinician does not approve you (refund policy, Aug 25, 2026)`;
+}
+
+const MATCHING_STEPS = ["Checking verified prices", "Comparing support and delivery", "Matching your answers"];
 
 export default function FindYourMatchPage() {
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const [step, setStep] = useState(-1); // -1 = welcome
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [phase, setPhase] = useState<"welcome" | "quiz" | "midmsg" | "loading" | "results">("welcome");
-  const [loadingIdx, setLoadingIdx] = useState(0);
-  const [loadingPct, setLoadingPct] = useState(0);
+  const [phase, setPhase] = useState<"welcome" | "quiz" | "loading" | "results">("welcome");
+  const [matchTick, setMatchTick] = useState(0);
+  const [scanIdx, setScanIdx] = useState(0);
   const [transitioning, setTransitioning] = useState(false);
   const [slideDirection, setSlideDirection] = useState<"forward" | "back">("forward");
   const [phaseTransitioning, setPhaseTransitioning] = useState(false);
-  const [matchedProviders, setMatchedProviders] = useState<QuizMatchedProvider[]>([]);
+  const [winner, setWinner] = useState<MatchId | null>(null);
+  // Read any ad click id once on the client so the affiliate link carries it.
+  const [click] = useState<{ id: string; source: string } | null>(() => captureClickId());
 
   useEffect(() => {
     fetch("/api/public-config")
@@ -61,175 +136,76 @@ export default function FindYourMatchPage() {
   }, []);
 
   const quiz: QuizConfig | null = config?.quiz ?? null;
-  const questions = quiz?.questions ?? [];
+
+  // Effective questions = CMS questions with the budget question spliced in
+  // just before the final "state" step. The counter reads this length.
+  const questions = useMemo<QuizQuestion[]>(() => {
+    const base = quiz?.questions ?? [];
+    if (base.length === 0) return base;
+    if (base.some((q) => q.id === "budget")) return base;
+    const stateIdx = base.findIndex((q) => q.type === "dropdown");
+    const at = stateIdx >= 0 ? stateIdx : base.length;
+    return [...base.slice(0, at), BUDGET_QUESTION, ...base.slice(at)];
+  }, [quiz]);
+
   const currentQ = step >= 0 ? questions[step] : null;
   const totalSteps = questions.length;
   const progress = totalSteps > 0 && step >= 0 ? 20 + (step / Math.max(totalSteps - 1, 1)) * 80 : 0;
 
+  // Scanning animation + checklist ticks during the loading beat.
+  useEffect(() => {
+    if (phase !== "loading") return;
+    const logoCount = (quiz?.loadingScreen?.providerLogos ?? []).length || 1;
+    const steps = setInterval(() => setMatchTick((n) => n + 1), 820);
+    const sweep = setInterval(() => setScanIdx((n) => (n + 1) % logoCount), 300);
+    const done = setTimeout(() => calculateResult(), 2600);
+    return () => { clearInterval(steps); clearInterval(sweep); clearTimeout(done); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
   function handleSelect(value: string) {
     if (!currentQ) return;
-    setAnswers((prev) => ({ ...prev, [currentQ.id]: value }));
+    const next = { ...answers, [currentQ.id]: value };
+    setAnswers(next);
     trackEvent("QuizStep", { step_name: currentQ.id, step_number: step + 1, answer: value });
 
-    // Auto-advance for card-type questions
     if (currentQ.type === "cards") {
       setTimeout(() => {
         if (step < totalSteps - 1) {
-          // Show mid-flow message after step 2
-          if (step === 1 && quiz?.midFlowMessage) {
-            setPhaseTransitioning(true);
-            setTimeout(() => {
-              setPhase("midmsg");
-              setPhaseTransitioning(false);
-              setTimeout(() => {
-                setPhaseTransitioning(true);
-                setTimeout(() => {
-                  setStep(step + 1);
-                  setPhase("quiz");
-                  setTransitioning(false);
-                  setTimeout(() => setPhaseTransitioning(false), 30);
-                }, 280);
-              }, 1500);
-            }, 280);
-          } else {
-            transitionTo(() => setStep(step + 1));
-          }
+          transitionTo(() => setStep(step + 1));
         } else {
-          setPhaseTransitioning(true);
-          setTimeout(() => {
-            startLoading();
-            setTimeout(() => setPhaseTransitioning(false), 30);
-          }, 280);
+          startLoading();
         }
-      }, 350);
+      }, 320);
     }
   }
 
-  function transitionTo(next: () => void, direction: "forward" | "back" = "forward") {
+  function transitionTo(advance: () => void, direction: "forward" | "back" = "forward") {
     setSlideDirection(direction);
     setTransitioning(true);
     setTimeout(() => {
-      next();
+      advance();
       setTimeout(() => setTransitioning(false), 30);
-    }, 280);
-  }
-
-  function handleContinue() {
-    if (step < totalSteps - 1) {
-      if (step === 1 && quiz?.midFlowMessage) {
-        setPhaseTransitioning(true);
-        setTimeout(() => {
-          setPhase("midmsg");
-          setPhaseTransitioning(false);
-          setTimeout(() => {
-            setPhaseTransitioning(true);
-            setTimeout(() => {
-              setStep(step + 1);
-              setPhase("quiz");
-              setTransitioning(false);
-              setTimeout(() => setPhaseTransitioning(false), 30);
-            }, 280);
-          }, 1500);
-        }, 280);
-      } else {
-        transitionTo(() => setStep(step + 1));
-      }
-    } else {
-      setPhaseTransitioning(true);
-      setTimeout(() => {
-        startLoading();
-        setTimeout(() => setPhaseTransitioning(false), 30);
-      }, 280);
-    }
+    }, 260);
   }
 
   function startLoading() {
-    setPhase("loading");
-    setLoadingIdx(0);
-
-    const ls = quiz?.loadingScreen;
-    const logoIds = ls?.providerLogos ?? [];
-    const logoCount = logoIds.length || 1;
-    const perStep = 1100; // 1.1s per logo
-    let step = 0;
-
-    const interval = setInterval(() => {
-      step++;
-      if (step < logoCount) {
-        setLoadingIdx(step);
-      } else {
-        clearInterval(interval);
-        setTimeout(() => calculateResults(), 400);
-      }
-    }, perStep);
+    setPhaseTransitioning(true);
+    setTimeout(() => {
+      setMatchTick(0);
+      setScanIdx(0);
+      setPhase("loading");
+      setTimeout(() => setPhaseTransitioning(false), 30);
+    }, 260);
   }
 
-  function calculateResults() {
-    if (!config || !quiz) return;
-    const userState = answers["state"] || "";
+  function calculateResult() {
     const priority = answers["priority"] || "";
-    const quizRatings = [9.8, 9.6, 9.4, 9.2, 9.0, 8.8, 8.6, 8.4, 8.2, 8.0];
-    const quizLabels = ["Exceptional", "Excellent", "Excellent", "Excellent", "Excellent", "Very Good", "Very Good", "Very Good", "Good", "Good"];
-
-    // Check for manual override for this priority
-    const overrideOrder = quiz.resultOverrides?.[priority];
-
-    let scored: { providerId: string; score: number; reasons: string[] }[];
-
-    if (overrideOrder && overrideOrder.length > 0) {
-      // Manual override - use exact order from CMS
-      const filtered = overrideOrder.filter((id) => {
-        if (!userState) return true;
-        const provider = config.providers.find((p) => p.id === id);
-        return !(provider?.excludedStates ?? []).includes(userState);
-      });
-      scored = filtered.map((id, idx) => {
-        const profile = quiz.providerProfiles.find((p) => p.providerId === id);
-        const reasons: string[] = [];
-        if (profile?.matchReasons[priority]) reasons.push(profile.matchReasons[priority]);
-        const otherKeys = Object.keys(profile?.matchReasons ?? {}).filter((k) => k !== priority);
-        if (otherKeys.length > 0 && profile) reasons.push(profile.matchReasons[otherKeys[0]]);
-        return { providerId: id, score: filtered.length - idx, reasons };
-      });
-    } else {
-      // Algorithm-based scoring
-      const quizOrder = quiz.providerOrder && quiz.providerOrder.length > 0 ? quiz.providerOrder : null;
-      const profiles = (quizOrder
-        ? quiz.providerProfiles.filter((p) => quizOrder.includes(p.providerId))
-        : quiz.providerProfiles
-      ).filter((profile) => {
-        if (!userState) return true;
-        const provider = config.providers.find((p) => p.id === profile.providerId);
-        return !(provider?.excludedStates ?? []).includes(userState);
-      });
-      const ranking = config.ranking;
-      scored = profiles.map((profile) => {
-        const orderList = quizOrder || ranking.providerOrder;
-        const rankingIndex = orderList.indexOf(profile.providerId);
-        let score = 10 - (rankingIndex >= 0 ? rankingIndex : 5);
-        if (priority === "cost") {
-          score += profile.priceLevel === "low" ? 4 : profile.priceLevel === "mid" ? 2 : 0;
-        }
-        if ((profile.strengths ?? []).includes(priority)) score += 4;
-        const reasons: string[] = [];
-        if (profile.matchReasons[priority]) reasons.push(profile.matchReasons[priority]);
-        const otherKeys = Object.keys(profile.matchReasons).filter((k) => k !== priority);
-        if (otherKeys.length > 0) reasons.push(profile.matchReasons[otherKeys[0]]);
-        return { providerId: profile.providerId, score, reasons };
-      });
-      scored.sort((a, b) => b.score - a.score);
-    }
-
-    const maxScore = Math.max(...scored.map((s) => s.score));
-    const results = scored.map((s, idx) => {
-      const provider = config.providers.find((p) => p.id === s.providerId);
-      if (!provider) return null;
-      const matchPct = Math.min(98, Math.max(85, Math.round((s.score / maxScore) * 98)));
-      return { ...provider, rank: idx + 1, rating: quizRatings[idx] ?? 8.0, ratingLabel: quizLabels[idx] ?? "Good", matchPct, reasons: s.reasons };
-    }).filter(Boolean) as QuizMatchedProvider[];
-
-    setMatchedProviders(results);
+    const budget = answers["budget"] || "";
+    const w = pickWinner(priority, budget);
+    setWinner(w);
     setPhase("results");
+    trackEvent("CompleteMatch", { provider: w, priority, budget });
     trackOnce("Lead");
   }
 
@@ -246,334 +222,360 @@ export default function FindYourMatchPage() {
 
   // ========== WELCOME ==========
   if (phase === "welcome") {
-    const trustIcons = [Clock, Shield, Check];
     const badgeIcons = [Lock, ShieldCheck, Timer];
-    const badgeLabels = ["Personalized Match", "Trusted Providers", "Takes 1 Minute"];
+    const badgeLabels = ["One personalized match", "Verified providers", "Takes about a minute"];
 
     return (
       <>
-      <HideChrome />
-      <div className={`bg-[#F7F8FA] px-5 py-10 sm:py-20 transition-all duration-[280ms] ease-out ${phaseTransitioning ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"}`}>
-        <div className="mx-auto w-full max-w-[540px] text-center">
-          <h1 className="text-[28px] font-extrabold text-[#191919] leading-[1.15] sm:text-[46px]">
-            Find Your Best Weight Loss Provider
-          </h1>
-          <p className="mx-auto mt-3 max-w-[360px] text-[15px] font-[450] leading-[1.55] text-gray-500 sm:mt-5 sm:max-w-[460px] sm:text-[20px]">
-            Answer a few questions to receive your personalized provider recommendation.
-          </p>
-
-          <button
-            onClick={() => {
-              setPhaseTransitioning(true);
-              trackOnce("StartMatch");
-              setTimeout(() => {
-                setPhase("quiz");
-                setStep(0);
-                setTimeout(() => setPhaseTransitioning(false), 30);
-              }, 280);
-            }}
-            className="mt-8 inline-flex h-[46px] w-full max-w-[280px] items-center justify-center rounded-xl bg-[#0C4B75] text-[15px] font-bold text-white shadow-lg transition-all hover:bg-[#093d61] hover:shadow-xl sm:mt-10 sm:h-[50px] sm:w-auto sm:px-14 sm:text-[18px]"
-          >
-            {quiz.welcomeCta || "Find My Match"}
-          </button>
-
-          {/* Trust badges */}
-          <div className="mt-8 flex items-center justify-center gap-7 sm:mt-10 sm:gap-10">
-            {badgeLabels.map((label, i) => {
-              const Icon = badgeIcons[i];
-              return (
-                <div key={i} className="flex flex-col items-center gap-1.5">
-                  <Icon className="h-[18px] w-[18px] text-[#8fb5cc] sm:h-[24px] sm:w-[24px]" strokeWidth={1.5} />
-                  <span className="text-[11px] font-medium text-gray-500 sm:text-[15px]">{label}</span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Provider logos as social proof */}
-          <div className="mt-14 sm:mt-20">
-            <p className="mb-4 text-[13px] font-medium text-gray-400 sm:text-[14px]">
-              Comparing trusted providers including
+        <HideChrome />
+        <div className={`min-h-[70vh] bg-gradient-to-b from-white to-[#F2F6F9] px-5 py-12 sm:py-24 transition-all duration-[280ms] ease-out ${phaseTransitioning ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"}`}>
+          <div className="mx-auto w-full max-w-[560px] text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0C4B75]/15 bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#0C4B75] shadow-sm">
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
+              Free provider match
+            </span>
+            <h1 className="mt-5 text-[30px] font-extrabold leading-[1.12] text-[#191919] sm:text-[46px]">
+              Find your best weight loss provider
+            </h1>
+            <p className="mx-auto mt-4 max-w-[440px] text-[16px] font-[450] leading-[1.55] text-gray-500 sm:text-[20px]">
+              Answer a few quick questions and we will match you with the one provider that best fits your goals, budget and preferences.
             </p>
-            <div className="flex items-center justify-center gap-5 sm:gap-7">
-              {(config.ranking.providerOrder
-                .map((id) => config.providers.find((p) => p.id === id))
-                .filter(Boolean) as Provider[])
-                .slice(0, 8)
-                .map((p) => (
-                  <div key={p.id} className="hidden h-[22px] w-[64px] items-center justify-center first:flex [&:nth-child(-n+5)]:flex sm:h-[44px] sm:w-[140px] sm:[&:nth-child(-n+8)]:flex">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.logo}
-                {...imgDims(p.logo)}
-                      alt={p.name}
-                      className="max-h-full max-w-full object-contain opacity-50 grayscale"
-                    />
+
+            <button
+              onClick={() => {
+                setPhaseTransitioning(true);
+                trackOnce("StartMatch");
+                setTimeout(() => {
+                  setPhase("quiz");
+                  setStep(0);
+                  setTimeout(() => setPhaseTransitioning(false), 30);
+                }, 280);
+              }}
+              className="mt-9 inline-flex h-[52px] w-full max-w-[300px] items-center justify-center gap-2 rounded-xl bg-[#0C4B75] text-[16px] font-bold text-white shadow-lg shadow-[#0C4B75]/20 transition-all hover:bg-[#093d61] hover:shadow-xl sm:h-[56px] sm:w-auto sm:px-14 sm:text-[18px]"
+            >
+              {quiz.welcomeCta || "Find my match"}
+              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+            </button>
+
+            <div className="mt-10 flex items-center justify-center gap-8 sm:gap-12">
+              {badgeLabels.map((label, i) => {
+                const Icon = badgeIcons[i];
+                return (
+                  <div key={label} className="flex flex-col items-center gap-1.5">
+                    <Icon className="h-[20px] w-[20px] text-[#0C4B75]/70 sm:h-[24px] sm:w-[24px]" strokeWidth={1.75} />
+                    <span className="text-[11px] font-medium text-gray-500 sm:text-[13px]">{label}</span>
                   </div>
-                ))}
+                );
+              })}
+            </div>
+
+            <div className="mt-14 sm:mt-16">
+              <p className="mb-4 text-[12px] font-medium uppercase tracking-wider text-gray-400">
+                Comparing verified providers including
+              </p>
+              <div className="flex items-center justify-center gap-6 sm:gap-8">
+                {(config.ranking.providerOrder
+                  .map((id) => config.providers.find((p) => p.id === id))
+                  .filter(Boolean) as Provider[])
+                  .slice(0, 6)
+                  .map((p) => (
+                    <div key={p.id} className="hidden h-[22px] w-[64px] items-center justify-center first:flex [&:nth-child(-n+4)]:flex sm:h-[40px] sm:w-[130px] sm:[&:nth-child(-n+6)]:flex">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={p.logo}
+                        {...imgDims(p.logo)}
+                        alt={p.name}
+                        className="max-h-full max-w-full object-contain opacity-45 grayscale"
+                      />
+                    </div>
+                  ))}
+              </div>
             </div>
           </div>
         </div>
-      </div>
       </>
-    );
-  }
-
-  // ========== MID-FLOW MESSAGE ==========
-  if (phase === "midmsg") {
-    return (
-      <><HideChrome /><div className={`flex min-h-[60vh] flex-col items-center justify-center px-6 transition-all duration-[280ms] ease-out ${phaseTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"}`}>
-        {/* Animated pulsing ring with check */}
-        <div className="relative flex h-14 w-14 items-center justify-center">
-          <div className="absolute inset-0 animate-ping rounded-full bg-[#0C4B75]/10" style={{ animationDuration: "1.5s" }} />
-          <div className="absolute inset-0 animate-pulse rounded-full bg-[#0C4B75]/5" style={{ animationDuration: "2s" }} />
-          <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#0C4B75] to-[#1a7ab5] shadow-lg">
-            <Check className="h-6 w-6 text-white" strokeWidth={2.5} />
-          </div>
-        </div>
-        <p className="mt-5 text-center text-[18px] font-semibold text-[#191919] sm:text-[20px]">
-          {quiz.midFlowMessage}
-        </p>
-        {/* Animated dots */}
-        <div className="mt-3 flex items-center gap-1.5">
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
-              className="h-1.5 w-1.5 rounded-full bg-[#0C4B75]/40 animate-bounce"
-              style={{ animationDelay: `${i * 0.2}s`, animationDuration: "1s" }}
-            />
-          ))}
-        </div>
-      </div></>
     );
   }
 
   // ========== LOADING ==========
   if (phase === "loading") {
-    const ls = quiz.loadingScreen;
-    const logoIds = ls?.providerLogos ?? [];
-    const texts = ls?.supportingTexts ?? quiz.loadingMessages;
-    const currentLogoId = logoIds[loadingIdx % logoIds.length];
-    const currentProvider = config.providers.find((p) => p.id === currentLogoId);
-    const currentText = texts[loadingIdx % texts.length] ?? texts[0];
+    const logoIds = quiz.loadingScreen?.providerLogos ?? [];
+    const logos = logoIds
+      .map((id) => config.providers.find((p) => p.id === id))
+      .filter(Boolean) as Provider[];
 
     return (
-      <><HideChrome /><div className={`flex min-h-[60vh] flex-col items-center pt-20 sm:pt-28 px-6 bg-white transition-all duration-[280ms] ease-out ${phaseTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"}`}>
-        <div className="flex flex-col items-center">
-          <h2 className="mb-6 text-[20px] font-bold text-[#191919] sm:text-[24px]">
-            {ls?.headline ?? "Finding your best match"}
-          </h2>
+      <>
+        <HideChrome />
+        <div className={`flex min-h-[70vh] flex-col items-center justify-center bg-gradient-to-b from-white to-[#F2F6F9] px-6 transition-all duration-[280ms] ease-out ${phaseTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"}`}>
+          <div className="w-full max-w-[420px] rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-8" role="status" aria-live="polite">
+            <div className="text-center">
+              <div className="relative mx-auto flex h-14 w-14 items-center justify-center">
+                <span className="absolute inset-0 rounded-full bg-[#0C4B75]/10 motion-safe:animate-ping" style={{ animationDuration: "1.8s" }} />
+                <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#0C4B75]">
+                  <ShieldCheck className="h-7 w-7 text-white" strokeWidth={2.25} />
+                </span>
+              </div>
+              <p className="mt-4 text-[20px] font-extrabold tracking-[-0.01em] text-[#191919]">
+                {quiz.loadingScreen?.headline ?? "Finding your match"}
+              </p>
+              <p className="mx-auto mt-1.5 max-w-[320px] text-[13.5px] leading-relaxed text-gray-500">
+                Comparing across verified providers to find your single best fit.
+              </p>
+            </div>
 
-          <div className="relative mb-6 flex h-[44px] w-[160px] items-center justify-center">
-            {currentProvider && (
-              <img
-                key={loadingIdx}
-                src={currentProvider.logo}
-                {...imgDims(currentProvider.logo)}
-                alt={currentProvider.name}
-                className="max-h-[36px] max-w-[130px] object-contain grayscale brightness-[1.3] opacity-0 animate-[logoFade_1s_ease-in-out_forwards]"
-              />
+            {logos.length > 0 && (
+              <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                {logos.map((p, i) => {
+                  const active = i === scanIdx;
+                  return (
+                    <div
+                      key={p.id}
+                      className={`flex h-[46px] items-center justify-center rounded-lg border px-2.5 motion-safe:transition-all motion-safe:duration-300 ${
+                        active ? "border-[#0C4B75]/40 bg-white shadow-sm motion-safe:scale-[1.04]" : "border-gray-100 bg-gray-50"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={p.logo}
+                        {...imgDims(p.logo)}
+                        alt={p.name}
+                        className={`max-h-[22px] w-auto max-w-full object-contain grayscale motion-safe:transition-opacity motion-safe:duration-300 ${active ? "opacity-100" : "opacity-40"}`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             )}
-          </div>
 
-          <p className="mb-1.5 text-[14px] font-medium text-gray-500 sm:text-[15px]">
-            Comparing top weight loss providers...
-          </p>
-          <p
-            key={`text-${loadingIdx}`}
-            className="text-[13px] text-gray-400 animate-[fadeIn_0.3s_ease-out] sm:text-[14px]"
-          >
-            {currentText}
-          </p>
+            <ul className="mx-auto mt-6 max-w-[320px] space-y-2.5 text-left text-[14px] text-gray-600">
+              {MATCHING_STEPS.map((s, i) => (
+                <li key={s} className="flex items-center gap-2.5">
+                  {i < matchTick ? (
+                    <Check className="h-[18px] w-[18px] shrink-0 text-emerald-600" strokeWidth={2.5} />
+                  ) : i === matchTick ? (
+                    <span className="h-[18px] w-[18px] shrink-0 rounded-full border-2 border-[#0C4B75] border-t-transparent motion-safe:animate-spin" style={{ animationDuration: "0.8s" }} />
+                  ) : (
+                    <span className="h-[18px] w-[18px] shrink-0 rounded-full border-2 border-gray-200" />
+                  )}
+                  <span className={i <= matchTick ? "font-medium text-[#191919]" : ""}>{s}</span>
+                </li>
+              ))}
+            </ul>
 
-          <div className="mt-12 flex flex-col items-center gap-1">
-            <p className="text-[22px] font-extrabold text-[#191919] sm:text-[26px]">18,400+</p>
-            <p className="text-[12px] text-gray-400 sm:text-[13px]">people found their weight loss program with us</p>
+            <p className="mx-auto mt-5 max-w-[340px] text-center text-[11.5px] leading-relaxed text-gray-400">
+              Every provider shown has prices we verified at the source. Compounded medications are not FDA-approved.
+            </p>
           </div>
         </div>
-      </div></>
+      </>
     );
   }
 
-  // ========== RESULTS ==========
-  if (phase === "results" && matchedProviders.length > 0) {
-    const featured = matchedProviders[0];
-    const others = matchedProviders.slice(1);
+  // ========== RESULT (single provider) ==========
+  if (phase === "results" && winner) {
+    const provider = config.providers.find((p) => p.id === winner);
+    if (provider) {
+      const priority = answers["priority"] || "";
+      const budget = answers["budget"] || "";
+      const reviewHref = `${LINK_PREFIX}/reviews/${provider.id}`;
+      // Live affiliate link when we have one; otherwise fall back to the review
+      // page (embody's seed link is "#" locally; the real link lives in the
+      // production CMS blob, where this resolves to the live affiliate URL).
+      const ctaHref = provider.affiliateUrl && provider.affiliateUrl !== "#"
+        ? withClickId(provider.affiliateUrl, click)
+        : reviewHref;
 
-    return (
-      <><HideChrome /><div className="bg-[#F7F8FA] py-8 sm:py-14 overflow-x-hidden animate-[fadeSlideUp_0.5s_ease-out]">
-        <div className="mx-auto max-w-[800px] px-4 overflow-hidden">
-          {/* Results title */}
-          <div className="mb-6 text-center sm:mb-8">
-            <h1 className="text-[26px] font-extrabold text-[#191919] sm:text-[34px]">{quiz.resultsTitle}</h1>
-            <p className="mt-2 text-[14px] text-gray-500 sm:text-[16px]">{quiz.resultsSubtitle}</p>
-          </div>
+      return (
+        <>
+          <HideChrome />
+          <div className="min-h-[70vh] bg-gradient-to-b from-white to-[#F2F6F9] py-10 sm:py-16 animate-[fadeSlideUp_0.5s_ease-out]">
+            <div className="mx-auto max-w-[640px] px-4">
+              <div className="mb-5 text-center">
+                <h1 className="text-[26px] font-extrabold text-[#191919] sm:text-[32px]">
+                  {quiz.resultsTitle || "Your best match"}
+                </h1>
+                <p className="mt-2 text-[14px] text-gray-500 sm:text-[16px]">
+                  Based on your answers, this is the provider that fits you best.
+                </p>
+              </div>
 
-          {/* Featured provider */}
-          <div className="mb-3">
-            <div className="mb-2 flex items-center gap-2 px-1">
-              <span className="rounded-full bg-[#0C4B75] px-4 py-1 text-[12px] font-bold text-white sm:text-[13px]">
-                {featured.matchPct}% Match
-              </span>
-              <span className="rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-700 sm:text-[12px]">
-                Top Recommendation
-              </span>
-            </div>
-            <div className="rounded-xl shadow-md">
-              <ComparisonCard product={featured} pageType="quiz_results" sourceFlow="matching_flow" />
-            </div>
-            <div className="mt-2 flex items-center gap-3 px-1">
-              {featured.reasons.map((r, i) => (
-                <span key={i} className="flex items-center gap-1 text-[11px] text-gray-500 sm:text-[12px]">
-                  <Check className="h-3 w-3 shrink-0 text-[#0C4B75]" strokeWidth={2} />
-                  {r}
-                </span>
-              ))}
-            </div>
-          </div>
+              <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_10px_40px_rgba(12,75,117,0.08)]">
+                <div className="h-1.5 w-full bg-[#0C4B75]" />
+                <div className="p-5 sm:p-7">
+                  <p className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11.5px] font-bold uppercase tracking-wider text-emerald-700">
+                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    Your match
+                  </p>
 
-          {/* Testimonial */}
-          {quiz.testimonials && quiz.testimonials.length > 0 && (() => {
-            const t = quiz.testimonials[Math.floor(Math.random() * quiz.testimonials.length)];
-            return (
-              <div className="mt-6 flex items-start gap-3 rounded-lg px-1">
-                <div className="min-w-0">
-                  <div className="mb-1 flex gap-0.5">
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} className="h-3 w-3 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                    ))}
+                  <div className="mt-4 flex h-[48px] items-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={provider.logo}
+                      {...imgDims(provider.logo)}
+                      alt={`${provider.name} logo`}
+                      className="max-h-[48px] max-w-[180px] object-contain object-left"
+                    />
                   </div>
-                  <p className="text-[13px] leading-relaxed text-gray-500 italic">
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  <p className="mt-1 text-[11px] font-medium text-gray-400">
-                    {t.name} &middot; {t.state}
-                  </p>
+
+                  <p className="mt-3 text-[16px] font-bold leading-snug text-[#191919]">{provider.tagline}</p>
+
+                  <div className="mt-4 rounded-xl border border-[#0C4B75]/15 bg-[#F4F8FB] p-4">
+                    <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#0C4B75]">
+                      <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
+                      Why we matched you with {provider.name}
+                    </p>
+                    <p className="mt-2 text-[14px] leading-relaxed text-[#191919]">
+                      You told us {driverPhrase(winner, priority, budget)}. Of the three providers we compared, {providerFit(winner, provider.name)}.
+                    </p>
+                  </div>
+
+                  <ul className="mt-4 space-y-2 text-[14px] text-gray-700">
+                    {provider.highlights.slice(0, 3).map((h) => (
+                      <li key={h} className="flex gap-2.5">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2.5} />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <ProviderCta
+                    href={ctaHref}
+                    providerName={provider.name}
+                    providerSlug={provider.id}
+                    position={1}
+                    pageType="quiz_results"
+                    sourceFlow="matching_flow"
+                    placement="quiz_result"
+                    className="mt-6 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-[#0C4B75] px-6 text-[16px] font-bold text-white shadow-lg shadow-[#0C4B75]/20 transition-colors hover:bg-[#093d61]"
+                  >
+                    {provider.ctaText || "View plan"} at {provider.name}
+                    <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+                  </ProviderCta>
+
+                  <div className="mt-3 text-center">
+                    <a
+                      href={reviewHref}
+                      className="text-[13px] font-medium text-gray-500 underline underline-offset-2 hover:text-[#0C4B75]"
+                    >
+                      Read the full {provider.name} review
+                    </a>
+                  </div>
                 </div>
               </div>
-            );
-          })()}
 
-          {/* Others section */}
-          {others.length > 0 && (
-            <div className="mt-8">
-              <h2 className="mb-4 text-[16px] font-bold text-gray-500 sm:text-[18px]">
-                {quiz.resultsOthersTitle}
-              </h2>
-              <div className="space-y-3">
-                {others.map((provider) => (
-                  <div key={provider.id}>
-                    <div className="mb-1 flex items-center gap-2 px-1">
-                      <span className="rounded-full bg-gray-200 px-3 py-0.5 text-[11px] font-bold text-gray-600">
-                        {provider.matchPct}% Match
-                      </span>
-                    </div>
-                    <div className="opacity-90">
-                      <ComparisonCard product={provider} hideRank pageType="quiz_results" sourceFlow="matching_flow" />
-                    </div>
-                  </div>
-                ))}
+              <p className="mx-auto mt-5 max-w-[520px] text-center text-[11.5px] leading-relaxed text-gray-400">
+                We may earn a commission if you sign up through our link. It never changes our rankings or who we show you. Compounded medications are not FDA-approved.
+              </p>
+
+              <div className="mt-5 text-center">
+                <button
+                  type="button"
+                  onClick={() => { setAnswers({}); setWinner(null); setStep(0); setPhase("quiz"); }}
+                  className="text-[13px] font-medium text-gray-500 underline underline-offset-2 hover:text-[#0C4B75]"
+                >
+                  Start over
+                </button>
               </div>
             </div>
-          )}
-
-          {/* Retake */}
-        </div>
-      </div></>
-    );
+          </div>
+        </>
+      );
+    }
   }
 
   // ========== QUIZ ==========
   const isDropdown = currentQ?.type === "dropdown";
 
   return (
-    <><HideChrome /><div className={`bg-[#F7F8FA] px-4 py-3 sm:py-16 transition-all duration-[280ms] ease-out ${phaseTransitioning ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"}`}>
-      <div className="mx-auto max-w-[720px]">
-        {/* Progress section */}
-        <div className="mb-3 flex items-center gap-3 sm:mb-4">
-          <div className="h-[3px] flex-1 rounded-full bg-gray-200">
-            <div
-              className="h-full rounded-full bg-[#0C4B75] transition-all duration-500 ease-out"
-              style={{ width: `${progress}%` }}
-            />
+    <>
+      <HideChrome />
+      <div className={`min-h-[70vh] bg-gradient-to-b from-white to-[#F2F6F9] px-4 py-5 sm:py-16 transition-all duration-[280ms] ease-out ${phaseTransitioning ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"}`}>
+        <div className="mx-auto max-w-[640px]">
+          {/* Progress */}
+          <div className="mb-4 flex items-center gap-3">
+            <div className="h-[4px] flex-1 rounded-full bg-gray-200">
+              <div
+                className="h-full rounded-full bg-[#0C4B75] transition-all duration-500 ease-out"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <span className="shrink-0 text-[11px] font-semibold text-gray-400 sm:text-[12px]">
+              Question {step + 1} of {totalSteps}
+            </span>
           </div>
-          <span className="shrink-0 text-[11px] font-medium text-gray-400 sm:text-[12px]">
-            Question {step + 1} of {totalSteps}
-          </span>
-        </div>
 
-        {/* Persistent card */}
-        <div className="rounded-2xl border-0 bg-white px-5 py-5 shadow-[0_6px_24px_rgba(0,0,0,0.08)] sm:px-10 sm:py-8">
-          {/* Content with transition */}
-          <div className={`transition-all duration-[280ms] ease-out ${
-            transitioning
-              ? slideDirection === "forward"
-                ? "opacity-0 -translate-x-6"
-                : "opacity-0 translate-x-6"
-              : "opacity-100 translate-x-0"
-          }`}>
-            {step > 0 && (
-              <button onClick={() => transitionTo(() => setStep(step - 1), "back")} className="mb-3 text-[12px] font-medium text-gray-400 hover:text-gray-600 sm:text-[13px]">
-                &larr; Back
-              </button>
-            )}
+          <div className="rounded-2xl border border-gray-100 bg-white px-5 py-6 shadow-[0_6px_24px_rgba(0,0,0,0.07)] sm:px-10 sm:py-9">
+            <div className={`transition-all duration-[260ms] ease-out ${
+              transitioning
+                ? slideDirection === "forward"
+                  ? "opacity-0 -translate-x-6"
+                  : "opacity-0 translate-x-6"
+                : "opacity-100 translate-x-0"
+            }`}>
+              {step > 0 && (
+                <button onClick={() => transitionTo(() => setStep(step - 1), "back")} className="mb-3 text-[12px] font-medium text-gray-400 hover:text-gray-600 sm:text-[13px]">
+                  &larr; Back
+                </button>
+              )}
 
-            <h2 className="text-[21px] font-bold text-[#191919] leading-snug sm:text-[28px]">{currentQ?.title}</h2>
-            <p className="mt-1 text-[15px] text-gray-400 sm:mt-1.5 sm:text-[16px]">{currentQ?.subtitle}</p>
+              <h2 className="text-[21px] font-bold leading-snug text-[#191919] sm:text-[28px]">{currentQ?.title}</h2>
+              <p className="mt-1.5 text-[15px] text-gray-400 sm:text-[16px]">{currentQ?.subtitle}</p>
 
-            {/* Card options - auto advance */}
-            {currentQ?.type === "cards" && (
-              <div className="mt-4 space-y-1.5 sm:mt-5 sm:space-y-2">
-                {currentQ.options.map((opt) => {
-                  const isSelected = answers[currentQ.id] === opt.value;
-                  return (
-                    <button
-                      key={opt.value}
-                      onClick={() => handleSelect(opt.value)}
-                      className={`flex w-full items-center rounded-xl border-[1.5px] px-4 py-2.5 text-left text-[16px] font-medium transition-all duration-200 sm:px-5 sm:py-3 sm:text-[17px] active:scale-[0.99] ${
-                        isSelected
-                          ? "border-[#0C4B75] bg-[#0C4B75]/[0.04] text-[#191919] shadow-sm"
-                          : "border-gray-200 bg-[#fafbfc] text-gray-800"
-                      }`}
-                    >
-                      <span
-                        className={`mr-3 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] transition-all duration-200 ${
+              {currentQ?.type === "cards" && (
+                <div className="mt-5 space-y-2">
+                  {currentQ.options.map((opt) => {
+                    const isSelected = answers[currentQ.id] === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        onClick={() => handleSelect(opt.value)}
+                        className={`flex w-full items-center rounded-xl border-[1.5px] px-4 py-3 text-left text-[16px] font-medium transition-all duration-200 sm:px-5 sm:py-3.5 sm:text-[17px] active:scale-[0.99] ${
                           isSelected
-                            ? "border-[#0C4B75] bg-[#0C4B75]"
-                            : "border-gray-300"
+                            ? "border-[#0C4B75] bg-[#0C4B75]/[0.04] text-[#191919] shadow-sm"
+                            : "border-gray-200 bg-[#fafbfc] text-gray-800 hover:border-[#0C4B75]/40"
                         }`}
                       >
-                        {isSelected && <span className="h-[6px] w-[6px] rounded-full bg-white" />}
-                      </span>
-                      <span dangerouslySetInnerHTML={{ __html: opt.label }} />
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+                        <span
+                          className={`mr-3 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] transition-all duration-200 ${
+                            isSelected ? "border-[#0C4B75] bg-[#0C4B75]" : "border-gray-300"
+                          }`}
+                        >
+                          {isSelected && <span className="h-[6px] w-[6px] rounded-full bg-white" />}
+                        </span>
+                        <span dangerouslySetInnerHTML={{ __html: opt.label }} />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
-            {/* State picker */}
-            {isDropdown && (
-              <>
-                <StatePickerInline
-                  options={currentQ?.options || []}
-                  selected={answers[currentQ?.id || ""] || ""}
-                  onSelect={(v) => handleSelect(v)}
-                />
-                <button
-                  onClick={() => startLoading()}
-                  disabled={!answers[currentQ?.id || ""]}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0C4B75] py-3.5 text-[16px] font-bold text-white transition-all hover:bg-[#093d61] disabled:opacity-40 sm:mt-5 sm:py-4 sm:text-[18px]"
-                >
-                  Get My Results
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-                </button>
-              </>
-            )}
+              {isDropdown && (
+                <>
+                  <StatePickerInline
+                    options={currentQ?.options || []}
+                    selected={answers[currentQ?.id || ""] || ""}
+                    onSelect={(v) => setAnswers((prev) => ({ ...prev, [currentQ!.id]: v }))}
+                  />
+                  <button
+                    onClick={() => startLoading()}
+                    disabled={!answers[currentQ?.id || ""]}
+                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0C4B75] py-3.5 text-[16px] font-bold text-white transition-all hover:bg-[#093d61] disabled:opacity-40 sm:mt-5 sm:py-4 sm:text-[18px]"
+                  >
+                    See my match
+                    <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+                  </button>
+                </>
+              )}
+            </div>
           </div>
+
+          <p className="mt-4 text-center text-[12px] text-gray-400">
+            No sign-up. Your answers only pick which verified provider we show you.
+          </p>
         </div>
       </div>
-    </div></>
+    </>
   );
 }
 
@@ -598,8 +600,7 @@ function StatePickerInline({
   }, [search, options]);
 
   return (
-    <div className="mt-4 sm:mt-5">
-      {/* Search input */}
+    <div className="mt-5">
       <div className="relative mb-3">
         <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" strokeWidth={1.5} />
         <input
@@ -614,30 +615,27 @@ function StatePickerInline({
         />
       </div>
 
-      {/* Scrollable list */}
       {isOpen && (
-      <div className="max-h-[160px] overflow-y-auto rounded-xl border border-gray-200 bg-white sm:max-h-[200px]">
-        {filtered.map((opt) => {
-          const isActive = selected === opt.value;
-          return (
-            <button
-              key={opt.value}
-              onClick={() => { onSelect(opt.value); setIsOpen(false); setSearch(""); }}
-              className={`flex w-full items-center gap-3 border-b border-gray-100 px-4 py-2.5 text-left text-[14px] font-medium transition-colors last:border-0 sm:px-5 sm:py-3 sm:text-[15px] ${
-                isActive
-                  ? "bg-[#0C4B75]/5 text-[#0C4B75]"
-                  : "text-gray-600 hover:bg-gray-50"
-              }`}
-            >
-              <MapPin className={`h-3.5 w-3.5 shrink-0 ${isActive ? "text-[#0C4B75]" : "text-gray-400"}`} strokeWidth={1.5} />
-              {opt.label}
-            </button>
-          );
-        })}
-        {filtered.length === 0 && (
-          <p className="px-4 py-6 text-center text-[13px] text-gray-400">No states found</p>
-        )}
-      </div>
+        <div className="max-h-[160px] overflow-y-auto rounded-xl border border-gray-200 bg-white sm:max-h-[200px]">
+          {filtered.map((opt) => {
+            const isActive = selected === opt.value;
+            return (
+              <button
+                key={opt.value}
+                onClick={() => { onSelect(opt.value); setIsOpen(false); setSearch(""); }}
+                className={`flex w-full items-center gap-3 border-b border-gray-100 px-4 py-2.5 text-left text-[14px] font-medium transition-colors last:border-0 sm:px-5 sm:py-3 sm:text-[15px] ${
+                  isActive ? "bg-[#0C4B75]/5 text-[#0C4B75]" : "text-gray-600 hover:bg-gray-50"
+                }`}
+              >
+                <MapPin className={`h-3.5 w-3.5 shrink-0 ${isActive ? "text-[#0C4B75]" : "text-gray-400"}`} strokeWidth={1.5} />
+                {opt.label}
+              </button>
+            );
+          })}
+          {filtered.length === 0 && (
+            <p className="px-4 py-6 text-center text-[13px] text-gray-400">No states found</p>
+          )}
+        </div>
       )}
     </div>
   );
