@@ -12,10 +12,12 @@ import { NativeFunnel, type FunnelProvider } from "@/components/native-funnel";
 // ───── Paid-traffic landing page: /weight-loss/go/glp1 ─────
 // Built for native (Taboola) visitors, who arrive cold, on a phone, from a
 // headline - not from a search. The page has no site navigation, continues
-// the ad's promise in its headline, qualifies the visitor with four taps and
-// shows one provider. Two providers are offered (operator decision, Oct 20,
-// 2026): embody and Eden. It is noindex and absent from the sitemap, so it
-// never competes with the search pages. Every figure is a verified record.
+// the ad's promise in its headline, qualifies the visitor with five taps and
+// shows one provider. Three providers are offered (operator decision, Dec 22,
+// 2026): welludr, Eden and embody - each wins for the visitors it genuinely
+// fits (welludr the lowest verified price, Eden support, embody a flat rate).
+// It is noindex and absent from the sitemap, so it never competes with the
+// search pages. Every figure is a verified record.
 
 export const revalidate = 3600;
 
@@ -24,7 +26,7 @@ export const generateStaticParams = () => [];
 const PAGES: Record<string, { h1: string; sub: string }> = {
   glp1: {
     h1: "Doctor-prescribed GLP-1 weight loss online, from $49 a month, without insurance",
-    sub: "Compounded semaglutide and tirzepatide from licensed US telehealth providers, at flat cash prices verified on their own sites. Four quick taps and we show you the provider that fits.",
+    sub: "Compounded semaglutide and tirzepatide from licensed US telehealth providers, at flat cash prices verified on their own sites. Five quick taps and we show you the provider that fits.",
   },
 };
 
@@ -55,24 +57,49 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
     const u = provider(id)?.affiliateUrl;
     return u && u !== "#" ? u : `/${DEFAULT_VERTICAL}/reviews/${id}`;
   };
+  // The quiet secondary link on the result goes to the provider's full review,
+  // which carries its FDA record (welludr's and Eden's warning letters) - the
+  // result card itself stays clean.
+  const reviewLink = (id: string) => `/${DEFAULT_VERTICAL}/reviews/${id}`;
   const catalog = (id: string, medication: "semaglutide" | "tirzepatide") => {
     const c = PRODUCT_CATALOG.find((x) => x.providerId === id && x.medication === medication && !/^brand-name/i.test(x.name));
     return c ? { price: c.price, note: c.priceNote } : null;
   };
 
-  // embody: the verified price-index row. Eden: its catalog prices (flat
-  // every month, every dose) and the facts its review verified; Eden
-  // publishes no shipping window, so none is claimed.
+  // welludr and embody: their verified price-index rows. Eden: its catalog
+  // prices (flat every month, every dose) and the facts its review verified;
+  // Eden publishes no shipping window, so none is claimed. welludr's prices are
+  // promotional (the index note carries that), the lowest in our index.
+  const welludrRow = PRICE_INDEX.find((r) => r.providerId === "wellmedr");
   const embodyRow = PRICE_INDEX.find((r) => r.providerId === "embody");
+  const welludrP = provider("wellmedr");
   const embodyP = provider("embody");
   const edenP = provider("eden");
   const providers: FunnelProvider[] = [];
+  if (welludrP && welludrRow) {
+    providers.push({
+      id: "wellmedr",
+      name: welludrP.name,
+      logo: welludrP.logo,
+      affiliateUrl: link("wellmedr"),
+      reviewUrl: reviewLink("wellmedr"),
+      edge: "The lowest monthly price in our verified index, the same at every dose",
+      semaglutide: welludrRow.semaglutide,
+      tirzepatide: welludrRow.tirzepatide,
+      facts: [
+        welludrRow.shipping,
+        "Same price at every dose, shipped every 4 weeks; cancel or change anytime (welludr's get-started page, read Dec 6, 2026)",
+        "Every plan includes a licensed provider review, ongoing medical oversight and a Medical Weight-Care Coach; backed by a weight-loss warranty",
+      ],
+    });
+  }
   if (embodyP && embodyRow) {
     providers.push({
       id: "embody",
       name: embodyP.name,
       logo: embodyP.logo,
       affiliateUrl: link("embody"),
+      reviewUrl: reviewLink("embody"),
       edge: embodyRow.edge,
       semaglutide: embodyRow.semaglutide,
       tirzepatide: embodyRow.tirzepatide,
@@ -91,6 +118,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
       name: edenP.name,
       logo: edenP.logo,
       affiliateUrl: link("eden"),
+      reviewUrl: reviewLink("eden"),
       edge: "One flat price every month and at every dose, with 24/7 human support",
       semaglutide: catalog("eden", "semaglutide"),
       tirzepatide: catalog("eden", "tirzepatide"),
@@ -102,14 +130,16 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
     });
   }
 
+  const welludr = providers.find((p) => p.id === "wellmedr");
   const embody = providers.find((p) => p.id === "embody");
   const eden = providers.find((p) => p.id === "eden");
 
   // The loading screen shows the real verified weight-loss partners we work
   // with - every provider in this vertical's ranking that is an actual
   // affiliate (AFFILIATE_PROVIDER_IDS) and has a logo asset. Nothing invented;
-  // name + logo only, in ranking order. The match logic (embody/Eden) is
-  // unchanged - these logos are presentation for the "comparing partners" beat.
+  // name + logo only, in ranking order. The match logic (welludr/Eden/embody)
+  // routes to one of three - these logos are presentation for the "comparing
+  // partners" beat.
   const matchPartners = config.ranking.providerOrder
     .map((id) => config.providers.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => !!p && AFFILIATE_PROVIDER_IDS.includes(p.id) && !!p.logo)
@@ -143,10 +173,10 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
 
       <NativeFunnel providers={providers} verifiedOn={verifiedOn} partners={matchPartners} />
 
-      {/* The two providers at a glance - verified records, nothing else */}
+      {/* The three providers at a glance - verified records, nothing else */}
       <section className="mx-auto max-w-[640px] px-4 pt-10">
         <h2 className="text-[20px] font-bold sm:text-[22px]">The verified prices behind the match</h2>
-        <p className="mt-1 text-[13.5px] text-gray-500">Monthly cash price for compounded semaglutide and tirzepatide. Both providers publish one price at every dose: embody a flat monthly rate, Eden month to month with no long-term plan.</p>
+        <p className="mt-1 text-[13.5px] text-gray-500">Monthly cash price for compounded semaglutide and tirzepatide. Each provider publishes one price at every dose: welludr the lowest in our index (a promotional rate), embody a flat monthly rate, Eden month to month with no long-term plan.</p>
         <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
           <table className="w-full text-[13.5px]">
             <thead className="bg-gray-50 text-left text-[11.5px] font-bold uppercase tracking-wider text-gray-500">
@@ -178,22 +208,24 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
           <li className="rounded-xl border border-gray-200 p-4">
             <p className="text-[15px] font-bold">2. Check the price you will still pay in month four</p>
             <p className="mt-1 text-[14px] leading-relaxed text-gray-600">
+              {welludr && <>welludr&rsquo;s {welludr.semaglutide?.price} semaglutide and {welludr.tirzepatide?.price} tirzepatide are promotional rates, the lowest in our index, the same at every dose.</>}{" "}
               {embody && <>embody&rsquo;s {embody.semaglutide?.price} semaglutide and {embody.tirzepatide?.price} tirzepatide are its current rates, billed at a flat monthly rate.</>}{" "}
               {eden && <>Eden&rsquo;s {eden.semaglutide?.price} and {eden.tirzepatide?.price} are flat: its pricing table shows the same figure in month one, month two and every month after.</>}{" "}
-              Both publish one price per medication at every dose, so the number you see does not climb as your dose does.
+              Each publishes one price per medication at every dose, so the number you see does not climb as your dose does.
             </p>
           </li>
           <li className="rounded-xl border border-gray-200 p-4">
             <p className="text-[15px] font-bold">3. Read the commitment and refund terms before you pay</p>
             <p className="mt-1 text-[14px] leading-relaxed text-gray-600">
-              embody lists a flat monthly rate and says you can pause or adjust at any time; Eden is month to month with no membership and no annual or long-term plan. embody refunds the unused portion, less services rendered, if a clinician does not approve you. Read each provider&rsquo;s cancellation terms at checkout; they are short.
+              welludr ships every 4 weeks and says you can cancel or change anytime; embody lists a flat monthly rate and says you can pause or adjust at any time; Eden is month to month with no membership and no annual or long-term plan. embody refunds the unused portion, less services rendered, if a clinician does not approve you. Read each provider&rsquo;s cancellation terms at checkout; they are short.
             </p>
           </li>
           <li className="rounded-xl border border-gray-200 p-4">
             <p className="text-[15px] font-bold">4. Know what each one is best at</p>
             <p className="mt-1 text-[14px] leading-relaxed text-gray-600">
-              {embody && <>embody is the cheaper of the two and offers free expedited cold-chain delivery (no timeline guaranteed), with a LegitScript certification.</>}{" "}
-              {eden && <>Eden costs $30 more a month for semaglutide and $10 more for tirzepatide, and includes doctor-guided care with 24/7 human support. Confirm Eden&rsquo;s shipping time at checkout; it does not publish one.</>}
+              {welludr && <>welludr has the lowest price in our index (a promotional rate), with a Medical Weight-Care Coach on every plan and a weight-loss warranty; standard delivery runs 3-5 business days.</>}{" "}
+              {embody && <>embody offers free expedited cold-chain delivery (no timeline guaranteed), with a LegitScript certification.</>}{" "}
+              {eden && <>Eden costs more a month but includes doctor-guided care with 24/7 human support. Confirm Eden&rsquo;s shipping time at checkout; it does not publish one.</>}
             </p>
           </li>
         </ol>
@@ -205,11 +237,11 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
         <dl className="mt-4 space-y-4">
           <div>
             <dt className="text-[15px] font-bold">Do I need insurance?</dt>
-            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">No. Both providers sell compounded GLP-1 treatment at the cash prices shown and state that no insurance is required.</dd>
+            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">No. All three providers sell compounded GLP-1 treatment at the cash prices shown and state that no insurance is required.</dd>
           </div>
           <div>
             <dt className="text-[15px] font-bold">Does the price go up as my dose increases?</dt>
-            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">No. embody and Eden each publish one price per medication that stays the same at every dose. embody&rsquo;s are a flat monthly rate; Eden&rsquo;s are flat with no promotional period.</dd>
+            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">No. welludr, embody and Eden each publish one price per medication that stays the same at every dose. welludr&rsquo;s are the lowest in our index but are a promotional rate; embody&rsquo;s are a flat monthly rate; Eden&rsquo;s are flat with no promotional period.</dd>
           </div>
           <div>
             <dt className="text-[15px] font-bold">How does it work?</dt>
@@ -217,7 +249,7 @@ export default async function GoPage({ params }: { params: Promise<{ battleSlug:
           </div>
           <div>
             <dt className="text-[15px] font-bold">How fast will it arrive?</dt>
-            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">embody offers free expedited cold-chain delivery after the clinician review, which is usually within 24 hours; its Terms do not guarantee a delivery timeline. Eden does not publish a shipping window; confirm it at checkout.</dd>
+            <dd className="mt-1 text-[14px] leading-relaxed text-gray-600">welludr says standard delivery runs 3-5 business days (welludr&rsquo;s site, read Nov 20, 2026). embody offers free expedited cold-chain delivery after the clinician review, which is usually within 24 hours; its Terms do not guarantee a delivery timeline. Eden does not publish a shipping window; confirm it at checkout.</dd>
           </div>
         </dl>
       </section>
