@@ -742,7 +742,7 @@ export default async function PriceTrackerPage() {
             <Database className="h-3.5 w-3.5" strokeWidth={2.5} /> Monthly Price &amp; Trust Index &middot; {monthLabel(PRICE_DATA_UPDATED)} edition
           </span>
           <h1 className="mt-3 max-w-[880px] text-[27px] font-extrabold leading-[1.12] text-[#191919] sm:text-[38px]">
-            The GLP-1 Price &amp; Trust Index: the same drug, from {cheapestClean?.semaglutide!.price ?? usd(sema!.min)} compounded to {brandSemaMax !== null ? usd(brandSemaMax) : usd(brandMax!)} a month for brand-name
+            The GLP-1 Price &amp; Trust Index: from {cheapestClean?.semaglutide!.price ?? usd(sema!.min)} compounded to {brandSemaMax !== null ? usd(brandSemaMax) : usd(brandMax!)} a month for brand-name
           </h1>
           <p className="mt-3 max-w-[760px] text-[16px] leading-relaxed text-gray-500">
             An independent, dated index of what US telehealth providers charge for compounded GLP-1s, ranked by true cost,
@@ -808,7 +808,7 @@ export default async function PriceTrackerPage() {
               {/* Concise headline line (not the whole quotable sentence; that lives
                   in the For-media block). Built from the same min/max variables. */}
               <h2 id="index-headline" className="mt-2 text-[17px] font-bold leading-snug text-[#191919] sm:text-[18px]">
-                The same drug, from {cheapestClean.semaglutide!.price} compounded to {usd(brandSemaMax!)} a month for brand-name
+                From {cheapestClean.semaglutide!.price} compounded to {usd(brandSemaMax!)} a month for brand-name
               </h2>
               {/* Three scannable bullets, each bound to the derived variables. */}
               <ul className="mt-4 space-y-2 text-[14px] leading-relaxed text-gray-500">
