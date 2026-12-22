@@ -818,7 +818,7 @@ export default async function PriceTrackerPage() {
                   headlineMultiple !== null ? { k: `~${headlineMultiple}x`, v: `Brand vs compounded gap (~${usd(annualGap!)}/yr)` } : null,
                 ].filter((x): x is { k: string; v: string } => x !== null).map((s) => (
                   <div key={s.v}>
-                    <dt className="text-[26px] font-extrabold leading-none text-[#0C4B75] [font-variant-numeric:tabular-nums] sm:text-[30px]">{s.k}</dt>
+                    <dt className="text-[20px] font-bold leading-none text-[#0C4B75] [font-variant-numeric:tabular-nums] sm:text-[22px]">{s.k}</dt>
                     <dd className="mt-1.5 text-[12.5px] leading-snug text-gray-500">{s.v}</dd>
                   </div>
                 ))}
