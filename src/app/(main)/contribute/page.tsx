@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DEFAULT_OG_IMAGE } from "@/lib/og";
+import { ORG_SAME_AS } from "@/lib/social";
 import { HUB_ORIGIN } from "@/data/contributors";
 import { PitchBuilder } from "@/components/contribute/pitch-builder";
 import {
@@ -54,9 +55,66 @@ const link = "font-semibold text-[#0C4B75] hover:underline";
 
 const TRACK_ICONS = { contributor: FileText, "expert-source": Quote, research: FlaskConical } as const;
 
+// ───── JSON-LD ─────
+// Built inline (the house pattern in review-page.tsx / hub-home.tsx), from the
+// same exported consts the page renders, so the machine-readable graph and the
+// visible HTML can never drift. One @graph with:
+//   - Organization: the same @id as the sitewide org so engines treat it as one
+//     entity; email is the single contact used everywhere on the page.
+//   - WebPage: this recruitment page, part of the Treatments Hub WebSite.
+//   - BreadcrumbList: Home › Write for us.
+//   - FAQPage: every visible Q&A, verbatim from CONTRIBUTE_FAQS.
+// No Person/ProfilePage here - contributors are real people on their own
+// profile pages, never invented on this page. No reviewer/MedicalWebPage type:
+// a contributor is not a medical reviewer.
+const CONTRIBUTE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${HUB_ORIGIN}/#organization`,
+      name: "Treatments Hub",
+      url: HUB_ORIGIN,
+      logo: `${HUB_ORIGIN}/treatmentshub.png`,
+      email: CONTRIBUTE_EMAIL,
+      sameAs: ORG_SAME_AS,
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${CANONICAL}#webpage`,
+      url: CANONICAL,
+      name: TITLE,
+      description: DESCRIPTION,
+      datePublished: PUBLISHED,
+      dateModified: PUBLISHED,
+      inLanguage: "en-US",
+      isPartOf: { "@type": "WebSite", name: "Treatments Hub", url: HUB_ORIGIN },
+      about: { "@id": `${HUB_ORIGIN}/#organization` },
+      publisher: { "@id": `${HUB_ORIGIN}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${HUB_ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "Write for us", item: CANONICAL },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${CANONICAL}#faq`,
+      mainEntity: CONTRIBUTE_FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ],
+};
+
 export default function ContributePage() {
   return (
     <div className="min-h-screen bg-gray-50">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(CONTRIBUTE_SCHEMA) }} />
       {/* Masthead */}
       <div className="w-full" style={{ backgroundColor: "#0C2740" }}>
         <div className="mx-auto max-w-[1100px] px-4 pt-4 pb-10 sm:px-6 sm:py-14">

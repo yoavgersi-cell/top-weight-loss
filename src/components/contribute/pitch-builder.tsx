@@ -5,9 +5,10 @@
 // There is no backend and no account: the pitch reaches us only when the person
 // actually sends the email. We never claim a pitch was submitted.
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Copy, Check, Mail } from "lucide-react";
 import { CONTRIBUTE_EMAIL, TRACK_OPTIONS, CATEGORY_OPTIONS } from "@/data/contribute-content";
+import { trackContribute } from "@/lib/analytics";
 
 interface Fields {
   name: string;
@@ -65,6 +66,10 @@ const inputCls =
 export function PitchBuilder() {
   const [f, setF] = useState<Fields>(EMPTY);
   const [copied, setCopied] = useState(false);
+  // Funnel flags: start and complete fire at most once each. No PII is ever
+  // sent - only the fixed track/category select labels (a closed enum).
+  const started = useRef(false);
+  const completed = useRef(false);
 
   const pitch = useMemo(() => buildPitch(f), [f]);
 
@@ -73,10 +78,26 @@ export function PitchBuilder() {
     : "Contributor pitch for Treatments Hub";
   const mailto = `mailto:${CONTRIBUTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(pitch)}`;
 
-  const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setF((prev) => ({ ...prev, [k]: e.target.value }));
+  const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const value = e.target.value;
+    if (!started.current) {
+      started.current = true;
+      trackContribute("contribute_pitch_start");
+    }
+    if (k === "track") trackContribute("contribute_track_select", { track: value });
+    setF((prev) => {
+      const next = { ...prev, [k]: value };
+      // "Complete" = the key fields a usable pitch needs are present (once).
+      if (!completed.current && next.name.trim() && next.role.trim() && next.topic.trim()) {
+        completed.current = true;
+        trackContribute("contribute_pitch_complete", { track: next.track, category: next.category });
+      }
+      return next;
+    });
+  };
 
   const copy = async () => {
+    trackContribute("contribute_copy_pitch", { track: f.track, category: f.category });
     try {
       await navigator.clipboard.writeText(pitch);
       setCopied(true);
@@ -138,6 +159,7 @@ export function PitchBuilder() {
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <a
           href={mailto}
+          onClick={() => trackContribute("contribute_email_draft_open", { track: f.track, category: f.category })}
           className="inline-flex h-[44px] items-center gap-2 rounded-lg bg-[#3B7CE0] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#2f68c0]"
         >
           <Mail className="h-4 w-4" strokeWidth={2.2} />

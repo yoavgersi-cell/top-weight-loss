@@ -8,6 +8,7 @@ import {
   getContributor,
   contributorDisplayName,
   contributorUrl,
+  contributorProfileSchema,
   type Contributor,
 } from "@/data/contributors";
 
@@ -55,8 +56,15 @@ export default async function ContributorProfilePage({ params }: { params: Promi
   const c = getContributor(slug);
   if (!c) notFound();
 
+  // Person + ProfilePage, generated from the verified contributor record. This
+  // only runs for a contributor that exists (notFound() above), so no Person is
+  // ever emitted for the empty directory. A contributor is NOT a medical
+  // reviewer: this schema carries no reviewer/MedicalWebPage framing.
+  const profileSchema = contributorProfileSchema(c);
+
   return (
     <div className="min-h-screen bg-gray-50">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }} />
       <div className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-[900px] px-4 py-10 sm:px-6 sm:py-14">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contributors", href: "/contributors" }, { label: c.name }]} />

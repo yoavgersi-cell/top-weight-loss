@@ -122,6 +122,12 @@ export async function hubSiteEntries(): Promise<MetadataRoute.Sitemap> {
     { url: HUB_URL, lastModified: hubNewest, changeFrequency: "weekly", priority: 1 },
     // Same date the page shows as "Last updated" (medical-review-policy/page.tsx UPDATED).
     { url: `${HUB_URL}/medical-review-policy`, lastModified: new Date("2026-10-22"), changeFrequency: "monthly", priority: 0.4 },
+    // The Expert Contributor Network recruitment page (root-level, self-canonical,
+    // indexable). Date is the page's PUBLISHED constant. The /contributors
+    // directory and thin /contributors/[slug] profiles are deliberately NOT here
+    // while they are noindex/empty - they join the sitemap once they hold real,
+    // verified, published contributors.
+    { url: `${HUB_URL}/contribute`, lastModified: new Date("2026-12-23"), changeFrequency: "monthly", priority: 0.5 },
     ...[...REVIEWERS, ...PROFILE_ONLY_REVIEWERS].map((r) => ({
       url: `${HUB_URL}/reviewers/${r.slug}`,
       lastModified: realDate(`${r.since}-01`),

@@ -156,6 +156,9 @@ export async function GET() {
   parts.push(line("How we make money", `/${DEFAULT_VERTICAL}/affiliate-disclosure`, "Affiliate commissions: what they can affect and what they never change"));
   parts.push(line("Editorial standards and corrections", `/${DEFAULT_VERTICAL}/editorial-standards`, "How facts are verified and dated, and how errors are corrected"));
   parts.push(line("Medical review policy", "/medical-review-policy", "What our named reviewer checks in health content, and what stays editorial"));
+  // The contributor opportunity: this link survives the sitemap filter below
+  // only because /contribute is a hubSiteEntries() URL. Contact research@treatmentshub.com.
+  parts.push(line("Write for us (expert contributors)", "/contribute", "Open to physicians, dietitians, pharmacists, researchers and patient advocates - contribute expert articles, quoted commentary, or input on our original price/methodology research. No fees, no paid placement. Contact research@treatmentshub.com"));
   if (reviewer) {
     parts.push(line(reviewerDisplayName(reviewer), reviewerPath(reviewer), `${reviewer.jobTitle} - credentials, background and the pages reviewed`));
   }

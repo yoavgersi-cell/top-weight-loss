@@ -90,7 +90,7 @@ export const PROVIDER_CLICK_EVENT = "provider_click";
 // Root-level pages that belong to the hub, not to a vertical. Any other bare
 // path is weight-loss content served without the /weight-loss prefix (the
 // same rule the price ticker uses).
-const HUB_ROOTS = new Set(["hub", "reviewers", "medical-review-policy"]);
+const HUB_ROOTS = new Set(["hub", "reviewers", "medical-review-policy", "contribute", "contributors"]);
 
 /** The vertical a public path belongs to: a vertical id, "uk" or "hub". */
 export function verticalFromPath(pathname: string): string {
@@ -159,6 +159,41 @@ export function trackProviderClick(params: {
       vertical,
     }),
   );
+}
+
+// ───── /contribute pitch-builder funnel (brief §15) ─────
+// The contributor recruitment funnel: track selection, builder start/complete,
+// and the two send actions. GA4-only (no Taboola mirror - these are not
+// provider conversions).
+//
+// NO PII. The pitch builder collects a name, role, org, credentials and
+// free-text topic, and NONE of it is ever sent here: the only metadata is the
+// fixed track/category SELECT labels (a closed enum from contribute-content),
+// never the free-text fields, the email, or anything a person typed. The pitch
+// itself only ever leaves the device when the person sends the email.
+export type ContributeEvent =
+  | "contribute_track_select" // a contribution-track option was chosen
+  | "contribute_pitch_start" // first interaction with the builder (once)
+  | "contribute_pitch_complete" // the key fields are filled (once)
+  | "contribute_email_draft_open" // "Open email draft" clicked
+  | "contribute_copy_pitch"; // "Copy pitch" clicked
+
+// GA4 shows 0 conversions configured: the operator marks these as Key Events in
+// the GA4 admin UI (Admin → Events → mark as key event). Listed here so the set
+// is in one place.
+export const CONTRIBUTE_KEY_EVENTS: ContributeEvent[] = [
+  "contribute_pitch_complete",
+  "contribute_email_draft_open",
+  "contribute_copy_pitch",
+];
+
+/** Fire a contribute funnel event. Non-identifying metadata only (enum labels). */
+export function trackContribute(
+  event: ContributeEvent,
+  meta?: { track?: string; category?: string },
+) {
+  if (typeof window === "undefined") return;
+  fireGA(event, meta ? defined({ track: meta.track, category: meta.category }) : undefined);
 }
 
 /**

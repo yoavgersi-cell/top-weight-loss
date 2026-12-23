@@ -92,3 +92,44 @@ export function contributorPath(c: Contributor): string {
 export function contributorDisplayName(c: Contributor): string {
   return c.credentials.length ? `${c.name}, ${c.credentials.join(", ")}` : c.name;
 }
+
+/**
+ * Schema.org Person for a contributor. A CONTRIBUTOR IS NOT A MEDICAL REVIEWER:
+ * this deliberately carries NO reviewer/MedicalWebPage framing - no `reviewedBy`
+ * relationship, no "Reviewed for medical accuracy" role - so a contributor is
+ * never conflated with the named medical reviewers in src/data/reviewers.ts.
+ * Every field is taken verbatim from the (verified) contributor record; nothing
+ * is inferred. Credentials, affiliation and sameAs appear only when present.
+ * Callers emit this only for a real contributor the page actually renders, so
+ * no Person node is ever produced for the empty directory.
+ */
+export function contributorPersonSchema(c: Contributor): Record<string, unknown> {
+  const schema: Record<string, unknown> = {
+    "@type": "Person",
+    "@id": `${contributorUrl(c)}#person`,
+    name: c.name,
+    description: c.bio,
+    url: contributorUrl(c),
+    jobTitle: c.role,
+    worksFor: { "@type": "Organization", name: "Treatments Hub", url: HUB_ORIGIN },
+  };
+  if (c.credentials.length) schema.honorificSuffix = c.credentials.join(", ");
+  if (c.expertise.length) schema.knowsAbout = c.expertise;
+  if (c.affiliation) schema.affiliation = { "@type": "Organization", name: c.affiliation };
+  if (c.sameAs && c.sameAs.length) schema.sameAs = c.sameAs;
+  return schema;
+}
+
+/** ProfilePage wrapping a contributor's Person. Emitted only for a rendered, real contributor. */
+export function contributorProfileSchema(c: Contributor): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": contributorUrl(c),
+    url: contributorUrl(c),
+    name: `${contributorDisplayName(c)} - ${c.role} | Treatments Hub`,
+    ...(c.since ? { dateCreated: `${c.since}-01` } : {}),
+    mainEntity: contributorPersonSchema(c),
+    isPartOf: { "@type": "WebSite", name: "Treatments Hub", url: HUB_ORIGIN },
+  };
+}
