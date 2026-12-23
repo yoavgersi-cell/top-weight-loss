@@ -685,7 +685,7 @@ const REVIEW_PROMOS: Record<string, { segments: { text: string; bold?: boolean }
       { text: "$35/mo", bold: true },
       { text: " semaglutide and " },
       { text: "$65/mo", bold: true },
-      { text: " tirzepatide, shown under welludr's \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner on Dec 6, 2026 (on Dec 4, 2026 the same prices were under its \"Black Friday sale discount applied\" banner); no end date shown. Compounded, not FDA-approved." },
+      { text: " tirzepatide — the lowest prices in our index. We confirmed both on welludr's own site on Dec 23, 2026, listed under its \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner with no end date shown. Compounded, not FDA-approved." },
     ],
   },
 };
