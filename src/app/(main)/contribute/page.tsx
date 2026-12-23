@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { imgDims } from "@/lib/image-dims";
 import {
   ArrowRight,
   BadgeCheck,
@@ -54,6 +56,21 @@ export const metadata: Metadata = {
 const link = "font-semibold text-[#0C4B75] hover:underline";
 
 const TRACK_ICONS = { contributor: FileText, "expert-source": Quote, research: FlaskConical } as const;
+
+// Press placements for our GLP-1 Price & Trust Index. These are press-release
+// appearances distributed via GlobeNewswire (the release ran on each outlet's
+// press-release feed) - the honest wording is "distributed via GlobeNewswire,
+// appeared on", NEVER "featured in" or "as seen in", which would falsely imply
+// editorial coverage. Same real links shown on the homepage and About page. The
+// optional per-logo height (`h`) drops an over-wide wordmark to equal optical
+// weight; aspect ratio is never distorted.
+const PRESS_PLACEMENTS: { src: string; alt: string; href: string; h?: number }[] = [
+  { src: "/press-logos/yahoo-finance.png", alt: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
+  { src: "/press-logos/ap-news.png", alt: "AP News (Associated Press)", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
+  { src: "/press-logos/fox.png", alt: "FOX", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { src: "/press-logos/business-insider.png", alt: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
+  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers", h: 18 },
+];
 
 // ───── JSON-LD ─────
 // Built inline (the house pattern in review-page.tsx / hub-home.tsx), from the
@@ -157,6 +174,39 @@ export default function ContributePage() {
       </div>
 
       <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6">
+        {/* Press: our research, in the press. A credibility signal for prospective
+            contributors - honest wording ("appeared on", never "featured in"). */}
+        <section className="mb-10 sm:mb-12">
+          <div className="rounded-2xl border border-gray-200 bg-white px-5 py-6 sm:px-8 sm:py-7">
+            <p className="text-center text-[12.5px] leading-relaxed text-gray-500 sm:text-[13px]">
+              Our{" "}
+              <Link href="/weight-loss/glp1-price-changes" className="font-semibold text-gray-700 hover:underline">
+                GLP-1 Price &amp; Trust Index
+              </Link>
+              , distributed via GlobeNewswire, appeared on
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:mt-6 sm:gap-x-12">
+              {PRESS_PLACEMENTS.map((p) => (
+                <a
+                  key={p.src}
+                  href={p.href}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  className="inline-flex items-center opacity-60 transition-opacity duration-200 hover:opacity-100"
+                >
+                  <Image
+                    src={p.src}
+                    {...imgDims(p.src)}
+                    alt={p.alt}
+                    className={`w-auto object-contain ${p.h ? "" : "h-[26px] sm:h-[30px]"}`}
+                    style={p.h ? { height: `${p.h}px` } : undefined}
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Quick facts for machines and people */}
         <section className="mb-14">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
