@@ -79,6 +79,11 @@ export default function EditorialStandardsPage() {
           corrected and the page is re-reviewed.
         </p>
         <p>
+          Qualified healthcare professionals, researchers and patient advocates can contribute
+          articles, expert commentary or research to Treatments Hub, subject to editorial review and
+          credential verification &mdash; see <Link href="/contribute" className={ext}>write for us</Link>.
+        </p>
+        <p>
           See also our <Link href="/weight-loss/about" className={ext}>about page</Link> and{" "}
           <Link href="/weight-loss/disclaimer" className={ext}>disclaimer</Link>.
         </p>
