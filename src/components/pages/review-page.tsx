@@ -596,7 +596,7 @@ const REVIEW_EXTRA_FAQS: Record<string, { question: string; answer: string }[]> 
     {
       question: "Does welludr's price go up as your dose increases?",
       answer:
-        "No - welludr charges the same price regardless of dosage: compounded semaglutide from $35/month and tirzepatide from $65/month (promotional prices, read Nov 26, 2026).",
+        "No - welludr charges the same price regardless of dosage: compounded semaglutide from $35/month and tirzepatide from $65/month (promotional prices, read Dec 23, 2026).",
     },
     {
       question: "Can you cancel welludr anytime?",
