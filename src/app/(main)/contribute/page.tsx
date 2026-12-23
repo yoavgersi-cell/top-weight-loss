@@ -134,7 +134,7 @@ export default function ContributePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(CONTRIBUTE_SCHEMA) }} />
       {/* Masthead */}
       <div className="w-full" style={{ backgroundColor: "#0C2740" }}>
-        <div className="mx-auto max-w-[1100px] px-4 pt-4 pb-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-[1100px] px-4 pt-4 pb-8 sm:px-6 sm:pt-12 sm:pb-10">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Write for us" }]} theme="dark" />
           <p className="mb-2 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#8FB8F0]">
             <Users className="h-3.5 w-3.5" strokeWidth={2.25} />
@@ -143,7 +143,7 @@ export default function ContributePage() {
           <h1 className="text-[28px] font-bold leading-[1.12] text-white sm:max-w-[820px] sm:text-[40px]">
             Write for Treatments Hub
           </h1>
-          <p className="mt-4 max-w-[780px] text-[15px] leading-[1.65] text-white/80 sm:text-[17px]">
+          <p className="mt-3 max-w-[760px] text-[14px] leading-[1.6] text-white/80 sm:text-[15px]">
             Treatments Hub is an independent healthcare comparison and research publication accepting expert article
             submissions, professional commentary, and research contributions from licensed healthcare professionals,
             registered dietitians, pharmacists, healthcare researchers, and patient advocates. We welcome educational
@@ -173,37 +173,36 @@ export default function ContributePage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-[1100px] px-4 pt-8 pb-10 sm:px-6 sm:pt-9">
         {/* Press: our research, in the press. A credibility signal for prospective
-            contributors - honest wording ("appeared on", never "featured in"). */}
-        <section className="mb-10 sm:mb-12">
-          <div className="rounded-2xl border border-gray-200 bg-white px-5 py-6 sm:px-8 sm:py-7">
-            <p className="text-center text-[12.5px] leading-relaxed text-gray-500 sm:text-[13px]">
-              Our{" "}
-              <Link href="/weight-loss/glp1-price-changes" className="font-semibold text-gray-700 hover:underline">
-                GLP-1 Price &amp; Trust Index
-              </Link>
-              , distributed via GlobeNewswire, appeared on
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:mt-6 sm:gap-x-12">
-              {PRESS_PLACEMENTS.map((p) => (
-                <a
-                  key={p.src}
-                  href={p.href}
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  className="inline-flex items-center opacity-60 transition-opacity duration-200 hover:opacity-100"
-                >
-                  <Image
-                    src={p.src}
-                    {...imgDims(p.src)}
-                    alt={p.alt}
-                    className={`w-auto object-contain ${p.h ? "" : "h-[26px] sm:h-[30px]"}`}
-                    style={p.h ? { height: `${p.h}px` } : undefined}
-                  />
-                </a>
-              ))}
-            </div>
+            contributors - honest wording ("appeared on", never "featured in").
+            Sits directly on the page background, no card. */}
+        <section className="mb-12">
+          <p className="text-center text-[12px] uppercase tracking-wide leading-relaxed text-gray-400 sm:text-[12.5px]">
+            Our{" "}
+            <Link href="/weight-loss/glp1-price-changes" className="font-semibold normal-case tracking-normal text-gray-600 hover:underline">
+              GLP-1 Price &amp; Trust Index
+            </Link>
+            , distributed via GlobeNewswire, appeared on
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-9 gap-y-5 sm:mt-6 sm:gap-x-14">
+            {PRESS_PLACEMENTS.map((p) => (
+              <a
+                key={p.src}
+                href={p.href}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                className="inline-flex items-center opacity-70 transition-opacity duration-200 hover:opacity-100"
+              >
+                <Image
+                  src={p.src}
+                  {...imgDims(p.src)}
+                  alt={p.alt}
+                  className={`w-auto object-contain ${p.h ? "" : "h-[26px] sm:h-[30px]"}`}
+                  style={p.h ? { height: `${p.h}px` } : undefined}
+                />
+              </a>
+            ))}
           </div>
         </section>
 
