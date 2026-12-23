@@ -52,6 +52,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Company",
     links: [
       { label: "About", href: "/weight-loss/about" },
+      { label: "Write for Us (Expert Contributors)", href: "/contribute" },
       { label: "How We Make Money", href: "/weight-loss/affiliate-disclosure" },
       { label: "Editorial Standards & Corrections", href: "/weight-loss/editorial-standards" },
       { label: "Medical Review Policy", href: "/medical-review-policy" },

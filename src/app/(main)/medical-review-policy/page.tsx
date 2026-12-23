@@ -461,10 +461,16 @@ export default async function MedicalReviewPolicyPage() {
             records every price with the date it was checked; and a provider cannot buy a better score, a review date or
             the removal of a caveat.
           </p>
-          <p className="text-[15px] leading-[1.7] text-gray-700">
+          <p className="mb-3 text-[15px] leading-[1.7] text-gray-700">
             Where a provider&rsquo;s own claim conflicts with the evidence, the evidence wins on the page. Where a provider
             has drawn a regulator&rsquo;s warning, the warning is noted in its review. Where the honest answer is &ldquo;we
             could not verify this&rdquo;, that is what the page says.
+          </p>
+          <p className="text-[15px] leading-[1.7] text-gray-700">
+            Medical reviewers are separate from contributors. A healthcare professional, researcher or patient advocate
+            can also <Link href="/contribute" className={link}>write for us</Link> &mdash; an article, expert commentary or
+            research &mdash; subject to editorial review and credential verification; contributing is not the same as, and
+            does not make someone, a medical reviewer of this site.
           </p>
         </section>
 
