@@ -665,17 +665,17 @@ ${ALTRX_SIGNUP_FIGURE}
   {
     slug: "wellmedr",
     providerId: "wellmedr",
-    updatedAt: "2026-11-26",
-    shortSummary: "Telehealth GLP-1 weight-loss program (its site says 100,000 patients, read Nov 26, 2026) - compounded semaglutide from $35/mo and tirzepatide from $65/mo (promotional prices, read Nov 26, 2026), plus brand-name options - with board-certified specialists and a weight-loss warranty. FDA warning letter on record (Warning Letter 736523, Nov 24, 2026).",
-    reviewIntro: "welludr is a telehealth weight-loss platform which says on its site that its GLP-1 medications have been used by 100,000 patients across the U.S. (read Nov 26, 2026). It offers compounded GLP-1 (semaglutide) from $35/month and compounded GLP-1/GIP (tirzepatide) from $65/month (promotional prices, read Nov 26, 2026) - both shipped every 4 weeks at the same price no matter your dose - plus brand-name Ozempic and Zepbound for anyone who wants them. Board-certified specialists tailor your plan, treatment is 100% online with no office visit, and a Medical Weight-Care Coach supports you the whole way. It's backed by a weight-loss warranty. The realistic caveat is pace: standard delivery runs 3-5 business days rather than the 1-2 days you get from DirectMeds.",
+    updatedAt: "2026-12-23",
+    shortSummary: "Telehealth GLP-1 weight-loss program (its site says over 150,000 patients, read Dec 23, 2026) - compounded semaglutide from $35/mo and tirzepatide from $65/mo (promotional prices, read Dec 23, 2026), plus brand-name options - with board-certified specialists and a weight-loss warranty. FDA warning letter on record (Warning Letter 736523, Nov 24, 2026).",
+    reviewIntro: "welludr is a telehealth weight-loss platform which says on its site that its GLP-1 medications have been used by over 150,000 patients across the U.S. (read Dec 23, 2026). It offers compounded GLP-1 (semaglutide) from $35/month and compounded GLP-1/GIP (tirzepatide) from $65/month (promotional prices, read Dec 23, 2026) - both shipped every 4 weeks at the same price no matter your dose - plus brand-name Ozempic and Zepbound for anyone who wants them. Board-certified specialists tailor your plan, treatment is 100% online with no office visit, and a Medical Weight-Care Coach supports you the whole way. It's backed by a weight-loss warranty. The realistic caveat is pace: standard delivery runs 3-5 business days rather than the 1-2 days you get from DirectMeds.",
     keyFeatures: [
-      "Compounded semaglutide from $35/mo, tirzepatide from $65/mo (promotional prices, read Nov 26, 2026)",
+      "Compounded semaglutide from $35/mo, tirzepatide from $65/mo (promotional prices, read Dec 23, 2026)",
       "Same price regardless of dosage; shipped every 4 weeks",
       "Brand-name Ozempic and Zepbound also available",
       "Board-certified specialists + Medical Weight-Care Coach",
       "100% online, backed by a weight-loss warranty"
     ],
-    pricingSummary: "welludr keeps compounded pricing low: GLP-1 (semaglutide) from $35/month and GLP-1/GIP (tirzepatide) from $65/month (promotional prices, read Nov 26, 2026), both shipped every 4 weeks at the same price regardless of your dose. Brand-name Ozempic (from $1,399) and Zepbound (from $1,599) are available too. Every plan includes licensed provider review, ongoing medical oversight, and a Medical Weight-Care Coach, and you can cancel or change anytime.",
+    pricingSummary: "welludr keeps compounded pricing low: GLP-1 (semaglutide) from $35/month and GLP-1/GIP (tirzepatide) from $65/month (promotional prices, read Dec 23, 2026), both shipped every 4 weeks at the same price regardless of your dose. Brand-name Ozempic (from $1,399) and Zepbound (from $1,599) are available too. Every plan includes licensed provider review, ongoing medical oversight, and a Medical Weight-Care Coach, and you can cancel or change anytime.",
     treatmentOptions: [
       "Compounded semaglutide injection (GLP-1)",
       "Compounded tirzepatide injection (GLP-1 + GIP)",
@@ -683,7 +683,7 @@ ${ALTRX_SIGNUP_FIGURE}
       "Online provider review and prescription"
     ],
     pros: [
-      "Low compounded pricing - semaglutide from $35/mo, tirzepatide from $65/mo (promotional prices, read Nov 26, 2026)",
+      "Low compounded pricing - semaglutide from $35/mo, tirzepatide from $65/mo (promotional prices, read Dec 23, 2026)",
       "Same price regardless of dosage",
       "Board-certified specialists + Medical Weight-Care Coach",
       "Brand-name options available (Ozempic, Zepbound)",
@@ -691,17 +691,17 @@ ${ALTRX_SIGNUP_FIGURE}
     ],
     cons: [
       "Ships in 3-5 business days per welludr's site (read Nov 20, 2026); we did not compare delivery times with other providers",
-      "The lowest price is a promotional price with no end date stated (read Nov 26, 2026)",
+      "The lowest price is a promotional price with no end date stated (read Dec 23, 2026)",
       "US shipping only (no international)"
     ],
     bestFor: [
-      "People who want the lowest-cost compounded GLP-1 ($35/mo, promotional price, read Nov 26, 2026)",
+      "People who want the lowest-cost compounded GLP-1 ($35/mo, promotional price, read Dec 23, 2026)",
       "Anyone who wants both compounded and brand-name options",
       "Those who value board-certified specialist care + coaching"
     ],
-    finalVerdict: "welludr wins our value column outright: $35/month semaglutide and $65/month (promotional prices, read Nov 26, 2026) tirzepatide - the lowest compounded prices in this ranking - at the same price no matter your dose, with board-certified specialists, a Medical Weight-Care Coach, a weight-loss warranty, and brand-name Ozempic and Zepbound on the shelf if you want them. The honest trade-offs: the lowest rate is a promotional price (read Nov 26, 2026), and 3-5 business-day delivery is slower than the fastest rivals. If price is your priority, this is the lowest per-month price on the site; if you'd rather have a flat monthly rate with faster shipping, embody at $49/$99 is the natural comparison.",
+    finalVerdict: "welludr wins our value column outright: $35/month semaglutide and $65/month (promotional prices, read Dec 23, 2026) tirzepatide - the lowest compounded prices in this ranking - at the same price no matter your dose, with board-certified specialists, a Medical Weight-Care Coach, a weight-loss warranty, and brand-name Ozempic and Zepbound on the shelf if you want them. The honest trade-offs: the lowest rate is a promotional price (read Dec 23, 2026), and 3-5 business-day delivery is slower than the fastest rivals. If price is your priority, this is the lowest per-month price on the site; if you'd rather have a flat monthly rate with faster shipping, embody at $49/$99 is the natural comparison.",
     trustBadges: [
-      "100,000 patients (its site, Nov 26, 2026)",
+      "Over 150,000 patients (its site, Dec 23, 2026)",
       "Weight-loss warranty",
       "Same price, every dose",
       "Cancel anytime",
@@ -713,7 +713,7 @@ ${ALTRX_SIGNUP_FIGURE}
         cadence: "Every 4 weeks",
         price: "$35",
         unit: "/month",
-        highlights: ["Promotional price, read Nov 26, 2026", "Same price regardless of dosage", "Starting dose and increases set by the clinician"],
+        highlights: ["Promotional price, read Dec 23, 2026", "Same price regardless of dosage", "Starting dose and increases set by the clinician"],
       },
       {
         name: "GLP-1 + GIP",
@@ -721,7 +721,7 @@ ${ALTRX_SIGNUP_FIGURE}
         cadence: "Every 4 weeks",
         price: "$65",
         unit: "/month",
-        highlights: ["Promotional price, read Nov 26, 2026", "One medicine acting at both GIP and GLP-1 receptors", "Cancel or change anytime"],
+        highlights: ["Promotional price, read Dec 23, 2026", "One medicine acting at both GIP and GLP-1 receptors", "Cancel or change anytime"],
       },
       {
         name: "Ozempic",
@@ -748,7 +748,7 @@ ${ALTRX_SIGNUP_FIGURE}
       {
         heading: "Is welludr's GLP-1 treatment FDA-approved, and what do \"compounded\" and \"off-label\" mean here?",
         body: `<p>welludr offers two kinds of medication, and their regulatory status is not the same - worth knowing before you choose a plan.</p>
-<p><strong>The compounded medicines are not FDA-approved.</strong> welludr's headline options - compounded semaglutide from $35/month and compounded tirzepatide from $65/month (promotional prices, read Nov 26, 2026) - are prepared by a compounding pharmacy. Compounded drugs are not reviewed by the FDA for safety, effectiveness or quality before they are sold. That is true of every compounded GLP-1 provider we rank, welludr included; it is a feature of compounding, not a mark against this provider specifically.</p>
+<p><strong>The compounded medicines are not FDA-approved.</strong> welludr's headline options - compounded semaglutide from $35/month and compounded tirzepatide from $65/month (promotional prices, read Dec 23, 2026) - are prepared by a compounding pharmacy. Compounded drugs are not reviewed by the FDA for safety, effectiveness or quality before they are sold. That is true of every compounded GLP-1 provider we rank, welludr included; it is a feature of compounding, not a mark against this provider specifically.</p>
 <p><strong>The brand-name options are different, and so is their labelling.</strong> welludr also lists brand-name Ozempic and Zepbound. Zepbound (tirzepatide) is FDA-approved for chronic weight management in adults with obesity, or overweight with at least one weight-related condition (<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b" target="_blank" rel="noopener noreferrer">Zepbound prescribing information</a>, revised August 2026). Ozempic (semaglutide) is approved to improve blood sugar in adults with type 2 diabetes and to reduce certain cardiovascular and kidney risks in that group - <em>not</em> for weight loss (<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79" target="_blank" rel="noopener noreferrer">Ozempic prescribing information</a>, revised May 2026). Prescribing Ozempic for weight loss is therefore an <strong>off-label</strong> use: legal and common, but a use the FDA has not evaluated for that purpose. The FDA-approved semaglutide for weight management is Wegovy, which welludr does not list. Our <a href="/weight-loss/articles/glp1-weight-loss-medications-guide">GLP-1 weight loss medications compared</a> guide sets the approved options side by side.</p>
 <p><strong>Tirzepatide is one medicine, not two.</strong> The pricing page labels tirzepatide "GLP-1 + GIP". That describes the two receptor targets, not two separate drugs mixed together. Tirzepatide is a single molecule that binds to and activates both the GIP and the GLP-1 receptors (<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b" target="_blank" rel="noopener noreferrer">Zepbound label</a>, section 12.1, read November 19, 2026).</p>`,
       },

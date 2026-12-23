@@ -129,13 +129,13 @@ export type PriceIndexRow = {
 export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "wellmedr",
-    edge: "Lowest price in our index (read Dec 9, 2026, under welludr's \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner) - same price at every dose",
-    semaglutide: { price: "$35", note: "re-read Dec 9, 2026 (operator screenshot of welludr's home page: same \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner, \"$35/mo Semaglutide\", unchanged); shown under the same banner on Dec 6, 2026 (welludr's get-started page, our read; plan card \"Monthly Plan Starting At $35 a month\", shipped every 4 weeks, cancel or change anytime); no end date shown; the same $35 was shown under its \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $35 on Nov 26, 2026), and that banner was not shown on the get-started page read Dec 6; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $39 (previously listed as the 12-month plan at $41)" },
-    tirzepatide: { price: "$65", note: "re-read Dec 9, 2026 (operator screenshot of welludr's home page: same \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner, \"$65/mo Tirzepatide\", unchanged); shown under the same banner on Dec 6, 2026 (welludr's get-started page, our read; plan card \"Monthly Plan Starting At $65 a month\", shipped every 4 weeks, \"Same price regardless of dosage\", cancel or change anytime); no end date shown; the same $65 was shown under its \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $65 on Nov 26, 2026), and that banner was not shown on the get-started page read Dec 6; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $69 (previously listed as the 12-month plan at $71)" },
+    edge: "Lowest price in our index (read Dec 23, 2026, under welludr's \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner) - same price at every dose",
+    semaglutide: { price: "$35", note: "re-read Dec 23, 2026 (operator screenshot of welludr's home page: same \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner, \"$35/mo Semaglutide\", unchanged; also unchanged at the Dec 9, 2026 read); shown under the same banner on Dec 6, 2026 (welludr's get-started page, our read; plan card \"Monthly Plan Starting At $35 a month\", shipped every 4 weeks, cancel or change anytime); no end date shown; the same $35 was shown under its \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $35 on Nov 26, 2026), and that banner was not shown on the get-started page read Dec 6; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $39 (previously listed as the 12-month plan at $41)" },
+    tirzepatide: { price: "$65", note: "re-read Dec 23, 2026 (operator screenshot of welludr's home page: same \"NEW YEAR. NEW YOU. HOLIDAY SAVINGS!\" banner, \"$65/mo Tirzepatide\", unchanged; also unchanged at the Dec 9, 2026 read); shown under the same banner on Dec 6, 2026 (welludr's get-started page, our read; plan card \"Monthly Plan Starting At $65 a month\", shipped every 4 weeks, \"Same price regardless of dosage\", cancel or change anytime); no end date shown; the same $65 was shown under its \"Black Friday sale discount applied\" banner on Dec 4, 2026 (welludr's home page, operator screenshot; first read at $65 on Nov 26, 2026), and that banner was not shown on the get-started page read Dec 6; the page labelled it \"Monthly Plan\" when read Nov 20, 2026 at $69 (previously listed as the 12-month plan at $71)" },
     shipping: "Ships in 3-5 business days",
     commitment: "Monthly plan shipped every 4 weeks; cancel or change anytime (plan cards on welludr's get-started page, read Dec 6, 2026; the 12-month plan was no longer shown on the page read Nov 20, 2026)",
-    readOn: "2026-12-09",
-    promoLabel: { label: "NEW YEAR. NEW YOU. HOLIDAY SAVINGS!", readOn: "2026-12-09", previous: { label: "Black Friday sale discount applied", lastSeen: "2026-12-04" } },
+    readOn: "2026-12-23",
+    promoLabel: { label: "NEW YEAR. NEW YOU. HOLIDAY SAVINGS!", readOn: "2026-12-23", previous: { label: "Black Friday sale discount applied", lastSeen: "2026-12-04" } },
   },
   {
     providerId: "embody",
@@ -350,6 +350,15 @@ export const PRICE_INDEX: PriceIndexRow[] = [
 // every row, and two rows were not re-verified on Dec 9, the stamp stays at
 // Nov 18. PRICE_INDEX_LATEST_READ reflects the Dec 9 reads and the tracker labels
 // it "latest price read", not "verified".
+//
+// Dec 23, 2026: single-row re-read of welludr only (operator screenshots of
+// welludr's home page), not a pass. $35/$65 unchanged under the same "NEW YEAR.
+// NEW YOU. HOLIDAY SAVINGS!" banner, no end date shown, so no change-log entry;
+// the welludr row's readOn moves to Dec 23 and PRICE_INDEX_LATEST_READ follows it.
+// The same screenshots show welludr's site now claiming "over 150,000 patients"
+// (was 100,000 on the Nov 26/29 reads); that is a provider marketing claim, carried
+// with its Dec 23 date on the review page, not a price move. PRICE_INDEX_VERIFIED
+// stays Nov 18 (no full pass).
 export const PRICE_INDEX_VERIFIED = "2026-11-18";
 
 // Newest first-hand read of any row's prices: the latest `readOn` above, never
