@@ -44,7 +44,7 @@ const SHARED_ONE_OFF_PAGES = new Set([
 // "Redirect error". The key is the alias slug; the value is the canonical slug.
 // Hub-root pages (no vertical prefix, one canonical URL): reviewer profiles
 // and the medical review policy.
-const ROOT_PAGES = new Set(["reviewers", "medical-review-policy"]);
+const ROOT_PAGES = new Set(["reviewers", "medical-review-policy", "contribute", "contributors"]);
 
 // SLUG_ALIASES lives in @/lib/slug-aliases so page templates can avoid
 // linking to an aliased (redirecting) comparison URL. PATH_REDIRECTS and
