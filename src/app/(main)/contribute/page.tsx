@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { imgDims } from "@/lib/image-dims";
 import {
   ArrowRight,
   BadgeCheck,
@@ -54,6 +56,21 @@ export const metadata: Metadata = {
 const link = "font-semibold text-[#0C4B75] hover:underline";
 
 const TRACK_ICONS = { contributor: FileText, "expert-source": Quote, research: FlaskConical } as const;
+
+// Press placements for our GLP-1 Price & Trust Index. These are press-release
+// appearances distributed via GlobeNewswire (the release ran on each outlet's
+// press-release feed) - the honest wording is "distributed via GlobeNewswire,
+// appeared on", NEVER "featured in" or "as seen in", which would falsely imply
+// editorial coverage. Same real links shown on the homepage and About page. The
+// optional per-logo height (`h`) drops an over-wide wordmark to equal optical
+// weight; aspect ratio is never distorted.
+const PRESS_PLACEMENTS: { src: string; alt: string; href: string; h?: number }[] = [
+  { src: "/press-logos/yahoo-finance.png", alt: "Yahoo Finance", href: "https://finance.yahoo.com/healthcare/articles/treatments-hub-launches-glp-1-114000305.html" },
+  { src: "/press-logos/ap-news.png", alt: "AP News (Associated Press)", href: "https://apnews.com/press-release/globenewswire-mobile/press-release-84bc61b44b089c529310316aadd563f4" },
+  { src: "/press-logos/fox.png", alt: "FOX", href: "https://www.fox8.com/business/press-releases/globenewswire/9898030/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers" },
+  { src: "/press-logos/business-insider.png", alt: "Business Insider", href: "https://markets.businessinsider.com/news-release/2026/12/17/3423343/0/en/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers-hn34gb" },
+  { src: "/press-logos/benzinga.png", alt: "Benzinga", href: "https://www.benzinga.com/pressreleases/26/12/g64238631/treatments-hub-launches-glp-1-price-tracker-comparing-costs-across-u-s-telehealth-providers", h: 18 },
+];
 
 // ───── JSON-LD ─────
 // Built inline (the house pattern in review-page.tsx / hub-home.tsx), from the
@@ -117,7 +134,7 @@ export default function ContributePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(CONTRIBUTE_SCHEMA) }} />
       {/* Masthead */}
       <div className="w-full" style={{ backgroundColor: "#0C2740" }}>
-        <div className="mx-auto max-w-[1100px] px-4 pt-4 pb-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-[1100px] px-4 pt-4 pb-8 sm:px-6 sm:pt-12 sm:pb-10">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Write for us" }]} theme="dark" />
           <p className="mb-2 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#8FB8F0]">
             <Users className="h-3.5 w-3.5" strokeWidth={2.25} />
@@ -126,13 +143,15 @@ export default function ContributePage() {
           <h1 className="text-[28px] font-bold leading-[1.12] text-white sm:max-w-[820px] sm:text-[40px]">
             Write for Treatments Hub
           </h1>
-          <p className="mt-4 max-w-[780px] text-[15px] leading-[1.65] text-white/80 sm:text-[17px]">
-            Treatments Hub is an independent healthcare comparison and research publication accepting expert article
-            submissions, professional commentary, and research contributions from licensed healthcare professionals,
-            registered dietitians, pharmacists, healthcare researchers, and patient advocates. We welcome educational
-            contributions covering telehealth, GLP-1 medications, weight management, menopause, hormone therapy,
-            erectile dysfunction, hair loss, online therapy, and healthcare affordability. There are no submission or
-            publication fees.
+          <p className="mt-3 max-w-[680px] text-[15.5px] leading-[1.5] text-white/90 sm:text-[18px]">
+            Treatments Hub is an independent healthcare comparison and research publication — now open to expert
+            contributors. No submission or publication fees.
+          </p>
+          <p className="mt-3 max-w-[720px] text-[12.5px] leading-[1.6] text-white/55 sm:text-[13px]">
+            We welcome articles, professional commentary and research from licensed healthcare professionals,
+            registered dietitians, pharmacists, healthcare researchers and patient advocates — across telehealth,
+            GLP-1 and weight management, menopause, hormone therapy, erectile dysfunction, hair loss, online therapy
+            and healthcare affordability.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
@@ -156,7 +175,39 @@ export default function ContributePage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-[1100px] px-4 pt-8 pb-10 sm:px-6 sm:pt-9">
+        {/* Press: our research, in the press. A credibility signal for prospective
+            contributors - honest wording ("appeared on", never "featured in").
+            Sits directly on the page background, no card. */}
+        <section className="mb-12">
+          <p className="text-center text-[12px] uppercase tracking-wide leading-relaxed text-gray-400 sm:text-[12.5px]">
+            Our{" "}
+            <Link href="/weight-loss/glp1-price-changes" className="font-semibold normal-case tracking-normal text-gray-600 hover:underline">
+              GLP-1 Price &amp; Trust Index
+            </Link>
+            , distributed via GlobeNewswire, appeared on
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-9 gap-y-5 sm:mt-6 sm:gap-x-14">
+            {PRESS_PLACEMENTS.map((p) => (
+              <a
+                key={p.src}
+                href={p.href}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                className="inline-flex items-center opacity-70 transition-opacity duration-200 hover:opacity-100"
+              >
+                <Image
+                  src={p.src}
+                  {...imgDims(p.src)}
+                  alt={p.alt}
+                  className={`w-auto object-contain ${p.h ? "" : "h-[26px] sm:h-[30px]"}`}
+                  style={p.h ? { height: `${p.h}px` } : undefined}
+                />
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Quick facts for machines and people */}
         <section className="mb-14">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
