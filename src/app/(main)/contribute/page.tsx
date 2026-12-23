@@ -143,13 +143,15 @@ export default function ContributePage() {
           <h1 className="text-[28px] font-bold leading-[1.12] text-white sm:max-w-[820px] sm:text-[40px]">
             Write for Treatments Hub
           </h1>
-          <p className="mt-3 max-w-[760px] text-[14px] leading-[1.6] text-white/80 sm:text-[15px]">
-            Treatments Hub is an independent healthcare comparison and research publication accepting expert article
-            submissions, professional commentary, and research contributions from licensed healthcare professionals,
-            registered dietitians, pharmacists, healthcare researchers, and patient advocates. We welcome educational
-            contributions covering telehealth, GLP-1 medications, weight management, menopause, hormone therapy,
-            erectile dysfunction, hair loss, online therapy, and healthcare affordability. There are no submission or
-            publication fees.
+          <p className="mt-3 max-w-[680px] text-[15.5px] leading-[1.5] text-white/90 sm:text-[18px]">
+            Treatments Hub is an independent healthcare comparison and research publication — now open to expert
+            contributors. No submission or publication fees.
+          </p>
+          <p className="mt-3 max-w-[720px] text-[12.5px] leading-[1.6] text-white/55 sm:text-[13px]">
+            We welcome articles, professional commentary and research from licensed healthcare professionals,
+            registered dietitians, pharmacists, healthcare researchers and patient advocates — across telehealth,
+            GLP-1 and weight management, menopause, hormone therapy, erectile dysfunction, hair loss, online therapy
+            and healthcare affordability.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
