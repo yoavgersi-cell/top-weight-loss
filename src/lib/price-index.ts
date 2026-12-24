@@ -126,6 +126,25 @@ export type PriceIndexRow = {
 // plan, 75%-off codes, struck-through $229 / $299 annual-plan rates; superiority and side-effect claims on the
 // page are not carried here). All six new rows are compounded, not FDA-approved. PRICE_INDEX_VERIFIED is not
 // moved (these are new single-row reads, not a full pass).
+//
+// December 24, 2026 (operator-supplied GLP-1 provider price audit, a public-page read by the operator's
+// research agent that the operator forwarded and endorsed, basis analogous to Pentides' operator verification):
+// six rows updated. healthrx raised month-to-month to $199/$299 (from $139/$244; its own pricing page lists
+// "updated December 23"); bmimd cut its 12-month plan to $89/$109 (from $99/$139); trimrx relisted from the single
+// "from $149" plan to per-molecule ladders (sema from $89, tirz from $147 on 12-month prepay; $179/$239
+// month-to-month); shed moved from the stale Nov 3 $199/$299 to its product page's $129/$149 per 28-day supply
+// (its category page still shows $199/$299 - a conflict noted in the row); medvi's semaglutide
+// headline moved to the $199 ongoing price with the $99 first-month promo in the note (tirzepatide held at the
+// Dec 9 $166, behind sign-up/conflicting at this read); embody's monthly and multi-month tiers moved down (12-month
+// $49/$99 headline unchanged). sprout was re-verified unchanged by the operator's own live check that day (readOn
+// moved to Dec 24, no change-log entry). Each change has a change-log entry dated Dec 24. Rows deliberately HELD,
+// not changed, for conflicts that could not be resolved: welludr (its $35/$65 promo row is already labelled and
+// keeps its Dec 23 operator-screenshot basis); snag (the audit's $49/$69 sale + $99/$149 month-to-month conflicts
+// with the operator's Dec 10 screenshot of $69/$119 - operator to reconcile); directmeds (its own pages conflict -
+// page title "from $147" vs body semaglutide from $49 / tirzepatide from $99 on the operator's Dec 24 live check,
+// vs the audit's $69 headline/$79 billed and tirzepatide $119 - no reliable headline, so the row keeps its Dec 9
+// operator-screenshot state pending resolution); and the brand-only and quiz-gated providers. PRICE_INDEX_VERIFIED
+// is NOT moved: this updated several rows but was not a first-hand pass over every row, and several rows were held.
 export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "wellmedr",
@@ -140,11 +159,11 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "embody",
     edge: "Flat monthly rate; free expedited delivery (no timeline guaranteed)",
-    semaglutide: { price: "$49", note: "embody labels it \"Flat rate at $49/month\" (operator screenshot, read Dec 9, 2026); on Dec 9 embody's home page banner read \"WINTER SALE DISCOUNT APPLIED!\" with \"$49 Semaglutide / $99 Tirzepatide\" (it read \"CYBER WEEK SALE PROMO APPLIED\" on Dec 6, 2026); $49 is embody's 12-month/promo entry price, so confirm the plan at checkout - embody's plan tiers read monthly $99, 3-month $89, 6-month $79 and 12-month $49 a month, each against a struck-through $299 that is embody's own comparison, not a verified regular price (so month-to-month is $99, not $49); flat monthly rate at the chosen plan; the price was $49 on Nov 26, Nov 29, Dec 4, Dec 6 and Dec 9" },
-    tirzepatide: { price: "$99", note: "embody labels it \"Flat rate at $99/month\" (operator screenshot, read Dec 9, 2026); on Dec 9 embody's home page banner read \"WINTER SALE DISCOUNT APPLIED!\" with \"$49 Semaglutide / $99 Tirzepatide\" and its product card read \"Flat pricing at $99/month\" (it read \"CYBER WEEK SALE PROMO APPLIED\" on Dec 6, 2026); the struck-through $349 on the sign-up funnel is embody's own comparison, not a verified regular price; unchanged at $99 on Nov 26, Nov 29, Dec 4, Dec 6 and Dec 9" },
+    semaglutide: { price: "$49", note: "embody labels it \"Flat rate at $49/month\"; $49 is embody's 12-month/promo entry price, so confirm the plan at checkout - embody's plan tiers read monthly $79, 3-month $69, 6-month $59 and 12-month $49 a month, each against a struck-through $299 that is embody's own comparison, not a verified regular price (so month-to-month is $79, not $49); the monthly and multi-month tiers moved down from monthly $99 / 3-month $89 / 6-month $79 at our Dec 9 read, while the 12-month $49 is unchanged (operator-supplied GLP-1 provider price audit, Dec 24, 2026); flat monthly rate at the chosen plan; the 12-month $49 was in place on Nov 26, Nov 29, Dec 4, Dec 6, Dec 9 and Dec 24" },
+    tirzepatide: { price: "$99", note: "embody labels it \"Flat pricing at $99/month\"; $99 is embody's 12-month/promo entry price - embody's plan tiers read monthly $129, 3-month $119, 6-month $109 and 12-month $99 a month (operator-supplied GLP-1 provider price audit, Dec 24, 2026; the 3- and 6-month tiers moved down since our Dec 9 read); the struck-through $349 on the sign-up funnel is embody's own comparison, not a verified regular price; the 12-month $99 was unchanged on Nov 26, Nov 29, Dec 4, Dec 6, Dec 9 and Dec 24" },
     shipping: "Free expedited delivery, cold-chain; no timeline guaranteed",
-    commitment: "Flat monthly rate; embody says you can pause or adjust at any time (embody's site, read Nov 29, 2026)",
-    readOn: "2026-12-09",
+    commitment: "Flat monthly rate at the chosen plan length; all payments final, cancel at least 72 hours before renewal (operator-supplied GLP-1 provider price audit, Dec 24, 2026)",
+    readOn: "2026-12-24",
     promoLabel: { label: "WINTER SALE DISCOUNT APPLIED!", readOn: "2026-12-09", previous: { label: "CYBER WEEK SALE PROMO APPLIED", lastSeen: "2026-12-06" } },
   },
   {
@@ -177,12 +196,12 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   },
   {
     providerId: "healthrx",
-    edge: "Overnight cold-chain delivery; one month-to-month price, or a $39 first month on an agreement of 3, 6 or 12 months",
-    semaglutide: { price: "$139", note: "month to month with no agreement (\"$139/month, the same every month\"; HealthRx's site, read Dec 6, 2026); with an agreement the first month is $39 and the later months are $125/month on a 3-month agreement, $115/month on 6 months or $105/month on 12 months (the page says the selected plan \"requires a 3-month agreement\"); HealthRx shows the agreement rates with \"10% member savings already applied\" and offers a further 5% off for paying upfront (its wording); its pricing page says \"Prices current as of November 27, 2026\"; HealthRx's home page showed \"$39 first month\" on Dec 9, 2026 (healthrx.com homepage, read Dec 9, 2026 - a homepage read only; this month-to-month $139 was not re-read that day and keeps its Dec 6, 2026 read)" },
-    tirzepatide: { price: "$244", note: "month to month with no agreement (\"$244/month, the same every month\"; HealthRx's site, read Dec 6, 2026); with an agreement the first month is $39 and the later months are $199/month on a 3-month agreement, $179/month on 6 months or $159/month on 12 months (the page says the selected plan \"requires a 3-month agreement\"); HealthRx shows the agreement rates with \"10% member savings already applied\" and offers a further 5% off for paying upfront (its wording); HealthRx's home page showed \"$39 first month\" on Dec 9, 2026 (healthrx.com homepage, read Dec 9, 2026 - a homepage read only; this month-to-month $244 was not re-read that day and keeps its Dec 6, 2026 read)" },
+    edge: "Overnight cold-chain delivery; one month-to-month price, or lower rates on an agreement of 3, 6 or 12 months",
+    semaglutide: { price: "$199", note: "month to month with no agreement ($199/month; operator-supplied GLP-1 provider price audit, Dec 24, 2026, which notes HealthRx's own pricing page lists \"updated December 23, 2026\"); up from the $139 month-to-month we listed on the Dec 6, 2026 read; the lower 12-month agreement rate is $169.08/month (audit, Dec 24, 2026); compounded, not FDA-approved" },
+    tirzepatide: { price: "$299", note: "month to month with no agreement ($299/month; operator-supplied GLP-1 provider price audit, Dec 24, 2026, which notes HealthRx's own pricing page lists \"updated December 23, 2026\"); up from the $244 month-to-month we listed on the Dec 6, 2026 read; the lower 12-month agreement rate is $254.08/month (audit, Dec 24, 2026); compounded, not FDA-approved" },
     shipping: "Overnight cold-chain shipping",
-    commitment: "None on the month-to-month price ($139 semaglutide, $244 tirzepatide). The $39 first month and the lower monthly rates require an agreement of 3, 6 or 12 months; $125 / $199 is the 3-month agreement (HealthRx's site, read Dec 6, 2026)",
-    readOn: "2026-12-06",
+    commitment: "None on the month-to-month price ($199 semaglutide, $299 tirzepatide). Lower monthly rates require an agreement of 3, 6 or 12 months; the 12-month agreement is $169.08 / $254.08 (operator-supplied GLP-1 provider price audit, Dec 24, 2026)",
+    readOn: "2026-12-24",
   },
   {
     providerId: "collective",
@@ -208,23 +227,23 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     semaglutide: { price: "from $99", note: "12-month plan, $1,188 billed upfront; month-to-month (monthly plan) $149, no commitment; 6-month $110, 3-month $125 per 4 weeks (Sprout's \"Every plan and price\" page, operator screenshot, read Dec 9, 2026; unchanged)" },
     tirzepatide: { price: "from $149", note: "12-month plan, $1,788 billed upfront; month-to-month (monthly plan) $199, no commitment; 6-month $160, 3-month $180 per 4 weeks (Sprout's \"Every plan and price\" page, operator screenshot, read Dec 9, 2026; unchanged)" },
     shipping: "Prescription shipped within 2 days",
-    commitment: "No membership fee; monthly option with no commitment; plans renew until cancelled",
-    readOn: "2026-12-09",
+    commitment: "No membership fee and no consultation fee; monthly option with no commitment; plans renew until cancelled. Full prices are shown publicly (operator's own live check, Dec 24, 2026)",
+    readOn: "2026-12-24",
   },
   {
     providerId: "medvi",
     edge: "All-inclusive care: visits, dietician and coaching in the price",
-    semaglutide: { price: "from $99", note: "\"GLP-1 (Semaglutide) STARTING at $99\" (Medvi's site, operator screenshot, read Dec 9, 2026; Medvi's \"Was $199\" is its own comparison, not a regular price we verified); compounded, not FDA-approved; Medvi's banner read \"Up to $100 OFF\" and Medvi says the offer ends December 14, 2026 (Medvi's wording; we do not assert it has ended or continues); prescription and telemed visits included, no insurance required, no hidden fees, free shipping" },
-    tirzepatide: { price: "from $166", note: "\"GLP-1 + GIP (Tirzepatide) STARTING at $166\" (Medvi's site, operator screenshot, read Dec 9, 2026; the \"Was $299\" strike-through is Medvi's own comparison, not a regular price we verified); compounded, not FDA-approved; Medvi's banner read \"Up to $100 OFF\" and Medvi says the offer ends December 14, 2026 (Medvi's wording; we do not assert it has ended or continues). On Dec 9 Medvi's product cards label the two compounds separately, so the $166 figure is now listed as a per-medication tirzepatide price (through Nov 26 it was kept only in the plan note)" },
+    semaglutide: { price: "$199", note: "ongoing month-to-month price. Medvi's \"STARTING at $99\" is a first-month promotional rate that doubles to $199 at refill - the $99 applies to the first month only (operator-supplied GLP-1 provider price audit, Dec 24, 2026); through the Dec 9, 2026 read we listed the $99 first-month figure as \"from $99\". Compounded, not FDA-approved; Medvi says prescription and telemed visits are included, no insurance required, free shipping" },
+    tirzepatide: { price: "from $166", note: "last verified at \"GLP-1 + GIP (Tirzepatide) STARTING at $166\" (Medvi's site, operator screenshot, Dec 9, 2026); the Dec 24, 2026 audit found Medvi's tirzepatide price behind sign-up with conflicting reports ($166-$299), so it was not re-verified and keeps its Dec 9 read (operator-supplied GLP-1 provider price audit, Dec 24, 2026). Like the semaglutide figure, this is likely a first-month promotional rate - treat as a starting price pending a checkout recheck. Compounded, not FDA-approved" },
     shipping: "Free shipping",
-    commitment: "None - no membership or hidden fees; HSA/FSA",
-    readOn: "2026-12-09",
+    commitment: "None - no membership or hidden fees; HSA/FSA. The semaglutide headline is the ongoing price ($199); the first month is $99 (operator-supplied GLP-1 provider price audit, Dec 24, 2026)",
+    readOn: "2026-12-24",
   },
   {
     providerId: "directmeds",
     edge: "Limited-time holiday promo: $69/mo \"for life\", same price at every dose; fast shipping",
-    semaglutide: { price: "$69", note: "limited-time holiday promo displayed as \"Lock in $69/mo for life\", \"GLP-1 for $69/mo\", \"Same price at every dose\" (DirectMeds' site, operator screenshot, read Dec 9, 2026); the semaglutide card read \"In Stock - Up to $228 OFF\" under a \"HOLIDAY DEAL | UP TO 77% OFF LIMITED TIME\" banner; we do not assert the sale has ended or continues (DirectMeds showed a countdown but no fixed end date we verified). This supersedes the \"from $249\" sublingual semaglutide price we listed through Dec 6, 2026, which is no longer shown; DirectMeds does not clearly display a regular (non-promo) price" },
-    tirzepatide: { price: "$69", note: "newly offered since our last read - DirectMeds now carries compounded tirzepatide (GLP-1 + GIP), shown under the same limited-time holiday promo (\"$69/mo for life, same price at every dose\"), with the tirzepatide card reading \"In Stock - Up to $280 OFF\" (DirectMeds' site, operator screenshot, read Dec 9, 2026); compounded, not FDA-approved; we do not assert the sale has ended or continues, and DirectMeds does not clearly display a regular (non-promo) tirzepatide price" },
+    semaglutide: { price: "$69", note: "limited-time holiday promo displayed as \"Lock in $69/mo for life\", \"GLP-1 for $69/mo\", \"Same price at every dose\" (DirectMeds' site, operator screenshot, read Dec 9, 2026); the semaglutide card read \"In Stock - Up to $228 OFF\" under a \"HOLIDAY DEAL | UP TO 77% OFF LIMITED TIME\" banner; we do not assert the sale has ended or continues (DirectMeds showed a countdown but no fixed end date we verified). This supersedes the \"from $249\" sublingual semaglutide price we listed through Dec 6, 2026, which is no longer shown; DirectMeds does not clearly display a regular (non-promo) price. NOTE: this row is under review - DirectMeds' own pages give conflicting prices (its page title read \"from $147\" while its body read semaglutide from $49 and tirzepatide from $99 on the operator's Dec 24, 2026 live check, and a Dec 24 audit read $69 headline / $79 billed and tirzepatide $119); no reliable headline could be set, so the row keeps its last operator-screenshot (Dec 9) state pending resolution" },
+    tirzepatide: { price: "$69", note: "newly offered since our last read - DirectMeds now carries compounded tirzepatide (GLP-1 + GIP), shown under the same limited-time holiday promo (\"$69/mo for life, same price at every dose\"), with the tirzepatide card reading \"In Stock - Up to $280 OFF\" (DirectMeds' site, operator screenshot, read Dec 9, 2026); compounded, not FDA-approved; we do not assert the sale has ended or continues, and DirectMeds does not clearly display a regular (non-promo) tirzepatide price. See the semaglutide note: DirectMeds' pages conflict, so this row is held at its Dec 9 state pending resolution" },
     shipping: "Free shipping, arrives in 1-2 days",
     commitment: "None - \"no subscriptions, no surprise charges\"; full refund if the doctor does not approve treatment",
     readOn: "2026-12-09",
@@ -241,22 +260,21 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   },
   {
     providerId: "trimrx",
-    edge: "Custom dosing with unlimited provider check-ins",
-    semaglutide: null,
-    tirzepatide: null,
-    plan: { price: "from $149", note: "\"Weight Loss Plans Starting at $149\" (TrimRx homepage, operator screenshot, read Dec 9, 2026; unchanged from Nov 26); no per-drug price shown; on Dec 9 the homepage banner read \"Save $140 + Free Shipping - Applied automatically at checkout\", so the $149 may be before or after that saving (Nov 22 read $179 with a \"$120 Off\" banner; the trimrx.com/glp1 page showed \"Starting at $179\" on Dec 6 and was not re-read Dec 9)" },
+    edge: "Custom dosing with unlimited provider check-ins; per-molecule prepay ladders",
+    semaglutide: { price: "from $89", note: "12-month prepay plan ($89/month, $1,068 billed upfront); month-to-month $179/month (operator-supplied GLP-1 provider price audit, Dec 24, 2026); compounded, not FDA-approved. TrimRx now publishes per-molecule price ladders, superseding the single \"Plans Starting at $149\" plan figure we listed through the Dec 9, 2026 read. Refunds cover unused months only, and only within 28 days" },
+    tirzepatide: { price: "from $147", note: "12-month prepay plan ($147/month, $1,764 billed upfront); month-to-month $239/month (operator-supplied GLP-1 provider price audit, Dec 24, 2026); compounded, not FDA-approved" },
     shipping: "Free tracked delivery, often next-day",
-    commitment: "Month to month - cancel before your next billing cycle",
-    readOn: "2026-12-09",
+    commitment: "Month to month, or lower rates on a 12-month prepay plan billed upfront; refunds cover unused months only, within 28 days (operator-supplied GLP-1 provider price audit, Dec 24, 2026)",
+    readOn: "2026-12-24",
   },
   {
     providerId: "bmimd",
     edge: "Same price at every dose; fully refundable if you're not eligible",
-    semaglutide: { price: "from $99", note: "12-month plan ($99/month, bmiMD's \"BEST DEAL\"); month-to-month (1-month plan) $129; 6-month $109, 3-month $119 per month; same price at every dose, provider visit included, free shipping (bmiMD's site, operator screenshot, read Dec 9, 2026)" },
-    tirzepatide: { price: "from $139", note: "12-month plan ($139/month, bmiMD's \"BEST DEAL\"); month-to-month (1-month plan) $179; 6-month $149, 3-month $159 per month; dual-action GLP-1/GIP, same price at every dose (bmiMD's site, operator screenshot, read Dec 9, 2026)" },
+    semaglutide: { price: "from $89", note: "12-month plan ($89/month, bmiMD's \"BEST DEAL\"); month-to-month (1-month plan) $119; same price at every dose, provider visit included, free shipping (operator-supplied GLP-1 provider price audit, Dec 24, 2026); down from the 12-month $99/month we listed on the Dec 9, 2026 read" },
+    tirzepatide: { price: "from $109", note: "12-month plan ($109/month, bmiMD's \"BEST DEAL\"); month-to-month (1-month plan) $139; dual-action GLP-1/GIP, same price at every dose (operator-supplied GLP-1 provider price audit, Dec 24, 2026); down from the 12-month $139/month we listed on the Dec 9, 2026 read" },
     shipping: "Free shipping on subscription orders",
-    commitment: "No membership; 12-, 6-, 3- and 1-month plans, cancel anytime; the headline is the 12-month plan (bmiMD's site, read Dec 9, 2026)",
-    readOn: "2026-12-09",
+    commitment: "No membership; 12-, 6-, 3- and 1-month plans, cancel anytime; the headline is the 12-month plan. A $100 cancellation fee applies after intake (operator-supplied GLP-1 provider price audit, Dec 24, 2026)",
+    readOn: "2026-12-24",
   },
   {
     providerId: "fridays",
@@ -291,11 +309,11 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "shed",
     edge: "Coaching included and a 5%-in-120-days money-back guarantee",
-    semaglutide: { price: "from $199", note: "starting price; SHED's site showed \"Get 30% off your first month's GLP-1 program\" on Nov 26, 2026 (no price shown that day; our price keeps its earlier read date)" },
-    tirzepatide: { price: "from $299", note: "starting price; SHED's site showed \"Get 30% off your first month's GLP-1 program\" on Nov 26, 2026 (no price shown that day; our price keeps its earlier read date)" },
+    semaglutide: { price: "from $129", note: "SHED's product page lists compounded semaglutide at $129 per 28-day supply (about $119/month on a 2-month plan; billed every 28 days, not per calendar month) (operator-supplied GLP-1 provider price audit, Dec 24, 2026); this supersedes the from $199 starting price we carried from the Nov 3, 2026 read. SHED's own category page still showed $199/$299 at the Dec 24 read - a conflict on SHED's site; the product-page figure is the one shown at purchase. Compounded, not FDA-approved" },
+    tirzepatide: { price: "from $149", note: "SHED's product page lists compounded tirzepatide at $149 per 28-day supply (about $139/month on a 2-month plan; billed every 28 days) (operator-supplied GLP-1 provider price audit, Dec 24, 2026); supersedes the from $299 we carried from the Nov 3, 2026 read. SHED's category page still showed $299 at the Dec 24 read (a conflict on SHED's site). Compounded, not FDA-approved" },
     shipping: "Home delivery included",
-    commitment: "None - HSA/FSA approved",
-    readOn: "2026-11-03",
+    commitment: "None - HSA/FSA approved; prices are billed every 28 days, not per calendar month (operator-supplied GLP-1 provider price audit, Dec 24, 2026)",
+    readOn: "2026-12-24",
   },
   // December 19, 2026: Pentides added as a plain tracked provider (non-partner, no affiliate link,
   // no CTA), from the operator's first-hand check of Pentides' live site that day. Pentides' site is
@@ -359,6 +377,12 @@ export const PRICE_INDEX: PriceIndexRow[] = [
 // (was 100,000 on the Nov 26/29 reads); that is a provider marketing claim, carried
 // with its Dec 23 date on the review page, not a price move. PRICE_INDEX_VERIFIED
 // stays Nov 18 (no full pass).
+//
+// Dec 24, 2026: six rows updated from the operator-supplied GLP-1 provider price audit (healthrx, bmimd, trimrx,
+// shed, medvi, embody; see the header comment and the change log), plus sprout re-verified unchanged (readOn to
+// Dec 24). Not moved: this was a multi-row update, not a first-hand pass over every row, and several rows (welludr,
+// snag, directmeds - its own pages conflict - and the brand-only and quiz-gated providers) were held.
+// PRICE_INDEX_LATEST_READ follows the Dec 24 reads.
 export const PRICE_INDEX_VERIFIED = "2026-11-18";
 
 // Newest first-hand read of any row's prices: the latest `readOn` above, never
@@ -409,6 +433,67 @@ export type PriceChange = {
 };
 
 export const PRICE_CHANGELOG: PriceChange[] = [
+  {
+    date: "2026-12-24",
+    providerId: "healthrx",
+    change:
+      "HealthRx raised its month-to-month prices: compounded semaglutide from $139 to $199/month and tirzepatide from $244 to $299/month, with no agreement required. The lower rates still require an agreement (the 12-month agreement is $169.08 semaglutide and $254.08 tirzepatide). HealthRx's own pricing page lists itself as \"updated December 23, 2026\". Compounded medicines are not FDA-approved.",
+    moves: [
+      { drug: "semaglutide", from: 139, to: 199, condition: "month-to-month, no agreement; 12-month agreement $169.08" },
+      { drug: "tirzepatide", from: 244, to: 299, condition: "month-to-month, no agreement; 12-month agreement $254.08" },
+    ],
+    source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
+  },
+  {
+    date: "2026-12-24",
+    providerId: "bmimd",
+    change:
+      "bmiMD cut its 12-month plan (its \"BEST DEAL\" headline): compounded semaglutide from $99 to $89/month and tirzepatide from $139 to $109/month. The month-to-month (1-month) plan is $119 for semaglutide and $139 for tirzepatide, same price at every dose. A $100 cancellation fee applies after intake. Compounded medicines are not FDA-approved.",
+    moves: [
+      { drug: "semaglutide", from: 99, to: 89, condition: "12-month plan; month-to-month $119" },
+      { drug: "tirzepatide", from: 139, to: 109, condition: "12-month plan; month-to-month $139" },
+    ],
+    source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
+  },
+  {
+    date: "2026-12-24",
+    providerId: "trimrx",
+    change:
+      "TrimRx now publishes per-molecule price ladders instead of a single \"Plans Starting at $149\". Compounded semaglutide is $89/month on a 12-month prepay plan ($1,068 upfront) or $179 month-to-month; tirzepatide is $147/month on a 12-month prepay plan ($1,764 upfront) or $239 month-to-month. The before and after are not like for like (a single plan figure replaced by per-medication ladders). Refunds cover unused months only, within 28 days. Compounded medicines are not FDA-approved.",
+    moves: [
+      { drug: "semaglutide", from: null, to: 89, condition: "12-month prepay plan ($1,068 upfront); month-to-month $179; supersedes the single \"from $149\" plan figure", relisted: true },
+      { drug: "tirzepatide", from: null, to: 147, condition: "12-month prepay plan ($1,764 upfront); month-to-month $239; newly listed per medication", relisted: true },
+    ],
+    source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
+  },
+  {
+    date: "2026-12-24",
+    providerId: "shed",
+    change:
+      "SHED's product page now lists compounded semaglutide at $129 and tirzepatide at $149 per 28-day supply (about $119 / $139 a month on a 2-month plan, billed every 28 days), superseding the from $199 / from $299 starting prices we carried from the November 3, 2026 read. SHED's own category page still showed $199 / $299 at this read - a conflict on SHED's site; the product-page figure is the one shown at purchase. The before and after are not like for like (an older category-page starting price replaced by the current product-page price). Compounded medicines are not FDA-approved.",
+    moves: [
+      { drug: "semaglutide", from: 199, to: 129, condition: "product page, per 28-day supply (~$119/mo on a 2-month plan); category page still shows $199", relisted: true },
+      { drug: "tirzepatide", from: 299, to: 149, condition: "product page, per 28-day supply (~$139/mo on a 2-month plan); category page still shows $299", relisted: true },
+    ],
+    source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
+  },
+  {
+    date: "2026-12-24",
+    providerId: "medvi",
+    change:
+      "Medvi's \"STARTING at $99\" semaglutide is a first-month promotional rate that doubles to $199 at refill; our listing now shows the $199 ongoing price as the headline, with the $99 first month in the note (through December 9 we listed it as \"from $99\"). Medvi's tirzepatide price was behind sign-up with conflicting reports ($166-$299) at this read, so it was not re-verified and keeps its December 9 read. The before and after are not like for like (a first-month promo reframed as the ongoing price). Compounded medicines are not FDA-approved.",
+    moves: [
+      { drug: "semaglutide", from: 99, to: 199, condition: "prior $99 was a first-month promo; $199 is the ongoing price", relisted: true },
+    ],
+    source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
+  },
+  {
+    date: "2026-12-24",
+    providerId: "embody",
+    change:
+      "embody's monthly and multi-month tiers moved down while its 12-month entry price is unchanged. Compounded semaglutide tiers now read monthly $79, 3-month $69, 6-month $59, 12-month $49 (from monthly $99 / 3-month $89 / 6-month $79 at our December 9 read); tirzepatide tiers read monthly $129, 3-month $119, 6-month $109, 12-month $99. The $49 / $99 headline (the 12-month entry price) did not move. Compounded medicines are not FDA-approved.",
+    source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
+  },
   {
     date: "2026-12-09",
     providerId: "medvi",
