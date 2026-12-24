@@ -92,17 +92,28 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
     // Nov 27, 2026 CTR pass: the review page (reviews/altrx) owns "reviews,
     // complaints, price"; this page owns "legit / scam", so no price or
     // complaints promise here (the page has no complaints section).
-    title: "Is altRx Legit or a Scam? Prescribers, Pharmacy & Catches",
+    // Dec 24, 2026 Bing title pass (321 imp @ 0.3% CTR, pos 7.9): keeps the
+    // converting "Legit or a Scam?" phrasing, swaps "Catches" for "Price" in
+    // the title so the cost angle shows, and replaces the stale altRx Ozempic
+    // $1,149 figure (last read Dec 3, 2026 and deliberately kept out of
+    // BRAND_SHELF.figures as not-current) with the verified altRx brand
+    // Zepbound $1,249 (figures, readOn 2026-12-09). $89/mo compounded verified.
+    title: "Is altRx Legit or a Scam? Prescribers, Pharmacy & Price",
     description:
-      "Is altRx legit? Licensed prescriber review, $89 compounded plans (not FDA-approved) and brand-name Ozempic at $1,149+. The catches to know first.",
+      "Is altRx legit? A licensed prescriber reviews every order, $89/mo compounded plans (not FDA-approved) and brand Zepbound at $1,249. The catches to know first.",
   },
   // Nov 27, 2026 CTR pass. The H1 is article.title and stays as is; only the
   // meta title and description change. $39 is ro's first-month membership
   // (the page's own table), not the medication, so the title says so.
+  // Dec 24, 2026 Bing title pass (365 imp @ 0.5% CTR, pos 5.6): the position
+  // is strong but the click rate is not, so the title now states the page's
+  // core insight - the membership is not the whole cost - and the description
+  // lands the computed ~$4,300 cash year-one total (article keyTakeaways). All
+  // figures are the article's own verified published ro prices.
   "ro-cost": {
-    title: "ro Weight Loss Cost 2026: $39 Membership + Year-One Total",
+    title: "ro Weight Loss Cost 2026: $39 Membership + Drug on Top",
     description:
-      "ro charges a $39 first-month membership, then $74-$149, plus medication: Wegovy pill $149 the first month, then $299. Your year-one total, worked out.",
+      "ro's real cost: a $39 first-month membership, then $74-$149, plus medication on top (Wegovy pill $149 then $299). Year-one total worked out, around $4,300.",
   },
   "tirzepatide-vs-semaglutide": {
     title: "Tirzepatide vs Semaglutide (2026): Results & Prices",
@@ -143,9 +154,16 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
     // Dec 6, 2026 CTR pass (ops/briefs/2026-12-06-embody-altrx-reviews-ctr.md):
     // the three index prices as read Dec 6, 2026; no brand-name list price in
     // the meta until it is re-read from a primary source.
-    title: "Semaglutide Cost Per Month 2026: $35, $49 or $89 Compounded",
+    // Dec 24, 2026 Bing title pass (211 imp @ 0% CTR, pos 5 - zero clicks): the
+    // title now leads with the compounded-vs-brand value gap ($35-$89 vs brand
+    // pens) that is this page's whole point. The description names a verified
+    // brand floor ($1,299+, Luvo's Ozempic/semaglutide, BRAND_SHELF figures
+    // readOn 2026-12-09) - NOT the stale altRx Ozempic $1,149, which is kept
+    // out of BRAND_SHELF.figures as not-current. Named compounded prices keep
+    // their Dec 6, 2026 read (matches the on-page quick answer and stamp).
+    title: "Semaglutide Cost Per Month 2026: $35-$89 vs Brand Pens",
     description:
-      "Compounded semaglutide per month: welludr $35, embody $49, altRx $89 on each site Dec 6, 2026 (the $35 and $49 are promo prices). Not FDA-approved.",
+      "Compounded semaglutide per month: welludr $35, embody $49, altRx $89 (read Dec 6, 2026; $35 and $49 are promos), vs $1,299+ brand. Not FDA-approved.",
   },
   // Nov 5, 2026 keyword pass: the searcher types "GLP-1" / "semaglutide"
   // with "without insurance" / "no insurance", so the title names both.
@@ -201,6 +219,18 @@ const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description: string
     title: "Foundayo vs Wegovy Pill: 13.6% vs 11.1% in Separate Trials",
     description:
       "The Wegovy pill lost 13.6% at 64 weeks and Foundayo 11.1% at 72 weeks, in separate trials. Foundayo has no food rules; the Wegovy pill needs a 30-minute wait.",
+  },
+  // Dec 24, 2026 Bing title pass (201 imp @ 0.5% CTR, pos 7.8): the stored
+  // title "Full Comparison" is a flat adjective. This override (meta only; the
+  // H1 stays the stored article.title) leads with the verified SURMOUNT-5
+  // head-to-head numbers (20.2% vs 13.7%). Brand Zepbound $1,249 is altRx's
+  // verified figure (BRAND_SHELF, readOn 2026-12-09); compounded from $35 is
+  // welludr semaglutide (price-index). Mirrors the tirzepatide-vs-semaglutide
+  // override's number-led pattern.
+  "zepbound-vs-wegovy": {
+    title: "Zepbound vs Wegovy 2026: 20.2% vs 13.7% Weight Loss",
+    description:
+      "Zepbound vs Wegovy: 20.2% vs 13.7% weight loss in the head-to-head SURMOUNT-5 trial, plus dosing and side effects. Brand from $1,249; compounded from $35.",
   },
 };
 
