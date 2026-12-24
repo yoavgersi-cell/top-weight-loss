@@ -1158,6 +1158,204 @@ export function coverageSummary(): CoverageSummary {
 export const menopauseProvider = (id: string): Provider | undefined =>
   MENOPAUSE_PROVIDERS.find((p) => p.id === id);
 
+// ─────────────────────────────────────────────────────────────────────────
+// Jurisdictions (50 states + DC + PR = 52) and the state→provider mapping.
+//
+// Felix frontend-contract rule: this is "52 jurisdictions", never "52 states".
+// The list below is plain geographic reference data (codes + display names),
+// not a provider fact — the same kind of reference as US_50 above. Coverage is
+// derived ONLY from confirmed_available rows in MENOPAUSE_AVAILABILITY; a
+// not_verified or null-state row (Maven) is never counted as coverage (§2).
+// ─────────────────────────────────────────────────────────────────────────
+
+export type JurisdictionKind = "state" | "district" | "territory";
+
+export type Jurisdiction = {
+  code: StateCode;
+  name: string;
+  kind: JurisdictionKind;
+};
+
+/** The 52 jurisdictions the Index reasons about: 50 states + DC + Puerto Rico. */
+export const US_JURISDICTIONS: Jurisdiction[] = [
+  { code: "AL", name: "Alabama", kind: "state" },
+  { code: "AK", name: "Alaska", kind: "state" },
+  { code: "AZ", name: "Arizona", kind: "state" },
+  { code: "AR", name: "Arkansas", kind: "state" },
+  { code: "CA", name: "California", kind: "state" },
+  { code: "CO", name: "Colorado", kind: "state" },
+  { code: "CT", name: "Connecticut", kind: "state" },
+  { code: "DE", name: "Delaware", kind: "state" },
+  { code: "FL", name: "Florida", kind: "state" },
+  { code: "GA", name: "Georgia", kind: "state" },
+  { code: "HI", name: "Hawaii", kind: "state" },
+  { code: "ID", name: "Idaho", kind: "state" },
+  { code: "IL", name: "Illinois", kind: "state" },
+  { code: "IN", name: "Indiana", kind: "state" },
+  { code: "IA", name: "Iowa", kind: "state" },
+  { code: "KS", name: "Kansas", kind: "state" },
+  { code: "KY", name: "Kentucky", kind: "state" },
+  { code: "LA", name: "Louisiana", kind: "state" },
+  { code: "ME", name: "Maine", kind: "state" },
+  { code: "MD", name: "Maryland", kind: "state" },
+  { code: "MA", name: "Massachusetts", kind: "state" },
+  { code: "MI", name: "Michigan", kind: "state" },
+  { code: "MN", name: "Minnesota", kind: "state" },
+  { code: "MS", name: "Mississippi", kind: "state" },
+  { code: "MO", name: "Missouri", kind: "state" },
+  { code: "MT", name: "Montana", kind: "state" },
+  { code: "NE", name: "Nebraska", kind: "state" },
+  { code: "NV", name: "Nevada", kind: "state" },
+  { code: "NH", name: "New Hampshire", kind: "state" },
+  { code: "NJ", name: "New Jersey", kind: "state" },
+  { code: "NM", name: "New Mexico", kind: "state" },
+  { code: "NY", name: "New York", kind: "state" },
+  { code: "NC", name: "North Carolina", kind: "state" },
+  { code: "ND", name: "North Dakota", kind: "state" },
+  { code: "OH", name: "Ohio", kind: "state" },
+  { code: "OK", name: "Oklahoma", kind: "state" },
+  { code: "OR", name: "Oregon", kind: "state" },
+  { code: "PA", name: "Pennsylvania", kind: "state" },
+  { code: "RI", name: "Rhode Island", kind: "state" },
+  { code: "SC", name: "South Carolina", kind: "state" },
+  { code: "SD", name: "South Dakota", kind: "state" },
+  { code: "TN", name: "Tennessee", kind: "state" },
+  { code: "TX", name: "Texas", kind: "state" },
+  { code: "UT", name: "Utah", kind: "state" },
+  { code: "VT", name: "Vermont", kind: "state" },
+  { code: "VA", name: "Virginia", kind: "state" },
+  { code: "WA", name: "Washington", kind: "state" },
+  { code: "WV", name: "West Virginia", kind: "state" },
+  { code: "WI", name: "Wisconsin", kind: "state" },
+  { code: "WY", name: "Wyoming", kind: "state" },
+  { code: "DC", name: "District of Columbia", kind: "district" },
+  { code: "PR", name: "Puerto Rico", kind: "territory" },
+];
+
+/** Total jurisdictions reasoned about (52). Never phrased as "states". */
+export const JURISDICTION_COUNT = US_JURISDICTIONS.length;
+
+/** Display name for a jurisdiction code, or the raw code if unknown. */
+export const jurisdictionName = (code: StateCode): string =>
+  US_JURISDICTIONS.find((j) => j.code === code)?.name ?? code;
+
+export type StateProviderCoverage = {
+  code: StateCode;
+  name: string;
+  kind: JurisdictionKind;
+  /** Provider ids with a dated confirmed_available row in this jurisdiction. */
+  providerIds: string[];
+};
+
+/**
+ * The full jurisdiction → confirmed-providers mapping, one entry per
+ * jurisdiction (so every one is crawlable even with zero coverage). Only
+ * confirmed_available rows with a verification date count; not_verified and
+ * null-state rows (Maven) are excluded by construction (§2).
+ */
+export function providersByState(): StateProviderCoverage[] {
+  const confirmed = MENOPAUSE_AVAILABILITY.filter(
+    (a) =>
+      a.availabilityStatus === "confirmed_available" &&
+      a.verificationDate !== null &&
+      a.state !== null,
+  );
+  return US_JURISDICTIONS.map((j) => ({
+    code: j.code,
+    name: j.name,
+    kind: j.kind,
+    providerIds: confirmed
+      .filter((a) => a.state === j.code)
+      .map((a) => a.providerId)
+      // stable, de-duplicated order following the provider list
+      .filter((id, i, arr) => arr.indexOf(id) === i)
+      .sort(
+        (x, y) =>
+          MENOPAUSE_PROVIDERS.findIndex((p) => p.id === x) -
+          MENOPAUSE_PROVIDERS.findIndex((p) => p.id === y),
+      ),
+  }));
+}
+
+/**
+ * Providers whose state-by-state availability we could NOT verify from a public
+ * page, so they carry one provider-level not_verified row instead of per-state
+ * rows (Maven). These are NOT absent from the market — we simply have not
+ * confirmed where they operate (§2). Surfaced so a page can show them honestly
+ * rather than silently dropping them from the State Explorer.
+ */
+export function providersWithUnverifiedGeography(): string[] {
+  return MENOPAUSE_AVAILABILITY.filter(
+    (a) => a.state === null && a.availabilityStatus === "not_verified",
+  ).map((a) => a.providerId);
+}
+
+/**
+ * How a provider's confirmed footprint reads in prose, e.g. "50 states + DC",
+ * "38 states + Puerto Rico", "50 states", or "Not verified" when geography was
+ * not found publicly. Derived from confirmed_available rows only.
+ */
+export function coverageLabel(providerId: string): string {
+  const rows = MENOPAUSE_AVAILABILITY.filter(
+    (a) =>
+      a.providerId === providerId &&
+      a.availabilityStatus === "confirmed_available" &&
+      a.state !== null,
+  );
+  if (rows.length === 0) return "Not verified";
+  const codes = new Set(rows.map((a) => a.state as StateCode));
+  const stateCount = [...codes].filter(
+    (c) => US_JURISDICTIONS.find((j) => j.code === c)?.kind === "state",
+  ).length;
+  const extras = US_JURISDICTIONS.filter(
+    (j) => j.kind !== "state" && codes.has(j.code),
+  ).map((j) => (j.code === "DC" ? "DC" : j.name));
+  const base = `${stateCount} states`;
+  return extras.length ? `${base} + ${extras.join(" + ")}` : base;
+}
+
+/**
+ * A short, honest price-basis label for one Pricing offer, for the comparison
+ * matrix. Felix rule: a priceNotPublished / insurance_variable row renders as
+ * "Varies by plan" — NEVER blank and NEVER $0. Cash and self-pay offers render
+ * their published figures. Every string here traces to a Fee/tier already in
+ * the model.
+ */
+export function priceBasisLabel(p: Pricing): string {
+  const usd = (n: number) =>
+    `$${n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+  if (p.priceNotPublished || p.pricingModel === "insurance_variable") {
+    return "Varies by plan";
+  }
+  // Per-treatment cash menu (Winona, Alloy): show the published range.
+  const treatAmts = (p.perTreatmentPrices ?? [])
+    .map((t) => t.amount)
+    .filter((n): n is number => n !== null);
+  if (treatAmts.length) {
+    const lo = Math.min(...treatAmts);
+    const hi = Math.max(...treatAmts);
+    return `${usd(lo)}–${usd(hi)}/mo per treatment`;
+  }
+  // Tiered membership (Evernow): show the published tier range.
+  const tierAmts = (p.membershipTiers ?? [])
+    .map((t) => t.monthlyAmount)
+    .filter((n): n is number => n !== null);
+  if (tierAmts.length) {
+    const lo = Math.min(...tierAmts);
+    const hi = Math.max(...tierAmts);
+    return `${usd(lo)}–${usd(hi)}/mo membership`;
+  }
+  // Self-pay visit fees (Midi, Maven Hormone Care, Gennev): initial / follow-up.
+  const init = p.initialConsultFee?.amount ?? null;
+  const follow = p.followUpFee?.amount ?? null;
+  if (init !== null && follow !== null) return `${usd(init)} initial / ${usd(follow)} follow-up`;
+  if (init !== null) return `${usd(init)}/visit`;
+  const sub = p.subscriptionFee?.amount ?? null;
+  if (sub !== null) return `${usd(sub)}/mo`;
+  // No published number of any kind: say so, never blank.
+  return "Varies by plan";
+}
+
 /**
  * Guard for the cash-vs-insurance split (constraint §1): true when a Pricing
  * row is internally honest. An insurance_variable row with priceNotPublished

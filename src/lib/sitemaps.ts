@@ -23,6 +23,7 @@ import { WEIGHT_LOSS_MIGRATED } from "@/lib/site-context";
 import { ED_PRICE_DATA_UPDATED } from "@/lib/ed-price-index";
 import { COST_INDEX_UPDATED } from "@/lib/ed-cost-index";
 import { PRICE_DATA_UPDATED, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
+import { MENOPAUSE_INDEX_VERIFIED } from "@/lib/menopause-access-index";
 import { latestVerified as blackFridayLatestVerified } from "@/lib/holiday-offers";
 import { articles } from "@/data/articles";
 import { analysisPath, reviewAnalysisRecords } from "@/lib/review-analysis";
@@ -104,6 +105,11 @@ const VERTICAL_STATIC_PATHS: Record<string, { path: string; updatedAt: string }[
     { path: "/ed-price-changes", updatedAt: ED_PRICE_DATA_UPDATED },
   ],
   "hair-loss": [{ path: "/women", updatedAt: "2026-10-22" }],
+  hrt: [
+    { path: "/menopause-access-index", updatedAt: MENOPAUSE_INDEX_VERIFIED ?? "2026-12-24" },
+    { path: "/menopause-access-index/state-explorer", updatedAt: MENOPAUSE_INDEX_VERIFIED ?? "2026-12-24" },
+    { path: "/menopause-access-index/methodology", updatedAt: MENOPAUSE_INDEX_VERIFIED ?? "2026-12-24" },
+  ],
 };
 
 // ───── treatmentshub.com - the hub sitemap ─────
