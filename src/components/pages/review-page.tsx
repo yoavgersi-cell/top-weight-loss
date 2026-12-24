@@ -197,9 +197,14 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // operator-approved Title A + Description A): states the price and the
     // date read (price-index readOn 2026-12-06), no "sale" wording, and no
     // "complaints" promise until the page has a complaints section.
-    title: "embody GLP-1 Reviews 2026: $49/mo Price, Refund Rule, Reddit",
+    // Dec 24, 2026 Bing title pass (671 imp @ 1.0% CTR, pos 7): keeps the
+    // leading "embody Reviews" exact phrase, keeps the verified $49/mo hook,
+    // and swaps the weak "Refund Rule, Reddit" tail for a "Pros & Verdict"
+    // benefit tail. No "legit/scam" here - is-embody-legit owns that query
+    // (documented split). Price re-read Dec 9, 2026 (price-index).
+    title: "embody Reviews 2026: $49/mo GLP-1 Price, Pros & Verdict",
     description:
-      "embody reviews for GLP-1 weight loss: $49/mo semaglutide and $99 tirzepatide on its site (read Dec 6, 2026), the refund rule and what Reddit users say.",
+      "embody reviews: $49/mo semaglutide and $99 tirzepatide on its site (read Dec 9, 2026), the refund rule, pros, cons and verdict. Compounded, not FDA-approved.",
   },
   medvi: {
     // Decoupled from the "is medvi legit" query (Sep 2026): that phrase lived in
@@ -220,9 +225,15 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // is-altrx-legit owns "legit / scam". Description trimmed to 155 or less.
     // Dec 6, 2026 CTR pass (same brief, operator-approved Title A +
     // Description A): prices as re-read Dec 6, 2026 (price-index).
-    title: "altRx Reviews & Complaints 2026: $89/mo Plan & Refund Rules",
+    // Dec 24, 2026 Bing title pass (365 imp @ 0% CTR, pos 8 - zero clicks):
+    // leads with the "altRx Reviews" exact phrase plus the verified $89/mo
+    // GLP-1 hook and a verdict, to earn the first click. No "legit/scam" here
+    // - is-altrx-legit owns that (documented split). Prices re-read Dec 9, 2026
+    // (price-index); the compounded plans are not FDA-approved, so the
+    // description says so.
+    title: "altRx Reviews 2026: $89/mo GLP-1, Complaints & Verdict",
     description:
-      "altRx reviews and complaints: $89/mo semaglutide and $149 tirzepatide (read Dec 6, 2026), non-refundable payments, the 72-hour cancel rule and Reddit.",
+      "altRx reviews and complaints: $89/mo semaglutide and $149 tirzepatide (read Dec 9, 2026), non-refundable payments, 72-hour cancel rule. Not FDA-approved.",
   },
   ro: {
     // Nov 30, 2026 CTR pass (Bing: 330 impressions, 0.61% CTR): review-seeker
@@ -271,9 +282,17 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     // is-wellmedr-legit. Prices from the verified index (first read at $35/$65
     // Nov 26, 2026; re-read Dec 4, 2026, still under welludr's own Black Friday
     // banner; re-read Dec 6, 2026, same prices under its "Holiday Savings" banner).
-    title: "welludr (wellmedr) Reviews 2026: Prices, Catches & Verdict",
+    // Dec 24, 2026 Bing title pass (1,928 imp @ 2.1% CTR, pos 6 - our biggest
+    // single opportunity, and welludr is a partner): the former name "wellmedr"
+    // drives most impressions and "is welludr legit" CTRs ~21.7%, so the title
+    // now carries BOTH names, the verified $35/mo price, and an "Is It Legit?"
+    // hook. This page carries a genuine legit verdict (REVIEW_LEGIT.wellmedr),
+    // so the hook is honest; it uses "Is It Legit?" while is-wellmedr-legit
+    // keeps the distinct "Legit or a Scam?" phrasing. Prices re-read Dec 23,
+    // 2026 (price-index), unchanged at $35/$65.
+    title: "welludr (wellmedr) Reviews 2026: $35/mo, Is It Legit?",
     description:
-      "welludr (formerly wellmedr): $35 semaglutide and $65 tirzepatide a month on its site (read Dec 6, 2026), plus the catches. Compounded, not FDA-approved.",
+      "welludr (formerly wellmedr) reviews: is it legit? $35/mo semaglutide and $65 tirzepatide on its site (read Dec 23, 2026), plus the catches. Not FDA-approved.",
   },
   healthrx: {
     title: `HealthRx Reviews 2026: Is It Legit? ${indexPrice("healthrx", "semaglutide")}/mo GLP-1 Examined`,
