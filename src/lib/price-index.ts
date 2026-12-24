@@ -129,20 +129,22 @@ export type PriceIndexRow = {
 //
 // December 24, 2026 (operator-supplied GLP-1 provider price audit, a public-page read by the operator's
 // research agent that the operator forwarded and endorsed, basis analogous to Pentides' operator verification):
-// seven rows updated. healthrx raised month-to-month to $199/$299 (from $139/$244; its own pricing page lists
+// six rows updated. healthrx raised month-to-month to $199/$299 (from $139/$244; its own pricing page lists
 // "updated December 23"); bmimd cut its 12-month plan to $89/$109 (from $99/$139); trimrx relisted from the single
 // "from $149" plan to per-molecule ladders (sema from $89, tirz from $147 on 12-month prepay; $179/$239
 // month-to-month); shed moved from the stale Nov 3 $199/$299 to its product page's $129/$149 per 28-day supply
-// (its category page still shows $199/$299 - a conflict noted in the row); directmeds' tirzepatide moved $69 to
-// $119 and its semaglutide note records that checkout bills $79 though it headlines $69; medvi's semaglutide
+// (its category page still shows $199/$299 - a conflict noted in the row); medvi's semaglutide
 // headline moved to the $199 ongoing price with the $99 first-month promo in the note (tirzepatide held at the
 // Dec 9 $166, behind sign-up/conflicting at this read); embody's monthly and multi-month tiers moved down (12-month
-// $49/$99 headline unchanged). Each change has a change-log entry dated Dec 24. Rows deliberately HELD, not changed,
-// for conflicts the audit could not resolve from public pages: welludr (its $35/$65 promo row is already labelled
-// and keeps its Dec 23 operator-screenshot basis), snag (the audit's $49/$69 sale + $99/$149 month-to-month
-// conflicts with the operator's Dec 10 screenshot of $69/$119 - operator to reconcile), and the brand-only and
-// quiz-gated providers. PRICE_INDEX_VERIFIED is NOT moved: this updated several rows but was not a first-hand pass
-// over every row, and several rows were held.
+// $49/$99 headline unchanged). sprout was re-verified unchanged by the operator's own live check that day (readOn
+// moved to Dec 24, no change-log entry). Each change has a change-log entry dated Dec 24. Rows deliberately HELD,
+// not changed, for conflicts that could not be resolved: welludr (its $35/$65 promo row is already labelled and
+// keeps its Dec 23 operator-screenshot basis); snag (the audit's $49/$69 sale + $99/$149 month-to-month conflicts
+// with the operator's Dec 10 screenshot of $69/$119 - operator to reconcile); directmeds (its own pages conflict -
+// page title "from $147" vs body semaglutide from $49 / tirzepatide from $99 on the operator's Dec 24 live check,
+// vs the audit's $69 headline/$79 billed and tirzepatide $119 - no reliable headline, so the row keeps its Dec 9
+// operator-screenshot state pending resolution); and the brand-only and quiz-gated providers. PRICE_INDEX_VERIFIED
+// is NOT moved: this updated several rows but was not a first-hand pass over every row, and several rows were held.
 export const PRICE_INDEX: PriceIndexRow[] = [
   {
     providerId: "wellmedr",
@@ -225,8 +227,8 @@ export const PRICE_INDEX: PriceIndexRow[] = [
     semaglutide: { price: "from $99", note: "12-month plan, $1,188 billed upfront; month-to-month (monthly plan) $149, no commitment; 6-month $110, 3-month $125 per 4 weeks (Sprout's \"Every plan and price\" page, operator screenshot, read Dec 9, 2026; unchanged)" },
     tirzepatide: { price: "from $149", note: "12-month plan, $1,788 billed upfront; month-to-month (monthly plan) $199, no commitment; 6-month $160, 3-month $180 per 4 weeks (Sprout's \"Every plan and price\" page, operator screenshot, read Dec 9, 2026; unchanged)" },
     shipping: "Prescription shipped within 2 days",
-    commitment: "No membership fee; monthly option with no commitment; plans renew until cancelled",
-    readOn: "2026-12-09",
+    commitment: "No membership fee and no consultation fee; monthly option with no commitment; plans renew until cancelled. Full prices are shown publicly (operator's own live check, Dec 24, 2026)",
+    readOn: "2026-12-24",
   },
   {
     providerId: "medvi",
@@ -239,12 +241,12 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   },
   {
     providerId: "directmeds",
-    edge: "Headlines a $69/mo semaglutide promo, but its checkout bills $79; tirzepatide now $119. Fast shipping",
-    semaglutide: { price: "$69", note: "headlined as a \"$69/mo for life\" holiday promo, same price at every dose; but DirectMeds' own checkout bills $79/month for semaglutide, so $79 is the amount actually charged (operator-supplied GLP-1 provider price audit, Dec 24, 2026, which found DirectMeds' pages tell conflicting price stories). We do not assert the sale has ended or continues; DirectMeds does not clearly display a regular (non-promo) price. Compounded, not FDA-approved" },
-    tirzepatide: { price: "$119", note: "compounded tirzepatide (GLP-1 + GIP) is now headlined at $119/month (operator-supplied GLP-1 provider price audit, Dec 24, 2026); this supersedes the $69 \"for life\" holiday promo we listed on the Dec 9, 2026 read. DirectMeds' longer-plan billed totals are not displayed (the page shows \"$--\"), and its pages are inconsistent; compounded, not FDA-approved" },
+    edge: "Limited-time holiday promo: $69/mo \"for life\", same price at every dose; fast shipping",
+    semaglutide: { price: "$69", note: "limited-time holiday promo displayed as \"Lock in $69/mo for life\", \"GLP-1 for $69/mo\", \"Same price at every dose\" (DirectMeds' site, operator screenshot, read Dec 9, 2026); the semaglutide card read \"In Stock - Up to $228 OFF\" under a \"HOLIDAY DEAL | UP TO 77% OFF LIMITED TIME\" banner; we do not assert the sale has ended or continues (DirectMeds showed a countdown but no fixed end date we verified). This supersedes the \"from $249\" sublingual semaglutide price we listed through Dec 6, 2026, which is no longer shown; DirectMeds does not clearly display a regular (non-promo) price. NOTE: this row is under review - DirectMeds' own pages give conflicting prices (its page title read \"from $147\" while its body read semaglutide from $49 and tirzepatide from $99 on the operator's Dec 24, 2026 live check, and a Dec 24 audit read $69 headline / $79 billed and tirzepatide $119); no reliable headline could be set, so the row keeps its last operator-screenshot (Dec 9) state pending resolution" },
+    tirzepatide: { price: "$69", note: "newly offered since our last read - DirectMeds now carries compounded tirzepatide (GLP-1 + GIP), shown under the same limited-time holiday promo (\"$69/mo for life, same price at every dose\"), with the tirzepatide card reading \"In Stock - Up to $280 OFF\" (DirectMeds' site, operator screenshot, read Dec 9, 2026); compounded, not FDA-approved; we do not assert the sale has ended or continues, and DirectMeds does not clearly display a regular (non-promo) tirzepatide price. See the semaglutide note: DirectMeds' pages conflict, so this row is held at its Dec 9 state pending resolution" },
     shipping: "Free shipping, arrives in 1-2 days",
     commitment: "None - \"no subscriptions, no surprise charges\"; full refund if the doctor does not approve treatment",
-    readOn: "2026-12-24",
+    readOn: "2026-12-09",
   },
   {
     providerId: "snag",
@@ -376,10 +378,11 @@ export const PRICE_INDEX: PriceIndexRow[] = [
 // with its Dec 23 date on the review page, not a price move. PRICE_INDEX_VERIFIED
 // stays Nov 18 (no full pass).
 //
-// Dec 24, 2026: seven rows updated from the operator-supplied GLP-1 provider price audit (healthrx, bmimd, trimrx,
-// shed, directmeds, medvi, embody; see the header comment and the change log). Not moved: this was a multi-row
-// update, not a first-hand pass over every row, and several rows (welludr, snag, the brand-only and quiz-gated
-// providers) were held. PRICE_INDEX_LATEST_READ follows the Dec 24 reads.
+// Dec 24, 2026: six rows updated from the operator-supplied GLP-1 provider price audit (healthrx, bmimd, trimrx,
+// shed, medvi, embody; see the header comment and the change log), plus sprout re-verified unchanged (readOn to
+// Dec 24). Not moved: this was a multi-row update, not a first-hand pass over every row, and several rows (welludr,
+// snag, directmeds - its own pages conflict - and the brand-only and quiz-gated providers) were held.
+// PRICE_INDEX_LATEST_READ follows the Dec 24 reads.
 export const PRICE_INDEX_VERIFIED = "2026-11-18";
 
 // Newest first-hand read of any row's prices: the latest `readOn` above, never
@@ -471,16 +474,6 @@ export const PRICE_CHANGELOG: PriceChange[] = [
     moves: [
       { drug: "semaglutide", from: 199, to: 129, condition: "product page, per 28-day supply (~$119/mo on a 2-month plan); category page still shows $199", relisted: true },
       { drug: "tirzepatide", from: 299, to: 149, condition: "product page, per 28-day supply (~$139/mo on a 2-month plan); category page still shows $299", relisted: true },
-    ],
-    source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
-  },
-  {
-    date: "2026-12-24",
-    providerId: "directmeds",
-    change:
-      "DirectMeds' compounded tirzepatide is now headlined at $119/month, replacing the $69 \"for life\" holiday promo we listed on the December 9 read. Its semaglutide is still headlined $69 \"for life\", but DirectMeds' own checkout bills $79/month for it, so $79 is the amount actually charged. The audit found DirectMeds' pages tell conflicting price stories, and longer-plan billed totals are not displayed (the page shows \"$--\"). Compounded medicines are not FDA-approved.",
-    moves: [
-      { drug: "tirzepatide", from: 69, to: 119, condition: "holiday \"for life\" promo no longer shown; now headlined $119", relisted: true },
     ],
     source: "Operator-supplied GLP-1 provider price audit, December 24, 2026",
   },
