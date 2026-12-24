@@ -107,6 +107,71 @@ const REVIEW_SEO_OVERRIDES: Record<string, { title: string; description: string 
     description:
       "Marek Health pairs comprehensive lab testing with provider guidance and coaching, and can include TRT. What the program involves, pros and cons, who it suits.",
   },
+  // TRT vertical (Dec 24, 2026 meta pass; ops/briefs/2026-12-24-meta-titles-
+  // descriptions-pass.md, Group C1). Each of these renders an on-page
+  // "Is X legit?" verdict (REVIEW_LEGIT_TRT), so the legit hook is honest here.
+  // No TRT price is verified (all TRT is PRICING_TBD today), so no dollar
+  // figure - the marek precedent. Added to TRT_OVERRIDE_SLUGS below so they
+  // actually resolve (an override key alone does not render off weight-loss).
+  hone: {
+    title: "Is Hone Health Legit? TRT Labs, Reviews & Verdict (2026)",
+    description:
+      "Is Hone Health legit? It requires bloodwork and a licensed-clinician review before any TRT prescription, with ongoing monitoring. Pros, cons and our verdict.",
+  },
+  tmates: {
+    title: "Is TMates Legit? TRT Cost, Labs & Review (2026)",
+    description:
+      "Is TMates legit? A TRT-focused membership built on lab testing, a licensed-clinician review and ongoing monitoring. What it covers, pros, cons and the verdict.",
+  },
+  maleexcel: {
+    title: "Is Male Excel Legit? TRT Labs, Reviews & Verdict 2026",
+    description:
+      "Is Male Excel legit? At-home labs and a licensed-clinician review before prescribing, with unlimited follow-ups. Treatments, pros, cons and our verdict.",
+  },
+  taurus: {
+    title: "Is Taurus Meds Legit? Online TRT Reviewed (2026)",
+    description:
+      "Is Taurus Meds legit? Lab-based diagnosis and a licensed-clinician review before TRT. Treatments, pros, cons and our verdict.",
+  },
+  // fridays is a SHARED_REVIEW_PROVIDER (TRT + weight-loss). This override is
+  // the TRT copy, so fridays is in NON_WL_OVERRIDE_SLUGS below to keep the
+  // weight-loss fridays page on the default template rather than this title.
+  fridays: {
+    title: "Is Fridays Legit? Men's TRT Reviewed (2026)",
+    description:
+      "Is Fridays legit for TRT? Lab-based diagnosis and a licensed-clinician review before prescribing, delivered discreetly. Treatments, pros, cons and our verdict.",
+  },
+  // dudemeds is SHARED (TRT + ED); the "TRT" wording differentiates it from the
+  // ED page, which keeps the default template (dudemeds is not in ED_OVERRIDE_SLUGS).
+  dudemeds: {
+    title: "Is DudeMeds Legit? Value TRT Reviewed (2026)",
+    description:
+      "Is DudeMeds legit? Even at a lower price it runs required labs and a licensed-clinician review before TRT. Treatments, pros, cons and our verdict.",
+  },
+  // online-therapy vertical (Dec 24, 2026 meta pass, Group C4). No on-page
+  // legitimacy verdict exists for these, so the hook is cost/insurance/verdict,
+  // never "Is it legit?/scam". No price in our index, so no dollar figure.
+  // Resolved via the new ONLINE_THERAPY_OVERRIDE_SLUGS branch below.
+  betterhelp: {
+    title: "BetterHelp Review 2026: Cost, Insurance & Our Verdict",
+    description:
+      "BetterHelp review: what it costs per month, whether it takes insurance, how therapist matching works, and who it suits. Pros, cons and our verdict.",
+  },
+  talkspace: {
+    title: "Talkspace Review 2026: Cost, Insurance & Verdict",
+    description:
+      "Talkspace review: whether your insurance or EAP covers it, how its therapy and psychiatry work, and who it suits. Pros, cons and our verdict.",
+  },
+  talkiatry: {
+    title: "Talkiatry Review 2026: Online Psychiatry, Insurance & Cost",
+    description:
+      "Talkiatry review: insurance-first online psychiatry with medication management and therapy alongside. What it treats, who it suits, pros, cons and our verdict.",
+  },
+  headspace: {
+    title: "Headspace Review 2026: Therapy, Cost & Is It Worth It?",
+    description:
+      "Headspace review: the mindfulness app plus its newer insurance-based online therapy, what each covers, who it suits, and whether it's worth it. Pros and cons.",
+  },
   // Ported from edtreatmenthub.com, Oct 31, 2026.
   rexmd: {
     title: "Rex MD Review 2026: Cost, Results & Is It Worth It?",
@@ -722,6 +787,20 @@ function fillPrices(text: string, prices: string): string {
   return text.replace(/\{prices\}(,? ?| ?\([^)]*\) ?)/, "").replace(/:\s+,/, ":").replace(/\s{2,}/g, " ");
 }
 
+// Short category word for the default review meta description (A1, Dec 24, 2026
+// meta pass). Kept separate from the title's vertical qualifier so the snippet
+// reads naturally ("our independent TRT review", "our independent online
+// therapy review").
+const REVIEW_CATEGORY_LABEL: Record<string, string> = {
+  "weight-loss": "weight-loss",
+  trt: "TRT",
+  hrt: "HRT",
+  ed: "ED",
+  "hair-loss": "hair-loss",
+  "online-therapy": "online therapy",
+  "hearing-aids": "hearing aid",
+};
+
 export async function reviewMetadata(slug: string, ctx: SiteContext): Promise<Metadata> {
   const config = await getConfig(ctx.vertical);
   const review = (config.reviews ?? []).find((r) => r.slug === slug);
@@ -740,15 +819,27 @@ export async function reviewMetadata(slug: string, ctx: SiteContext): Promise<Me
   // Oct 22, 2026: HRT's three providers (winona, gala, midi) exist only on /hrt.
   const HRT_OVERRIDE_SLUGS = new Set(["winona", "gala", "midi"]);
   // Nov 25, 2026: Marek Health exists only on /trt.
-  const TRT_OVERRIDE_SLUGS = new Set(["marek"]);
+  // Dec 24, 2026 meta pass (Group C1): the six TRT providers that render an
+  // on-page legitimacy verdict (REVIEW_LEGIT_TRT) join Marek in the allow-set.
+  const TRT_OVERRIDE_SLUGS = new Set(["marek", "hone", "tmates", "maleexcel", "taurus", "fridays", "dudemeds"]);
   // Dec 6, 2026: Oak exists only on /hair-loss.
   const HAIR_LOSS_OVERRIDE_SLUGS = new Set(["oak"]);
+  // Dec 24, 2026 meta pass (Group C4): new online-therapy allow-set. These
+  // pages render no legitimacy verdict, so their overrides use the
+  // cost/insurance/verdict pattern, not "Is it legit?".
+  const ONLINE_THERAPY_OVERRIDE_SLUGS = new Set(["betterhelp", "talkspace", "talkiatry", "headspace"]);
+  // Shared providers whose REVIEW_SEO_OVERRIDES entry targets a non-weight-loss
+  // vertical. fridays is reviewed on both TRT and weight-loss; its override is
+  // the TRT copy, so the weight-loss fridays page must NOT inherit it and falls
+  // back to the default template instead.
+  const NON_WL_OVERRIDE_SLUGS = new Set(["fridays"]);
   const override =
-    ctx.vertical === "weight-loss" ||
+    (ctx.vertical === "weight-loss" && !NON_WL_OVERRIDE_SLUGS.has(slug)) ||
     (ctx.vertical === "ed" && ED_OVERRIDE_SLUGS.has(slug)) ||
     (ctx.vertical === "hrt" && HRT_OVERRIDE_SLUGS.has(slug)) ||
     (ctx.vertical === "trt" && TRT_OVERRIDE_SLUGS.has(slug)) ||
-    (ctx.vertical === "hair-loss" && HAIR_LOSS_OVERRIDE_SLUGS.has(slug))
+    (ctx.vertical === "hair-loss" && HAIR_LOSS_OVERRIDE_SLUGS.has(slug)) ||
+    (ctx.vertical === "online-therapy" && ONLINE_THERAPY_OVERRIDE_SLUGS.has(slug))
       ? REVIEW_SEO_OVERRIDES[slug]
       : undefined;
   // Providers reviewed in more than one vertical (Ro, Maximus, PeterMD, Hims)
@@ -765,7 +856,21 @@ export async function reviewMetadata(slug: string, ctx: SiteContext): Promise<Me
   // Oct 25, 2026: keep every generated title within 60 characters (Ahrefs
   // "title too long"); long names with a vertical qualifier step down to a
   // shorter tail rather than overflowing.
+  // Dec 24, 2026 meta pass (Group A2): the DEFAULT title gains an "Is It Legit?"
+  // hook, but only where the page actually renders a verdict block - the same
+  // lookup the page view uses (REVIEW_LEGIT_TRT on /trt, REVIEW_LEGIT elsewhere).
+  // Pages with no verdict keep the honest "Is It Worth It?" title and never
+  // over-promise a legit angle they don't deliver. Candidates step down to stay
+  // within 60 characters before falling through to the non-legit pattern.
+  const hasLegitVerdict = !!(ctx.vertical === "trt" ? REVIEW_LEGIT_TRT[slug] : REVIEW_LEGIT[slug]);
+  const legitTitleCandidates = hasLegitVerdict
+    ? [
+        `${provider.name}${verticalQualifier}Review 2026: Is It Legit? Cost & Verdict`,
+        `${provider.name}${verticalQualifier}Review 2026: Is It Legit? & Verdict`,
+      ]
+    : [];
   const reviewTitleCandidates = [
+    ...legitTitleCandidates,
     `${provider.name}${verticalQualifier}Review 2026: Cost, Results & Is It Worth It?`,
     `${provider.name}${verticalQualifier}Review 2026: Cost & Is It Worth It?`,
     `${provider.name}${verticalQualifier}Review 2026: Cost & Verdict`,
@@ -773,7 +878,13 @@ export async function reviewMetadata(slug: string, ctx: SiteContext): Promise<Me
   const pageTitle =
     override?.title ?? (reviewTitleCandidates.find((t) => t.length <= 60) ?? reviewTitleCandidates[reviewTitleCandidates.length - 1]);
   const prices = ctx.vertical === "weight-loss" ? catalogPriceSnippet(provider.id) : "";
-  const pageDescription = fillPrices(override?.description ?? review.shortSummary, prices);
+  // Dec 24, 2026 meta pass (Group A1): the DEFAULT description (no override) is
+  // a question-led snippet that answers the dominant "is X legit / worth it"
+  // intent and names the proof, replacing the flat shortSummary. It poses the
+  // question the page answers - no legit assertion, no number. The {prices}
+  // token (weight-loss override path) is still honored by fillPrices.
+  const defaultDescription = `Is ${provider.name} legit and worth it? Our independent ${REVIEW_CATEGORY_LABEL[ctx.vertical] ?? "treatment"} review: treatments, pricing, pros, cons and the bottom line.`;
+  const pageDescription = fillPrices(override?.description ?? defaultDescription, prices);
 
   // Operator policy (Aug 2026): provider reviews are indexable by default - the
   // goal is impressions across every vertical first. Exception (Sep 2026): thin
