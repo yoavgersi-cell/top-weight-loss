@@ -278,13 +278,13 @@ export const PRICE_INDEX: PriceIndexRow[] = [
   },
   {
     providerId: "fridays",
-    edge: "Low \"forever\" price locked in with an annual plan; visits and coaching included",
-    semaglutide: { price: "from $99", note: "\"Starting at $99/mo\" for compounded semaglutide (GLP-1 injection), against a struck-through \"$229/mo with an annual plan\", with \"SAVE 75% use code FOREVER12\" (Fridays' site, operator screenshot, read Dec 10, 2026); the offer page reads \"GLP-1 for as low as $99/month ... Not just your first month. Forever pricing\"; compounded, not FDA-approved; the lowest rate is tied to an annual plan - confirm plan length, code and ongoing price at checkout" },
-    tirzepatide: { price: "from $129", note: "\"Starting at $129/mo\" for compounded tirzepatide (GLP-1 / GIP injection), against a struck-through \"$299/mo with an annual plan\", with \"SAVE 75% use code FOREVER500\" (Fridays' site, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; the lowest rate is tied to an annual plan" },
+    edge: "Low \"forever\" price - but it holds only while a 12-month subscription stays active",
+    semaglutide: { price: "from $69", note: "$69/mo is Fridays' \"forever\" starting price on a 12-month subscription (Fridays' offer email, Dec 24, 2026, fine print). The \"forever\" rate holds only while the subscription stays active: cancelling voids it permanently, and a customer-initiated dose or plan change does not preserve it either. This supersedes the \"Starting at $99/mo\" with code FOREVER12 we listed from the Dec 10, 2026 screenshot. Compounded, not FDA-approved; the rate is tied to the 12-month plan" },
+    tirzepatide: { price: "from $129", note: "\"Starting at $129/mo\" for compounded tirzepatide (GLP-1 / GIP injection), against a struck-through \"$299/mo with an annual plan\", with \"SAVE 75% use code FOREVER500\" (Fridays' site, operator screenshot, read Dec 10, 2026); compounded, not FDA-approved; the lowest rate is tied to an annual plan. The Dec 24, 2026 offer email resolved only the semaglutide offer, so this figure keeps its Dec 10 basis; like the semaglutide rate, the \"forever\" price holds only while the 12-month subscription stays active" },
     shipping: "Delivered on the membership plan (Fridays' site, read Dec 10, 2026)",
-    commitment: "\"Forever pricing\" is locked in with an annual plan; membership includes unlimited provider visits and coaching (Fridays' site, read Dec 10, 2026)",
-    readOn: "2026-12-10",
-    promoLabel: { label: "GLP-1 as low as $99/month - Forever pricing", readOn: "2026-12-10" },
+    commitment: "The \"forever\" price requires an active 12-month subscription: cancelling voids it permanently, and a customer-initiated dose or plan change also voids it (Fridays' offer email, Dec 24, 2026, fine print). Membership includes unlimited provider visits and coaching",
+    readOn: "2026-12-24",
+    promoLabel: { label: "GLP-1 as low as $69/month - Forever pricing (12-month subscription)", readOn: "2026-12-24", previous: { label: "GLP-1 as low as $99/month - Forever pricing", lastSeen: "2026-12-10" } },
   },
   {
     providerId: "found",
@@ -433,6 +433,16 @@ export type PriceChange = {
 };
 
 export const PRICE_CHANGELOG: PriceChange[] = [
+  {
+    date: "2026-12-24",
+    providerId: "fridays",
+    change:
+      "Fridays' compounded semaglutide \"forever\" price is now listed at from $69/month (was from $99 with code FOREVER12 on the Dec 10 screenshot). Fridays' offer email confirms $69 is a starting price on a 12-month subscription, and its fine print resolves the earlier ambiguity: the \"forever\" rate holds only while the subscription stays active - cancelling voids it permanently, and a customer-initiated dose or plan change also voids it. Tirzepatide keeps its Dec 10 \"from $129\" (the email resolved only the semaglutide offer). Compounded medicines are not FDA-approved.",
+    moves: [
+      { drug: "semaglutide", from: 99, to: 69, condition: "\"forever\" starting price on a 12-month subscription; holds only while active - cancellation or a customer-initiated dose/plan change voids it", relisted: true },
+    ],
+    source: "Fridays offer email, December 24, 2026 (fine print)",
+  },
   {
     date: "2026-12-24",
     providerId: "healthrx",
