@@ -66,6 +66,14 @@ export async function generateMetadata({
       trt: "Compare the best online TRT clinics of 2026 - Hone, TMates, Male Excel and more - on lab testing, treatment options, price and ongoing monitoring.",
       "hearing-aids":
         "Compare over-the-counter hearing devices sold online - how the brands differ, what OTC can and can't do, and what to verify before buying.",
+      // Dec 24, 2026 meta pass (Group A3): ED, hair-loss and online-therapy
+      // hubs had no dedicated snippet and fell back to the long hero copy
+      // (online-therapy's buried the value prop behind the 988 crisis line).
+      ed: "Compare the best online ED treatment providers of 2026 on treatment, price and support - generic sildenafil from $22/mo to compounded multi-ingredient options.",
+      "hair-loss":
+        "Compare 2026's best online hair-loss providers - finasteride, minoxidil, dutasteride and doctor-led regrowth - on treatments, medical support and real value.",
+      "online-therapy":
+        "Compare 2026's best online therapy and psychiatry platforms on cost, insurance, medication and session formats, so you can pick the right one. Crisis? Call 988.",
     };
     const metaDescription = VERTICAL_META_DESCRIPTION[battleSlug] ?? vConfig.hero.description;
     return {
