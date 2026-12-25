@@ -45,6 +45,10 @@ export interface Article {
   videoId?: string;
   videoTitle?: string;
   videoDescription?: string;
+  // Verified ISO 8601 upload date (e.g. "2026-11-11"). Required by Google for a
+  // valid VideoObject: the JSON-LD is emitted only when this is set. Never
+  // fabricated - leave unset until the real date is confirmed.
+  videoUploadDate?: string;
 }
 
 export const articles: Article[] = [

@@ -1340,6 +1340,7 @@ export async function ReviewPageView({ slug, ctx }: { slug: string; ctx: SiteCon
               videoId={review.videoId}
               title={review.videoTitle ?? `${provider.name} review`}
               description={review.videoDescription}
+              uploadDate={review.videoUploadDate}
             />
           </div>
         )}

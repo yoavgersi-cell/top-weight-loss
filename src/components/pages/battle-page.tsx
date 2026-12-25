@@ -918,6 +918,7 @@ export async function BattlePageView({ slug, ctx }: { slug: string; ctx: SiteCon
               videoId={battle.videoId}
               title={battle.videoTitle ?? battle.title}
               description={battle.videoDescription}
+              uploadDate={battle.videoUploadDate}
               className="mb-8 max-w-[820px]"
             />
           )}

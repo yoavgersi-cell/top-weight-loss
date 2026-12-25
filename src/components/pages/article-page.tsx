@@ -1058,6 +1058,7 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                     videoId={article.videoId}
                     title={article.videoTitle ?? article.title}
                     description={article.videoDescription}
+                    uploadDate={article.videoUploadDate}
                     className="my-8"
                   />
                 )}

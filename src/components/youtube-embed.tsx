@@ -20,28 +20,40 @@ export interface YoutubeEmbedProps {
   // A short, factual one-liner derived from the page it sits on. Used as the
   // framing copy and the VideoObject `description`. Optional.
   description?: string;
+  // Verified ISO 8601 upload date for the video (e.g. "2026-11-11"). Google
+  // treats VideoObject.uploadDate as REQUIRED, so the JSON-LD is emitted ONLY
+  // when this is a non-empty string. We never fabricate it (house rule §1):
+  // when it is absent, no schema is emitted at all (the facade player still
+  // renders) rather than emitting an invalid VideoObject.
+  uploadDate?: string;
   className?: string;
 }
 
 // VideoObject JSON-LD built only from fields we can verify without fabrication:
-// name (operator's title), embedUrl, thumbnailUrl and (optional) description.
-// uploadDate, duration and view counts are deliberately omitted - we cannot
-// read them without the YouTube API (house rule §1: no fabricated dates or
-// numbers). The object is valid schema.org JSON-LD without them.
+// name (operator's title), embedUrl, thumbnailUrl, (optional) description and
+// uploadDate. Google treats uploadDate as a required field, so a VideoObject
+// without it is invalid and not eligible for rich results. We never fabricate
+// the date (house rule §1: no fabricated dates or numbers); instead the caller
+// (YoutubeEmbed) emits this schema ONLY when a verified uploadDate is present,
+// and emits no schema at all otherwise. duration and view counts remain
+// omitted (we cannot read them without the YouTube API) - they are optional.
 export function videoObjectSchema({
   videoId,
   title,
   description,
+  uploadDate,
 }: {
   videoId: string;
   title: string;
   description?: string;
+  uploadDate?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: title,
     ...(description ? { description } : {}),
+    ...(uploadDate ? { uploadDate } : {}),
     thumbnailUrl: [`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`],
     embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
     contentUrl: `https://www.youtube.com/watch?v=${videoId}`,
@@ -49,26 +61,33 @@ export function videoObjectSchema({
 }
 
 // Reusable, performance-friendly YouTube section. Server component: emits the
-// VideoObject JSON-LD and the section chrome, and renders the client facade
-// player inside a fixed 16:9 box so there is zero layout shift. Place where a
-// page sets a videoId; renders nothing when no videoId is supplied by the
-// caller (callers guard with `{videoId && <YoutubeEmbed .../>}`).
+// section chrome and renders the client facade player inside a fixed 16:9 box
+// so there is zero layout shift. The VideoObject JSON-LD is emitted ONLY when a
+// verified `uploadDate` is supplied (Google requires uploadDate; we never
+// fabricate it, so without it we emit no schema rather than an invalid one).
+// Place where a page sets a videoId; renders nothing when no videoId is
+// supplied by the caller (callers guard with `{videoId && <YoutubeEmbed .../>}`).
 export function YoutubeEmbed({
   videoId,
   title,
   description,
+  uploadDate,
   className,
 }: YoutubeEmbedProps) {
   return (
     <section
       className={`rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 ${className ?? ""}`}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(videoObjectSchema({ videoId, title, description })),
-        }}
-      />
+      {uploadDate && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              videoObjectSchema({ videoId, title, description, uploadDate })
+            ),
+          }}
+        />
+      )}
       <div className="mb-3 flex items-center gap-2.5">
         <YoutubeMark className="h-5 w-7 shrink-0" />
         <h2 className="text-[18px] font-bold text-[#191919] sm:text-[20px]">
