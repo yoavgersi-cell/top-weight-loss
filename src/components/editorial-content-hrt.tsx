@@ -295,6 +295,17 @@ export function HrtEditorialContent({ midSlot }: { midSlot?: React.ReactNode }) 
         </Link>{" "}
         is built to make that easier. Each provider confirms which states it serves during sign-up.
       </p>
+      <p className="mb-8">
+        For a verified, dated breakdown of how the main menopause telehealth services compare on business
+        model, published price and insurance - including which ones are cash-pay and which bill insurance -
+        see our{" "}
+        <Link href="/hrt/menopause-access-index" className="font-semibold text-[#111111] hover:underline">
+          Menopause Access Index
+        </Link>, and check who is confirmed to serve your state in its{" "}
+        <Link href="/hrt/menopause-access-index/state-explorer" className="font-semibold text-[#111111] hover:underline">
+          State Explorer
+        </Link>.
+      </p>
 
       <hr className="mb-8 border-gray-200" />
 

@@ -14,7 +14,9 @@ import {
   coverageSummary,
   pricingIsHonest,
   menopauseProvider,
+  accessChangeId,
 } from "@/lib/menopause-access-index";
+import { FEED_PATH, CSV_PATH } from "@/lib/menopause-feed";
 
 export const revalidate = 3600;
 
@@ -260,16 +262,19 @@ export default async function MethodologyPage({ params }: { params: Promise<{ ba
         </section>
 
         {/* Change log */}
-        <section className="mb-10">
+        <section id="change-log" className="mb-10 scroll-mt-20">
           <h2 className="mb-3 text-[22px] font-bold text-[#191919]">Change log</h2>
           <p className="mb-5 text-[14px] text-gray-500">
             Every verified change to a record is logged here with its date and source. The first entries
-            record the pilot population.
+            record the pilot population. Subscribe to this log as an{" "}
+            <a href={FEED_PATH} className="font-semibold text-[#7A3B6B] hover:underline">RSS feed</a>, or{" "}
+            <a href={CSV_PATH} className="font-semibold text-[#7A3B6B] hover:underline">download the full Index as CSV</a>{" "}
+            (one row per provider-offer).
           </p>
           <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
             <ol className="divide-y divide-gray-100">
               {MENOPAUSE_CHANGELOG.map((entry, i) => (
-                <li key={i} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-5">
+                <li key={i} id={`change-log-${accessChangeId(entry)}`} className="flex scroll-mt-24 flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-5">
                   <div className="shrink-0 sm:w-[160px]">
                     <p className="text-[12.5px] font-semibold text-gray-400 [font-variant-numeric:tabular-nums]">{longDate(entry.date)}</p>
                     <p className="text-[14px] font-bold text-[#191919]">{menopauseProvider(entry.providerId)?.name ?? entry.providerId}</p>

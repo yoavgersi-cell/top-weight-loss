@@ -19,6 +19,7 @@ import {
   type Pricing,
   type Insurance,
 } from "@/lib/menopause-access-index";
+import { FEED_PATH, CSV_PATH } from "@/lib/menopause-feed";
 
 export const revalidate = 3600;
 
@@ -134,6 +135,22 @@ export default async function MenopauseAccessIndexPage({ params }: { params: Pro
       "menopause provider comparison",
       "menopause insurance coverage",
       "online menopause care",
+    ],
+    // Machine-readable distributions so this is a complete, citable dataset:
+    // one row per provider-offer as CSV, and the dated change log as RSS.
+    distribution: [
+      {
+        "@type": "DataDownload",
+        name: "Menopause Access Index (CSV)",
+        encodingFormat: "text/csv",
+        contentUrl: `${SITE_URL}${CSV_PATH}`,
+      },
+      {
+        "@type": "DataDownload",
+        name: "Menopause Access Index change feed (RSS)",
+        encodingFormat: "application/rss+xml",
+        contentUrl: `${SITE_URL}${FEED_PATH}`,
+      },
     ],
   };
 
@@ -365,6 +382,28 @@ export default async function MenopauseAccessIndexPage({ params }: { params: Pro
             <div className="rounded-lg bg-gray-50 p-4 text-[13.5px] leading-relaxed text-gray-700 ring-1 ring-gray-100">
               &ldquo;Menopause Access Index (2026),&rdquo; Treatments Hub.{" "}
               <span className="break-all text-[#7A3B6B]">{CANONICAL}</span>
+            </div>
+            <div className="mt-4 border-t border-gray-100 pt-4">
+              <p className="text-[12px] font-bold uppercase tracking-[0.07em] text-gray-400">Grab the data</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <a
+                  href={CSV_PATH}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[13px] font-semibold text-[#7A3B6B] hover:border-[#7A3B6B]/40 hover:bg-[#7A3B6B]/5"
+                >
+                  Download the data (CSV)
+                </a>
+                <a
+                  href={FEED_PATH}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[13px] font-semibold text-[#7A3B6B] hover:border-[#7A3B6B]/40 hover:bg-[#7A3B6B]/5"
+                >
+                  Subscribe to changes (RSS)
+                </a>
+              </div>
+              <p className="mt-2 text-[12.5px] leading-snug text-gray-500">
+                One row per provider-offer in the CSV, each carrying the citation line and the{" "}
+                {longDate(VERIFIED)}{" "}verification date; the RSS feed carries every logged change, newest
+                first. Insurance-billed offers read &ldquo;varies by plan&rdquo;, never a made-up price.
+              </p>
             </div>
           </div>
         </section>

@@ -146,6 +146,11 @@ export async function GET() {
   parts.push(line("GLP-1 price change feed (RSS)", "/glp1-price-changes.xml", "One item per verified price change, newest first"));
   parts.push(line("Current GLP-1 prices (CSV)", "/glp1-prices.csv", "One row per provider: listed monthly price and condition per medication"));
   parts.push(line("GLP-1 price change log (CSV)", "/glp1-price-changes.csv", "One row per price move: date, previous and new price, percent change, source"));
+  parts.push(line("Menopause Access Index", "/hrt/menopause-access-index", "How 6 US menopause telehealth providers compare on business model, published price, coverage across 52 jurisdictions, and insurance, dated"));
+  parts.push(line("Menopause Access Index methodology", "/hrt/menopause-access-index/methodology", "How every figure was verified, what each status means, and the full dated change log"));
+  parts.push(line("Menopause Access Index state explorer", "/hrt/menopause-access-index/state-explorer", "Which menopause providers are confirmed available in each US jurisdiction"));
+  parts.push(line("Menopause Access Index change feed (RSS)", "/menopause-access-index.xml", "One item per verified change to the Index, newest first"));
+  parts.push(line("Menopause Access Index (CSV)", "/menopause-access-index.csv", "One row per provider-offer: business model, price basis, coverage count, insurance"));
   parts.push("");
 
   const reviewer = getReviewer();
