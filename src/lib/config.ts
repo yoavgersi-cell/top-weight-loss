@@ -113,10 +113,13 @@ export interface ReviewData {
   // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
   // after the review intro only when videoId is set. videoTitle is the
   // operator's own channel title; videoDescription is a short, page-derived,
-  // factual line.
+  // factual line. videoUploadDate is the verified ISO 8601 upload date
+  // (required by Google for a valid VideoObject); the JSON-LD is emitted only
+  // when it is set, and it is never fabricated.
   videoId?: string;
   videoTitle?: string;
   videoDescription?: string;
+  videoUploadDate?: string;
 }
 
 // Long-form editorial deep-dive on a review: hand-written HTML section bodies
@@ -231,10 +234,13 @@ export interface ArticleData {
   // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
   // after the opening section only when videoId is set. videoTitle is the
   // operator's own channel title; videoDescription is a short, page-derived,
-  // factual line. No fabricated dates/durations/view counts.
+  // factual line. videoUploadDate is the verified ISO 8601 upload date
+  // (required by Google for a valid VideoObject); the JSON-LD is emitted only
+  // when it is set. No fabricated dates/durations/view counts.
   videoId?: string;
   videoTitle?: string;
   videoDescription?: string;
+  videoUploadDate?: string;
 }
 
 export interface BattleCategory {
@@ -281,10 +287,13 @@ export interface BattleData {
   // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
   // above the comparison table only when videoId is set. videoTitle is the
   // operator's own channel title; videoDescription is a short, page-derived,
-  // factual line.
+  // factual line. videoUploadDate is the verified ISO 8601 upload date
+  // (required by Google for a valid VideoObject); the JSON-LD is emitted only
+  // when it is set, and it is never fabricated.
   videoId?: string;
   videoTitle?: string;
   videoDescription?: string;
+  videoUploadDate?: string;
 }
 
 export interface SidebarBlock {
