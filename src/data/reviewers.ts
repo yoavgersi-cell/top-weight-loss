@@ -270,17 +270,21 @@ export const REVIEWERS: Reviewer[] = [
   },
   {
     slug: "maria-belen-riselli",
-    name: "María Belén Riselli Pesci",
-    // She asked to be listed as "Licensed Nutritionist (Argentina)" and holds no
-    // post-nominal letters, so credentials is empty: no "RD"/"MD" is invented.
+    // Operator-set display: reader-facing name is the first names only; the full
+    // legal name is kept as the schema alternateName / legal record, not shown
+    // prominently. Title is "Licensed Nutritionist" (the "(Argentina)" suffix is
+    // dropped from everything the reader sees).
+    name: "María Belén",
+    fullName: "María Belén Riselli Pesci",
+    // She holds no post-nominal letters, so credentials is empty: no "RD"/"MD".
     credentials: [],
-    jobTitle: "Licensed Nutritionist (Argentina)",
+    jobTitle: "Licensed Nutritionist",
     roleLabel: "Nutrition reviewer",
-    headline: "Licensed nutritionist (Argentina) focused on women's hormonal health and GLP-1 patient nutrition.",
+    headline: "Licensed nutritionist focused on women's hormonal health and GLP-1 patient nutrition.",
     shortBio:
-      "María Belén Riselli Pesci is a licensed nutritionist in Argentina with seven years of experience in women's hormonal health, menopause, PCOS, insulin resistance and metabolic health. She supports patients on GLP-1 medications with guidance on protein intake, hydration, muscle preservation and digestive side effects, and runs a private practice in Córdoba.",
+      "María Belén is a licensed nutritionist in Argentina with seven years of experience in women's hormonal health, menopause, PCOS, insulin resistance and metabolic health. She supports patients on GLP-1 medications with guidance on protein intake, hydration, muscle preservation and digestive side effects, and runs a private practice in Córdoba.",
     longBio: [
-      "María Belén Riselli Pesci is a licensed nutritionist with seven years of experience in women's hormonal health, menopause, PCOS, insulin resistance and metabolic health.",
+      "María Belén is a licensed nutritionist with seven years of experience in women's hormonal health, menopause, PCOS, insulin resistance and metabolic health.",
       "She supports patients using GLP-1 medications with personalized guidance on protein intake, hydration, muscle preservation and digestive side effects. She runs a private practice in Córdoba, Argentina, and works with patients online.",
       "At Treatments Hub she reviews nutrition and GLP-1 patient-guidance content: dietary guidance, protein, hydration and nutrient advice, and lifestyle support during GLP-1 treatment. She does not review pricing, legal matters, company legitimacy or medication safety, which are outside a nutritionist's scope.",
     ],

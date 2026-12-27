@@ -108,7 +108,7 @@ export const REDDIT_COMMUNITY_FEEDBACK: Record<
           },
         ],
         clinicianNote:
-          "Nutrition note (María Belén Riselli Pesci, Licensed Nutritionist (Argentina)): Added B12 does not replace a review of your diet or nutrient levels.",
+          "Nutrition note (María Belén, Licensed Nutritionist): Added B12 does not replace a review of your diet or nutrient levels.",
         safetyNote:
           "Safety note (tirzepatide prescribing information): 15 mg is the maximum dose, not a starting dose. The labelled start is 2.5 mg once weekly for four weeks, increased in 2.5 mg steps no faster than every four weeks. A starting or restarting dose is a prescriber's decision.",
       },
