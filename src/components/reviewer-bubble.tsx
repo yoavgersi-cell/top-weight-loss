@@ -24,7 +24,10 @@ export interface ReviewerBubbleData {
   qualifications: string[];
   specialties: string[];
   since: string; // YYYY-MM
-  image: { thumb: string; webp: string };
+  /** Omitted for reviewers whose photo must not appear in the byline/bubble
+   *  (operator rule, e.g. Francheska Capistrano); the bubble then shows no
+   *  portrait. The profile page still carries the photo. */
+  image?: { thumb: string; webp: string };
   profileHref: string;
   linkedin?: string;
   reviewedAt?: string; // YYYY-MM-DD when this page is in the review log
@@ -172,17 +175,21 @@ export function ReviewerBubble({
           </button>
 
           <div className="flex items-start gap-3.5 pr-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={reviewer.image.webp}
-              alt={`${reviewer.name}, ${reviewer.jobTitle}`}
-              width={60}
-              height={60}
-              style={{ width: 60, height: 60 }}
-              className="shrink-0 rounded-full object-cover ring-1 ring-gray-200"
-              loading="lazy"
-              decoding="async"
-            />
+            {reviewer.image && (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={reviewer.image.webp}
+                  alt={`${reviewer.name}, ${reviewer.jobTitle}`}
+                  width={60}
+                  height={60}
+                  style={{ width: 60, height: 60 }}
+                  className="shrink-0 rounded-full object-cover ring-1 ring-gray-200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </>
+            )}
             <div className="min-w-0">
               <p className="text-[15px] font-bold leading-snug text-[#191919]">
                 {reviewer.name}
