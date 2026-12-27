@@ -1260,7 +1260,10 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                           What To Know Before Starting GLP-1 Treatment
                         </h3>
                         <p className="mb-3 text-[16px] leading-[1.75] text-gray-800">
-                          Before starting GLP-1 treatment, it&apos;s important to understand a few key things. These medications require a prescription from a licensed clinician and aren&apos;t suitable for everyone. Some people may experience side effects, especially during the first few weeks as the body adjusts.
+                          Before starting GLP-1 treatment, it&apos;s important to understand a few key things. These medications require a prescription from a licensed clinician and aren&apos;t suitable for everyone. Some people may experience side effects,{" "}
+                          {slug === "is-altrx-legit"
+                            ? "especially during the first weeks and after each dose increase."
+                            : "especially during the first few weeks as the body adjusts."}
                         </p>
                         {NUTRITION_EATING_SLUGS.has(slug) ? (
                           <div className="mb-3">
