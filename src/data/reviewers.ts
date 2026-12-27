@@ -57,6 +57,10 @@ export interface Reviewer {
    *  Set to "Nutrition reviewer" for a nutritionist so the profile never
    *  implies a prescribing clinician. */
   roleLabel?: string;
+  /** When true, this reviewer's portrait is never rendered in the inline
+   *  review-bar byline (profile pages still show it). The byline credit is
+   *  text only. Operator rule for Francheska Capistrano. */
+  noBylinePhoto?: boolean;
   /** One line under the name: what the person is, in plain words. */
   headline: string;
   /** 40-60 words, third person. */
@@ -87,6 +91,9 @@ export const REVIEWERS: Reviewer[] = [
     fullName: "Francheska Lynn Capistrano",
     credentials: ["RMT", "MPH"],
     jobTitle: "Medical Content Reviewer",
+    // Operator rule: her portrait never shows in the inline review-bar byline
+    // (her profile page keeps it). Her review assignments/dates are unchanged.
+    noBylinePhoto: true,
     headline: "Licensed Medical Laboratory Scientist (Registered Medical Technologist) and Master of Public Health graduate",
     shortBio:
       "Francheska Capistrano is a licensed Medical Laboratory Scientist with a Master of Public Health degree. She has coordinated international clinical trials, with a focus on protocol compliance, clinical documentation and data review, and writes and reviews evidence-based health content for patient and physician audiences.",
