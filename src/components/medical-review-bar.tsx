@@ -220,19 +220,34 @@ export function MedicalReviewBar({
           </p>
         )}
         {nutritionReviewers.map((n) => (
-          <p key={n.slug} className="mt-px text-[11px] leading-[1.45] text-gray-400 sm:mt-0.5 sm:text-[12px] sm:text-gray-500">
-            Nutrition guidance reviewed by{" "}
-            <Link href={reviewerPath(n)} className="font-medium text-gray-500 hover:text-[#0C4B75] hover:underline sm:text-gray-600">
-              {n.name}
+          <div key={n.slug} className="mt-1.5 flex items-start gap-1.5 sm:mt-2">
+            <Link href={reviewerPath(n)} className="shrink-0" aria-label={`${n.name}, ${n.bylineTitle ?? n.jobTitle}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={n.image.thumb}
+                alt={`${n.name}, ${n.jobTitle}`}
+                width={24}
+                height={24}
+                style={{ width: 24, height: 24 }}
+                className="mt-[1px] rounded-full object-cover ring-1 ring-gray-200"
+                loading="lazy"
+                decoding="async"
+              />
             </Link>
-            {(n.bylineTitle ?? n.jobTitle) && <span className="text-gray-400">, {n.bylineTitle ?? n.jobTitle}</span>}
-            {n.reviewedAt && (
-              <>
-                {" · "}
-                <time dateTime={n.reviewedAt}>{formatDate(n.reviewedAt)}</time>
-              </>
-            )}
-          </p>
+            <p className="min-w-0 text-[11px] leading-[1.45] text-gray-400 sm:text-[12px] sm:text-gray-500">
+              Nutrition guidance reviewed by{" "}
+              <Link href={reviewerPath(n)} className="font-medium text-gray-500 hover:text-[#0C4B75] hover:underline sm:text-gray-600">
+                {n.name}
+              </Link>
+              {(n.bylineTitle ?? n.jobTitle) && <span className="text-gray-400">, {n.bylineTitle ?? n.jobTitle}</span>}
+              {n.reviewedAt && (
+                <>
+                  {" · "}
+                  <time dateTime={n.reviewedAt}>{formatDate(n.reviewedAt)}</time>
+                </>
+              )}
+            </p>
+          </div>
         ))}
         {!compact && <p className="mt-1 text-[12px] leading-none sm:mt-1.5 sm:text-[12.5px]">{policy}</p>}
       </div>
