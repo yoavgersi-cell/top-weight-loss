@@ -101,6 +101,8 @@ export const REDDIT_COMMUNITY_FEEDBACK: Record<
             body: "Tell me how you like Strive once you try them. I got the same deal from ALTRx! I tried my first shot the previous week and unfortunately for me it dehydrated me so bad even after having electrolytes & caused arthritis type of pains which went away as the medication levels dropped over the week. I was excited about Strive but looks like my body can't do additives! Would love to hear your experience with strive.",
           },
         ],
+        clinicianNote:
+          "Nutrition note (María Belén Riselli Pesci, Licensed Nutritionist (Argentina)): Added B12 does not replace a review of your diet or nutrient levels.",
       },
     ],
     takeaway:

@@ -15,7 +15,7 @@ const VERTICAL_NOTES: Record<string, { what: string; safety: string }> = {
   "weight-loss": {
     what: "GLP-1 weight-loss medications such as semaglutide and tirzepatide",
     safety:
-      "Semaglutide and tirzepatide carry an FDA boxed warning about thyroid C-cell tumours seen in rodents and are not for anyone with a personal or family history of medullary thyroid carcinoma or MEN 2, nor for use in pregnancy. Compounded versions sold by telehealth providers are prepared by state-licensed pharmacies and are not FDA-approved products. Where a review or post on this page mentions weight lost, that is one person's result and is not typical; results vary widely.",
+      "Semaglutide and tirzepatide carry an FDA boxed warning about thyroid C-cell tumors seen in rodents and are not for anyone with a personal or family history of medullary thyroid carcinoma or MEN 2, nor for use in pregnancy. Compounded versions sold by telehealth providers are prepared by state-licensed pharmacies and are not FDA-approved products. Where a review or post on this page mentions weight lost, that is one person's result and is not typical; results vary widely.",
   },
   trt: {
     what: "testosterone replacement therapy and related treatments",

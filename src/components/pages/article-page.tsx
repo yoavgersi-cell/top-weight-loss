@@ -67,6 +67,13 @@ const MID_TOP_THREE_SLUGS = new Set<string>([
   "embody-vs-ro-weight-loss",
 ]);
 
+// Pages whose "What To Know Before Starting GLP-1 Treatment" callout carries the
+// nutritionist-reviewed "Eating well during GLP-1 treatment" guidance in place
+// of the generic "basic lifestyle habits" sentence. Scoped to the two pages
+// María Belén Riselli Pesci reviewed on Dec 26, 2026, so the nutrition detail
+// never appears on pages she did not review.
+const NUTRITION_EATING_SLUGS = new Set<string>(["is-wellmedr-legit", "is-altrx-legit"]);
+
 // Code-side CTR overrides for high-impression articles whose stored meta lives
 // in the CMS blob (so it can't be tuned from the content files). Applied only
 // on the weight-loss vertical. Prices cited are the providers' real listed
@@ -1255,9 +1262,46 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
                         <p className="mb-3 text-[16px] leading-[1.75] text-gray-800">
                           Before starting GLP-1 treatment, it&apos;s important to understand a few key things. These medications require a prescription from a licensed clinician and aren&apos;t suitable for everyone. Some people may experience side effects, especially during the first few weeks as the body adjusts.
                         </p>
-                        <p className="mb-3 text-[16px] leading-[1.75] text-gray-800">
-                          GLP-1s also tend to work best when combined with basic lifestyle habits like balanced nutrition and regular physical activity.
-                        </p>
+                        {NUTRITION_EATING_SLUGS.has(slug) ? (
+                          <div className="mb-3">
+                            <p className="mb-2 text-[16px] font-bold leading-[1.75] text-[#191919]">
+                              Eating well during GLP-1 treatment
+                            </p>
+                            <p className="mb-2 text-[16px] leading-[1.75] text-gray-800">
+                              These medicines reduce appetite, so it is easy to eat too little protein, fluid and key nutrients. Some of the weight lost is also lean mass, not only fat. These habits can help:
+                            </p>
+                            <ul className="mb-2 list-disc space-y-1 pl-6 text-[16px] leading-[1.7] text-gray-800">
+                              <li>
+                                <strong>Protein:</strong> include a source at every meal. Proposed targets during active weight loss are about 1.2 to 1.6 g per kg of body weight a day, but the right amount is individual. Ask your clinician first if you have kidney disease.
+                              </li>
+                              <li>
+                                <strong>Nausea:</strong> choose small, frequent meals and avoid large or high-fat ones.
+                              </li>
+                              <li>
+                                <strong>Constipation:</strong> drink enough fluid and increase fiber gradually.
+                              </li>
+                              <li>
+                                <strong>Muscle:</strong> aim for strength training about three times a week, plus 150 minutes of moderate aerobic activity, if your clinician agrees.
+                              </li>
+                              <li>
+                                <strong>Nutrients:</strong> ask whether you need checks or supplements for nutrients such as vitamin D, vitamin B12, iron and calcium.
+                              </li>
+                              <li>
+                                <strong>Eating disorders:</strong> tell your clinician about any current or past eating disorder before starting.
+                              </li>
+                            </ul>
+                            <p className="mb-2 text-[16px] leading-[1.75] text-gray-800">
+                              A registered dietitian can adapt this to your health history, medicines and food preferences.
+                            </p>
+                            <p className="text-[13px] leading-[1.6] text-gray-500">
+                              Source: 2025 joint advisory on nutrition and GLP-1 therapy from four US obesity, nutrition and lifestyle-medicine societies. The kidney-disease caution is the reviewer&apos;s addition.
+                            </p>
+                          </div>
+                        ) : (
+                          <p className="mb-3 text-[16px] leading-[1.75] text-gray-800">
+                            GLP-1s also tend to work best when combined with basic lifestyle habits like balanced nutrition and regular physical activity.
+                          </p>
+                        )}
                         <p className="text-[16px] leading-[1.75] text-gray-800">
                           That&apos;s why choosing a provider that offers proper medical screening and ongoing follow-up support is essential for both safety and long-term success.
                         </p>

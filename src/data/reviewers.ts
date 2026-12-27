@@ -53,6 +53,10 @@ export interface Reviewer {
   /** Byline override: a shorter role, or "" to show none (when the name and
    *  credentials already say it, e.g. "Dr. ..., MBBS"). Defaults to jobTitle. */
   bylineTitle?: string;
+  /** Profile eyebrow / roster role label. Defaults to "Medical reviewer".
+   *  Set to "Nutrition reviewer" for a nutritionist so the profile never
+   *  implies a prescribing clinician. */
+  roleLabel?: string;
   /** One line under the name: what the person is, in plain words. */
   headline: string;
   /** 40-60 words, third person. */
@@ -263,6 +267,75 @@ export const REVIEWERS: Reviewer[] = [
     scope: "Reviews the medical and scientific statements in the content she is assigned to. A review is listed on a page only once it has actually been done.",
     verticals: [],
     since: "2026-11",
+  },
+  {
+    slug: "maria-belen-riselli",
+    name: "María Belén Riselli Pesci",
+    // She asked to be listed as "Licensed Nutritionist (Argentina)" and holds no
+    // post-nominal letters, so credentials is empty: no "RD"/"MD" is invented.
+    credentials: [],
+    jobTitle: "Licensed Nutritionist (Argentina)",
+    roleLabel: "Nutrition reviewer",
+    headline: "Licensed nutritionist (Argentina) focused on women's hormonal health and GLP-1 patient nutrition.",
+    shortBio:
+      "María Belén Riselli Pesci is a licensed nutritionist in Argentina with seven years of experience in women's hormonal health, menopause, PCOS, insulin resistance and metabolic health. She supports patients on GLP-1 medications with guidance on protein intake, hydration, muscle preservation and digestive side effects, and runs a private practice in Córdoba.",
+    longBio: [
+      "María Belén Riselli Pesci is a licensed nutritionist with seven years of experience in women's hormonal health, menopause, PCOS, insulin resistance and metabolic health.",
+      "She supports patients using GLP-1 medications with personalized guidance on protein intake, hydration, muscle preservation and digestive side effects. She runs a private practice in Córdoba, Argentina, and works with patients online.",
+      "At Treatments Hub she reviews nutrition and GLP-1 patient-guidance content: dietary guidance, protein, hydration and nutrient advice, and lifestyle support during GLP-1 treatment. She does not review pricing, legal matters, company legitimacy or medication safety, which are outside a nutritionist's scope.",
+    ],
+    image: {
+      src: "/reviewers/maria-belen-riselli.jpg",
+      webp: "/reviewers/maria-belen-riselli.webp",
+      thumb: "/reviewers/maria-belen-riselli-160.webp",
+      width: 800,
+      height: 800,
+    },
+    licensure: [
+      {
+        title: "Licensed Nutritionist",
+        issuer: "Professional licensure, Argentina",
+        detail: "Practises as a licensed nutritionist in Córdoba, Argentina, and online.",
+      },
+    ],
+    education: [
+      {
+        degree: "Degree in Nutrition",
+        school: "Universidad Nacional de Córdoba",
+        location: "Argentina",
+        detail: "Graduated 2019. Training in clinical nutrition, metabolic health and dietary management.",
+      },
+    ],
+    experience: [
+      {
+        area: "Clinical nutrition",
+        items: [
+          "Seven years of practice in women's hormonal health, menopause, PCOS, insulin resistance and metabolic health",
+          "Nutrition support for patients using GLP-1 medications: protein intake, hydration, muscle preservation and digestive side effects",
+          "Private practice in Córdoba, Argentina, with online patients",
+        ],
+      },
+      {
+        area: "Content review",
+        items: [
+          "Reviews nutrition and GLP-1 patient-guidance content for Treatments Hub: dietary guidance, protein, hydration and nutrient advice, and lifestyle support during GLP-1 treatment",
+        ],
+      },
+    ],
+    specialties: [
+      "Women's hormonal health",
+      "Menopause",
+      "PCOS",
+      "Insulin resistance",
+      "Metabolic health",
+      "GLP-1 patient nutrition",
+    ],
+    selectedWork: [],
+    sameAs: [],
+    scope:
+      "Reviews the nutrition and GLP-1 patient-guidance content on a page: dietary guidance, protein/hydration/nutrient advice, and lifestyle support during GLP-1 treatment. Does not review pricing, legal matters, company legitimacy, or medication safety, which are outside a nutritionist's scope.",
+    verticals: ["weight-loss"],
+    since: "2026-12",
   },
 
 ];
@@ -1135,7 +1208,7 @@ export function reviewerPersonSchema(r: Reviewer) {
     "@type": "Person",
     "@id": `${reviewerUrl(r)}#person`,
     name: r.name,
-    honorificSuffix: r.credentials.join(", "),
+    ...(r.credentials.length ? { honorificSuffix: r.credentials.join(", ") } : {}),
     jobTitle: r.jobTitle,
     description: r.shortBio,
     url: reviewerUrl(r),
@@ -1194,10 +1267,34 @@ export function pageReviewSchema(path: string): Record<string, unknown> {
 // Extra reviewers shown on a page as "Medical reviewer" (staff wording, no
 // review claim). A page is only described as reviewed by someone through
 // REVIEW_LOG, with a date. Keyed by hub path.
-export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: string; lead?: boolean }[]> = {
+// `role: "nutrition"` marks a non-medical nutrition reviewer (a nutritionist,
+// not a prescribing clinician). Such a reviewer never takes the "Medically
+// reviewed by" slot; the bar renders a separate "Nutrition guidance reviewed
+// by" line, so the byline never implies a doctor.
+export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: string; lead?: boolean; role?: "nutrition" }[]> = {
   "/weight-loss/articles/best-tirzepatide-online": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-09", lead: true }],
-  "/weight-loss/articles/is-wellmedr-legit": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-10", lead: true }],
+  // Dec 26, 2026: María Belén Riselli Pesci (licensed nutritionist, Argentina)
+  // reviewed the nutrition and GLP-1 patient-guidance content on this page and
+  // returned the in-scope edits applied in the same change (the "Eating well
+  // during GLP-1 treatment" guidance, the eating-disorder screening bullet, and
+  // the "slow progress, review with your clinician" note). Scoped to nutrition;
+  // she did not review pricing, legal matters, legitimacy or medication safety.
+  "/weight-loss/articles/is-wellmedr-legit": [
+    { slug: "buddhini-dolapihilla", reviewedAt: "2026-11-10", lead: true },
+    { slug: "maria-belen-riselli", reviewedAt: "2026-12-26", role: "nutrition" },
+  ],
   "/weight-loss": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-25", lead: true }],
+  // Dec 26, 2026: María Belén Riselli Pesci (licensed nutritionist, Argentina)
+  // reviewed the nutrition and GLP-1 patient-guidance content on the altRx
+  // legitimacy page and returned the in-scope edits applied in the same change
+  // (the "Eating well during GLP-1 treatment" guidance, the "no dietitian" fix
+  // with the arrange-nutrition-support note, and the added-B12 nutrition note).
+  // Scoped to nutrition; she did not review pricing, legal matters, legitimacy
+  // or medication safety. The physician-scope (MD) safety edits she flagged are
+  // held for the physician reviewer and are not applied under her name.
+  "/weight-loss/articles/is-altrx-legit": [
+    { slug: "maria-belen-riselli", reviewedAt: "2026-12-26", role: "nutrition" },
+  ],
   "/weight-loss/reviews/eden": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-15", lead: true }],
   "/weight-loss/reviews/wellmedr": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-19", lead: true }],
   // Dec 1, 2026: Dr. Dolapihilla reviewed these two pages and returned clinical
@@ -1231,9 +1328,9 @@ export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: s
   "/weight-loss/glp1-price-changes": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-14", lead: true }],
 };
 
-export function getExtraPageReviewers(path: string): (Reviewer & { reviewedAt?: string; lead?: boolean })[] {
-  return (EXTRA_PAGE_REVIEWERS[path] ?? []).flatMap(({ slug, reviewedAt, lead }) => {
+export function getExtraPageReviewers(path: string): (Reviewer & { reviewedAt?: string; lead?: boolean; role?: "nutrition" })[] {
+  return (EXTRA_PAGE_REVIEWERS[path] ?? []).flatMap(({ slug, reviewedAt, lead, role }) => {
     const r = REVIEWERS.find((x) => x.slug === slug);
-    return r ? [{ ...r, reviewedAt, lead }] : [];
+    return r ? [{ ...r, reviewedAt, lead, role }] : [];
   });
 }

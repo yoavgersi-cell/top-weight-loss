@@ -107,11 +107,11 @@ export default async function ReviewerProfilePage({ params }: { params: Promise<
             <div className="min-w-0">
               <p className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-emerald-700">
                 <ShieldCheck className="h-4 w-4" strokeWidth={2.25} />
-                Medical reviewer
+                {r.roleLabel ?? "Medical reviewer"}
               </p>
               <h1 className="text-[28px] font-extrabold leading-[1.15] text-[#191919] sm:text-[34px]">
                 {r.name}
-                <span className="font-semibold text-gray-400">, {r.credentials.join(", ")}</span>
+                {r.credentials.length > 0 && <span className="font-semibold text-gray-400">, {r.credentials.join(", ")}</span>}
               </h1>
               <p className="mt-1 text-[16px] font-semibold text-[#191919]">{r.jobTitle}, Treatments Hub</p>
               <p className="mt-1 text-[15px] leading-relaxed text-gray-500">{r.headline}</p>
@@ -151,8 +151,18 @@ export default async function ReviewerProfilePage({ params }: { params: Promise<
           <h2 className="mb-2 text-[18px] font-bold text-[#191919]">What {r.name.split(" ")[0]} reviews on this site</h2>
           <p className="text-[16px] leading-[1.75] sm:text-[15px] text-gray-600">{r.scope}</p>
           <p className="mt-2 text-[14px] text-gray-500">
-            Pages she has reviewed carry a dated &ldquo;Reviewed for medical accuracy&rdquo; line; pages she has not yet
-            reviewed name her as the site&rsquo;s medical reviewer without a review date. The full policy is in{" "}
+            {r.roleLabel === "Nutrition reviewer" ? (
+              <>
+                Pages she has reviewed carry a dated &ldquo;Nutrition guidance reviewed by&rdquo; line. She reviews the
+                nutrition and patient-guidance content only, not medication safety, pricing or legitimacy. The full policy
+                is in{" "}
+              </>
+            ) : (
+              <>
+                Pages she has reviewed carry a dated &ldquo;Reviewed for medical accuracy&rdquo; line; pages she has not yet
+                reviewed name her as the site&rsquo;s medical reviewer without a review date. The full policy is in{" "}
+              </>
+            )}
             <Link href="/medical-review-policy" className={ext}>how we review</Link>.
           </p>
         </section>
