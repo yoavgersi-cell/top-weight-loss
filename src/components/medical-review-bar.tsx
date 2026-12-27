@@ -76,6 +76,10 @@ export function MedicalReviewBar({
   // A lead reviewer (flagged in EXTRA_PAGE_REVIEWERS) takes the main slot of
   // this same bar; the page's logged reviewer moves to a text line below.
   const leadExtra = getExtraPageReviewers(path).find((x) => x.lead && x.reviewedAt);
+  // Nutrition reviewers (nutritionists, not prescribing clinicians) get their
+  // own "Nutrition guidance reviewed by" line, never the "Medically reviewed by"
+  // slot, so the byline never implies a doctor reviewed the medication content.
+  const nutritionReviewers = getExtraPageReviewers(path).filter((x) => x.role === "nutrition" && x.reviewedAt);
   const review = leadExtra
     ? ({ reviewedAt: leadExtra.reviewedAt, reviewerProfile: leadExtra } as unknown as NonNullable<typeof pageReview>)
     : pageReview;
@@ -215,6 +219,21 @@ export function MedicalReviewBar({
             </Link>
           </p>
         )}
+        {nutritionReviewers.map((n) => (
+          <p key={n.slug} className="mt-px text-[11px] leading-[1.45] text-gray-400 sm:mt-0.5 sm:text-[12px] sm:text-gray-500">
+            Nutrition guidance reviewed by{" "}
+            <Link href={reviewerPath(n)} className="font-medium text-gray-500 hover:text-[#0C4B75] hover:underline sm:text-gray-600">
+              {n.name}
+            </Link>
+            {(n.bylineTitle ?? n.jobTitle) && <span className="text-gray-400">, {n.bylineTitle ?? n.jobTitle}</span>}
+            {n.reviewedAt && (
+              <>
+                {" · "}
+                <time dateTime={n.reviewedAt}>{formatDate(n.reviewedAt)}</time>
+              </>
+            )}
+          </p>
+        ))}
         {!compact && <p className="mt-1 text-[12px] leading-none sm:mt-1.5 sm:text-[12.5px]">{policy}</p>}
       </div>
     </div>

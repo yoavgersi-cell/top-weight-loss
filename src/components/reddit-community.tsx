@@ -26,6 +26,10 @@ export type RedditThread = {
   // testimonial contains an unsupported or safety-relevant claim: the quote is
   // never altered, the note sits beside it. Added only on a logged review.
   clinicianNote?: string;
+  // A source-cited safety note (FDA / drug label) shown beside the excerpt.
+  // NOT attributed to any reviewer - it stands on its own citation. Used when a
+  // verbatim post describes something FDA or a label advises against.
+  safetyNote?: string;
 };
 
 export const REDDIT_COMMUNITY_FEEDBACK: Record<
@@ -74,6 +78,8 @@ export const REDDIT_COMMUNITY_FEEDBACK: Record<
             body: "No I get it. I think the main concern I'm noticing from everyone with altrx is having to protect your payment method. Otherwise, I've had a great experience so far and I've read some good things about Evoluciona",
           },
         ],
+        safetyNote:
+          "Safety note (FDA, concerns with unapproved GLP-1 drugs, current as of Dec 18, 2026): Do not follow this example. FDA advises against using an injectable GLP-1 that arrives warm or without enough refrigeration. Contact the pharmacy for a replacement.",
       },
       {
         author: "Any_Style_4939",
@@ -101,6 +107,10 @@ export const REDDIT_COMMUNITY_FEEDBACK: Record<
             body: "Tell me how you like Strive once you try them. I got the same deal from ALTRx! I tried my first shot the previous week and unfortunately for me it dehydrated me so bad even after having electrolytes & caused arthritis type of pains which went away as the medication levels dropped over the week. I was excited about Strive but looks like my body can't do additives! Would love to hear your experience with strive.",
           },
         ],
+        clinicianNote:
+          "Nutrition note (María Belén, Licensed Nutritionist): Added B12 does not replace a review of your diet or nutrient levels.",
+        safetyNote:
+          "Safety note (tirzepatide prescribing information): 15 mg is the maximum dose, not a starting dose. The labelled start is 2.5 mg once weekly for four weeks, increased in 2.5 mg steps no faster than every four weeks. A starting or restarting dose is a prescriber's decision.",
       },
     ],
     takeaway:
@@ -683,6 +693,11 @@ function ThreadCard({
       {thread.clinicianNote && (
         <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900">
           {thread.clinicianNote}
+        </p>
+      )}
+      {thread.safetyNote && (
+        <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900">
+          {thread.safetyNote}
         </p>
       )}
 

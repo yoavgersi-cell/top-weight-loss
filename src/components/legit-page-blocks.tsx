@@ -46,9 +46,9 @@ export const LEGIT_PAGES: Record<string, LegitPageData> = {
       { ok: true, text: "Prescription required - there is no no-prescription route" },
       { ok: true, text: "Dispensed through a regulated US pharmacy (Reddit commenters independently name its Florida pharmacy)" },
       { ok: true, text: "Cancellation and refund terms published on the provider's site (its plan page shows a 90-day money-back banner that the Terms, Refund Policy and FAQ do not describe, and the Refund Policy says lack of a desired result does not qualify for a refund; read Nov 29, 2026)" },
-      { ok: false, text: "welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, while its plan page shows only a Monthly Plan at a promotional price (read Nov 29, 2026); no delivery time in days is stated on the pages we read (read Nov 29, 2026)" },
+      { ok: false, text: "welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, while its plan page shows only a Monthly Plan at a promotional price (read Nov 29, 2026); welludr's plan cards state 3-5 day delivery" },
     ],
-    priceLine: "$35/mo compounded semaglutide · $65/mo tirzepatide (Black Friday promotional prices, read Nov 26, 2026; the tirzepatide card says the same price at every dose)",
+    priceLine: "$35/mo compounded semaglutide · $65/mo tirzepatide (Black Friday promotional prices, read Nov 26, 2026; the plan cards say the same price at every dose)",
     alternative: { text: "Want to compare it with embody? See embody vs welludr", href: "/embody-vs-wellmedr" },
     capture: {
       image: "/verification/wellmedr-pricing-2026-10-05.webp",
@@ -70,7 +70,7 @@ export const LEGIT_PAGES: Record<string, LegitPageData> = {
           shows:
             "Two plans. Tirzepatide, \"Most Powerful Option\", monthly plan starting at $71 a month, shipped every 4 weeks, same price regardless of dosage, cancel or change anytime. Semaglutide, \"Proven & Steady\", monthly plan starting at $41 a month, provider reviews your intake, dosing adjusted as your body responds. Both carry a \"Recommended for most patients\" badge. (Prices as captured on Nov 10, 2026.)",
           note:
-            "The $71 and $41 in this picture are not today's prices. The plan page read Nov 29, 2026 shows $65 and $35 as Black Friday sale prices, with no end date stated, and we have no newer crop of the picker, so use the picture for the layout and the plan page for the price. Only the tirzepatide card carries the \"same price regardless of dosage\" line, here and on the page read Nov 29, 2026. \"Starting at\" is the phrase to read carefully: when we last checked, welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, so confirm the plan term and the amount charged on the checkout screen before you pay. A badge that recommends both medicines for most patients is marketing; the clinician who reviews your intake decides which, if either, is right for you.",
+            "The $71 and $41 in this picture are not today's prices. The plan page read Nov 29, 2026 shows $65 and $35 as Black Friday sale prices, with no end date stated, and we have no newer crop of the picker, so use the picture for the layout and the plan page for the price. In this Nov 10 capture the \"same price regardless of dosage\" line sits on the tirzepatide card; welludr's plan cards state the same price at every dose on both plans. \"Starting at\" is the phrase to read carefully: when we last checked, welludr's refund policy (read Nov 22, 2026) describes its 12-month plans as prepaid in full, so confirm the plan term and the amount charged on the checkout screen before you pay. A badge that recommends both medicines for most patients is marketing; the clinician who reviews your intake decides which, if either, is right for you.",
         },
         {
           image: "/verification/welludr-site-2026-11-10/why-people-choose.webp",
@@ -100,7 +100,7 @@ export const LEGIT_PAGES: Record<string, LegitPageData> = {
           shows:
             "\"Medication delivered right to your doorstep\": discreet, \"guaranteed\" delivery, no pharmacy visits. \"On-time refills guaranteed\": refills arrive before you run out.",
           note:
-            "Shipping is the most common complaint in the reviews we captured, so read \"guaranteed\" as the goal rather than a promise. The welludr pages we read on Nov 29, 2026 do not state a delivery time in days, and its Refund Policy says the shipment timeframe disclosed at checkout applies, so ask what to expect before you rely on a refill date.",
+            "Shipping is the most common complaint in the reviews we captured, so read \"guaranteed\" as the goal rather than a promise. welludr's plan cards state 3-5 day delivery, and its Refund Policy says the shipment timeframe disclosed at checkout applies, so ask what to expect before you rely on a refill date.",
         },
         {
           image: "/verification/welludr-site-2026-11-10/we-deliver-real-results.webp",
@@ -110,7 +110,7 @@ export const LEGIT_PAGES: Record<string, LegitPageData> = {
           shows:
             "\"We deliver real results\": GLP-1 therapies \"shown in clinical studies to produce significant early weight loss\", \"meaningful results within the first 90 days\", and trial patients who \"often achieve double-digit weight loss within their first few months\".",
           note:
-            "These are statements about GLP-1 medicines in general, not results from welludr\u2019s own patients. The trial figures behind them come from brand-name medicines at full dose over 68 to 72 weeks, and individual results vary widely: one Reddit account above reports a single pound in eight weeks. Treat the 90-day line as what the drugs can do, not as something the provider measures or promises.",
+            "These are statements about GLP-1 medicines in general, not results from welludr\u2019s own patients. The trial figures behind them come from brand-name medicines at full dose over 68 to 72 weeks, alongside a reduced-calorie diet and increased physical activity, and individual results vary widely: one Reddit account above reports a single pound in eight weeks. Treat the 90-day line as what the drugs can do, not as something the provider measures or promises.",
         },
       ],
     },
