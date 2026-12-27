@@ -157,7 +157,12 @@ export function MedicalReviewBar({
   return (
     <>
     <div className={`flex min-w-0 items-start gap-2.5 ${className}`} data-review-status={review ? "reviewed" : "staff"}>
-      <ReviewerBubble reviewer={bubble} trigger={portraitImg} className="shrink-0 [&>button]:font-normal [&>button]:no-underline" />
+      {/* Some reviewers (operator rule, e.g. Francheska Capistrano) never show a
+          portrait in the inline byline; the credit is text only. The name still
+          opens the reviewer bubble, and the profile page keeps her portrait. */}
+      {!reviewer.noBylinePhoto && (
+        <ReviewerBubble reviewer={bubble} trigger={portraitImg} className="shrink-0 [&>button]:font-normal [&>button]:no-underline" />
+      )}
       <div className={`min-w-0 ${compact ? "text-[12.5px] leading-[1.4]" : "text-[13px] leading-[1.45]"}`}>
         <p className={compact ? "text-gray-700 [text-wrap:balance]" : "text-gray-700"}>
           {/* Phones: the name leads and the "reviewed for medical accuracy"
