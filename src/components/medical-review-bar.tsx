@@ -111,7 +111,9 @@ export function MedicalReviewBar({
     ],
     specialties: reviewer.specialties,
     since: reviewer.since,
-    image: { thumb: reviewer.image.thumb, webp: reviewer.image.webp },
+    // Reviewers flagged noBylinePhoto carry no image into the bubble either, so
+    // the popup shows no portrait anywhere (the profile page still has it).
+    image: reviewer.noBylinePhoto ? undefined : { thumb: reviewer.image.thumb, webp: reviewer.image.webp },
     profileHref: profile,
     linkedin: reviewer.linkedin,
     reviewedAt: review?.reviewedAt,
