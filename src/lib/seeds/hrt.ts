@@ -13,6 +13,7 @@ import { HRT_TESTOSTERONE_FOR_WOMEN } from "./hrt-articles/testosterone-for-wome
 import { HRT_MHT_2026_CHANGES } from "./hrt-articles/menopause-hormone-therapy-2026";
 import { HRT_ESTROGEN_PATCH_SHORTAGE } from "./hrt-articles/estrogen-patch-shortage";
 import { HRT_FOR_MENOPAUSE_GUIDE } from "./hrt-articles/hrt-for-menopause-guide";
+import { HRT_MEDICARE_MENOPAUSE_GAP } from "./hrt-articles/medicare-menopause-telehealth-gap";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // HRT (menopause / hormone replacement therapy) vertical
@@ -1393,7 +1394,7 @@ export function hrtSeed(base: SiteConfig): SiteConfig {
     battles: [...battles, ...HRT_BATTLES_PORTED],
     // Ported pillars and brand pages first, then the hub's own guides.
     // Deduped by slug (first wins): the legit articles were listed twice, which put the same URL in the sitemap twice (Nov 13, 2026 audit).
-    articles: [...new Map([...HRT_GUIDES_PORTED, ...articles, HRT_TESTOSTERONE_FOR_WOMEN, HRT_MHT_2026_CHANGES, HRT_ESTROGEN_PATCH_SHORTAGE, HRT_FOR_MENOPAUSE_GUIDE].map((a) => [a.slug, a] as const)).values()],
+    articles: [...new Map([...HRT_GUIDES_PORTED, ...articles, HRT_TESTOSTERONE_FOR_WOMEN, HRT_MHT_2026_CHANGES, HRT_ESTROGEN_PATCH_SHORTAGE, HRT_FOR_MENOPAUSE_GUIDE, HRT_MEDICARE_MENOPAUSE_GAP].map((a) => [a.slug, a] as const)).values()],
     faqs,
   };
 }
