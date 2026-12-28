@@ -15,7 +15,7 @@ import { pageReviewSchema } from "@/data/reviewers";
 import { getConfig } from "@/lib/config-store";
 import type { Provider, TrustpilotReview } from "@/lib/config";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 // ───── GLP-1 provider customer support, compared ─────
 // Every figure on this page is computed at render time from the customer

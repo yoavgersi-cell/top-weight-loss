@@ -28,7 +28,7 @@ import { getConfig } from "@/lib/config-store";
 // estimated.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/glp1-pills-vs-injections";
 const PAGE_PUBLISHED = "2026-08-09";

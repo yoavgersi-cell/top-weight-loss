@@ -14,7 +14,7 @@ import { LastUpdated } from "@/components/last-updated";
 import { PriceIndex } from "@/components/price-index";
 import { MedicalSources, TrustDisclosure } from "@/components/medical-sources";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/switch-from-ozempic";
 const TITLE = "Switch From Ozempic to Compounded Semaglutide (2026)";

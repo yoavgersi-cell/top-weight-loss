@@ -13,7 +13,7 @@ import { medicalWebPageFields } from "@/lib/medical-schema";
 import { getConfig } from "@/lib/config-store";
 import { BRAND_SHELF, PRICE_DATA_UPDATED, PRICE_INDEX, PRICE_INDEX_LATEST_READ, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 // ───── GLP-1 cost calculator ─────
 // Multiplies the verified price index out over a chosen number of months.

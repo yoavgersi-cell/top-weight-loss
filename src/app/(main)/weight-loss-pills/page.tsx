@@ -40,7 +40,7 @@ const PILL_PROVIDER_IDS = ["embody", "trimrx", "medvi", "shed"];
 // these three providers, in this order (welludr's provider id is "wellmedr").
 const TOP_THREE_PICK_IDS = ["embody", "wellmedr", "eden"];
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/weight-loss-pills";
 const PAGE_PUBLISHED = "2026-08-01";

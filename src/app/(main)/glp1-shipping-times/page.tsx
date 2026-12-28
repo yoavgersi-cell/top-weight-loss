@@ -16,7 +16,7 @@ import { getConfig } from "@/lib/config-store";
 import { PRICE_INDEX, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 import type { Provider, TrustpilotReview } from "@/lib/config";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 // ───── GLP-1 shipping times by provider ─────
 // Two columns of fact, kept apart on purpose: (1) what each provider PUBLISHES

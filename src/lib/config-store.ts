@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { TRUSTPILOT_DATA_REMOVED } from "@/lib/trustpilot-display";
 import { resolveContentPath, resolveInternalPath } from "@/lib/path-redirects";
 import { put, list } from "@vercel/blob";
@@ -21,6 +23,36 @@ const BLOB_KEY = "site-config.json";
 function blobKeyFor(vertical: string): string {
   return vertical === DEFAULT_VERTICAL ? BLOB_KEY : `site-config-${vertical}.json`;
 }
+
+// Cached raw read of a config snapshot: the Blob SDK `list()` lookup plus the
+// `fetch` of the snapshot JSON. Wrapping both in `unstable_cache` means the
+// (previously uncached) `list()` round-trip and the fetch happen at most once
+// per revalidate window per server instance, instead of on every getConfig call
+// (layout, footer, generateMetadata and page body each called it, 4-6x per
+// render). The blob key is the cache-key argument, so each vertical caches
+// independently. Tagged "site-config" so PUT /api/config's
+// `revalidateTag("site-config", "max")` + `revalidatePath("/", "layout")` purge
+// this entry and operator /admin edits go live on the next request. revalidate
+// 3600 matches the long-tail ISR window; the on-demand purge keeps publishes
+// instant regardless of the timer. The inner `fetch` is intentionally left
+// uncached (Next 16's default) so the retry loop re-hits the network on a
+// transient blob error; `unstable_cache` persists the successful result.
+const readConfigBlob = unstable_cache(
+  async (blobKey: string): Promise<Partial<SiteConfig> | null> => {
+    const { blobs } = await list({ prefix: blobKey });
+    if (blobs.length === 0) return null;
+    let res: Response | null = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      res = await fetch(blobs[0].url);
+      if (res.ok) break;
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
+    }
+    if (res && res.ok) return (await res.json()) as Partial<SiteConfig>;
+    return null;
+  },
+  ["site-config-blob"],
+  { tags: ["site-config"], revalidate: 3600 },
+);
 
 // A brand-new vertical starts empty - no providers, reviews, comparisons, or
 // articles. The operator fills it entirely through the CMS (same editor as
@@ -83,18 +115,15 @@ const CODE_AUTHORITATIVE_BLOB_ARTICLES = new Set([
 // purged by the save route). A `cache: "no-store"` read here used to opt every
 // page that calls getConfig out of static rendering: on Vercel that was a MISS
 // with "private, no-store" on every URL, including the homepage.
-async function getVerticalConfig(vertical: string): Promise<SiteConfig> {
+const getVerticalConfigUncached = async (vertical: string): Promise<SiteConfig> => {
   const base = seedForVertical(vertical);
   if (CODE_AUTHORITATIVE_VERTICALS.has(vertical)) {
     return normalizeBrandCasing(base, `/${vertical}`);
   }
   try {
-    const key = blobKeyFor(vertical);
-    const { blobs } = await list({ prefix: key });
-    if (blobs.length > 0) {
-      const res = await fetch(blobs[0].url, { next: { revalidate: 60, tags: ["site-config"] } });
-      if (res.ok) {
-        const saved = (await res.json()) as Partial<SiteConfig>;
+    const saved = await readConfigBlob(blobKeyFor(vertical));
+    if (saved) {
+      {
         // Articles added in code after the last CMS save still ship: the
         // saved list wins for slugs it has, and new seed articles append.
         // A few articles are code-authoritative: their seed version replaces
@@ -118,7 +147,12 @@ async function getVerticalConfig(vertical: string): Promise<SiteConfig> {
     // fall through to the code skeleton
   }
   return normalizeBrandCasing(base, `/${vertical}`);
-}
+};
+
+// React `cache()` dedupes to one call per render pass, so the 4-6 getConfig
+// calls across layout, footer, generateMetadata and the page body each
+// regeneration run the blob read + seed merge once instead of repeatedly.
+const getVerticalConfig = cache(getVerticalConfigUncached);
 
 // Default Trustpilot reviews per provider id. Shown on battle pages until the
 // provider's reviews are edited in the admin CMS, which then takes precedence.
@@ -4997,24 +5031,20 @@ function buildInitialConfig(): SiteConfig {
 // bare defaults - which would drop CMS-only content and 404 those pages.
 let lastGoodConfig: SiteConfig | null = null;
 
-export async function getConfig(vertical: string = DEFAULT_VERTICAL): Promise<SiteConfig> {
+const getConfigUncached = async (vertical: string = DEFAULT_VERTICAL): Promise<SiteConfig> => {
   // Non-weight-loss verticals load from their own blob with no weight-loss
   // seeding. weight-loss keeps its original, fully-seeded path below unchanged.
   if (vertical !== DEFAULT_VERTICAL) {
     return getVerticalConfig(vertical);
   }
   try {
-    const { blobs } = await list({ prefix: BLOB_KEY });
-    if (blobs.length > 0) {
-      // Retry the blob fetch a few times before giving up on this request.
-      let res: Response | null = null;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        res = await fetch(blobs[0].url, { next: { revalidate: 60, tags: ["site-config"] } });
-        if (res.ok) break;
-        if (attempt < 2) await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
-      }
-      if (res && res.ok) {
-        const saved = (await res.json()) as Partial<SiteConfig>;
+    // The list() + fetch (with retry) now live in readConfigBlob, cached in
+    // Next's data cache (tag "site-config", revalidate 3600). The heavy
+    // buildInitialConfig()/normalizeBrandCasing merge below still runs per
+    // render pass, but React cache() around getConfig dedupes it to once.
+    const saved = await readConfigBlob(BLOB_KEY);
+    if (saved) {
+      {
         const initial = buildInitialConfig();
         // Merge providers: keep saved, add new defaults by id
         // Seed lookup tolerant of admin-recreated providers whose ids differ
@@ -5308,7 +5338,14 @@ export async function getConfig(vertical: string = DEFAULT_VERTICAL): Promise<Si
   // Prefer the last successfully-loaded config over bare defaults so a
   // transient blob failure never wipes CMS content (or 404s CMS-only pages).
   return lastGoodConfig ?? normalizeBrandCasing(buildInitialConfig());
-}
+};
+
+// React `cache()` memoizes per render pass: the 4-6 getConfig calls across
+// layout, footer, generateMetadata and the page body during one regeneration
+// now run the blob read + seed merge once instead of repeatedly. Cross-render
+// freshness and the operator purge are handled by readConfigBlob's data-cache
+// tag ("site-config").
+export const getConfig = cache(getConfigUncached);
 
 export async function saveConfig(config: SiteConfig, vertical: string = DEFAULT_VERTICAL): Promise<void> {
   await put(blobKeyFor(vertical), JSON.stringify(config, null, 2), {
