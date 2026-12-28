@@ -39,6 +39,8 @@ const S = {
 
 export const HRT_MEDICARE_MENOPAUSE_GAP: ArticleData = {
   slug: "medicare-menopause-telehealth-gap",
+  image: "/article-images/medicare-menopause-telehealth-gap.webp",
+  imageAlt: "An older woman at a kitchen table using a laptop for a menopause telehealth visit with her insurance card",
   // IMAGE PENDING: scripts/article-image.mjs returned 429 credit_balance_exhausted
   // on 2026-12-28, so no hero image was generated. The card and masthead fall
   // back to heroColor; the Article schema falls back to the default OG image —
