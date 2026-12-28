@@ -55,7 +55,7 @@ import {
   type Flag,
 } from "@/lib/transparency-scorecard";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 // ───── GLP-1 price tracker ─────
 // The public, dated record of online GLP-1 prices: the current verified index,

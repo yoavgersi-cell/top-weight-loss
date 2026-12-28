@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ReviewPageView, reviewMetadata } from "@/components/pages/review-page";
 import { ROOT_CONTEXT } from "@/lib/site-context";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 // Legacy root URL (the proxy 301s it to the hub); cached on demand, none prerendered.
 export const generateStaticParams = () => [];

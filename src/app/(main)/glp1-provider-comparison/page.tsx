@@ -25,7 +25,7 @@ import { FdaSafetyUpdate } from "@/components/fda-safety-update";
 // is thin. Every figure below is dated; change a figure only with a new
 // verification.
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/glp1-provider-comparison";
 const TITLE = "GLP-1 Provider Comparison 2026: Prices, Reviews, Real Costs";

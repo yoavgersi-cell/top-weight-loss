@@ -5,7 +5,7 @@ import { hubContext } from "@/lib/site-context";
 import { BattlePageView, battleMetadata } from "@/components/pages/battle-page";
 import { comparisonParams } from "@/lib/static-params";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const generateStaticParams = comparisonParams;
 

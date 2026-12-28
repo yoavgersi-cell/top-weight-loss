@@ -11,7 +11,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LastUpdated } from "@/components/last-updated";
 import { getConfig } from "@/lib/config-store";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/retatrutide-weight-loss";
 

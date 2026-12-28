@@ -35,7 +35,7 @@ import {
 } from "@/lib/ed-price-feed";
 import { longDate } from "@/lib/price-feed";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const generateStaticParams = () => [{ battleSlug: "ed" }];
 

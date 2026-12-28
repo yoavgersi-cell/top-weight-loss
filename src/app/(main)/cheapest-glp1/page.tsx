@@ -15,7 +15,7 @@ import { PRICE_INDEX, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 import { ProductCarousel } from "@/components/product-carousel";
 import { MedicalSources, TrustDisclosure } from "@/components/medical-sources";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/cheapest-glp1";
 const TITLE = "Cheapest GLP-1 in 2026: Real Prices From 8 Providers";

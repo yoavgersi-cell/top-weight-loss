@@ -11,7 +11,7 @@ import { LastUpdated } from "@/components/last-updated";
 import { CONTENT_LAST_UPDATED } from "@/lib/config";
 import { getConfig } from "@/lib/config-store";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/ozempic-alternatives";
 const TITLE = "Ozempic, Wegovy & Mounjaro Alternatives (2027)";

@@ -5,7 +5,7 @@ import { hubContext } from "@/lib/site-context";
 import { ReviewPageView, reviewMetadata } from "@/components/pages/review-page";
 import { reviewParams } from "@/lib/static-params";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const generateStaticParams = reviewParams;
 

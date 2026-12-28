@@ -10,7 +10,7 @@ import { Glp1PriceCharts, type ProviderBar, type BrandBand } from "@/components/
 import { getConfig } from "@/lib/config-store";
 import { PRICE_INDEX, BRAND_SHELF, PRICE_INDEX_VERIFIED, PRICE_CHANGELOG } from "@/lib/price-index";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/glp1-weight-loss-statistics";
 // The month in the title and hero follows the index's verification date, so

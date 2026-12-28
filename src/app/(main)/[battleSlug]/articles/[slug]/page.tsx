@@ -5,7 +5,7 @@ import { hubContext } from "@/lib/site-context";
 import { ArticlePageView, articleMetadata } from "@/components/pages/article-page";
 import { articleParams } from "@/lib/static-params";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const generateStaticParams = articleParams;
 

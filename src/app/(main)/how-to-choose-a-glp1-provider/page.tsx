@@ -15,7 +15,7 @@ import { MedicalSources, TrustDisclosure } from "@/components/medical-sources";
 import { getConfig } from "@/lib/config-store";
 import { PRICE_INDEX, PRICE_INDEX_VERIFIED } from "@/lib/price-index";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const CANONICAL = "https://www.treatmentshub.com/weight-loss/how-to-choose-a-glp1-provider";
 const TITLE = "How to Choose a GLP-1 Provider: 12 Checks Before You Sign Up";
