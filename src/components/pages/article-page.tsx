@@ -664,6 +664,22 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
       title="Paying cash? Our top 2 picks"
       subtitle="Two all-inclusive compounded semaglutide plans (compounded medication is not FDA-approved) at a fraction of Ro's cash price - the same cards, verified pricing and ratings as our full comparison."
     />
+  ) : slug === "zepbound-vs-wegovy-cost" ? (
+    // Dec 29, 2026: the "-cost" slug suppresses the default top-2 block, but a
+    // cost+coverage page benefits from the cash-price providers. Same ranked
+    // cards, verified prices and scores as the full comparison; no ranking
+    // change. Compounded medication is not FDA-approved - and is not Zepbound
+    // or Wegovy.
+    <TopProvidersBlock
+      config={config}
+      linkPrefix={ctx.prefix}
+      limit={2}
+      providerIds={[...TOP_TWO_PICK_IDS]}
+      order="given"
+      introMode="short"
+      title="Paying cash? Our top 2 picks"
+      subtitle="Two all-inclusive compounded GLP-1 plans (compounded semaglutide and tirzepatide are not FDA-approved and are not Zepbound or Wegovy) at a fraction of brand cash price - the same cards, verified pricing and ratings as our full comparison."
+    />
   ) : isWelludrVsCollective ? (
     <TopProvidersBlock
       config={config}
