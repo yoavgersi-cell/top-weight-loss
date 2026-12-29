@@ -81,7 +81,7 @@ export const zepboundVsWegovyCostArticle: Article = {
         S.surmount5,
         "SURMOUNT-5, NEJM 2025",
       )}. The $14,988 and $18,948 figures are 12 times the lowest verified monthly brand figure for each drug. Compounded ranges are explained in the compounded section below, including the promotional and per-28-day caveats.</p>
-<p>Two things stand out. First, the brands are close enough that price alone will not pick one. Second, the gap between either brand and its compounded equivalent is the real money: Wegovy's $1,579 is about 45 times welludr's $35 compounded semaglutide and about 16 times eden's flat $99, while Zepbound's $1,249 is roughly 10 to 25 times the compounded tirzepatide figures depending on the provider.</p>`,
+<p>Two things stand out. First, the brands are close enough that price alone will not pick one. Second, the gap between either brand and its compounded equivalent is the real money: Wegovy's $1,579 is about 45 times welludr's $35 compounded semaglutide and about 16 times eden's flat $99, while Zepbound's $1,249 is about 19 times welludr's $65 compounded tirzepatide and about 13 times embody's flat $99.</p>`,
     },
     {
       heading: "What is Zepbound and what is Wegovy approved for?",
