@@ -1301,9 +1301,17 @@ export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: s
   // (the "Eating well during GLP-1 treatment" guidance, the "no dietitian" fix
   // with the arrange-nutrition-support note, and the added-B12 nutrition note).
   // Scoped to nutrition; she did not review pricing, legal matters, legitimacy
-  // or medication safety. The physician-scope (MD) safety edits she flagged are
-  // held for the physician reviewer and are not applied under her name.
+  // or medication safety. She stays the nutrition (secondary) reviewer.
+  // Dec 28, 2026: Dr. B. Dolapihilla, MBBS, reviewed the page as lead medical
+  // reviewer. The physician-scope safety edits previously held for a physician
+  // are now applied under her name, dated 2026-12-28: Ozempic is not FDA-approved
+  // for weight loss and such use is off-label; the tirzepatide dosing note (2.5 mg
+  // recommended starting dose, 15 mg weekly the maximum, not a starting dose);
+  // and the pancreatitis, gallbladder, severe-GI and dehydration/kidney-injury
+  // safety warnings (already sourced to the FDA labels in the safety section).
+  // Logged as a real, dated review. The bar now renders two reviewers.
   "/weight-loss/articles/is-altrx-legit": [
+    { slug: "buddhini-dolapihilla", reviewedAt: "2026-12-28", lead: true },
     { slug: "maria-belen-riselli", reviewedAt: "2026-12-26", role: "nutrition" },
   ],
   "/weight-loss/reviews/eden": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-11-15", lead: true }],
@@ -1337,6 +1345,26 @@ export const EXTRA_PAGE_REVIEWERS: Record<string, { slug: string; reviewedAt?: s
   // First logged review of the tracker since #724 removed the invalid Francheska stamp;
   // the page had no reviewer until now, which was correct.
   "/weight-loss/glp1-price-changes": [{ slug: "buddhini-dolapihilla", reviewedAt: "2026-12-14", lead: true }],
+  // Dec 28, 2026: Dr. B. Dolapihilla, MBBS, reviewed the Medicare menopause
+  // telehealth gap article as sole medical reviewer and returned 13 clinical
+  // corrections, applied in the same change: Original Medicare = Parts A+B with
+  // Part D obtained separately; medically necessary Part B consultations/
+  // telehealth; Part D coverage depends on formulary, formulation, tier and
+  // prior authorisation; telehealth extension through Dec 31, 2027 verified;
+  // 20% coinsurance after the Part B deductible only when Medicare assignment is
+  // accepted; certain compounded ingredients may qualify for Part D; dropped the
+  // unsupported "cheaper" price comparison on FDA-approved HRT; corrected the
+  // opt-out rule (opted-out clinicians may accept private payment under compliant
+  // private contracts); added individualised risk-benefit assessment (esp.
+  // initiating systemic HRT after age 60 or >10 years post-menopause; no
+  // automatic stop at 65); compounded transdermal progesterone creams may give
+  // inadequate endometrial protection; low-dose vaginal estrogen generally needs
+  // no added progestogen; disclaimer updated for the Feb 2026 FDA labelling
+  // changes; and removed the unsupported "million-plus women" extrapolation from
+  // the Baik 2024 prevalence. Sole reviewer; no other reviewer reviewed this page.
+  "/hrt/articles/medicare-menopause-telehealth-gap": [
+    { slug: "buddhini-dolapihilla", reviewedAt: "2026-12-28", lead: true },
+  ],
 };
 
 export function getExtraPageReviewers(path: string): (Reviewer & { reviewedAt?: string; lead?: boolean; role?: "nutrition" })[] {
