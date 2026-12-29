@@ -19,6 +19,7 @@ import { isEdenLegitArticle } from "./is-eden-legit";
 import { edenCostArticle } from "./eden-cost";
 import { semaglutideSideEffectsGuideArticle } from "./semaglutide-side-effects-guide";
 import { doGlp1PensNeedRefrigerationArticle } from "./do-glp1-pens-need-refrigeration";
+import { zepboundVsWegovyCostArticle } from "./zepbound-vs-wegovy-cost";
 import { trueCostTable, budgetList } from "@/lib/true-cost";
 
 export interface Article {
@@ -2871,4 +2872,5 @@ export const articles: Article[] = [
   isEdenLegitArticle,
   edenCostArticle,
   doGlp1PensNeedRefrigerationArticle,
+  zepboundVsWegovyCostArticle,
 ];
