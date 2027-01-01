@@ -501,20 +501,20 @@ function HomePressLine() {
         </Link>
         , distributed via GlobeNewswire, appeared on
       </p>
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-0 gap-y-4 sm:gap-x-10">
         {PRESS_PLACEMENTS.map((p) => (
           <a
             key={p.src}
             href={p.href}
             target="_blank"
             rel="nofollow noopener noreferrer"
-            className="inline-flex items-center opacity-60 transition-opacity duration-200 hover:opacity-100"
+            className="inline-flex basis-1/3 items-center justify-center opacity-60 transition-opacity duration-200 hover:opacity-100 sm:basis-auto"
           >
             <Image
               src={p.src}
               {...imgDims(p.src)}
               alt={p.alt}
-              className={`w-auto object-contain ${p.h ? "" : "h-[28px]"}`}
+              className={`max-w-full w-auto object-contain ${p.h ? "" : "h-[28px]"}`}
               style={p.h ? { height: `${p.h}px` } : undefined}
             />
           </a>
@@ -874,7 +874,7 @@ export async function HubHome() {
                   <div
                     key={`${p.id}-${i}`}
                     aria-hidden={i >= shelfProviders.length}
-                    className="mr-10 flex h-[26px] w-[84px] shrink-0 items-center justify-center opacity-55 grayscale sm:mr-16 sm:h-[28px] sm:w-[104px]"
+                    className="mr-6 flex h-[26px] w-[84px] shrink-0 items-center justify-center opacity-55 grayscale sm:mr-16 sm:h-[28px] sm:w-[104px]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.logo} {...imgDims(p.logo)} alt={`${p.name} logo`} className="max-h-full max-w-full object-contain" />
