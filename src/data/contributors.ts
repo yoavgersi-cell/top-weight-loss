@@ -70,12 +70,55 @@ export interface Contributor {
   verified: boolean;
   /** Month the contributor joined the network, YYYY-MM. */
   since?: string;
+  /** Optional headshot path (e.g. "/contributors/anup-patel.webp"). When absent,
+   *  the UI falls back to the neutral default avatar. */
+  image?: string;
+  /** Optional conflict-of-interest / editorial-independence note, shown
+   *  prominently on the profile. Verbatim-approved text only. */
+  disclosure?: string;
 }
 
 // No contributors yet. The network launched on the date in the /contribute
 // page's PUBLISHED constant; this array is filled only with real, verified
 // people. An empty array renders the directory's professional empty state.
-export const CONTRIBUTORS: Contributor[] = [];
+export const CONTRIBUTORS: Contributor[] = [
+  {
+    id: "anup-patel",
+    slug: "anup-patel",
+    name: "Anup Patel",
+    credentials: ["MD"],
+    role: "Board-Certified Internal Medicine Physician",
+    affiliation: "Apricove",
+    bio: "Anup Patel, MD, is a board-certified internal medicine physician and the founder of Apricove, a physician-led online practice. He completed his internal medicine residency at LSU Health Shreveport and has experience in hospital and outpatient medicine. He is licensed in North Carolina, Florida, Illinois, Texas and Georgia, and contributes clinical commentary on GLP-1 weight management, hair-loss treatment and other internal-medicine topics.",
+    expertise: ["GLP-1 weight management", "Hair loss treatment", "Internal medicine"],
+    contributions: [
+      {
+        title: "Zepbound vs Wegovy (2026): Full Comparison",
+        url: "/weight-loss/articles/zepbound-vs-wegovy",
+        outlet: "Treatments Hub",
+        date: "2027-01-01",
+      },
+      {
+        title: "Can You Take Finasteride and Minoxidil Together?",
+        url: "/hair-loss/articles/finasteride-and-minoxidil-together",
+        outlet: "Treatments Hub",
+        date: "2027-01-01",
+      },
+      {
+        title: "VDPHL01 Phase 3 Results and FDA Timeline (2026)",
+        url: "/hair-loss/articles/veradermics-vdphl01",
+        outlet: "Treatments Hub",
+        date: "2027-01-01",
+      },
+    ],
+    research: [],
+    sameAs: ["https://apricove.co/", "https://apricove.co/medical-experts/"],
+    verified: true,
+    since: "2027-01",
+    disclosure:
+      "Dr. Patel is the founder of Apricove, which offers weight-loss and hair-loss telehealth services. His commentary is editorially independent.",
+  },
+];
 
 export function getContributor(slug: string): Contributor | undefined {
   return CONTRIBUTORS.find((c) => c.slug === slug);
