@@ -24,12 +24,18 @@ const TITLE = "Contributors | Treatments Hub Expert Network";
 const DESCRIPTION =
   "The healthcare professionals, researchers and patient advocates who contribute expert articles and commentary to Treatments Hub. Learn how to join the network.";
 
+// Index the directory once it holds at least one verified contributor with a
+// published contribution (same bar as a profile page); otherwise stay noindex so
+// a thin or empty directory never ships to the index.
+const hasIndexableContributor = CONTRIBUTORS.some(
+  (c) => c.verified && c.contributions.length > 0,
+);
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL },
-  // Noindex until the directory holds real, verified contributors.
-  robots: { index: false, follow: true },
+  robots: hasIndexableContributor ? undefined : { index: false, follow: true },
 };
 
 const link = "font-semibold text-[#0C4B75] hover:underline";
