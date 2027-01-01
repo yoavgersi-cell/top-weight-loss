@@ -88,3 +88,11 @@ Run these once the hosts are allowlisted (or from an unrestricted machine). Conf
 - `www.vitals.com` — directory listing for the NC "Anupkumar Patel, MD" lead.
 - `www.doximity.com` — read via search only; profile is for the EXCLUDED neurologist.
 - Not yet tried directly (give me these too, or verify yourself): `www.abim.org`, `portal.ncmedboard.org`, `mqa-internet.doh.state.fl.us`, `search.sunbiz.org`.
+
+---
+## Verification outcome (2026-12-31 / 2027-01-01)
+- **NPPES (primary source, gov):** NPI 1740691310 = Dr. Anupkumar K Patel, M.D.; primary taxonomy Internal Medicine (207R00000X); active NC license 2019-01978; status A. Identity + licensure + specialty CONFIRMED. Disambiguation resolved (NOT the pediatric neurologist).
+- **ABMS board certification:** confirmed by operator via certificationmatters.org (manual check).
+- **Apricove affiliation:** corroborated at apricove.co/medical-experts (Board-Certified, Internal Medicine, LSU Shreveport).
+- **Physician approval:** Dr. Patel approved the contributor profile, all 3 quotes, and attribution in writing; requested apricove.co link; headshot to follow.
+- **Shipped:** PR #789 — /contributors/anup-patel profile (verified:true), 3 verbatim quotes, "With expert commentary by" byline, directory flipped to index. Conflict managed: commentary on clinical-education sections only, prominent Apricove disclosure. Headshot pending (default avatar live).
