@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, PenLine, FlaskConical, ExternalLink } from "lucide-react";
+import { BadgeCheck, PenLine, FlaskConical, ExternalLink, Info } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ContributorAvatar } from "@/components/contributor-avatar";
 import {
   CONTRIBUTORS,
   getContributor,
@@ -68,27 +69,51 @@ export default async function ContributorProfilePage({ params }: { params: Promi
       <div className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-[900px] px-4 py-10 sm:px-6 sm:py-14">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contributors", href: "/contributors" }, { label: c.name }]} />
-          <p className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#2f68c0]">
-            <PenLine className="h-4 w-4" strokeWidth={2.25} />
-            Contributor
-          </p>
-          <h1 className="text-[28px] font-extrabold leading-[1.15] text-[#191919] sm:text-[34px]">
-            {c.name}
-            {c.credentials.length > 0 && <span className="font-semibold text-gray-400">, {c.credentials.join(", ")}</span>}
-          </h1>
-          <p className="mt-1 text-[16px] font-semibold text-[#191919]">{c.role}</p>
-          {c.affiliation && <p className="text-[14.5px] text-gray-500">{c.affiliation}</p>}
-          {c.location && <p className="text-[13.5px] text-gray-500">{c.location}</p>}
-          {c.verified && (
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[12px] font-semibold text-emerald-700">
-              <BadgeCheck className="h-3.5 w-3.5" strokeWidth={2} />
-              Credentials verified by Treatments Hub
-            </span>
-          )}
+          <div className="flex items-start gap-4 sm:gap-5">
+            <ContributorAvatar image={c.image} name={contributorDisplayName(c)} size={84} className="mt-1 shrink-0 sm:hidden" />
+            <ContributorAvatar image={c.image} name={contributorDisplayName(c)} size={104} className="mt-1 hidden shrink-0 sm:flex" />
+            <div className="min-w-0">
+              <p className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#2f68c0]">
+                <PenLine className="h-4 w-4" strokeWidth={2.25} />
+                Contributor
+              </p>
+              <h1 className="text-[28px] font-extrabold leading-[1.15] text-[#191919] sm:text-[34px]">
+                {c.name}
+                {c.credentials.length > 0 && <span className="font-semibold text-gray-400">, {c.credentials.join(", ")}</span>}
+              </h1>
+              <p className="mt-1 text-[16px] font-semibold text-[#191919]">{c.role}</p>
+              {c.affiliation && <p className="text-[14.5px] text-gray-500">{c.affiliation}</p>}
+              {c.location && <p className="text-[13.5px] text-gray-500">{c.location}</p>}
+              {c.verified && (
+                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[12px] font-semibold text-emerald-700">
+                  <BadgeCheck className="h-3.5 w-3.5" strokeWidth={2} />
+                  Credentials verified by Treatments Hub
+                </span>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-[900px] px-4 py-10 text-[16px] leading-[1.75] text-gray-800 sm:px-6">
+        {c.disclosure && (
+          <aside className="mb-10 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" strokeWidth={2} aria-hidden />
+            <div className="min-w-0">
+              <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-amber-700">Disclosure</p>
+              <p className="mt-1 text-[14.5px] leading-[1.6] text-gray-700">{c.disclosure}</p>
+              {c.affiliation === "Apricove" && (
+                <p className="mt-2 text-[14px]">
+                  <a href="https://apricove.co/" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
+                    Visit Apricove (apricove.co)
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
+                  </a>
+                </p>
+              )}
+            </div>
+          </aside>
+        )}
+
         <section className="mb-10">
           <h2 className="mb-3 text-[22px] font-bold text-[#191919]">About</h2>
           <p>{c.bio}</p>

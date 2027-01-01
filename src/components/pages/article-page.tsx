@@ -934,6 +934,26 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
             </p>
             <p className="mt-2 text-[12px] text-gray-600">Updated {formattedDate}</p>
             <MedicalReviewBar path={`/${ctx.vertical}/articles/${slug}`} className={`mt-3 max-w-[760px] ${config.hero?.backgroundImageUrl ? "xl:max-w-[640px]" : ""}`} />
+            {/* Quoted expert contributor credit - a distinct byline line, never
+                the author (Organization) and never a "Medically reviewed by"
+                reviewer. Links to the contributor's /contributors profile. */}
+            {article.expertCommentary && (
+              <p
+                className="mt-2 border-t border-gray-100 pt-2 text-[12px] leading-[1.45] text-gray-500"
+                data-expert-commentary
+              >
+                With expert commentary by{" "}
+                <Link
+                  href={`/contributors/${article.expertCommentary.slug}`}
+                  className="font-semibold text-gray-700 hover:text-[#0C4B75] hover:underline"
+                >
+                  {article.expertCommentary.name}
+                  {article.expertCommentary.credentials && article.expertCommentary.credentials.length > 0 && (
+                    <span className="whitespace-nowrap">, {article.expertCommentary.credentials.join(", ")}</span>
+                  )}
+                </Link>
+              </p>
+            )}
           </div>
         </div>
 

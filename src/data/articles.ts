@@ -1,3 +1,4 @@
+import type { ExpertCommentaryCredit } from "@/lib/config";
 import { brandClusterArticles } from "./brand-cluster-articles";
 import { pillarGlp1Online } from "./pillar-glp1-online";
 import { pillarGlp1StoppingWeightRegain } from "./pillar-glp1-stopping-weight-regain";
@@ -39,6 +40,9 @@ export interface Article {
   // Optional 3-4 verified takeaway bullets rendered in a box above the body.
   keyTakeaways?: string[];
   sections: { heading: string; body: string }[];
+  // Optional quoted-expert credit ("With expert commentary by ..."). A quoted
+  // contributor, never the author and never a medical reviewer.
+  expertCommentary?: ExpertCommentaryCredit;
   // Optional YouTube embed: when set, the article renderer shows a lite/facade
   // player after the opening section and emits VideoObject JSON-LD. videoTitle
   // is the operator's own channel title; videoDescription is a short factual
@@ -1024,6 +1028,7 @@ export const articles: Article[] = [
       "Verified brand prices: altRx lists Zepbound at $1,249/month and Wegovy at $1,579; Sprout lists Wegovy at $1,799.",
       "Compounded products that contain semaglutide or tirzepatide (not FDA-approved) cost far less: semaglutide from $35/month and tirzepatide from $65/month (promotional prices, read Nov 26, 2026) at welludr, with embody ($49/$99) and altRx ($89/$149) close behind.",
     ],
+    expertCommentary: { name: "Anup Patel", credentials: ["MD"], slug: "anup-patel" },
     sections: [
       {
         heading: "What is the difference between Zepbound and Wegovy?",
@@ -1047,7 +1052,7 @@ export const articles: Article[] = [
       },
       {
         heading: "How are Zepbound and Wegovy dosed?",
-        body: '<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf" target="_blank" rel="noopener">Wegovy titrates from 0.25 mg to 2.4 mg over about 16 weeks</a>. Zepbound starts at 2.5 mg and can go up to 15 mg. Both are once-weekly injections. Zepbound\'s wider dose range gives providers more room to optimize treatment. For details on what starting either medication feels like, see our <a href="/weight-loss/articles/first-month-weight-loss-medication">first month guide</a>.',
+        body: '<p><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf" target="_blank" rel="noopener">Wegovy titrates from 0.25 mg to 2.4 mg over about 16 weeks</a>. Zepbound starts at 2.5 mg and can go up to 15 mg.</p><p>Both are once-weekly injections. Zepbound\'s wider dose range gives providers more room to optimize treatment.</p><p>For details on what starting either medication feels like, see our <a href="/weight-loss/articles/first-month-weight-loss-medication">first month guide</a>.</p><blockquote><p>"The goal is a dose that provides meaningful clinical benefit and is well tolerated, not necessarily the highest possible dose. I would avoid increasing a dose while nausea, vomiting, constipation or reflux is still significant, and reassess hydration, nutrition, symptom severity and treatment response before proceeding. Persistent or severe symptoms warrant evaluation and may justify holding treatment or returning to a lower tolerated dose; severe abdominal pain or inability to keep fluids down requires prompt medical assessment."</p><p>&mdash; <a href="/contributors/anup-patel">Anup Patel, MD</a>, internal medicine physician and founder of Apricove</p></blockquote>',
       },
       {
         heading: "Are there cheaper compounded versions?",

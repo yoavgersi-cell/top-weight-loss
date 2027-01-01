@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Users, PenLine } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ContributorAvatar } from "@/components/contributor-avatar";
 import {
   HUB_ORIGIN,
   CONTRIBUTORS,
@@ -23,12 +24,18 @@ const TITLE = "Contributors | Treatments Hub Expert Network";
 const DESCRIPTION =
   "The healthcare professionals, researchers and patient advocates who contribute expert articles and commentary to Treatments Hub. Learn how to join the network.";
 
+// Index the directory once it holds at least one verified contributor with a
+// published contribution (same bar as a profile page); otherwise stay noindex so
+// a thin or empty directory never ships to the index.
+const hasIndexableContributor = CONTRIBUTORS.some(
+  (c) => c.verified && c.contributions.length > 0,
+);
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL },
-  // Noindex until the directory holds real, verified contributors.
-  robots: { index: false, follow: true },
+  robots: hasIndexableContributor ? undefined : { index: false, follow: true },
 };
 
 const link = "font-semibold text-[#0C4B75] hover:underline";
@@ -63,12 +70,17 @@ export default function ContributorsPage() {
                 href={contributorPath(c)}
                 className="group rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-[#3B7CE0]/40"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-[18px] font-bold text-[#191919] group-hover:text-[#2f68c0]">{contributorDisplayName(c)}</h2>
-                  {c.verified && <BadgeCheck className="h-5 w-5 shrink-0 text-emerald-600" strokeWidth={2} />}
+                <div className="flex items-start gap-3.5">
+                  <ContributorAvatar image={c.image} name={contributorDisplayName(c)} size={56} className="mt-0.5" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="text-[18px] font-bold text-[#191919] group-hover:text-[#2f68c0]">{contributorDisplayName(c)}</h2>
+                      {c.verified && <BadgeCheck className="h-5 w-5 shrink-0 text-emerald-600" strokeWidth={2} />}
+                    </div>
+                    <p className="mt-0.5 text-[13.5px] font-medium text-[#0C4B75]">{c.role}</p>
+                    {c.affiliation && <p className="text-[13px] text-gray-500">{c.affiliation}</p>}
+                  </div>
                 </div>
-                <p className="mt-0.5 text-[13.5px] font-medium text-[#0C4B75]">{c.role}</p>
-                {c.affiliation && <p className="text-[13px] text-gray-500">{c.affiliation}</p>}
                 <p className="mt-3 text-[14px] leading-[1.6] text-gray-600">{c.bio}</p>
                 {c.expertise.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">

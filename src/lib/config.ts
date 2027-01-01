@@ -208,6 +208,16 @@ export interface ArticleSection {
   body: string;
 }
 
+// A quoted expert contributor credited on an article. This is NOT a medical
+// reviewer and NOT the author: it renders a distinct "With expert commentary by"
+// byline line, separate from the author (Organization) and from any
+// "Medically reviewed by" reviewer line. `slug` links to /contributors/<slug>.
+export interface ExpertCommentaryCredit {
+  name: string;
+  credentials?: string[];
+  slug: string;
+}
+
 export interface ArticleData {
   slug: string;
   title: string;
@@ -230,6 +240,9 @@ export interface ArticleData {
   // verified facts only, written per-article (never auto-generated).
   keyTakeaways?: string[];
   sections: ArticleSection[];
+  // Optional quoted-expert credit, rendered as a "With expert commentary by"
+  // byline line. Never a reviewer or author; see ExpertCommentaryCredit.
+  expertCommentary?: ExpertCommentaryCredit;
   sidebarId?: string;
   // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
   // after the opening section only when videoId is set. videoTitle is the
