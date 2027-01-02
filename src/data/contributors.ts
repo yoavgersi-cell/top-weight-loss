@@ -68,6 +68,17 @@ export interface Contributor {
   sameAs?: string[];
   /** True only after the editorial team verifies credentials at the source. */
   verified: boolean;
+  /**
+   * True for a NON-CLINICAL contributor (a software developer, founder,
+   * researcher or advocate who is not a licensed clinician). It does two
+   * things: it keeps `verified` usable for "we checked this person's stated
+   * affiliation" WITHOUT rendering the clinical "Credentials verified by
+   * Treatments Hub" badge (that emerald badge is reserved for clinical
+   * reviewers/experts), and it documents in the data that this person holds no
+   * medical credentials. A non-clinical contributor must never carry a
+   * Physician schema, a medical-reviewer badge or post-nominal credentials.
+   */
+  nonClinical?: boolean;
   /** Month the contributor joined the network, YYYY-MM. */
   since?: string;
   /** Optional headshot path (e.g. "/contributors/anup-patel.webp"). When absent,
@@ -117,6 +128,43 @@ export const CONTRIBUTORS: Contributor[] = [
     since: "2027-01",
     disclosure:
       "Dr. Patel is the founder of Apricove, which offers weight-loss and hair-loss telehealth services. His commentary is editorially independent.",
+  },
+  {
+    id: "bruno-luiz-carlos",
+    slug: "bruno-luiz-carlos",
+    name: "Bruno Luiz Carlos",
+    // Non-clinical contributor: a software developer and founder, NOT a
+    // physician, clinician or medical reviewer. No post-nominal credentials.
+    credentials: [],
+    role: "Founder of FindCareUS & Software Developer",
+    affiliation: "FindCareUS",
+    bio: "Bruno Luiz Carlos is the founder of FindCareUS, a free healthcare discovery platform covering all 50 US states, built from publicly available provider data from the National Plan and Provider Enumeration System (NPPES) and the Centers for Medicare & Medicaid Services (CMS). His work focuses on healthcare data infrastructure, provider discovery, specialty classification, and helping patients navigate publicly available healthcare information. He contributes to Treatments Hub on healthcare discovery, provider data, and digital healthcare navigation from a non-clinical perspective.",
+    expertise: [
+      "Healthcare provider directories",
+      "Public healthcare data",
+      "Provider discovery & verification",
+      "Digital healthcare navigation",
+      "Healthcare data infrastructure",
+    ],
+    contributions: [
+      {
+        title: "How to Choose an Online Doctor or Therapist: 5 Mistakes to Avoid",
+        url: "/online-therapy/articles/how-to-choose-an-online-doctor-or-therapist",
+        outlet: "Treatments Hub",
+        date: "2027-01-02",
+      },
+    ],
+    research: [],
+    sameAs: ["https://findcareus.com/", "https://www.linkedin.com/in/brunotjsc"],
+    // Verified = his stated link to FindCareUS was checked and the platform is
+    // real. He is NON-CLINICAL, so his profile renders NO clinical
+    // "Credentials verified" badge (see nonClinical and the profile page).
+    verified: true,
+    nonClinical: true,
+    since: "2027-01",
+    disclosure:
+      "Bruno Luiz Carlos is the founder of FindCareUS, a healthcare provider discovery platform operated by BUYFATBURNERS LLC, a company that also sells weight-loss supplements. His contribution reflects his professional experience working with healthcare provider data. He is not a clinician, and this article does not constitute medical advice.",
+    // image intentionally undefined: headshot pending, default avatar renders.
   },
 ];
 

@@ -84,7 +84,12 @@ export default async function ContributorProfilePage({ params }: { params: Promi
               <p className="mt-1 text-[16px] font-semibold text-[#191919]">{c.role}</p>
               {c.affiliation && <p className="text-[14.5px] text-gray-500">{c.affiliation}</p>}
               {c.location && <p className="text-[13.5px] text-gray-500">{c.location}</p>}
-              {c.verified && (
+              {/* The emerald "Credentials verified" badge is a CLINICAL signal,
+                  reserved for licensed reviewers/experts. A non-clinical
+                  contributor (e.g. a software developer/founder) never shows it,
+                  even when `verified` is true, so a directory founder is never
+                  presented as a vetted clinician. */}
+              {c.verified && !c.nonClinical && (
                 <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[12px] font-semibold text-emerald-700">
                   <BadgeCheck className="h-3.5 w-3.5" strokeWidth={2} />
                   Credentials verified by Treatments Hub
@@ -106,6 +111,14 @@ export default async function ContributorProfilePage({ params }: { params: Promi
                 <p className="mt-2 text-[14px]">
                   <a href="https://apricove.co/" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
                     Visit Apricove (apricove.co)
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
+                  </a>
+                </p>
+              )}
+              {c.affiliation === "FindCareUS" && (
+                <p className="mt-2 text-[14px]">
+                  <a href="https://findcareus.com/" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
+                    FindCareUS
                     <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
                   </a>
                 </p>

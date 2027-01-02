@@ -11,6 +11,7 @@ import { ONLINE_THERAPY_ARTICLES_2026_10 } from "./online-therapy-articles-2026-
 import { OT_TELEHEALTH_CONTROLLED } from "./online-therapy-articles/telehealth-controlled-substances";
 import { OT_MEDICARE_ONLINE_THERAPY } from "./online-therapy-articles/medicare-online-therapy";
 import { OT_ONLINE_THERAPY_PSYCHIATRY_GUIDE } from "./online-therapy-articles/online-therapy-psychiatry-guide";
+import { OT_HOW_TO_CHOOSE_ONLINE_DOCTOR_OR_THERAPIST } from "./online-therapy-articles/how-to-choose-an-online-doctor-or-therapist";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Online Therapy vertical
@@ -783,7 +784,7 @@ const articles: ArticleData[] = [
       },
       {
         heading: "How do you want sessions to actually work?",
-        body: 'Formats differ more than the marketing suggests. <a href="/online-therapy/reviews/betterhelp">BetterHelp</a> offers the most live-session flexibility (video, phone or chat) plus messaging between sessions. <a href="/online-therapy/reviews/talkspace">Talkspace</a> leans messaging-first with live video per plan. <a href="/online-therapy/reviews/talkiatry">Talkiatry</a> runs like a medical practice - scheduled video visits with your psychiatrist. Pick the rhythm you\'ll still keep in month three; consistency is the outcome driver. And in a crisis, no signup flow is the tool: call or text 988 (US).',
+        body: 'Formats differ more than the marketing suggests. <a href="/online-therapy/reviews/betterhelp">BetterHelp</a> offers the most live-session flexibility (video, phone or chat) plus messaging between sessions. <a href="/online-therapy/reviews/talkspace">Talkspace</a> leans messaging-first with live video per plan. <a href="/online-therapy/reviews/talkiatry">Talkiatry</a> runs like a medical practice - scheduled video visits with your psychiatrist. Pick the rhythm you\'ll still keep in month three; consistency is the outcome driver. And in a crisis, no signup flow is the tool: call or text 988 (US). Once you have a platform or an individual provider in mind, our guide to <a href="/online-therapy/articles/how-to-choose-an-online-doctor-or-therapist">how to choose an online doctor or therapist</a> covers the verification step - checking licensing, specialty fit and what a directory profile does and does not prove.',
       },
     ],
   },
@@ -1211,7 +1212,7 @@ const articles: ArticleData[] = [
       },
       {
         heading: "How do you choose a legitimate service?",
-        body: `Look for a real evaluation with a licensed provider, genuine ongoing follow-up, and clear, honest limits about what can be prescribed - the same quality signals that separate legitimate telehealth from a prescription vending machine. Pricing and insurance vary, so check those against your situation (<a href="/online-therapy/articles/online-therapy-that-takes-insurance">insurance-friendly options</a> is a start). Many people pair medication management with talk therapy for the reasons in <a href="/online-therapy/articles/online-therapy-with-medication">online therapy with medication</a>. Our <a href="/online-therapy">platform comparison</a> maps the psychiatry-capable options. If you are in crisis, contact emergency services or a crisis line immediately. This article is general information, not medical advice.`,
+        body: `Look for a real evaluation with a licensed provider, genuine ongoing follow-up, and clear, honest limits about what can be prescribed - the same quality signals that separate legitimate telehealth from a prescription vending machine. Before you book an individual provider, it is worth verifying their licensing and specialty independently; our guide to <a href="/online-therapy/articles/how-to-choose-an-online-doctor-or-therapist">how to choose an online doctor or therapist</a> walks through the checks. Pricing and insurance vary, so check those against your situation (<a href="/online-therapy/articles/online-therapy-that-takes-insurance">insurance-friendly options</a> is a start). Many people pair medication management with talk therapy for the reasons in <a href="/online-therapy/articles/online-therapy-with-medication">online therapy with medication</a>. Our <a href="/online-therapy">platform comparison</a> maps the psychiatry-capable options. If you are in crisis, contact emergency services or a crisis line immediately. This article is general information, not medical advice.`,
       },
     ],
   },
@@ -1419,7 +1420,7 @@ export function onlineTherapySeed(base: SiteConfig): SiteConfig {
     },
     reviews,
     battles,
-    articles: [...articles, ...ONLINE_THERAPY_ARTICLES_2026_10, OT_TELEHEALTH_CONTROLLED, OT_MEDICARE_ONLINE_THERAPY, OT_ONLINE_THERAPY_PSYCHIATRY_GUIDE],
+    articles: [...articles, ...ONLINE_THERAPY_ARTICLES_2026_10, OT_TELEHEALTH_CONTROLLED, OT_MEDICARE_ONLINE_THERAPY, OT_ONLINE_THERAPY_PSYCHIATRY_GUIDE, OT_HOW_TO_CHOOSE_ONLINE_DOCTOR_OR_THERAPIST],
     faqs,
   };
 }
