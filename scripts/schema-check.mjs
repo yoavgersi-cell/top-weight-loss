@@ -76,7 +76,10 @@ export function checkSchema(nodes) {
       const rec = nested && rule.nestedRecommended ? rule.nestedRecommended : rule.recommended;
       for (const f of req) if (!satisfied(node, f)) findings.push({ type, field: f, level: "required" });
       for (const f of rec) if (!satisfied(node, f)) findings.push({ type, field: f, level: "recommended" });
-      if (type === "Article" && [node.author].flat().some((a) => a && a["@type"] !== "Organization")) findings.push({ type, field: "author.@type=Organization", level: "required" });
+      // Article author must be an Organization (the research team, the usual
+      // case) or a Person (a bylined individual contributor author). Google
+      // accepts either; anything else is a FAIL.
+      if (type === "Article" && [node.author].flat().some((a) => a && a["@type"] !== "Organization" && a["@type"] !== "Person")) findings.push({ type, field: "author.@type=Organization|Person", level: "required" });
       if (type === "BreadcrumbList" || type === "ItemList") listItems(node, type, findings);
     }
     for (const [k, v] of Object.entries(node)) if (k !== "@context" && v && typeof v === "object") walk(v, k !== "@graph", depth + 1);

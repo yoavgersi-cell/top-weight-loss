@@ -13,6 +13,7 @@ import { type SiteContext, canonicalUrl, hubLink } from "@/lib/site-context";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { MedicalReviewBar } from "@/components/medical-review-bar";
 import { pageReviewSchema } from "@/data/reviewers";
+import { getContributor, contributorPersonSchema } from "@/data/contributors";
 import { medicalWebPageFields } from "@/lib/medical-schema";
 import { MedicalSources } from "@/components/medical-sources";
 import { NewsletterSignup } from "@/components/newsletter-signup";
@@ -735,6 +736,23 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
   // Byline author: match the article's author to a team member, else the lead
   const author = experts.find((e) => e.name === article.author) ?? experts[0];
 
+  // Schema author. Default: the research team as an Organization. When the
+  // article declares an individual contributor author (the writer), emit that
+  // contributor's Person node instead, with an @id consistent with the
+  // ProfilePage/Person on their /contributors profile, so Google links the
+  // byline to the profile. A non-clinical contributor's Person node carries no
+  // Physician type and no medical-reviewer framing (see contributorPersonSchema).
+  const contributorAuthorRecord = article.contributorAuthor
+    ? getContributor(article.contributorAuthor.slug)
+    : undefined;
+  const schemaAuthor: Record<string, unknown> = contributorAuthorRecord
+    ? contributorPersonSchema(contributorAuthorRecord)
+    : {
+        "@type": "Organization",
+        name: author ? author.name.replace(/TopWeightLoss/gi, ctx.brandTeam.replace(/\s+Team$/i, "")) : article.author || ctx.brandName,
+        url: canonicalUrl(ctx, "/about"),
+      };
+
   // Related articles: the three whose title, slug and description share the
   // most words with this one (category as a tie-break), so every article is
   // linked from its closest siblings rather than the same three every time.
@@ -777,12 +795,9 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
     wordCount,
     articleSection: article.category,
     ...pageReviewSchema(`/${ctx.vertical}/articles/${slug}`),
-    // The research team is a group, so it is an Organization, not a Person.
-    author: {
-      "@type": "Organization",
-      name: author ? author.name.replace(/TopWeightLoss/gi, ctx.brandTeam.replace(/\s+Team$/i, "")) : article.author || ctx.brandName,
-      url: canonicalUrl(ctx, "/about"),
-    },
+    // Organization (research team) by default; an individual contributor author
+    // (Person) when the article declares one. See schemaAuthor above.
+    author: schemaAuthor,
     publisher: {
       "@type": "Organization",
       name: ctx.brandName,
@@ -932,8 +947,31 @@ export async function ArticlePageView({ slug, ctx }: { slug: string; ctx: SiteCo
             <p className="mt-2 max-w-[640px] text-[14px] leading-[1.45] text-gray-600 sm:text-[16px] sm:leading-[1.55]">
               {article.description}
             </p>
+            {/* Individual contributor author byline ("Written by ..."). This is
+                the article's writer, linked to the /contributors profile and
+                emitted as the schema author (Person). Distinct from the default
+                research-team Organization author and from the "With expert
+                commentary by" quoted-expert line below. */}
+            {article.contributorAuthor && (
+              <p className="mt-2 text-[12px] text-gray-600">
+                Written by{" "}
+                <Link
+                  href={`/contributors/${article.contributorAuthor.slug}`}
+                  className="font-semibold text-gray-700 hover:text-[#0C4B75] hover:underline"
+                >
+                  {article.contributorAuthor.name}
+                  {article.contributorAuthor.credentials && article.contributorAuthor.credentials.length > 0 && (
+                    <span className="whitespace-nowrap">, {article.contributorAuthor.credentials.join(", ")}</span>
+                  )}
+                </Link>
+              </p>
+            )}
             <p className="mt-2 text-[12px] text-gray-600">Updated {formattedDate}</p>
-            <MedicalReviewBar path={`/${ctx.vertical}/articles/${slug}`} className={`mt-3 max-w-[760px] ${config.hero?.backgroundImageUrl ? "xl:max-w-[640px]" : ""}`} />
+            {/* When the article has its own contributor-author byline above, the
+                review bar must not also print the default "Written by Treatments
+                Hub Research Team" line (it would contradict the real author). Any
+                logged medical reviewer still renders. */}
+            <MedicalReviewBar path={`/${ctx.vertical}/articles/${slug}`} writerCredit={!article.contributorAuthor} className={`mt-3 max-w-[760px] ${config.hero?.backgroundImageUrl ? "xl:max-w-[640px]" : ""}`} />
             {/* Quoted expert contributor credit - a distinct byline line, never
                 the author (Organization) and never a "Medically reviewed by"
                 reviewer. Links to the contributor's /contributors profile. */}

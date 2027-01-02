@@ -218,6 +218,21 @@ export interface ExpertCommentaryCredit {
   slug: string;
 }
 
+// A contributor who WROTE the article (the author), as opposed to a quoted
+// commenter. Renders a "Written by <name>" byline linking to the contributor's
+// /contributors profile, and is emitted as the article's schema `author`
+// (Person), with an @id consistent with that contributor's ProfilePage/Person.
+// This is an INDIVIDUAL author and is distinct from the default research-team
+// author (an Organization) and from `expertCommentary` (a quoted expert, not
+// the writer). For a non-clinical contributor the Person schema carries NO
+// Physician type and no medical-reviewer framing. `slug` must match a record
+// in src/data/contributors.ts.
+export interface ContributorAuthorCredit {
+  name: string;
+  credentials?: string[];
+  slug: string;
+}
+
 export interface ArticleData {
   slug: string;
   title: string;
@@ -243,6 +258,10 @@ export interface ArticleData {
   // Optional quoted-expert credit, rendered as a "With expert commentary by"
   // byline line. Never a reviewer or author; see ExpertCommentaryCredit.
   expertCommentary?: ExpertCommentaryCredit;
+  // Optional individual contributor AUTHOR (the writer). Renders a "Written by"
+  // byline and is emitted as the schema author (Person). See
+  // ContributorAuthorCredit; the slug must match src/data/contributors.ts.
+  contributorAuthor?: ContributorAuthorCredit;
   sidebarId?: string;
   // Optional YouTube embed (lite/facade player + VideoObject JSON-LD). Renders
   // after the opening section only when videoId is set. videoTitle is the

@@ -1,4 +1,4 @@
-import type { ExpertCommentaryCredit } from "@/lib/config";
+import type { ExpertCommentaryCredit, ContributorAuthorCredit } from "@/lib/config";
 import { brandClusterArticles } from "./brand-cluster-articles";
 import { pillarGlp1Online } from "./pillar-glp1-online";
 import { pillarGlp1StoppingWeightRegain } from "./pillar-glp1-stopping-weight-regain";
@@ -43,6 +43,9 @@ export interface Article {
   // Optional quoted-expert credit ("With expert commentary by ..."). A quoted
   // contributor, never the author and never a medical reviewer.
   expertCommentary?: ExpertCommentaryCredit;
+  // Optional individual contributor AUTHOR ("Written by ..."), emitted as the
+  // schema author (Person). See ContributorAuthorCredit.
+  contributorAuthor?: ContributorAuthorCredit;
   // Optional YouTube embed: when set, the article renderer shows a lite/facade
   // player after the opening section and emits VideoObject JSON-LD. videoTitle
   // is the operator's own channel title; videoDescription is a short factual
