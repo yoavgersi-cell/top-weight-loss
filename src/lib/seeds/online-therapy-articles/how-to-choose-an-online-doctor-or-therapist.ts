@@ -131,7 +131,8 @@ export const OT_HOW_TO_CHOOSE_ONLINE_DOCTOR_OR_THERAPIST: ArticleData = {
     },
     {
       heading: "About the author",
-      body: `<p>Bruno Luiz Carlos is the founder of FindCareUS, a healthcare provider discovery platform, and a software developer. He writes about healthcare data, provider discovery and digital healthcare navigation from a non-clinical perspective. He is not a clinician. His ${int("/contributors/bruno-luiz-carlos", "contributor profile")} includes a disclosure about his commercial affiliation.</p>`,
+      body: `<p>Bruno Luiz Carlos is the founder of FindCareUS, a healthcare provider discovery platform, and a software developer. He writes about healthcare data, provider discovery and digital healthcare navigation from a non-clinical perspective. He is not a clinician. Read more on his ${int("/contributors/bruno-luiz-carlos", "contributor profile")}.</p>
+<p><strong>Disclosure:</strong> Bruno Luiz Carlos is the founder of FindCareUS, a healthcare provider discovery platform operated by BUYFATBURNERS LLC, a company that also sells weight-loss supplements. His contribution reflects his professional experience working with healthcare provider data. He is not a clinician, and this article does not constitute medical advice.</p>`,
     },
     {
       heading: "References",
